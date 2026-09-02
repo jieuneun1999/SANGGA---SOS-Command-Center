@@ -1,9 +1,13 @@
 # ResQCity documentation
 
-The M2 implementation is locally validated, but its changes remain
-uncommitted and unreleased. The owner must update [`../state.md`](../state.md)
-only after the complete acceptance record is reconciled. No password, token, or
-other secret belongs in this repository.
+Milestone 2 is complete and verified in the development Oracle environment.
+The exact immutable implementation snapshot is commit
+`3c0dbc4bae4613c62e441dcfa36798209b2979a8`, pushed to the private GitHub
+`origin/main` and remotely matched by `git ls-remote`. The canonical M2 state
+transition is carried by a successor record that intentionally does not
+self-record its own hash. M3 has not begun; no production deployment,
+publication, or activation is claimed. No password, token, or other secret
+belongs in this repository.
 
 ## Milestone navigation
 

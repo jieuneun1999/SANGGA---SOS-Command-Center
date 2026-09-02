@@ -8,14 +8,16 @@ final decision-makers for consequential response actions.
 
 ## Current verified status
 
-Milestone 2 is locally verified against the ResQCity Oracle AI Database 26ai
-Free development container. Oracle migration version 1 and version 2 are
+Milestone 2 is complete and verified against the ResQCity Oracle AI Database
+26ai Free development container. Oracle migration version 1 and version 2 are
 present, the M1/M2 schema, seed, and business-logic contracts pass, all ten
 canonical M2 query scripts execute, and the repository/application checks are
-green. The M2 implementation remains a local, uncommitted, unreleased working
-tree; do not treat this README as evidence of a pushed release. `state.md` is
-still the canonical M1 continuation record until the owner performs the next
-state transition.
+green. The exact immutable M2 implementation snapshot is commit
+`3c0dbc4bae4613c62e441dcfa36798209b2979a8`, pushed to the private GitHub
+`origin/main` and remotely matched by `git ls-remote`. The state/documentation
+successor carries the M2 continuation record and intentionally does not
+self-record its own hash. M3 has not begun, and no production deployment,
+publication, or activation is claimed.
 
 The repository is organized as follows:
 
@@ -58,6 +60,7 @@ Oracle passwords, tokens, or other credentials in this repository.
 
 - [`docs/README.md`](docs/README.md) — documentation index and milestone navigation.
 - [`docs/milestones/m2-implementation-report.md`](docs/milestones/m2-implementation-report.md) — observed M2 implementation and validation evidence.
+- [`docs/erd/m2-operational-erd.md`](docs/erd/m2-operational-erd.md) — additive M2 operational relational ERD.
 - [`docs/data/m2-public-data-manifest.md`](docs/data/m2-public-data-manifest.md) — source provenance, hashes, row counts, and normalization notes.
 - [`ResQCity_Milestone_2_Full_Implementation_Plan.md`](ResQCity_Milestone_2_Full_Implementation_Plan.md) — M2 implementation authority.
 - [`ResQCity_Project_Concept_Frozen_Implementation.md`](ResQCity_Project_Concept_Frozen_Implementation.md) — frozen system concept and boundaries.

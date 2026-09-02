@@ -1,14 +1,16 @@
 # ResQCity Milestone 2 implementation report
 
-**Status:** locally validated and operational in the development Oracle
-environment; uncommitted and unreleased.
+**Status:** MILESTONE_2_COMPLETE — Oracle operational logic and deterministic
+public/synthetic seed data verified in the development environment.
 
 **Date:** 2026-09-02 (Asia/Manila)
 
-This report records the observed Milestone 2 implementation boundary. It does
-not change [`../../state.md`](../../state.md), which remains the canonical M1
-continuation record until the owner performs the next state transition. No
-password, token, or other secret is recorded here.
+This report records the observed Milestone 2 implementation boundary. The
+canonical continuation record is now [`../../state.md`](../../state.md), which
+records `MILESTONE_2_COMPLETE` and `ORACLE_OPERATIONAL_LOGIC_AND_SEED_VERIFIED`.
+That state/documentation transition is carried by a non-self-referential
+successor and intentionally does not record its own hash. No password, token,
+or other secret is recorded here.
 
 ## M2 objectives
 
@@ -33,6 +35,7 @@ hardening milestone.
 - **Views and queries:** [`database/views/002_m2_operational_views.sql`](../../database/views/002_m2_operational_views.sql) and the ten scripts under [`database/queries/m2/`](../../database/queries/m2/).
 - **Public data:** [`database/seeds/public/`](../../database/seeds/public/) fragments `001`–`005`, with source snapshots documented in the [M2 public-data manifest](../data/m2-public-data-manifest.md).
 - **Synthetic data:** [`database/seeds/synthetic/`](../../database/seeds/synthetic/) fragments `010`–`015`, explicitly marked as academic fixtures.
+- **Contracts:** [M1 schema](../../database/tests/001_m1_schema_contract.sql), [M2 schema](../../database/tests/002_m2_schema_contract.sql), [M2 business logic](../../database/tests/003_m2_business_logic_contract.sql), and [M2 seed](../../database/tests/004_m2_seed_contract.sql).
 
 The M0 application shells, Docker/n8n feasibility artifacts, and frozen
 concept remain bounded to their existing scopes.
@@ -79,6 +82,10 @@ available, `V_EVACUATION_CAPACITY` is enhanced compatibly, and M2 adds
 `V_INCIDENT_TIMELINE`. The ten canonical M2 query scripts execute successfully
 and are SELECT-only operator/developer projections.
 
+Observed view rows are: SOS inbox `6`, incident overview `24`, active
+dispatches `5`, available assets `52`, hospitals `11`, evacuation capacity
+`24`, and timeline `94`.
+
 ## Observed public data
 
 | Dataset surface | Observed result |
@@ -110,7 +117,9 @@ These are academic operational fixtures. Evacuation capacity, occupancy, and
 status values are explicitly synthetic and are not public government facts.
 Following the final alignment of the earthquake exercise (`SIM-INC-006` with
 `SIM-SOS-022` through `SIM-SOS-024`) to District 3 Pansol, synthetic incidents
-and synthetic SOS reports each cover all six QC districts.
+and synthetic SOS reports each cover all six QC districts. All major incident
+types and dispatch lifecycle statuses are represented; synthetic values remain
+explicitly marked.
 
 ## Migration and recovery note
 
@@ -143,6 +152,27 @@ checksum remained `1|26|142|15`.
 | `node --test database/tests/m2-source-snapshots.test.cjs` | 6/6 passed |
 | Migration ledger | version 1 = 1, version 2 = 1 |
 | `RESQCITY_APP` invalid objects | 0 |
+| Documentation links | 0 broken |
+| M2 ERD coverage | 20/20 entities; 27/27 M2 foreign keys |
+| Secret scans | 0 findings |
+| Staged diff check | passed for the immutable implementation snapshot |
+
+The final Oracle surface observed 50 tables, 10 valid views, five valid
+package specifications, five valid package bodies, 204 indexes, 99 foreign
+keys, and 538 enabled and validated constraints. The Oracle container was
+`resqcity-oracle-26ai` on network `resqcity-dev`, using the official `latest`
+image at digest
+`sha256:f988b0c04c4c386cd306a2a914c0d7a9702d83acc31b064a28ad8eb6278a8fba`,
+bound to `127.0.0.1:1521`, running, healthy, and restart `0`. `FREEPDB1` was
+`READ WRITE` with `AL32UTF8`; the finite quota was `128 MiB` and observed
+`RESQCITY_APP` use was `20.8 MiB`.
+
+The verified n8n runtime was `resqcity-n8n` on `resqcity-dev`, using
+`docker.n8n.io/n8nio/n8n:2.36.9` at digest
+`sha256:a9e2e3c8006ed453238266669ea1274be7136f515abe290a2f75a0ab9044c93d`,
+bound to `127.0.0.1:15679`, running, healthy, and restart `0`. Its M0
+feasibility workflow remains inactive/manual; no production workflow
+activation is claimed.
 
 ## Known deferred items and M2 exclusions
 
@@ -165,9 +195,10 @@ the following remain deferred:
 **M3 has not begun.** No M3 code, runtime integration, or production endpoint
 is claimed by this report.
 
-## Local and unreleased Git boundary
+## Canonical Git boundary and state transition
 
-- The repository is private and the M2 implementation remains in the local working tree.
-- Root `HEAD` and `origin/main` remain on the pre-M2 `7d14094…` baseline; no M2 push, release, deployment, or publication is implied here.
-- This documentation update is also local and uncommitted.
-- [`state.md`](../../state.md) was intentionally not edited by this documentation packet; the owner must reconcile the complete evidence before recording the M2 state transition.
+- The GitHub repository is `PRIVATE`, its default branch is `main`, and the exact immutable M2 implementation snapshot is commit `3c0dbc4bae4613c62e441dcfa36798209b2979a8`.
+- That implementation commit is pushed to `origin/main`; `git ls-remote origin refs/heads/main` matched the exact hash.
+- [`state.md`](../../state.md) is now the canonical M2 continuation state with `MILESTONE_2_COMPLETE` and `ORACLE_OPERATIONAL_LOGIC_AND_SEED_VERIFIED`.
+- The state/documentation update is carried by a non-self-referential successor; its hash is intentionally not recorded in itself or this report.
+- No production deployment, publication, or activation is claimed.
