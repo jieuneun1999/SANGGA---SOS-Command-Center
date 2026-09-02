@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "ResQCity",
+    "slug": "resqcity",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.resqcity.mobile",
+      "permissions": []
+    }
+  }
+}

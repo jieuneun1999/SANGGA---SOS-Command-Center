@@ -1,0 +1,54 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.36.9@sha256:a9e2e3c8006ed453238266669ea1274be7136f515abe290a2f75a0ab9044c93d
+    container_name: resqcity-n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:15679:5678"
+    environment:
+      GENERIC_TIMEZONE: Asia/Manila
+      TZ: Asia/Manila
+      N8N_PROTOCOL: http
+      N8N_PORT: "5678"
+      N8N_EDITOR_BASE_URL: http://127.0.0.1:15679/
+      WEBHOOK_URL: http://127.0.0.1:15679/
+      N8N_SECURE_COOKIE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - "resqcity-n8n-data:/home/node/.n8n"
+      - "../n8n/workflows:/workflows:ro"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - resqcity-dev
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          const http = require('node:http'); const request =
+          http.get('http://127.0.0.1:5678/healthz', (response) => {
+          response.resume(); process.exitCode = response.statusCode === 200 ? 0 :
+          1; }); request.on('error', () => { process.exitCode = 1; });
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  resqcity-n8n-data:
+    name: resqcity-n8n-data
+
+networks:
+  resqcity-dev:
+    external: true

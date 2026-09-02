@@ -1,0 +1,64 @@
+{
+  "name": "Verify ResQCity Oracle via NestJS",
+  "id": "7e3b9f85-2f94-4ca3-8a34-4a9f5d7c2e61",
+  "description": "Controlled feasibility proof that n8n can invoke the fixed NestJS operation which performs an Oracle read/write; this is not a production workflow and must remain inactive until Sol validates the local API.",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b11e6a0e-1f67-4e6b-9d1b-2c7f51c4a0d0",
+      "name": "Run Milestone 0 verification",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3000/oracle/feasibility/read-write",
+        "authentication": "none",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": false,
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "responseFormat": "autodetect"
+            }
+          }
+        }
+      },
+      "id": "c22f7b1f-2f78-4f7c-ae2c-3d8f62d5b1e1",
+      "name": "Call NestJS Oracle probe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Run Milestone 0 verification": {
+      "main": [
+        [
+          {
+            "node": "Call NestJS Oracle probe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

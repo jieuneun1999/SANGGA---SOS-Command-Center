@@ -1,0 +1,21 @@
+.map {
+  min-height: 32rem;
+  width: 100%;
+}
+
+.loading {
+  align-items: center;
+  background: #dbe8e8;
+  color: #16313a;
+  display: flex;
+  justify-content: center;
+  min-height: 32rem;
+  padding: 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .map,
+  .loading {
+    min-height: 24rem;
+  }
+}

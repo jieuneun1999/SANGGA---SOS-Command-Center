@@ -1,0 +1,30 @@
+{
+  "name": "@resqcity/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ResQCity Expo mobile shell for Milestone 0 environment feasibility checks.",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "export:android": "expo export --platform android --output-dir dist --clear"
+  },
+  "dependencies": {
+    "expo": "~57.0.18",
+    "expo-status-bar": "~57.0.1",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-safe-area-context": "~5.7.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~57.0.2",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.2"
+  },
+  "packageManager": "pnpm@11.19.0"
+}

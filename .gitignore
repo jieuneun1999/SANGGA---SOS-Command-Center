@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build and generated output
+dist/
+build/
+.next/
+out/
+.nest/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Caches and temporary files
+.cache/
+.turbo/
+.nx/
+.parcel-cache/
+.vite/
+.eslintcache
+tmp/
+temp/
+
+# Logs and local reports
+*.log
+logs/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+credentials/
+secrets/
+
+# IDE and operating-system clutter
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Expo / React Native
+.expo/
+.expo-shared/
+web-build/
+*.jsbundle
+android/.gradle/
+android/build/
+android/app/build/
+ios/Pods/
+ios/build/
+.metro-health-check*
+
+# Oracle wallet and client credential artifacts
+oracle-wallet/
+oracle-wallets/
+wallet/
+wallets/
+*.sso
+*.p12
+*.pfx
+*.jks
+*.keystore
+tnsnames.ora
+sqlnet.ora
+ojdbc.properties
