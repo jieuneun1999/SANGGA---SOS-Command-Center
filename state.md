@@ -10,8 +10,7 @@ ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 
 STATUS: MILESTONE_1_COMPLETE
 READINESS: ORACLE_DBMS_FOUNDATION_VERIFIED
-SCOPE: Frozen Milestone 1 only. Milestone 2 requires explicit owner authorization
-after release verification.
+SCOPE: Frozen Milestone 1 only. Milestone 2 requires explicit owner authorization.
 
 The frozen implementation document remains the governing technical authority:
 [ResQCity_Project_Concept_Frozen_Implementation.md](./ResQCity_Project_Concept_Frozen_Implementation.md)
@@ -24,8 +23,8 @@ FROZEN_DOCUMENT_SHA256: 889441469B917CD557E7F3FD5E4AEDFFA123D6061881C67778A45B39
 2. READINESS: `ORACLE_DBMS_FOUNDATION_VERIFIED`
 3. RUNTIMES: Oracle and n8n are healthy; the M0 probe table remains available.
 4. VALIDATION: M1 migration, schema contract, repository checks, and runtime checks passed.
-5. BOUNDARIES: Git release is `OWNER_AUTHORIZED_BUT_PENDING_VALIDATION`; no password or secret is recorded here.
-6. NEXT_ACTION: perform release verification, then wait for explicit Milestone 2 authorization.
+5. BOUNDARIES: implementation commit `ba9641917eca2a07a229c595d1ce44f4a7ea7bf0` is verified on `origin/main`; no password or secret is recorded here.
+6. NEXT_ACTION: wait for explicit Milestone 2 authorization.
 
 ## Milestone 1 boundary
 
@@ -48,14 +47,16 @@ The following remain outside M1 and are not represented as complete:
 - Local branch: `main`.
 - GitHub origin: `https://github.com/jieuneun1999/ResQCity.git`.
 - GitHub visibility: `PRIVATE`.
-- Git release: `OWNER_AUTHORIZED_BUT_PENDING_VALIDATION`.
-- Current local commit count: `0`.
-- The private origin is unchanged and no release operation is recorded as complete.
+- Git release: implementation commit `ba9641917eca2a07a229c595d1ce44f4a7ea7bf0` was pushed successfully to `origin/main`.
+- `git ls-remote` matched the exact implementation commit hash.
+- GitHub repository `jieuneun1999/ResQCity` is `PRIVATE` and its default branch is `main`.
+- Local `main` tracks `origin/main`.
+- The implementation commit is the canonical non-self-referential implementation snapshot.
+- This record is carried by a state-only successor commit; that commit hash is intentionally not self-recorded.
 - No password, credential, token, or secret is recorded in this state file.
 
-Release verification must finish before any Milestone 2 work is authorized. The
-next state transition is therefore an explicit Milestone 2 authorization only
-after that verification.
+Release verification is complete. The next state transition is an explicit
+Milestone 2 authorization only.
 
 ## Oracle AI Database 26ai Free
 
@@ -72,6 +73,9 @@ after that verification.
 - Invalid objects: `0`.
 - `RESQCITY_APP` finite quota: `128 MiB`; current use is about `15.1 MiB` on `USERS`.
 - The rollback-only schema-contract markers all passed, including the connected fixture.
+- Implementation commit `ba9641917eca2a07a229c595d1ce44f4a7ea7bf0` is the verified
+  pushed implementation snapshot; this record is carried by a state-only successor
+  commit whose hash is intentionally not self-recorded.
 - No application password or other secret is recorded in this file or the repository state.
 
 ## ResQCity-local n8n Community
@@ -159,8 +163,9 @@ Repository/application evidence:
 
 ## Exact continuation instructions
 
-1. Verify the pending Git release state and preserve the private origin boundary.
-2. Do not begin Milestone 2 until the owner explicitly authorizes it after release verification.
+1. Preserve the verified private `origin/main` release boundary and the canonical
+   implementation snapshot `ba9641917eca2a07a229c595d1ce44f4a7ea7bf0`.
+2. Do not begin Milestone 2 until the owner explicitly authorizes it.
 3. Keep the M1 exclusions intact: no later PL/SQL business logic, scenarios or
    seeds, API/UI integration, graph/vector/RAG/AI, auth implementation,
    deployment, or production spatial indexes.
