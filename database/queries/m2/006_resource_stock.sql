@@ -1,0 +1,17 @@
+-- Inventory stock and currently available quantities by operational holder.
+SELECT INVENTORY_ID,
+       RESOURCE_ID,
+       RESOURCE_CODE,
+       RESOURCE_NAME,
+       CATEGORY_CODE,
+       CATEGORY_LABEL,
+       UNIT_OF_MEASURE,
+       HOLDER_TYPE,
+       HOLDER_CODE,
+       HOLDER_NAME,
+       QUANTITY_ON_HAND,
+       QUANTITY_RESERVED,
+       AVAILABLE_QUANTITY,
+       UPDATED_AT
+  FROM RESQCITY_APP.V_RESOURCE_STOCK
+ ORDER BY HOLDER_TYPE, HOLDER_CODE, RESOURCE_CODE, INVENTORY_ID;

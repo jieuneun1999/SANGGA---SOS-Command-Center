@@ -1,0 +1,10 @@
+-- Chronological incident status history for operator inspection.
+SELECT INCIDENT_ID,
+       INCIDENT_REFERENCE,
+       STATUS_HISTORY_ID,
+       STATUS_CODE,
+       PRIOR_STATUS_CODE,
+       CHANGED_AT,
+       CHANGE_REASON
+  FROM RESQCITY_APP.V_INCIDENT_TIMELINE
+ ORDER BY INCIDENT_ID, CHANGED_AT, STATUS_HISTORY_ID;

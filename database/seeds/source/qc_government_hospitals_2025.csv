@@ -1,0 +1,12 @@
+hospital_code,hospital_name,ownership_code,address_text
+QC-HOSP-001,Novaliches District Hospital,QC_LGU,"683 Quirino Highway, Barangay San Bartolome, Novaliches"
+QC-HOSP-002,Quezon City General Hospital,QC_LGU,"Seminary Road, Barangay Bahay Toro, Project 8, QCGH"
+QC-HOSP-003,Rosario Maclang Bautista General Hospital,QC_LGU,IBP Road Batasan Hills
+QC-HOSP-004,National Children’s Hospital,NATIONAL_GOVT,"264 E. Rodriguez Sr. Avenue, Quezon City, Philippines"
+QC-HOSP-005,Philippine Orthopedic Center,NATIONAL_GOVT,Maria Clara cor. Banawe Street
+QC-HOSP-006,Quirino Memorial Medical Center,NATIONAL_GOVT,"JP Rizal cor. P. Tuazon Sts, Project 4"
+QC-HOSP-007,Lung Center of the Philippines,NATIONAL_GOVT,"Quezon Avenue, Barangay Central, Diliman"
+QC-HOSP-008,Philippine Children’s Medical Center,NATIONAL_GOVT,"Quezon Avenue cor. Sen. Miriam Defensor-Santiago Avenue, Bagong Pag-asa"
+QC-HOSP-009,National Kidney and Transplant Institute,NATIONAL_GOVT,"East Avenue, Diliman"
+QC-HOSP-010,Philippine Heart Center,NATIONAL_GOVT,"East Avenue, Diliman"
+QC-HOSP-011,East Avenue Medical Center,NATIONAL_GOVT,"East Avenue, Diliman"

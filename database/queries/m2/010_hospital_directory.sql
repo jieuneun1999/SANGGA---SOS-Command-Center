@@ -1,0 +1,16 @@
+-- Public government hospital directory with optional QC classification.
+SELECT HOSPITAL_ID,
+       HOSPITAL_CODE,
+       HOSPITAL_NAME,
+       OWNERSHIP_CODE,
+       ADDRESS_TEXT,
+       BARANGAY_ID,
+       BARANGAY_DISPLAY_NAME,
+       DISTRICT_NO,
+       LATITUDE,
+       LONGITUDE,
+       LOCATION,
+       CONTACT_TEXT,
+       IS_ACTIVE
+  FROM RESQCITY_APP.V_HOSPITAL_DIRECTORY
+ ORDER BY DISTRICT_NO NULLS LAST, HOSPITAL_NAME, HOSPITAL_ID;

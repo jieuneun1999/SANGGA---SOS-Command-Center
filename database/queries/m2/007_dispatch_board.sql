@@ -1,0 +1,36 @@
+-- Active dispatch board with incident and selected asset state.
+SELECT DISPATCH_ID,
+       DISPATCH_REFERENCE,
+       INCIDENT_ID,
+       INCIDENT_REFERENCE,
+       INCIDENT_TYPE_CODE,
+       INCIDENT_STATUS_CODE,
+       TEAM_ID,
+       TEAM_CODE,
+       TEAM_NAME,
+       TEAM_STATUS_CODE,
+       RESPONDER_ID,
+       RESPONDER_CODE,
+       RESPONDER_DISPLAY_NAME,
+       RESPONDER_STATUS_CODE,
+       VEHICLE_ID,
+       VEHICLE_CODE,
+       VEHICLE_TYPE,
+       VEHICLE_STATUS_CODE,
+       STATUS_CODE,
+       STATUS_LABEL,
+       REQUESTED_AT,
+       APPROVED_AT,
+       DEPARTED_AT,
+       ARRIVED_AT,
+       COMPLETED_AT
+  FROM RESQCITY_APP.V_ACTIVE_DISPATCHES
+ ORDER BY CASE STATUS_CODE
+            WHEN 'RECOMMENDED' THEN 1
+            WHEN 'APPROVED' THEN 2
+            WHEN 'EN_ROUTE' THEN 3
+            WHEN 'ARRIVED' THEN 4
+            ELSE 5
+          END,
+          REQUESTED_AT,
+          DISPATCH_ID;

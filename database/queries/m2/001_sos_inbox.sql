@@ -1,0 +1,21 @@
+-- Unlinked reports currently waiting in the operator inbox.
+SELECT SOS_REPORT_ID,
+       SOS_REFERENCE,
+       CLIENT_REPORT_ID,
+       EMERGENCY_TYPE,
+       PEOPLE_COUNT,
+       DESCRIPTION,
+       STATUS_CODE,
+       REPORTED_AT,
+       RECEIVED_AT,
+       GPS_ACCURACY_METERS,
+       CONNECTIVITY_CODE,
+       TRANSPORT_CODE,
+       LATITUDE,
+       LONGITUDE,
+       BARANGAY_ID,
+       BARANGAY_DISPLAY_NAME,
+       DISTRICT_NO,
+       DEVICE_ID
+  FROM RESQCITY_APP.V_SOS_INBOX
+ ORDER BY RECEIVED_AT DESC, SOS_REPORT_ID DESC;

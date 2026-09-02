@@ -1,0 +1,25 @@
+source_row_key,district_no,source_barangay_name,site_name,latitude,longitude,verification_source_url
+FF-001,1,Alicia,Brgy Alicia Hall – 3rd Floor,14.6605863,121.0254479,https://www.google.com/maps/search/?api=1&query=Alicia%20Barangay%20Hall%2C%20Quezon%20City%2C%20Philippines
+FF-004,1,Bagong Pag-asa,Bagong Pag-asa Elementary School,14.6631564,121.0341324,https://www.google.com/maps/search/?api=1&query=Bagong%20Pag-asa%20Elementary%20School%2C%20Quezon%20City%2C%20Philippines
+FF-008,1,Bahay Toro,Toro Hills Elementary School,14.6650810,121.0206290,https://www.google.com/maps/search/?api=1&query=Toro%20Hills%20Elementary%20School%2C%20Quezon%20City%2C%20Philippines
+FF-002,1,Alicia,Bago bantay Elementary School,14.6602470,121.0229550,https://www.google.com/maps/search/?api=1&query=Bago%20Bantay%20Elementary%20School%2C%20Quezon%20City%2C%20Philippines
+FF-081,2,Bagong Silangan,Bagong Silangan Elementary School,14.6966872,121.1100396,https://www.google.com/maps/search/?api=1&query=Bagong%20Silangan%20Elementary%20School%2C%20Quezon%20City%2C%20Philippines
+FF-082,2,Bagong Silangan,Bagong Silangan High School,14.6962659,121.1094572,https://www.google.com/maps/search/?api=1&query=Bagong%20Silangan%20High%20School%2C%20Quezon%20City%2C%20Philippines
+FF-113,2,Batasan Hills,Batasan National High School,14.6891559,121.0949519,https://www.google.com/maps/search/?api=1&query=Batasan%20National%20High%20School%2C%20Quezon%20City%2C%20Philippines
+FF-114,2,Batasan Hills,San Diego Elementary School,14.6865761,121.0945490,https://www.google.com/maps/search/?api=1&query=San%20Diego%20Elementary%20School%2C%20Batasan%20Hills%2C%20Quezon%20City%2C%20Philippines
+FF-153,3,Amihan,Quirino High School,14.6310241,121.0673249,https://www.google.com/maps/search/?api=1&query=Quirino%20High%20School%2C%20Quezon%20City%2C%20Philippines
+FF-156,3,Bagumbayan,Bagumbayan Elementary School,14.6079518,121.0826464,https://www.google.com/maps/search/?api=1&query=Bagumbayan%20Elementary%20School%2C%20Quezon%20City%2C%20Philippines
+FF-163,3,Camp Aguinaldo,Open Space,14.6061017,121.0650410,https://www.google.com/maps/search/?api=1&query=Camp%20Aguinaldo%2C%20Quezon%20City%2C%20Philippines
+FF-208,3,Pansol,Balara Elementary School,14.6522550,121.0778680,https://www.google.com/maps/search/?api=1&query=Balara%20Elementary%20School%2C%20Quezon%20City%2C%20Philippines
+FF-241,4,Central,Quezon Memorial Circle,14.6514824,121.0493203,https://www.google.com/maps/search/?api=1&query=Quezon%20Memorial%20Circle%2C%20Quezon%20City%2C%20Philippines
+FF-291,4,Paligsahan,Amoranto Sports Complex,14.6292157,121.0232428,https://www.google.com/maps/search/?api=1&query=Amoranto%20Sports%20Complex%2C%20Quezon%20City%2C%20Philippines
+FF-298,4,Sacred Heart,Kamuning Elementary School,14.6297074,121.0365784,https://www.google.com/maps/search/?api=1&query=Kamuning%20Elementary%20School%2C%20Quezon%20City%2C%20Philippines
+FF-316,4,Tatalon,Diosdado Macapagal Elementary School Covered Court,14.6223839,121.0125446,https://www.google.com/maps/search/?api=1&query=Diosdado%20Macapagal%20Elementary%20School%2C%20Tatalon%2C%20Quezon%20City%2C%20Philippines
+FF-329,5,Fairview,Fairlane Elementary School,14.7088518,121.0666966,https://www.google.com/maps/search/?api=1&query=Fairlane%20Elementary%20School%2C%20Quezon%20City%2C%20Philippines
+FF-341,5,Greater Lagro,Ascension of Our Lord Parish Church Patio,14.7330541,121.0666854,https://www.google.com/maps/search/?api=1&query=Ascension%20of%20Our%20Lord%20Parish%20Church%2C%20Greater%20Lagro%2C%20Quezon%20City%2C%20Philippines
+FF-352,5,North Fairview,North Fairview Basketball Court,14.7109321,121.0629385,https://www.google.com/maps/search/?api=1&query=North%20Fairview%20Basketball%20Court%2C%20Quezon%20City%2C%20Philippines
+FF-353,5,Novaliches Proper,Barangay Hall – 3rd Floor,14.7208472,121.0390599,https://www.google.com/maps/search/?api=1&query=Novaliches%20Proper%20Barangay%20Hall%2C%20Quezon%20City%2C%20Philippines
+FF-372,6,Apolonio Samson,Apolonio Samson Elementary School,14.6547230,121.0089110,https://www.google.com/maps/search/?api=1&query=Apolonio%20Samson%20Elementary%20School%2C%20Quezon%20City%2C%20Philippines
+FF-398,6,Sauyo,Sauyo Elementary School,14.6895683,121.0432954,https://www.google.com/maps/search/?api=1&query=Sauyo%20Elementary%20School%2C%20Quezon%20City%2C%20Philippines
+FF-403,6,Talipapa,Placido del Mundo Elementary School,14.6872945,121.0252308,https://www.google.com/maps/search/?api=1&query=Placido%20del%20Mundo%20Elementary%20School%2C%20Quezon%20City%2C%20Philippines
+FF-408,6,Tandang Sora,Tandang Sora Barangay Hall,14.6818050,121.0322110,https://www.google.com/maps/search/?api=1&query=Tandang%20Sora%20Barangay%20Hall%2C%20Quezon%20City%2C%20Philippines
