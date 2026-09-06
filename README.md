@@ -8,16 +8,21 @@ final decision-makers for consequential response actions.
 
 ## Current verified status
 
-Milestone 2 is complete and verified against the ResQCity Oracle AI Database
-26ai Free development container. Oracle migration version 1 and version 2 are
-present, the M1/M2 schema, seed, and business-logic contracts pass, all ten
-canonical M2 query scripts execute, and the repository/application checks are
-green. The exact immutable M2 implementation snapshot is commit
+Milestone 2 remains the verified Oracle operational-logic and deterministic-data
+baseline. The bounded M3–M5 first slice is now locally ready: a React
+Native/Expo citizen SOS flow writes a durable queue record before transmission,
+NestJS validates and persists through the existing Oracle `PKG_SOS` boundary,
+the post-commit Socket.IO event reaches the map, and an operator acknowledgement
+is persisted and read back as `VERIFIED`. The command center is map-first and
+responsive at representative desktop dimensions, with real Quezon City
+boundary/overlay geometry, smooth report focus, and screen-fixed operational
+chrome. This is first-slice readiness only; M6+ features, external providers,
+production deployment, publication, and activation are not claimed.
+
+The exact immutable M2 implementation snapshot is commit
 `3c0dbc4bae4613c62e441dcfa36798209b2979a8`, pushed to the private GitHub
-`origin/main` and remotely matched by `git ls-remote`. The state/documentation
-successor carries the M2 continuation record and intentionally does not
-self-record its own hash. M3 has not begun, and no production deployment,
-publication, or activation is claimed.
+`origin/main` and remotely matched by `git ls-remote`. The M3–M5 state and
+documentation successor intentionally does not self-record its own hash.
 
 The repository is organized as follows:
 
@@ -35,9 +40,10 @@ docs/                     Project documentation, data manifest, and reports
 docker/                   Local n8n Compose definition
 ```
 
-The application shells remain bounded milestone scaffolds: the mobile shell
-does not submit SOS requests, and the command center does not claim live SOS or
-Oracle data integration. M3 application/domain integration has not begun.
+The first slice remains local and synthetic. It submits SOS reports through the
+API/Oracle path and renders the resulting operational map state, while keeping
+future dispatch, weather, media, authentication, and production-service
+claims outside this boundary.
 
 ## Local checks
 
@@ -60,6 +66,8 @@ Oracle passwords, tokens, or other credentials in this repository.
 
 - [`docs/README.md`](docs/README.md) — documentation index and milestone navigation.
 - [`docs/milestones/m2-implementation-report.md`](docs/milestones/m2-implementation-report.md) — observed M2 implementation and validation evidence.
+- [`docs/milestones/m3-m5-first-slice-report.md`](docs/milestones/m3-m5-first-slice-report.md) — finish review, live first-slice evidence, and deferred boundaries.
+- [`DESIGN.md`](DESIGN.md) — implemented first-slice visual system and interaction contract.
 - [`docs/erd/m2-operational-erd.md`](docs/erd/m2-operational-erd.md) — additive M2 operational relational ERD.
 - [`docs/data/m2-public-data-manifest.md`](docs/data/m2-public-data-manifest.md) — source provenance, hashes, row counts, and normalization notes.
 - [`ResQCity_Milestone_2_Full_Implementation_Plan.md`](ResQCity_Milestone_2_Full_Implementation_Plan.md) — M2 implementation authority.

@@ -1,0 +1,157 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import type { OperationsAlert } from "../lib/operations-types";
+
+import {
+  QC_MAP_BOUNDS,
+  SVG_MAP_HEIGHT,
+  SVG_MAP_WIDTH,
+  getSelectionCameraTarget,
+  getSelectionTransition,
+  prepareFallbackMarker,
+  projectQcCoordinate,
+  syncSelectedAlertMarker,
+} from "./map-view";
+
+describe("local QC schematic projection", () => {
+  it("projects the fixed QC bounding-box corners into the SVG viewBox", () => {
+    expect(
+      projectQcCoordinate({
+        latitude: QC_MAP_BOUNDS.maxLatitude,
+        longitude: QC_MAP_BOUNDS.minLongitude,
+      }),
+    ).toEqual({ x: 0, y: 0, inBounds: true });
+    expect(
+      projectQcCoordinate({
+        latitude: QC_MAP_BOUNDS.minLatitude,
+        longitude: QC_MAP_BOUNDS.maxLongitude,
+      }),
+    ).toEqual({ x: SVG_MAP_WIDTH, y: SVG_MAP_HEIGHT, inBounds: true });
+  });
+
+  it("keeps an exact center coordinate centered and clamps out-of-bounds data", () => {
+    const center = projectQcCoordinate({ latitude: 14.695, longitude: 121.04 });
+    expect(center.x).toBeCloseTo(SVG_MAP_WIDTH / 2, 5);
+    expect(center.y).toBeCloseTo(SVG_MAP_HEIGHT / 2, 5);
+    expect(center.inBounds).toBe(true);
+
+    expect(projectQcCoordinate({ latitude: 15, longitude: 122 })).toEqual({
+      x: SVG_MAP_WIDTH,
+      y: 0,
+      inBounds: false,
+    });
+  });
+
+  it("prepares layer markers while preserving exact coordinates and bounds", () => {
+    expect(
+      prepareFallbackMarker("responder-7", "responder", {
+        latitude: 14.695,
+        longitude: 121.04,
+      }),
+    ).toMatchObject({
+      id: "responder-7",
+      kind: "responder",
+      latitude: 14.695,
+      longitude: 121.04,
+      inBounds: true,
+    });
+    expect(
+      prepareFallbackMarker("invalid", "hospital", {
+        latitude: null,
+        longitude: null,
+      }),
+    ).toBeNull();
+  });
+});
+
+describe("report selection camera contract", () => {
+  it("suppresses only initial hydration while allowing selection after clear to animate", () => {
+    expect(getSelectionTransition(false, null, "initial-report")).toBe(
+      "initialize",
+    );
+    expect(getSelectionTransition(true, null, "batasan-report")).toBe(
+      "animate",
+    );
+    expect(getSelectionTransition(true, "batasan-report", "batasan-report")).toBe(
+      "none",
+    );
+    expect(getSelectionTransition(true, "batasan-report", null)).toBe("none");
+  });
+
+  it("targets a far Batasan report without changing its exact coordinates", () => {
+    const batasanReport = {
+      id: "batasan-report",
+      reference: "SIM-SOS-063",
+      status: "RECEIVED",
+      emergencyType: "MEDICAL",
+      peopleCount: 1,
+      latitude: 14.6996,
+      longitude: 121.0807,
+    } satisfies OperationsAlert;
+
+    expect(getSelectionCameraTarget(batasanReport, 11)).toEqual({
+      center: [121.0807, 14.6996],
+      zoom: 14,
+    });
+    expect(getSelectionCameraTarget(batasanReport, 15.25)).toEqual({
+      center: [121.0807, 14.6996],
+      zoom: 15.25,
+    });
+  });
+
+  it("updates selected marker styling while retaining each marker element", () => {
+    const makeMarker = () => {
+      const toggles: Array<[string, boolean | undefined]> = [];
+      const attributes = new Map<string, string>();
+      const element = {
+        classList: {
+          toggle: (token: string, force?: boolean) => {
+            toggles.push([token, force]);
+          },
+        },
+        setAttribute: (name: string, value: string) => {
+          attributes.set(name, value);
+        },
+        removeAttribute: (name: string) => {
+          attributes.delete(name);
+        },
+      };
+      return { element, marker: { getElement: () => element }, toggles, attributes };
+    };
+
+    const alpha = makeMarker();
+    const bravo = makeMarker();
+    const alphaElement = alpha.marker.getElement();
+    const bravoElement = bravo.marker.getElement();
+    const markers = new Map([
+      ["alert:alpha", alpha.marker],
+      ["alert:bravo", bravo.marker],
+      ["responder:unit-1", alpha.marker],
+    ]) as unknown as Parameters<typeof syncSelectedAlertMarker>[0];
+
+    syncSelectedAlertMarker(markers, "bravo", "marker-selected");
+
+    expect(alpha.marker.getElement()).toBe(alphaElement);
+    expect(bravo.marker.getElement()).toBe(bravoElement);
+    expect(alpha.toggles).toEqual([["marker-selected", false]]);
+    expect(bravo.toggles).toEqual([["marker-selected", true]]);
+    expect(alpha.attributes.has("aria-current")).toBe(false);
+    expect(bravo.attributes.get("aria-current")).toBe("true");
+  });
+});
+
+describe("map HUD surface contract", () => {
+  it("keeps basemap tint while omitting the fixed crosshair reticle", () => {
+    const css = readFileSync(
+      new URL("./map-view.module.css", import.meta.url),
+      "utf8",
+    );
+    const beforePseudoElement =
+      css.match(/\.mapSurface::before\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+
+    expect(beforePseudoElement).toContain("linear-gradient(");
+    expect(beforePseudoElement).not.toContain("linear-gradient(90deg");
+    expect(beforePseudoElement).not.toContain("linear-gradient(0deg");
+    expect(beforePseudoElement).not.toContain("radial-gradient(");
+  });
+});

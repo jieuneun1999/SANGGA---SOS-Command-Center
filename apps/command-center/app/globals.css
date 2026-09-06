@@ -1,6 +1,16 @@
 :root {
-  --background: #edf5f3;
-  --foreground: #16343d;
+  --background: #020912;
+  --foreground: #edf5f7;
+  --navy-0: #020912;
+  --navy-1: #061522;
+  --navy-2: #091b2a;
+  --line: #163449;
+  --line-bright: #22516a;
+  --muted: #7793a3;
+  --cyan: #4ed8ed;
+  --green: #70df83;
+  --danger: #f04e42;
+  --amber: #f5a941;
 }
 
 * {
@@ -10,13 +20,40 @@
 }
 
 html {
+  background: var(--background);
   min-height: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Bahnschrift", "Arial Narrow", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffb09a;
+  outline-offset: 2px;
+}
+
+/* Keep framework development chrome from becoming part of the command wall. */
+nextjs-portal {
+  display: none !important;
+}
+
+/* Keep the command wall legible on large operations displays without
+   changing the compact 1680px reference scale. */
+@media (min-width: 1800px) {
+  html {
+    font-size: clamp(16px, 0.7vw, 18px);
+  }
 }

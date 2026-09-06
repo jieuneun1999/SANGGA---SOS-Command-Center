@@ -1,21 +1,856 @@
-.map {
-  min-height: 32rem;
+.mapSurface {
+  background: #030d15;
+  height: 100%;
+  min-height: 34rem;
+  overflow: hidden;
+  position: relative;
   width: 100%;
+}
+
+.map {
+  inset: 0;
+  height: 100%;
+  min-height: 34rem;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 1;
+}
+
+.mapEnhanced {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 220ms ease;
+}
+
+/*
+ * OpenFreeMap's dark basemap is deliberately restrained. The command wall
+ * needs the same cool QC-blue separation as the reference while retaining
+ * the real street, building, and place-label pixels underneath. Tint only
+ * MapLibre's canvas so the live response markers and map chrome keep their
+ * semantic status colours.
+ */
+.map :global(.maplibregl-canvas) {
+  filter: saturate(1.45) brightness(1.22) contrast(1.18);
+}
+
+.fallbackMap {
+  background: #030d15;
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
+}
+
+.fallbackSvg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.fallbackBackground {
+  fill: #0b0f19;
+}
+
+.fallbackGrid {
+  fill: none;
+  opacity: 0.33;
+  stroke: #2b5260;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.fallbackWater {
+  fill: #102b3c;
+  opacity: 0.86;
+}
+
+.fallbackDistricts {
+  fill: none;
+}
+
+.fallbackDistrict {
+  fill: none;
+  opacity: 0.74;
+  stroke: #466b79;
+  stroke-dasharray: 5 7;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.fallbackMinorRoads,
+.fallbackMajorRoads {
+  fill: none;
+}
+
+.fallbackMinorRoad {
+  fill: none;
+  opacity: 0.68;
+  stroke: #2c5968;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.fallbackMajorRoad {
+  fill: none;
+  opacity: 0.85;
+  stroke: #86a8b2;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.fallbackLabels {
+  font-family: inherit;
+  pointer-events: none;
+}
+
+.fallbackLabel,
+.fallbackCityLabel,
+.fallbackCoordinateLabel {
+  paint-order: stroke;
+  stroke: #0b0f19;
+  stroke-linejoin: round;
+}
+
+.fallbackLabel {
+  fill: #79aebb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  stroke-width: 3px;
+  text-anchor: middle;
+}
+
+.fallbackCityLabel {
+  fill: #b8e0e6;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  stroke-width: 5px;
+  text-anchor: middle;
+}
+
+.fallbackCoordinateLabel {
+  fill: #648595;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  stroke-width: 3px;
+}
+
+.fallbackMarkerLayer {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.fallbackMarker {
+  cursor: pointer;
+  pointer-events: auto;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.fallbackOverlayMarker {
+  pointer-events: auto;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.fallbackMarker:hover,
+.fallbackMarker:focus-visible,
+.fallbackMarker.markerSelected {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.fallbackMarker.markerSelected {
+  z-index: 6;
+}
+
+.fallbackMapLegend {
+  align-items: flex-start;
+  background: rgb(6 14 22 / 0.9);
+  border: 1px solid rgb(130 174 188 / 0.3);
+  border-radius: 0.45rem;
+  color: #81a8b7;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.56rem;
+  gap: 0.32rem;
+  letter-spacing: 0.1em;
+  padding: 0.55rem 0.65rem;
+  pointer-events: none;
+  bottom: 0.9rem;
+  left: 0.9rem;
+  position: absolute;
+  z-index: 4;
+}
+
+.fallbackLegendTitle {
+  color: #d4f0f1;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.fallbackLegendKey {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.fallbackLegendKey i {
+  border-radius: 50%;
+  display: inline-block;
+  height: 0.42rem;
+  margin-left: 0.1rem;
+  width: 0.42rem;
+}
+
+.fallbackLegendIncident {
+  background: #ef6a54;
+}
+
+.fallbackLegendResponder {
+  background: #75d4bf;
+}
+
+.fallbackLegendFacility {
+  background: #8ec7ed;
+}
+
+.fallbackCompass {
+  align-items: center;
+  background: rgb(6 14 22 / 0.84);
+  border: 1px solid rgb(130 174 188 / 0.28);
+  border-radius: 50%;
+  color: #a9d9df;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.58rem;
+  font-weight: 800;
+  gap: 0.02rem;
+  height: 2.2rem;
+  justify-content: center;
+  left: 0.9rem;
+  line-height: 1;
+  pointer-events: none;
+  position: absolute;
+  top: 0.9rem;
+  width: 2.2rem;
+  z-index: 4;
+}
+
+.fallbackCompass span {
+  color: #5bc4df;
+  font-size: 0.9rem;
 }
 
 .loading {
   align-items: center;
-  background: #dbe8e8;
-  color: #16313a;
+  background: #0b0f19;
+  color: #9bb2bf;
   display: flex;
+  font-size: 0.76rem;
+  height: 100%;
   justify-content: center;
-  min-height: 32rem;
-  padding: 1.5rem;
+  min-height: 34rem;
+  width: 100%;
+}
+
+.mapStatus {
+  background: rgb(7 13 20 / 0.88);
+  border: 1px solid rgb(134 156 178 / 0.22);
+  border-radius: 0.6rem;
+  bottom: 0.75rem;
+  color: #c8d5e4;
+  font-size: 0.7rem;
+  left: 0.75rem;
+  padding: 0.4rem 0.55rem;
+  pointer-events: none;
+  position: absolute;
+  z-index: 5;
+}
+
+.mapStatusDetail {
+  color: #7e9aa9;
+  display: block;
+  font-size: 0.61rem;
+  margin-top: 0.18rem;
+}
+
+.mapSurface :global(.maplibregl-ctrl-attrib) {
+  background: rgb(4 13 21 / 0.88);
+  color: #87a5b2;
+  display: block;
+  font-size: 0.55rem;
+  padding: 0.15rem 0.3rem;
+}
+
+.mapSurface :global(.maplibregl-ctrl-attrib a) {
+  color: #8fc8d8;
+}
+
+.mapSurface :global(.maplibregl-ctrl-group) {
+  background: rgb(7 16 26 / 0.92);
+  border: 1px solid rgb(123 170 183 / 0.34);
+  box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 0.28);
+}
+
+.mapSurface :global(.maplibregl-ctrl-group button) {
+  filter: invert(0.84) sepia(0.22) saturate(0.65);
+}
+
+.alertMarker,
+.overlayMarker {
+  align-items: center;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgb(5 9 14 / 0.8), 0 5px 16px rgb(0 0 0 / 0.4);
+  display: flex;
+  font: inherit;
+  gap: 0;
+  justify-content: center;
+  height: 1.75rem;
+  min-height: 1.75rem;
+  min-width: 1.75rem;
+  padding: 0;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+  width: 1.75rem;
+}
+
+.alertMarker {
+  background: #d44942;
+  border-radius: 50%;
+  color: #fff5f3;
+  cursor: pointer;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  position: absolute;
+  text-transform: uppercase;
+}
+
+.markerStatusReceived {
+  outline: 1px solid rgb(255 135 103 / 0.55);
+}
+
+.markerStatusVerified {
+  opacity: 0.86;
+}
+
+.markerFIRE,
+.markerTRAPPED {
+  background: #d44942;
+}
+
+.markerFLOOD {
+  background: #287c97;
+}
+
+.markerMEDICAL {
+  background: #368b6b;
+}
+
+.markerSUPPLIES {
+  background: #ae7d2e;
+}
+
+.markerOTHER {
+  background: #64778a;
+}
+
+.alertMarker:hover,
+.alertMarker:focus-visible,
+.markerSelected {
+  box-shadow: 0 0 0 3px #07101a, 0 0 0 5px #ff8b67, 0 8px 20px rgb(0 0 0 / 0.45);
+  outline: none;
+  transform: scale(1.08);
+}
+
+.markerPulse {
+  animation: marker-pulse 1.8s ease-out infinite;
+}
+
+.overlayMarker {
+  color: #08111a;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.overlayresponders {
+  background: #75d4bf;
+}
+
+.overlayevacuationCenters {
+  background: #e9bd68;
+}
+
+.overlayhospitals {
+  background: #8ec7ed;
+}
+
+.markerGlyph {
+  align-items: center;
+  background: transparent;
+  border-radius: 50%;
+  display: inline-flex;
+  font-size: 0.86rem;
+  height: 1.35rem;
+  justify-content: center;
+  line-height: 1;
+  width: 1.35rem;
+}
+
+.markerLabel {
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+@keyframes marker-pulse {
+  0% {
+    box-shadow: 0 0 0 2px rgb(5 9 14 / 0.8), 0 0 0 0 rgb(255 119 94 / 0.75);
+  }
+
+  70% {
+    box-shadow: 0 0 0 2px rgb(5 9 14 / 0.8), 0 0 0 13px rgb(255 119 94 / 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 2px rgb(5 9 14 / 0.8), 0 0 0 0 rgb(255 119 94 / 0);
+  }
+}
+
+@keyframes selected-marker-pulse {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.82);
+  }
+
+  70% {
+    opacity: 0.08;
+    transform: scale(1.16);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.26);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alertMarker,
+  .overlayMarker {
+    transition: none;
+  }
+
+  .markerPulse {
+    animation: none;
+  }
+
+  .markerSelected::before {
+    animation: none;
+  }
+
+  .mapEnhanced {
+    transition: none;
+  }
 }
 
 @media (max-width: 700px) {
-  .map,
-  .loading {
+  .mapSurface {
     min-height: 24rem;
+  }
+
+  .map {
+    min-height: 24rem;
+  }
+
+  .fallbackMapLegend {
+    bottom: 0.65rem;
+    left: 0.65rem;
+  }
+
+  .fallbackCityLabel {
+    font-size: 15px;
+  }
+}
+
+/* Shared map chrome keeps the fallback and vector basemap visually coherent. */
+.fallbackBackground {
+  fill: #061622;
+}
+
+.fallbackGrid {
+  opacity: 0.42;
+  stroke: #1a4d63;
+}
+
+.fallbackWater {
+  fill: #082940;
+  opacity: 0.9;
+}
+
+.fallbackDistrict {
+  opacity: 0.62;
+  stroke: #2b6379;
+}
+
+.fallbackMinorRoad {
+  opacity: 0.72;
+  stroke: #1b5971;
+  stroke-width: 1.2;
+}
+
+.fallbackMajorRoad {
+  opacity: 0.9;
+  stroke: #3c8bae;
+  stroke-width: 2.1;
+}
+
+.fallbackLabel {
+  fill: #75a9b9;
+}
+
+.fallbackCityLabel {
+  fill: #d1eef3;
+  font-size: 20px;
+}
+
+.fallbackMapLegend,
+.fallbackCompass {
+  display: none;
+}
+
+.mapControls {
+  align-items: center;
+  background: rgb(5 18 29 / 0.92);
+  border: 1px solid #1d4e65;
+  border-radius: 0.42rem;
+  color: #c3e4e9;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  font-weight: 800;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0.8rem;
+  top: 0.8rem;
+  width: 2.15rem;
+  z-index: 7;
+}
+
+.mapControls span {
+  align-items: center;
+  border-bottom: 1px solid #1c4051;
+  display: flex;
+  height: 2rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.mapControls span:last-child {
+  border-bottom: 0;
+  color: #66cfe2;
+  font-size: 0.95rem;
+}
+
+.mapLegendPanel {
+  align-items: flex-start;
+  background: rgb(4 17 27 / 0.93);
+  border: 1px solid #205269;
+  border-radius: 0.44rem;
+  bottom: 0.78rem;
+  color: #9cc0ca;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.54rem;
+  gap: 0.35rem;
+  left: 0.8rem;
+  padding: 0.52rem 0.62rem;
+  pointer-events: none;
+  position: absolute;
+  width: 9.2rem;
+  z-index: 7;
+}
+
+.mapLegendPanel strong {
+  color: #dcf2f4;
+  font-size: 0.59rem;
+  letter-spacing: 0.08em;
+}
+
+.mapLegendPanel span {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.mapLegendPanel i {
+  border-radius: 50%;
+  display: inline-block;
+  height: 0.45rem;
+  width: 0.45rem;
+}
+
+.legendIncidentMarker {
+  background: #ee4f43;
+  box-shadow: 0 0 0 0.16rem rgb(238 79 67 / 0.2);
+}
+
+.legendIncomingMarker {
+  background: #f1a844;
+}
+
+.legendMedicalMarker {
+  background: #48a9eb;
+}
+
+.legendFacilityMarker {
+  background: #62d5ae;
+}
+
+.mapStatus {
+  bottom: 0.8rem;
+  left: auto;
+  right: 0.8rem;
+  z-index: 7;
+}
+
+.mapStatusDetail {
+  color: #7196a5;
+}
+
+.mapSurface :global(.maplibregl-ctrl-top-right) {
+  margin-right: 3rem;
+  margin-top: 5rem;
+}
+
+@media (max-width: 700px) {
+  .mapLegendPanel {
+    transform: scale(0.88);
+    transform-origin: bottom left;
+  }
+}
+
+/* Final cinematic map treatment.  The OpenFreeMap canvas remains the visible
+   source of truth after readiness; these overlays only add operator chrome. */
+.mapSurface {
+  background:
+    radial-gradient(circle at 52% 49%, rgb(12 79 110 / 0.2), transparent 48%),
+    #04121e;
+  min-height: 0;
+}
+
+.map {
+  min-height: 0;
+}
+
+.map :global(.maplibregl-canvas) {
+  filter: saturate(1.45) brightness(1.22) contrast(1.18);
+}
+
+.mapEnhanced {
+  transition: opacity 180ms ease;
+}
+
+.mapSurface::before {
+  background: linear-gradient(rgb(5 49 73 / 0.38), rgb(3 31 49 / 0.38));
+  background-size: 100% 100%;
+  content: "";
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+}
+
+.mapSurface::after {
+  background: linear-gradient(145deg, rgb(4 50 76 / 0.34), rgb(2 25 42 / 0.14));
+  content: "";
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.mapControls {
+  background: rgb(4 18 29 / 0.94);
+  border: 1px solid #23566c;
+  border-radius: 0.32rem;
+  box-shadow: 0 0.45rem 1rem rgb(0 0 0 / 0.3);
+  pointer-events: auto;
+  right: 0.7rem;
+  top: 0.7rem;
+  width: 2.15rem;
+  z-index: 8;
+}
+
+.mapControls button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #1b4458;
+  color: #b7dfe6;
+  cursor: pointer;
+  display: flex;
+  height: 1.9rem;
+  justify-content: center;
+  padding: 0;
+  width: 100%;
+}
+
+.mapControls button:hover,
+.mapControls button:focus-visible {
+  background: #0d3a51;
+  color: #f2fcfc;
+  outline: none;
+}
+
+.mapControls button:last-child {
+  border-bottom: 0;
+  color: #5a92a1;
+}
+
+.mapControls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.mapSurface :global(.maplibregl-ctrl-top-right) {
+  display: none;
+}
+
+.mapLegendPanel {
+  background: rgb(4 17 27 / 0.95);
+  border: 1px solid #23566c;
+  border-radius: 0.34rem;
+  bottom: 0.7rem;
+  color: #9fc3cc;
+  font-size: 0.53rem;
+  gap: 0.29rem;
+  left: 0.7rem;
+  padding: 0.48rem 0.58rem;
+  width: 9.35rem;
+  z-index: 8;
+}
+
+.mapLegendPanel strong {
+  color: #dceff2;
+  font-size: 0.57rem;
+}
+
+.mapLegendPanel i {
+  height: 0.42rem;
+  width: 0.42rem;
+}
+
+.mapStatus {
+  background: rgb(4 15 24 / 0.82);
+  border: 1px solid rgb(54 104 121 / 0.48);
+  border-radius: 0.25rem;
+  bottom: 0.7rem;
+  color: #b2d1d7;
+  font-size: 0.52rem;
+  left: auto;
+  padding: 0.32rem 0.42rem;
+  right: 0.7rem;
+  z-index: 8;
+}
+
+.mapStatusDetail {
+  color: #7499a6;
+  font-size: 0.47rem;
+  margin-top: 0.12rem;
+}
+
+.mapSurface :global(.maplibregl-ctrl-attrib) {
+  background: rgb(4 13 21 / 0.82);
+  color: #7898a3;
+  font-size: 0.46rem;
+  padding: 0.1rem 0.24rem;
+}
+
+.mapSurface :global(.maplibregl-ctrl-attrib a) {
+  color: #8dc9d8;
+}
+
+.alertMarker,
+.overlayMarker {
+  box-shadow: 0 0 0 2px rgb(3 10 16 / 0.86), 0 4px 12px rgb(0 0 0 / 0.42);
+}
+
+.alertMarker {
+  height: 1.55rem;
+  min-height: 1.55rem;
+  min-width: 1.55rem;
+  width: 1.55rem;
+}
+
+.overlayMarker {
+  height: 1.2rem;
+  min-height: 1.2rem;
+  min-width: 1.2rem;
+  width: 1.2rem;
+}
+
+.markerSelected {
+  box-shadow:
+    0 0 0 2px #06101a,
+    0 0 0 4px #ff8b67,
+    0 0 0 11px rgb(245 78 61 / 0.23),
+    0 0 0 19px rgb(245 78 61 / 0.1),
+    0 8px 20px rgb(0 0 0 / 0.46);
+  isolation: isolate;
+  transform: scale(1.1);
+  z-index: 2;
+}
+
+.markerSelected::before,
+.markerSelected::after {
+  border: 1px solid rgb(255 106 86 / 0.6);
+  border-radius: 50%;
+  content: "";
+  inset: -0.55rem;
+  pointer-events: none;
+  position: absolute;
+}
+
+.markerSelected::before {
+  animation: selected-marker-pulse 2.2s ease-out infinite;
+}
+
+.markerSelected::after {
+  border-color: rgb(255 135 103 / 0.3);
+  inset: -0.92rem;
+}
+
+.markerGlyph {
+  display: block;
+  flex: 0 0 auto;
+  height: 1.02rem;
+  line-height: 1;
+  width: 1.02rem;
+}
+
+.overlayMarker .markerGlyph {
+  height: 0.76rem;
+  width: 0.76rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapEnhanced {
+    animation: none;
+    transition: none;
   }
 }

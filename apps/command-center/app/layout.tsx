@@ -5,9 +5,9 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ResQCity | Milestone 0 Map Feasibility",
+  title: "ResQCity | Quezon City Command Center",
   description:
-    "ResQCity's Milestone 0 interactive Quezon City map feasibility view.",
+    "ResQCity's Oracle-backed Quezon City operations command center.",
 };
 
 export default function RootLayout({

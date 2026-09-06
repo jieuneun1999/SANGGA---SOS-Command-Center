@@ -1,18 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import MapView, { type MapViewProps } from "./map-view";
 
-import styles from "./map-view.module.css";
-
-const MapView = dynamic(() => import("./map-view"), {
-  ssr: false,
-  loading: () => (
-    <div className={styles.loading} role="status" aria-live="polite">
-      Loading interactive Quezon City map…
-    </div>
-  ),
-});
-
-export function MapLoader() {
-  return <MapView />;
+export function MapLoader(props: MapViewProps) {
+  return <MapView {...props} />;
 }

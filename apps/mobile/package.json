@@ -1,8 +1,8 @@
 {
   "name": "@resqcity/mobile",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "ResQCity Expo mobile shell for Milestone 0 environment feasibility checks.",
+  "description": "ResQCity citizen SOS app with an offline-first local queue for local development.",
   "main": "index.ts",
   "scripts": {
     "start": "expo start",
@@ -10,14 +10,23 @@
     "lint": "eslint .",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "export:android": "expo export --platform android --output-dir dist --clear"
+    "export:android": "expo export --platform android --output-dir dist --clear",
+    "web": "expo start --web",
+    "export:web": "expo export --platform web --output-dir dist --clear"
   },
   "dependencies": {
+    "@expo/metro-runtime": "~57.0.15",
+    "@expo/vector-icons": "^15.1.1",
+    "@react-native-community/netinfo": "12.0.1",
     "expo": "~57.0.18",
+    "expo-location": "~57.0.15",
+    "expo-sqlite": "~57.0.2",
     "expo-status-bar": "~57.0.1",
     "react": "19.2.3",
+    "react-dom": "19.2.3",
     "react-native": "0.86.3",
-    "react-native-safe-area-context": "~5.7.0"
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-web": "^0.21.2"
   },
   "devDependencies": {
     "@types/react": "~19.2.2",

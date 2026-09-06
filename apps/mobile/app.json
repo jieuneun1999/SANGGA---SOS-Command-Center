@@ -2,12 +2,23 @@
   "expo": {
     "name": "ResQCity",
     "slug": "resqcity",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow ResQCity to use your location while sending an SOS."
+        }
+      ]
+    ],
     "android": {
       "package": "com.resqcity.mobile",
-      "permissions": []
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
     }
   }
 }

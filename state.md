@@ -1,17 +1,17 @@
 # ResQCity canonical project state
 
-STATE_VERSION: 2
+STATE_VERSION: 3
 STATE_MARKERS: 6/6
-UPDATED: 2026-09-02 (Asia/Manila)
+UPDATED: 2026-09-06 (Asia/Manila)
 PROJECT: ResQCity
 ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 
 ## Lifecycle
 
-STATUS: MILESTONE_2_COMPLETE
-READINESS: ORACLE_OPERATIONAL_LOGIC_AND_SEED_VERIFIED
-SCOPE: Frozen Milestone 2 only; M3 requires explicit owner authorization.
-NEXT_ACTION: wait for explicit Milestone 3 authorization.
+STATUS: M3_M5_FIRST_SLICE_READY
+READINESS: ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED
+SCOPE: Preserved M0–M2 foundation plus the bounded local M3–M5 first slice; M6+ remains excluded.
+NEXT_ACTION: Sol final Git status/diff/secret/ancestry gate, then the explicitly authorized private origin/main commit and push; afterward plan the next bounded milestone.
 
 The frozen implementation document remains the governing technical authority:
 [ResQCity_Project_Concept_Frozen_Implementation.md](./ResQCity_Project_Concept_Frozen_Implementation.md)
@@ -21,13 +21,12 @@ M2_PLAN_SHA256: 6DB599A9565B3EF4C8BF187F7843B33F6F71F59CF46094B7F33D30FCACAAF52F
 
 ## State markers
 
-1. LIFECYCLE: `MILESTONE_2_COMPLETE`
-2. READINESS: `ORACLE_OPERATIONAL_LOGIC_AND_SEED_VERIFIED`
-3. RUNTIMES: Oracle and n8n are running and healthy; the preserved M0 probe and feasibility artifacts remain available.
-4. VALIDATION: M1 and M2 contracts, live M2 queries, application checks, Android export, source snapshots, documentation links, ERD coverage, and secret scans passed.
-5. BOUNDARIES: implementation snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8` is pushed to private `origin/main` and remotely matched.
-   The state/documentation successor intentionally does not self-record its own hash.
-6. NEXT_ACTION: wait for explicit Milestone 3 authorization.
+1. LIFECYCLE: `M3_M5_FIRST_SLICE_READY`
+2. READINESS: `ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED`
+3. RUNTIMES: Oracle `resqcity-oracle-26ai`, NestJS API, Expo web, and Next.js command center were running and returned the documented local health/HTTP checks; the preserved n8n/M0 artifacts remain available.
+4. VALIDATION: M2 contracts and live queries remain verified; the first slice passed the documented 70 unit tests, 11 API e2e tests, workspace lint/typecheck/build, Android/web exports, native Android evidence, browser flow, and finish review.
+5. BOUNDARIES: implementation snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8` remains the pushed private `origin/main` predecessor; this state/documentation successor intentionally does not self-record its own future hash. No database/ERD change occurred.
+6. NEXT_ACTION: Sol's final Git gate and explicitly authorized private `origin/main` commit/push remain the next action; later milestones require separate bounded scope.
 
 ## Milestone 2 boundary
 
@@ -37,10 +36,33 @@ public Quezon City reference data, synthetic academic operational fixtures,
 five caller-transactional PL/SQL packages, operational views and SELECT-only
 queries, and the corresponding contracts and documentation.
 
-M0 and M1 remain complete and preserved. M3 has not begun: no mobile SOS form,
-SQLite offline queue, production NestJS SOS endpoint, or mobile/server domain
-integration is represented as complete. No production deployment, publication,
-or activation is claimed.
+M0, M1, and M2 remain complete and preserved. The bounded M3–M5 first slice
+now adds the local React Native/Expo SOS flow, durable SQLite queue, NestJS
+validation and Oracle-backed persistence, post-commit realtime map alert, and
+operator acknowledgement. The first-slice finish review, evidence, and
+deferred boundaries are recorded in the [M3–M5 first-slice report](docs/milestones/m3-m5-first-slice-report.md) and [implemented design](DESIGN.md).
+This does not claim global completion of every M3/M4/M5 ambition. No production
+deployment, publication, or activation is claimed.
+
+## M3–M5 first-slice boundary
+
+The citizen app is a React Native/Expo surface with a durable local SQLite
+queue written before transmission, distinct sent/pending/error states, retry,
+and status/history read-back. NestJS owns validation, idempotency, transaction
+ownership, and safe error mapping; the existing Oracle `PKG_SOS` package owns
+the report and acknowledgement business boundary. A post-commit Socket.IO
+event updates the command center without a manual refresh.
+
+The command center is a map-first MapLibre surface with a georeferenced
+Quezon City boundary, stored-coordinate markers, floating queue, inspector,
+timeline, overlays, and screen-fixed HUD. Rail/marker selection smoothly
+`flyTo`s the selected report while retaining the marker DOM; the fixed
+full-map crosshair/reticle is removed. Weather/rain radar is truthfully
+provider-unavailable and deferred to M11. Unsupported dispatch, contact,
+request, notes, and media actions remain unavailable rather than placeholder
+claims.
+
+The complete local evidence and finish verdict are in the [M3–M5 first-slice report](docs/milestones/m3-m5-first-slice-report.md); the implemented visual world is in [DESIGN.md](DESIGN.md).
 
 ## Repository and Git boundary
 
@@ -142,29 +164,35 @@ remain deferred below.
 - All major incident types and dispatch lifecycle statuses are represented.
 - Synthetic users, assets, resource operations, incidents, dispatches, evacuation capacity, occupancy, and status values remain explicitly marked as academic fixtures, not public facts.
 
-## Application and M0 runtime facts retained for continuation
+## Application runtime facts retained for continuation
 
 ### NestJS API
 
 - Workspace: `apps/api`; package: `@resqcity/api`.
 - `node-oracledb` version `7.0.1`; thin mode; verified connect string targeted `FREEPDB1`.
 - M0 health, Oracle health, read/write, Spatial, and VECTOR feasibility probes passed.
-- The credential-bearing API process was stopped after verification.
+- The first-slice API was checked at `http://localhost:3000`, including
+  `GET /oracle/health` and `GET /api/operations/snapshot`; connection values
+  remain externally supplied and no credential is recorded here.
 
 ### Next.js command center
 
 - Workspace: `apps/command-center`; Next.js `16.3.3`; MapLibre GL `6.6.0`.
-- A real MapLibre canvas rendered at `1161x512`, centered on Quezon City
-  (`14.6760, 121.0437`), with navigation controls and no browser warnings/errors.
-- The M0 shell truthfully states that live SOS and Oracle data are not connected; M3 application integration has not begun.
+- A real MapLibre canvas rendered at `http://localhost:3001`, centered on
+  Quezon City with the georeferenced boundary, stored-coordinate report
+  markers, M2 overlays, map controls, queue, inspector, and realtime state.
+- Rail/marker selection smoothly focuses stored coordinates without marker
+  rebuild/pop; the map HUD remains screen-fixed while the boundary moves with
+  the camera.
 
 ### React Native / Expo mobile
 
 - Workspace: `apps/mobile`; Expo SDK `57.0.18`; React Native `0.86.3`.
 - Android Studio, Android API 36 Google APIs x86_64 tooling, and the
   `ResQCity_API_36` emulator remain installed and available.
-- The M0 app ran on the Android emulator and displayed the ResQCity shell.
-- Emulator and Metro were stopped after verification; installed tooling remains.
+- The first-slice Expo web surface was checked at `http://localhost:8081`, and
+  native Android evidence shows the SOS home/category flow at Android
+  dimensions. Expo Android and web exports both passed.
 
 ## Recovery and validation evidence
 
@@ -187,29 +215,39 @@ remain deferred below.
 
 ### Repository/application/documentation
 
-- `pnpm lint`: exit `0` for all three targets.
-- `pnpm test`: `13/13` passed on the canonical final rerun.
-- `pnpm typecheck`: exit `0`.
-- `pnpm build`: exit `0`.
-- API e2e: `6/6`.
-- Android export: exit `0`.
-- Source snapshot tests: `6/6`.
-- Documentation links: `0` broken.
+- First-slice unit evidence: mobile `8` files / `21` tests, API `6` files /
+  `26` tests, and command center `5` files / `23` tests; `70` unit tests
+  passed with one worker per suite.
+- API e2e: `3` files / `11` tests passed.
+- Workspace lint, typecheck, and build passed with concurrency `1`; Nest build
+  and Next `16.3.3` production build passed.
+- Android export passed (`723` modules, `19` assets, `2.1 MB` HBC bundle).
+- Expo web export passed (`327` modules, `982 KB` JavaScript bundle).
+- Native `ResQCity_API_36` Android home/category evidence and desktop browser
+  evidence passed the bounded visual/flow review.
+- Final browser evidence: `0` console errors and `2` nonfatal warnings; no
+  observed viewport overflow at `1680x945`, `2560x1440`, or `3840x2160`.
+- Documentation links: `0` broken; secret scan: `0` findings.
 - M2 ERD coverage: `20/20` entities and `27/27` M2 foreign keys.
-- Secret scans: `0` findings.
-- Staged diff check: passed for the immutable implementation snapshot.
+- First-slice ERD closure: `git diff --name-only -- database` and
+  `git status --short -- database` both empty; no schema/DDL/ERD change.
+- Controlled cross-app Oracle handshake stored and read back
+  `SOS-5AC69A671E60C47CE063030013ACCB91` as `VERIFIED` with persisted
+  acknowledgement.
 
 ## Explicit exclusions and continuation
 
-- **M3:** not begun; no React Native SOS form, SQLite mobile offline queue, production NestJS SOS endpoint, or mobile/server domain integration.
-- **M4:** WebSocket realtime alerts and the SOS-marker realtime vertical slice.
-- **M5:** full map-first command-center UX.
+- **M3–M5 first slice:** bounded local citizen SOS, Oracle persistence,
+  post-commit realtime map alert, map-first operator view, and persisted
+  acknowledgement are ready as recorded above; this is not global completion
+  of every M3/M4/M5 ambition.
 - **M6:** operator application lifecycle UI.
 - **M7:** production Spatial indexes/metadata, point-in-polygon barangay derivation, and nearest responder/hospital/evacuation behavior.
 - **M8:** advanced dispatch concurrency hardening.
 - **M9:** new production n8n orchestration flows.
 - **M10:** urgency, credibility, and abuse scoring.
-- **M11:** runtime weather/disaster API ingestion.
+- **M11:** runtime weather/disaster API ingestion, including live weather/rain
+  radar provider integration.
 - **M12:** Oracle Vector/RAG.
 - **M13:** LLM/agentic assessment.
 - **Later:** Graph implementation, authentication implementation, deployment, and other production publication/activation work.
@@ -219,6 +257,9 @@ No production deployment, publication, or activation is claimed by this state.
 ## Exact continuation instructions
 
 1. Preserve the verified private `origin/main` boundary and the canonical M2 implementation snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8`.
-2. Do not begin M3 until the owner explicitly authorizes Milestone 3.
-3. Keep M3 and all later exclusions above intact; M2 completion does not imply mobile/server integration, production spatial behavior, realtime, AI, authentication, deployment, or activation.
+2. Sol must complete the final status, diff, secret, ancestry, and private-remote
+   gate before the explicitly authorized M3–M5 commit/push.
+3. Keep the M6+ exclusions above intact; first-slice readiness does not imply
+   production spatial behavior, live weather, AI, authentication, deployment,
+   publication, activation, dispatch, or response guarantees.
 4. Never record or retrieve passwords, tokens, credentials, or other secrets in project state.
