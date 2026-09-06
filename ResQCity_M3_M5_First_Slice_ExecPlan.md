@@ -1,7 +1,8 @@
 # ResQCity M3–M5 First-Slice ExecPlan
 
-**Status:** completed finish record for the bounded M3–M5 first slice; local
-implementation is ready for Sol's final Git gate
+**Status:** completed finish record for the bounded M3–M5 first slice; the
+implementation snapshot's Git gate is satisfied and this state successor is
+non-self-referential
 
 **Prepared:** 2026-09-03 (Asia/Manila)
 
@@ -357,7 +358,7 @@ This plan does not turn local synthetic evidence into a production claim.
 | ERD | M1/M2 comparison and closure record | All implemented persistence relationships are covered, or a no-DDL/no-ERD-change record is explicit |
 | Documentation | Relative Markdown link scan and plan/report consistency | Zero broken local links; `PRODUCT.md`, report, state, and plan agree on scope |
 | Secrets | Scoped secret scan over changed files and config references | Zero credentials/tokens/password values; environment-only placeholders remain external |
-| Git | Status, diff, branch, ancestry, remote, and final scoped diff review | Sol verifies private `origin/main` and exact scope before any authorized commit/push |
+| Git | Status, diff, branch, ancestry, remote, and final scoped diff review | Implementation snapshot is on private `origin/main` and the remote hash matches; the state successor remains non-self-referential |
 | Finish | Impeccable finish review and documenter handoff | Five direction-contract blocks are present in the review; verdict is recorded; `DESIGN.md` describes the implemented world |
 
 The final evidence packet must state actual commands and observed outputs. It
@@ -433,8 +434,15 @@ claims.
 
 ## Final Git and release gate
 
-The implementation remains local until Sol completes the final Git gate. A
-scoped commit/push is permitted only after Sol independently verifies:
+The final Git/release gate is satisfied for the immutable M3–M5 implementation
+snapshot `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f`: the private
+`jieuneun1999/ResQCity` repository uses `origin/main`, the worktree was clean
+after the push, and `git ls-remote origin refs/heads/main` matched that exact
+hash. The older M2 snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8` remains
+the predecessor/history boundary. This state/documentation successor does not
+self-record its own future hash.
+
+The satisfied gate covered:
 
 1. repository root, current branch, ancestry, and clean intended scope;
 2. the exact changed-file diff and generated artifacts;
@@ -445,8 +453,8 @@ scoped commit/push is permitted only after Sol independently verifies:
 7. the commit message and included paths describe M3–M5 first-slice readiness
    only.
 
-Only then may an explicitly authorized commit and push occur. The state and
-documentation successor must not self-record its own hash. No deployment,
+The implementation snapshot was committed and pushed after those checks. The
+state and documentation successor must not self-record its own hash. No deployment,
 publication, activation, production endpoint, external provider binding, or
 production n8n workflow is implied by this plan.
 
@@ -479,7 +487,8 @@ scope:
 The plan and `PRODUCT.md` were confirmed present, internally consistent, and
 subordinate to the frozen concept and `state.md` before implementation. The
 M3–M5 first-slice exit gates, local verification matrix, finish review,
-`DESIGN.md` handoff, and state-save evidence are now recorded in the
-[implementation report](docs/milestones/m3-m5-first-slice-report.md). The
-truthful current result is `M3_M5_FIRST_SLICE_READY`; Sol's final Git gate and
-any authorized commit/push remain separate actions.
+`DESIGN.md` handoff, state-save evidence, and satisfied Git gate are recorded
+in the [implementation report](docs/milestones/m3-m5-first-slice-report.md).
+The truthful current result is `M3_M5_FIRST_SLICE_READY`; the next action is
+owner review of the live local surfaces, followed only by separately
+authorized planning for the next bounded milestone.

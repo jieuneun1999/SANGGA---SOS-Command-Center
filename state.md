@@ -11,7 +11,7 @@ ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 STATUS: M3_M5_FIRST_SLICE_READY
 READINESS: ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED
 SCOPE: Preserved M0–M2 foundation plus the bounded local M3–M5 first slice; M6+ remains excluded.
-NEXT_ACTION: Sol final Git status/diff/secret/ancestry gate, then the explicitly authorized private origin/main commit and push; afterward plan the next bounded milestone.
+NEXT_ACTION: Owner review of the live local surfaces; only when separately authorized, plan the next bounded milestone (M6 or another explicitly chosen scope).
 
 The frozen implementation document remains the governing technical authority:
 [ResQCity_Project_Concept_Frozen_Implementation.md](./ResQCity_Project_Concept_Frozen_Implementation.md)
@@ -25,8 +25,8 @@ M2_PLAN_SHA256: 6DB599A9565B3EF4C8BF187F7843B33F6F71F59CF46094B7F33D30FCACAAF52F
 2. READINESS: `ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED`
 3. RUNTIMES: Oracle `resqcity-oracle-26ai`, NestJS API, Expo web, and Next.js command center were running and returned the documented local health/HTTP checks; the preserved n8n/M0 artifacts remain available.
 4. VALIDATION: M2 contracts and live queries remain verified; the first slice passed the documented 70 unit tests, 11 API e2e tests, workspace lint/typecheck/build, Android/web exports, native Android evidence, browser flow, and finish review.
-5. BOUNDARIES: implementation snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8` remains the pushed private `origin/main` predecessor; this state/documentation successor intentionally does not self-record its own future hash. No database/ERD change occurred.
-6. NEXT_ACTION: Sol's final Git gate and explicitly authorized private `origin/main` commit/push remain the next action; later milestones require separate bounded scope.
+5. BOUNDARIES: M3–M5 implementation snapshot `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f` is pushed to private `origin/main` and `git ls-remote origin refs/heads/main` matched it. The M2 snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8` remains its predecessor/history. This state/documentation successor intentionally does not self-record its own future hash. No database/ERD change occurred.
+6. NEXT_ACTION: Owner review of the live local surfaces; only when separately authorized, plan the next bounded milestone (M6 or another explicitly chosen scope).
 
 ## Milestone 2 boundary
 
@@ -69,9 +69,10 @@ The complete local evidence and finish verdict are in the [M3–M5 first-slice r
 - Local branch: `main`.
 - GitHub origin: `https://github.com/jieuneun1999/ResQCity.git`.
 - GitHub visibility: `PRIVATE`; default branch: `main`.
+- The immutable M3–M5 first-slice implementation snapshot is commit `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f`.
+- That M3–M5 implementation commit is pushed to private `origin/main`, and `git ls-remote origin refs/heads/main` matched the exact hash.
 - The exact immutable M2 implementation snapshot is commit `3c0dbc4bae4613c62e441dcfa36798209b2979a8`.
-- That implementation commit is pushed to `origin/main`, and `git ls-remote origin refs/heads/main` matched the exact hash.
-- The state/documentation transition is a successor to that implementation snapshot and intentionally does not self-record the successor's hash.
+- The M2 implementation commit remains the predecessor/history boundary. This state/documentation transition is a successor to the M3–M5 implementation snapshot and intentionally does not self-record its own future hash.
 - No production deployment, publication, or activation is implied by the repository boundary.
 - No password, credential, token, or secret is recorded in this state file.
 
@@ -256,9 +257,8 @@ No production deployment, publication, or activation is claimed by this state.
 
 ## Exact continuation instructions
 
-1. Preserve the verified private `origin/main` boundary and the canonical M2 implementation snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8`.
-2. Sol must complete the final status, diff, secret, ancestry, and private-remote
-   gate before the explicitly authorized M3–M5 commit/push.
+1. Preserve the verified private `origin/main` boundary, the pushed M3–M5 implementation snapshot `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f`, and its canonical M2 predecessor `3c0dbc4bae4613c62e441dcfa36798209b2979a8`.
+2. Owner review of the live local surfaces is the next action; only when separately authorized, plan the next bounded milestone (M6 or another explicitly chosen scope).
 3. Keep the M6+ exclusions above intact; first-slice readiness does not imply
    production spatial behavior, live weather, AI, authentication, deployment,
    publication, activation, dispatch, or response guarantees.

@@ -206,8 +206,12 @@ operations, and guarantees remain outside this report.
 
 ## Git handoff
 
-The private `origin/main` boundary and M2 predecessor remain preserved. The
-state/documentation successor intentionally does not record its own future
-commit hash. Sol must perform the final status, diff, secret scan, ancestry,
-remote-visibility, commit, and push gate separately after inspecting this
-documentation and the complete implementation diff.
+The immutable M3–M5 implementation snapshot
+`90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f` was committed and pushed to the
+private `origin/main`; `git ls-remote origin refs/heads/main` matched the
+exact hash, and the worktree was clean immediately after the push. The M2
+snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8` remains the predecessor/
+history boundary. This state/documentation successor intentionally does not
+record its own future commit hash. The next action is owner review of the live
+local surfaces; planning the next bounded milestone requires separate
+authorization.
