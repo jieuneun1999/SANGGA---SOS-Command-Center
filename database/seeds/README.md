@@ -38,3 +38,26 @@ Do not run seed fragments out of order or independently against a populated
 schema. For a failed normal M2 run, the manual resume script is emergency-only
 for its exact partial-DDL, zero-seed, version-2-absent state; see the
 [migration recovery policy](../migrations/README.md).
+
+## M6-M8 CP2 authentication provisioning
+
+[`synthetic/016_m6_m8_auth_provisioning.sql`](synthetic/016_m6_m8_auth_provisioning.sql)
+is an operator-run academic provisioning artifact. It accepts only bound
+`demo_username` and `demo_password_hash` values, validates an academic
+`SIM-`/`SYN-` user and bcrypt hash shape, and writes only the hash to an active
+user row. The repository contains no plaintext password or hash. The caller
+must obtain the bcrypt hash outside Git and bind both values from its protected
+environment/secret store; do not put values in this SQL file or substitute a
+plaintext password. Declare and bind both variables in the protected client
+session before invoking the script; the script intentionally does not issue
+`VARIABLE` declarations because SQL*Plus would reset caller-provided binds.
+For example, in an already protected SQL*Plus session:
+
+```sql
+VARIABLE demo_username VARCHAR2(128)
+VARIABLE demo_password_hash VARCHAR2(255)
+-- Bind both variables through the approved secret-bearing client here.
+@synthetic/016_m6_m8_auth_provisioning.sql
+```
+
+Provisioning is intentionally separate from migration 003.

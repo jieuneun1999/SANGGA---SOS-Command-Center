@@ -12,13 +12,22 @@ commit
 documentation successor intentionally does not self-record its own hash. No
 password, token, or other secret belongs in this repository.
 
+M6–M8 is active and unreleased. Local CP1–CP5 and CP7 code/evidence exists, but
+the guarded clean Oracle restore, corrected migration `003`, SQL/live gates,
+command-center CP6/reconciliation, and final CP8 remain. No M6–M8 completion or
+live Oracle success is claimed. M9+ orchestration, external weather/AI
+providers, and production deployment, publication, and activation remain
+deferred.
+
 ## Milestone navigation
 
 - **M0 — environment and feasibility shells:** the [mobile shell](../apps/mobile/README.md), [command center](../apps/command-center/README.md), [API probe](../apps/api/README.md), and [local n8n workflow](../n8n/workflows/README.md).
 - **M1 — Oracle relational foundation:** the [core ERD](erd/m1-core-erd.md), [M1 migration](../database/migrations/001_m1_oracle_foundation.sql), and [M1 schema contract](../database/tests/001_m1_schema_contract.sql).
 - **M2 — operational logic and deterministic data:** the [implementation report](milestones/m2-implementation-report.md), [M2 operational ERD](erd/m2-operational-erd.md), [public-data manifest](data/m2-public-data-manifest.md), [M2 migration runbook](../database/migrations/README.md), [M2 business-logic contract](../database/tests/003_m2_business_logic_contract.sql), and [M2 seed contract](../database/tests/004_m2_seed_contract.sql).
 - **M3–M5 first slice:** the [finish report](milestones/m3-m5-first-slice-report.md) records the verified local citizen SOS, Oracle, realtime map, acknowledgement, and map-first command-center path. The [implemented design](../DESIGN.md) records the built visual/interaction world.
-- **M3–M5 remaining scope:** production identity/authentication, media, richer lifecycle behavior, external provider feeds, and other future work remain excluded as listed in the report and canonical state.
+- **M6–M8 operational response core (active/unreleased):** the [static/additive operational core ERD](erd/m6-m8-operational-core-erd.md), [active implementation plan](../implementation/ResQCity_M6-M8_Operational_Response_Core_Implementation_Plan.md), and [active guarded ExecPlan](../implementation/ResQCity_M6-M8_Operational_Response_Core_ExecPlan.md) document the local implementation and remaining release gates.
+- **M6–M8 checkpoint report (active/unreleased):** the [operational response core checkpoint report](milestones/m6-m8-operational-response-core-report.md) records local evidence and remaining gates; it is not a finish report.
+- **M3–M5 remaining scope:** the first-slice report and canonical state continue to govern media, richer lifecycle behavior, external provider feeds, and other explicitly deferred M3–M5 work; M6–M8 authentication and dispatch are active but unreleased below.
 
 ## Database navigation
 
@@ -31,7 +40,9 @@ password, token, or other secret belongs in this repository.
 
 ## Governing references
 
-- [M2 implementation plan](../ResQCity_Milestone_2_Full_Implementation_Plan.md)
-- [M3–M5 first-slice ExecPlan](../ResQCity_M3_M5_First_Slice_ExecPlan.md)
-- [Frozen project concept](../ResQCity_Project_Concept_Frozen_Implementation.md)
+- [M2 implementation plan](../implementation/ResQCity_Milestone_2_Full_Implementation_Plan.md)
+- [M3–M5 first-slice ExecPlan](../implementation/ResQCity_M3_M5_First_Slice_ExecPlan.md)
+- [Frozen project concept](../implementation/ResQCity_Project_Concept_Frozen_Implementation.md)
+- [M6–M8 active implementation plan](../implementation/ResQCity_M6-M8_Operational_Response_Core_Implementation_Plan.md) — unreleased.
+- [M6–M8 active guarded ExecPlan](../implementation/ResQCity_M6-M8_Operational_Response_Core_ExecPlan.md) — unreleased.
 - [Canonical project state](../state.md)

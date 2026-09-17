@@ -1,32 +1,33 @@
 # ResQCity canonical project state
 
-STATE_VERSION: 3
-STATE_MARKERS: 6/6
-UPDATED: 2026-09-06 (Asia/Manila)
+STATE_VERSION: 5
+STATE_MARKERS: 7/7
+UPDATED: 2026-09-17 (Asia/Manila)
 PROJECT: ResQCity
 ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 
 ## Lifecycle
 
-STATUS: M3_M5_FIRST_SLICE_READY
-READINESS: ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED
-SCOPE: Preserved M0–M2 foundation plus the bounded local M3–M5 first slice; M6+ remains excluded.
-NEXT_ACTION: Owner review of the live local surfaces; only when separately authorized, plan the next bounded milestone (M6 or another explicitly chosen scope).
+STATUS: M6_M8_PAUSED_WIP_SNAPSHOT
+READINESS: Local CP1-CP5/CP7 source and test evidence exists; live Oracle migration, CP6, and end-to-end acceptance remain incomplete. Docker Desktop's Linux engine was unavailable at this checkpoint.
+SCOPE: Preserved M0–M5 foundation and first slice; M6–M8 is active/incomplete, not excluded.
+NEXT_ACTION: Only when the owner resumes the goal, bring Docker Desktop's Linux engine online, verify the active Oracle volume's exact state against the preserved snapshots, and then continue the guarded migration/contracts/live-harness sequence. Do not assume the interrupted restore or migration succeeded; CP6/reconciliation and final CP8 still follow the live gates.
 
 The frozen implementation document remains the governing technical authority:
-[ResQCity_Project_Concept_Frozen_Implementation.md](./ResQCity_Project_Concept_Frozen_Implementation.md)
+[ResQCity_Project_Concept_Frozen_Implementation.md](./implementation/ResQCity_Project_Concept_Frozen_Implementation.md)
 
 FROZEN_DOCUMENT_SHA256: 889441469B917CD557E7F3FD5E4AEDFFA123D6061881C67778A45B397F08F476
 M2_PLAN_SHA256: 6DB599A9565B3EF4C8BF187F7843B33F6F71F59CF46094B7F33D30FCACAAF52F
 
 ## State markers
 
-1. LIFECYCLE: `M3_M5_FIRST_SLICE_READY`
-2. READINESS: `ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED`
-3. RUNTIMES: Oracle `resqcity-oracle-26ai`, NestJS API, Expo web, and Next.js command center were running and returned the documented local health/HTTP checks; the preserved n8n/M0 artifacts remain available.
+1. LIFECYCLE: `M3_M5_FIRST_SLICE_READY` (historical predecessor); current lifecycle: `M6_M8_PAUSED_WIP_SNAPSHOT`.
+2. READINESS: `ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED` is historical M3–M5 evidence; M6–M8 is not yet live-verified or complete.
+3. RUNTIMES: Historical M3–M5 Oracle/API/Expo/Next checks are preserved. Current Oracle, API, Expo, and command-center runtime health is unverified; Docker Desktop's Linux engine was unavailable during this checkpoint.
 4. VALIDATION: M2 contracts and live queries remain verified; the first slice passed the documented 70 unit tests, 11 API e2e tests, workspace lint/typecheck/build, Android/web exports, native Android evidence, browser flow, and finish review.
 5. BOUNDARIES: M3–M5 implementation snapshot `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f` is pushed to private `origin/main` and `git ls-remote origin refs/heads/main` matched it. The M2 snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8` remains its predecessor/history. This state/documentation successor intentionally does not self-record its own future hash. No database/ERD change occurred.
-6. NEXT_ACTION: Owner review of the live local surfaces; only when separately authorized, plan the next bounded milestone (M6 or another explicitly chosen scope).
+6. NEXT_ACTION: On owner resume, verify Docker and the active Oracle volume first; then complete the guarded migration, SQL contracts, authenticated API/live M8 harness, CP6 browser/reconciliation, and final CP8. Keep the temporary owner privileges absent except during an explicitly authorized migration attempt.
+7. M6_M8_ACTIVE: This private Git snapshot is intentionally WIP and does not satisfy any remaining live or release gate.
 
 ## Milestone 2 boundary
 
@@ -64,9 +65,18 @@ claims.
 
 The complete local evidence and finish verdict are in the [M3–M5 first-slice report](docs/milestones/m3-m5-first-slice-report.md); the implemented visual world is in [DESIGN.md](DESIGN.md).
 
+## M6–M8 active checkpoint
+
+- Fresh 2026-09-17 local checks: database source tests `16/16`; serialized API `154/154`, command-center `23/23`, mobile `21/21`, and API e2e `46/46`; workspace typecheck/lint and API/command-center production builds pass. An initial parallel API run had two setup timeouts; the full serialized rerun passed.
+- CP1–CP5 and CP7 local code exists, but all required real-Oracle and authenticated cross-app gates remain open. CP6 command-center implementation and browser validation have not started.
+- Earlier live migration retries proved the temporary direct `CREATE TABLE`/`CREATE SEQUENCE` privileges allow eight valid Spatial indexes. Later retries exposed unqualified Oracle object dereferences and SYS-to-`MDSYS.SDO_GEOM` invoker-rights `ORA-06598`; source fixes and the exact owner-owned validation helper's live probe passed. The final complete migration, SQL contracts `005`/`006`/`007`, and live M8 harness have not passed.
+- The last observed SQL state before the final restore attempt had migration version `3` absent and both temporary direct privileges revoked. A final clean-snapshot restore was started, but its process handle was no longer available and Docker Desktop's Linux engine was down on 2026-09-17; the current active-volume contents and Oracle runtime status are therefore **unknown**, not assumed clean or partial. Do not start the database or rerun migration until the exact volume is inspected.
+- Preserved snapshots were previously byte-verified; their current availability must be reconfirmed when Docker returns. The migration source contract now passes `10/10` and contains no executable grant or revoke.
+- No M6–M8 completion or release claim is made, and no secret is recorded.
+
 ## Repository and Git boundary
 
-- Local branch: `main`.
+- Local WIP branch: `codex/m6-m8-wip`; the existing `main` branch remains the stable M3–M5 snapshot.
 - GitHub origin: `https://github.com/jieuneun1999/ResQCity.git`.
 - GitHub visibility: `PRIVATE`; default branch: `main`.
 - The immutable M3–M5 first-slice implementation snapshot is commit `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f`.
@@ -81,16 +91,10 @@ The complete local evidence and finish verdict are in the [M3–M5 first-slice r
 - Container: `resqcity-oracle-26ai`; network: `resqcity-dev`.
 - Official image: `container-registry.oracle.com/database/free:latest`.
 - Image digest: `sha256:f988b0c04c4c386cd306a2a914c0d7a9702d83acc31b064a28ad8eb6278a8fba`.
-- Loopback binding: `127.0.0.1:1521->1521`; state: `running`; health: `healthy`; restart count: `0`.
-- PDB: `FREEPDB1`, `READ WRITE`; character set: `AL32UTF8` retained.
-- Finite `RESQCITY_APP` quota: `128 MiB`; observed use: `20.8 MiB`.
-- Migrations version `1` and version `2` each exist exactly once.
-- Total `RESQCITY_APP` tables: `50`, including preserved M0/M1 tables and M2 additions.
-- Valid views: `10`.
-- Valid package specifications: `5`; valid package bodies: `5`.
-- Indexes: `204`; foreign keys: `99`; enabled and validated constraints: `538`.
-- Invalid objects: `0`.
-- The M0 probe table remains present and its rollback behavior remains verified.
+- Historical loopback binding: `127.0.0.1:1521->1521`. Current container/health/PDB state could not be read because Docker Desktop's Linux engine was unavailable on 2026-09-17.
+- Last observed PDB before the interrupted restore: `FREEPDB1`, `READ WRITE`; migration versions `1` and `2` present and version `3` absent; both temporary direct privileges revoked. This is **not** a current-state claim.
+- The last verified clean version-2 baseline had a finite `RESQCITY_APP` quota of `128 MiB` with approximately `20.8 MiB` used, `50` tables, `10` valid views, `5` valid package specifications and bodies, `204` indexes, `99` foreign keys, `538` enabled/validated constraints, and `0` invalid objects.
+- The M0 probe table and its rollback evidence are preserved in the clean snapshot; no new M0 runtime claim is made from the currently unverified active volume.
 
 ## ResQCity-local n8n Community
 
@@ -107,7 +111,7 @@ The complete local evidence and finish verdict are in the [M3–M5 first-slice r
 
 The M2 implementation and evidence are represented by these artifact groups:
 
-- [M2 implementation plan](./ResQCity_Milestone_2_Full_Implementation_Plan.md) and [frozen concept](./ResQCity_Project_Concept_Frozen_Implementation.md).
+- [M2 implementation plan](./implementation/ResQCity_Milestone_2_Full_Implementation_Plan.md) and [frozen concept](./implementation/ResQCity_Project_Concept_Frozen_Implementation.md).
 - [Normal M2 migration](database/migrations/002_m2_operational_logic_and_seed.sql) and the [manual recovery artifact](database/migrations/manual/002_m2_resume_known_partial_ddl.sql) for the exact known partial-DDL, zero-seed, version-2-absent state.
 - Four additive [schema fragments](database/schema/004_m2_public_reference_tables.sql), [operational extensions](database/schema/005_m2_operational_extensions.sql), [dispatch/resource bridge](database/schema/006_m2_dispatch_resource_allocations.sql), and [indexes](database/schema/007_m2_indexes.sql).
 - Five [caller-transactional package artifacts](database/procedures/001_pkg_audit.sql), `PKG_SOS`, `PKG_INCIDENT`, `PKG_RESOURCE`, and `PKG_DISPATCH`.
@@ -242,9 +246,10 @@ remain deferred below.
   post-commit realtime map alert, map-first operator view, and persisted
   acknowledgement are ready as recorded above; this is not global completion
   of every M3/M4/M5 ambition.
-- **M6:** operator application lifecycle UI.
-- **M7:** production Spatial indexes/metadata, point-in-polygon barangay derivation, and nearest responder/hospital/evacuation behavior.
-- **M8:** advanced dispatch concurrency hardening.
+- **M6–M8 active/unreleased boundary:** CP1–CP5 and CP7 local implementation
+  exists and is validated, but the live Oracle restore/migration/contracts/
+  harness gate, then command-center CP6/reconciliation and final CP8, remain
+  required; no completion or release claim is made.
 - **M9:** new production n8n orchestration flows.
 - **M10:** urgency, credibility, and abuse scoring.
 - **M11:** runtime weather/disaster API ingestion, including live weather/rain
@@ -258,8 +263,15 @@ No production deployment, publication, or activation is claimed by this state.
 ## Exact continuation instructions
 
 1. Preserve the verified private `origin/main` boundary, the pushed M3–M5 implementation snapshot `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f`, and its canonical M2 predecessor `3c0dbc4bae4613c62e441dcfa36798209b2979a8`.
-2. Owner review of the live local surfaces is the next action; only when separately authorized, plan the next bounded milestone (M6 or another explicitly chosen scope).
-3. Keep the M6+ exclusions above intact; first-slice readiness does not imply
-   production spatial behavior, live weather, AI, authentication, deployment,
-   publication, activation, dispatch, or response guarantees.
-4. Never record or retrieve passwords, tokens, credentials, or other secrets in project state.
+2. Only after the owner resumes the goal, restore Docker Desktop's Linux engine
+   and inspect the exact active volume. Do not assume the interrupted restore
+   completed. Preserve the clean and rollback snapshots, then follow the
+   guarded restore/migration runbook and verify the temporary direct privileges
+   are absent after use. Run contracts `005`/`006`/`007` and the live M8 harness.
+3. Only after those live Oracle gates pass, proceed to command-center CP6 and
+   reconciliation, then final CP8. M6–M8 remains active/incomplete until every
+   gate is proven; no completion or release claim is permitted.
+4. Preserve the M0–M5 history and deferred boundaries; no production spatial,
+   weather, AI, authentication, deployment, publication, or activation claim is
+   implied.
+5. Never record or retrieve passwords, tokens, credentials, or other secrets in project state.

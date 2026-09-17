@@ -1,0 +1,194 @@
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  NotFoundException,
+  Param,
+  Post,
+  Req,
+  UnauthorizedException,
+  UseGuards,
+} from '@nestjs/common';
+
+import {
+  Role,
+  type AuthenticatedActor,
+  type AuthenticatedRequest,
+} from '../auth/auth.types.js';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { Roles } from '../auth/roles.decorator.js';
+import { RolesGuard } from '../auth/roles.guard.js';
+import {
+  normalizeIdempotencyKey,
+  parsePositiveDispatchId,
+  validateApproveDispatchPayload,
+  validateCancelDispatchPayload,
+  validateCreateDispatchPayload,
+  validateLifecycleCommandPayload,
+} from './dispatch.contract.js';
+import { DispatchService } from './dispatch.service.js';
+
+@Controller('api/dispatches')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles(Role.OPERATOR, Role.ADMIN)
+export class DispatchesController {
+  constructor(private readonly service: DispatchService) {}
+
+  @Get()
+  list(): ReturnType<DispatchService['list']> {
+    return this.service.list();
+  }
+
+  @Get(':dispatchId/timeline')
+  async timeline(@Param('dispatchId') value: string) {
+    const dispatchId = this.requireId(value);
+    const result = await this.service.getTimeline(dispatchId);
+    if (!result) throw new NotFoundException('Dispatch was not found');
+    return result;
+  }
+
+  @Get(':dispatchId')
+  async detail(@Param('dispatchId') value: string) {
+    const dispatchId = this.requireId(value);
+    const result = await this.service.findById(dispatchId);
+    if (!result) throw new NotFoundException('Dispatch was not found');
+    return result;
+  }
+
+  @Post()
+  @HttpCode(HttpStatus.CREATED)
+  create(@Body() body: unknown, @Req() request: AuthenticatedRequest) {
+    const validation = validateCreateDispatchPayload(body);
+    if (!validation.success) throw this.invalidPayload(validation.errors);
+    return this.service.createRecommendation(
+      validation.data,
+      this.actor(request),
+      this.idempotencyKey(request),
+    );
+  }
+
+  @Post(':dispatchId/approve')
+  @HttpCode(HttpStatus.OK)
+  approve(
+    @Param('dispatchId') value: string,
+    @Body() body: unknown,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    const dispatchId = this.requireId(value);
+    const validation = validateApproveDispatchPayload(body);
+    if (!validation.success) throw this.invalidPayload(validation.errors);
+    return this.service.approve(
+      dispatchId,
+      validation.data,
+      this.actor(request),
+      this.idempotencyKey(request),
+    );
+  }
+
+  @Post(':dispatchId/en-route')
+  @HttpCode(HttpStatus.OK)
+  enRoute(
+    @Param('dispatchId') value: string,
+    @Body() body: unknown,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    const dispatchId = this.requireId(value);
+    const validation = validateLifecycleCommandPayload(body);
+    if (!validation.success) throw this.invalidPayload(validation.errors);
+    return this.service.markEnRoute(
+      dispatchId,
+      this.actor(request),
+      this.idempotencyKey(request),
+    );
+  }
+
+  @Post(':dispatchId/arrived')
+  @HttpCode(HttpStatus.OK)
+  arrived(
+    @Param('dispatchId') value: string,
+    @Body() body: unknown,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    const dispatchId = this.requireId(value);
+    const validation = validateLifecycleCommandPayload(body);
+    if (!validation.success) throw this.invalidPayload(validation.errors);
+    return this.service.markArrived(
+      dispatchId,
+      this.actor(request),
+      this.idempotencyKey(request),
+    );
+  }
+
+  @Post(':dispatchId/complete')
+  @HttpCode(HttpStatus.OK)
+  complete(
+    @Param('dispatchId') value: string,
+    @Body() body: unknown,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    const dispatchId = this.requireId(value);
+    const validation = validateLifecycleCommandPayload(body);
+    if (!validation.success) throw this.invalidPayload(validation.errors);
+    return this.service.complete(
+      dispatchId,
+      this.actor(request),
+      this.idempotencyKey(request),
+    );
+  }
+
+  @Post(':dispatchId/cancel')
+  @HttpCode(HttpStatus.OK)
+  cancel(
+    @Param('dispatchId') value: string,
+    @Body() body: unknown,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    const dispatchId = this.requireId(value);
+    const validation = validateCancelDispatchPayload(body);
+    if (!validation.success) throw this.invalidPayload(validation.errors);
+    return this.service.cancel(
+      dispatchId,
+      validation.data,
+      this.actor(request),
+      this.idempotencyKey(request),
+    );
+  }
+
+  private requireId(value: string): number {
+    const dispatchId = parsePositiveDispatchId(value);
+    if (dispatchId === null) {
+      throw new BadRequestException({
+        message: 'dispatchId must be a positive safe integer',
+      });
+    }
+    return dispatchId;
+  }
+
+  private invalidPayload(errors: string[]): BadRequestException {
+    return new BadRequestException({
+      message: 'Invalid dispatch payload',
+      errors,
+    });
+  }
+
+  private idempotencyKey(request: AuthenticatedRequest): string {
+    const headers = request.headers as unknown as Record<
+      string,
+      string | string[] | undefined
+    >;
+    const value = headers['idempotency-key'];
+    if (Array.isArray(value) || !normalizeIdempotencyKey(value)) {
+      throw this.invalidPayload(['Idempotency-Key must be a UUID']);
+    }
+    return normalizeIdempotencyKey(value) as string;
+  }
+
+  private actor(request: AuthenticatedRequest): AuthenticatedActor {
+    if (!request.user)
+      throw new UnauthorizedException('Authentication is required');
+    return request.user;
+  }
+}

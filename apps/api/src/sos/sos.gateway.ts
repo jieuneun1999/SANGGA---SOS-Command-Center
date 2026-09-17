@@ -2,6 +2,7 @@ import { Inject, Injectable, Optional } from '@nestjs/common';
 import { WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import type { Server } from 'socket.io';
 
+import type { OperationalEventEnvelope } from '../realtime/realtime.contract.js';
 import { SOS_EMITTER } from './sos.tokens.js';
 import type {
   RealtimePublisher,
@@ -10,7 +11,10 @@ import type {
 } from './sos.types.js';
 
 export interface RealtimeEmitter {
-  emit(eventName: SosEventName, payload: Record<string, unknown>): unknown;
+  emit(
+    eventName: SosEventName | OperationalEventEnvelope['eventName'],
+    payload: Record<string, unknown>,
+  ): unknown;
 }
 
 const PUBLIC_REPORT_KEYS = [
@@ -73,12 +77,43 @@ export class SosGateway implements RealtimePublisher {
     private readonly injectedEmitter?: RealtimeEmitter,
   ) {}
 
-  publish(eventName: SosEventName, report: SosReport): void {
+  publish(eventName: SosEventName, report: SosReport): void;
+  publish(event: OperationalEventEnvelope): void | Promise<void>;
+  publish(
+    eventNameOrEnvelope: SosEventName | OperationalEventEnvelope,
+    report?: SosReport,
+  ): void | Promise<void> {
+    if (typeof eventNameOrEnvelope !== 'string') {
+      return this.publishOperational(eventNameOrEnvelope);
+    }
+
+    if (!report) {
+      return;
+    }
+
     const emitter = this.injectedEmitter ?? this.server;
     if (!emitter) {
       return;
     }
-    emitter.emit(eventName, publicReport(report));
+    emitter.emit(eventNameOrEnvelope, publicReport(report));
+  }
+
+  publishOperational(event: OperationalEventEnvelope): void | Promise<void> {
+    const emitter = this.injectedEmitter ?? this.server;
+    if (!emitter) {
+      return;
+    }
+    const result = emitter.emit(event.eventName, event);
+    if (
+      typeof result === 'object' &&
+      result !== null &&
+      'then' in result &&
+      typeof result.then === 'function'
+    ) {
+      return Promise.resolve(result as PromiseLike<unknown>).then(
+        () => undefined,
+      );
+    }
   }
 
   publishCreated(report: SosReport): void {
