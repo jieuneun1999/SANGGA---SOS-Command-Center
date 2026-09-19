@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
   parsePositiveInventoryId,
+  parsePositiveAllocationId,
   validateInventoryQuery,
   validateIssueReservedPayload,
+  validateIssueReservedQuantityPayload,
   validateIssueStockPayload,
   validateReceiveStockPayload,
   validateReleaseReservationPayload,
@@ -61,12 +63,25 @@ describe('resource request contracts', () => {
       success: true,
       data: { allocationId: 901, quantity: 2 },
     });
+    expect(validateIssueReservedQuantityPayload({ quantity: 2 })).toEqual({
+      success: true,
+      data: { quantity: 2 },
+    });
     expect(validateReleaseReservationPayload({ allocationId: 901 })).toEqual({
       success: true,
       data: { allocationId: 901 },
     });
     expect(parsePositiveInventoryId('9007199254740992')).toBeNull();
     expect(parsePositiveInventoryId('201')).toBe(201);
+    expect(parsePositiveAllocationId('901')).toBe(901);
+    expect(parsePositiveAllocationId('0')).toBeNull();
+  });
+
+  it('rejects allocation issue bodies that try to override the path identity', () => {
+    expect(validateIssueReservedQuantityPayload({ allocationId: 902, quantity: 2 })).toEqual({
+      success: false,
+      errors: ['body contains unsupported fields'],
+    });
   });
 
   it('restricts inventory query vocabulary and normalizes filter values', () => {

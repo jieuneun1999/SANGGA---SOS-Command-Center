@@ -101,8 +101,8 @@ BEGIN
     SELECT 'RESULT_STATUS_CODE', 'VARCHAR2', 'Y', 64, 'C' FROM DUAL UNION ALL
     SELECT 'RESULT_HTTP_STATUS', 'NUMBER', 'Y', NULL, '-' FROM DUAL UNION ALL
     SELECT 'RESPONSE_JSON', 'CLOB', 'Y', NULL, '-' FROM DUAL UNION ALL
-    SELECT 'CREATED_AT', 'TIMESTAMP WITH TIME ZONE', 'N', NULL, '-' FROM DUAL UNION ALL
-    SELECT 'COMPLETED_AT', 'TIMESTAMP WITH TIME ZONE', 'Y', NULL, '-'
+    SELECT 'CREATED_AT', 'TIMESTAMP(6) WITH TIME ZONE', 'N', NULL, '-' FROM DUAL UNION ALL
+    SELECT 'COMPLETED_AT', 'TIMESTAMP(6) WITH TIME ZONE', 'Y', NULL, '-'
       FROM DUAL
   )
   SELECT COUNT(*)
@@ -205,7 +205,7 @@ BEGIN
      AND VALIDATED = 'VALIDATED'
      AND UPPER(SEARCH_CONDITION_VC) LIKE '%DISPATCH_APPROVE%';
   IF l_count <> 1 THEN
-    RAISE_APPLICATION_ERROR(-21006, 'M8 contract violation: idempotency command-type constraint is missing or invalid');
+        RAISE_APPLICATION_ERROR(-20892, 'M8 contract violation: idempotency command-type constraint is missing or invalid');
   END IF;
 
   SELECT COUNT(*)
@@ -250,7 +250,7 @@ BEGIN
      AND UPPER(SEARCH_CONDITION_VC) LIKE '%COMPLETED%'
      AND UPPER(SEARCH_CONDITION_VC) LIKE '%RESULT_ENTITY_ID%';
   IF l_count <> 1 THEN
-    RAISE_APPLICATION_ERROR(-21007, 'M8 contract violation: idempotency result lifecycle constraint is missing or invalid');
+        RAISE_APPLICATION_ERROR(-20893, 'M8 contract violation: idempotency result lifecycle constraint is missing or invalid');
   END IF;
 END;
 /
@@ -259,10 +259,13 @@ PROMPT M8_IDEMPOTENCY_CONSTRAINTS|PASS
 -- The actor/creation index supports bounded command-ledger reconciliation
 -- without introducing another mutable source of command identity.
 DECLARE
-  l_count PLS_INTEGER;
+  l_index_count               PLS_INTEGER;
+  l_direct_created_count     PLS_INTEGER;
+  l_created_expression_match PLS_INTEGER := 0;
+  l_expression              VARCHAR2(32767);
 BEGIN
   SELECT COUNT(*)
-    INTO l_count
+    INTO l_index_count
     FROM ALL_INDEXES i
     JOIN ALL_IND_COLUMNS actor_column
       ON actor_column.INDEX_OWNER = i.OWNER
@@ -270,22 +273,47 @@ BEGIN
      AND actor_column.TABLE_OWNER = i.TABLE_OWNER
      AND actor_column.TABLE_NAME = i.TABLE_NAME
      AND actor_column.COLUMN_POSITION = 1
-    JOIN ALL_IND_COLUMNS created_column
-      ON created_column.INDEX_OWNER = i.OWNER
-     AND created_column.INDEX_NAME = i.INDEX_NAME
-     AND created_column.TABLE_OWNER = i.TABLE_OWNER
-     AND created_column.TABLE_NAME = i.TABLE_NAME
-     AND created_column.COLUMN_POSITION = 2
    WHERE i.OWNER = 'RESQCITY_APP'
      AND i.TABLE_OWNER = 'RESQCITY_APP'
      AND i.TABLE_NAME = 'IDEMPOTENCY_COMMANDS'
      AND i.INDEX_NAME = 'RQC_M8_IDEMPOTENCY_ACTOR_IX'
-     AND i.INDEX_TYPE = 'NORMAL'
+     AND i.INDEX_TYPE IN ('NORMAL', 'FUNCTION-BASED NORMAL')
      AND i.STATUS = 'VALID'
-     AND actor_column.COLUMN_NAME = 'ACTOR_USER_ID'
-     AND created_column.COLUMN_NAME = 'CREATED_AT';
-  IF l_count <> 1 THEN
-    RAISE_APPLICATION_ERROR(-21005, 'M8 contract violation: idempotency actor/creation index is missing or invalid');
+     AND actor_column.COLUMN_NAME = 'ACTOR_USER_ID';
+
+  IF l_index_count = 1 THEN
+    SELECT COUNT(*)
+      INTO l_direct_created_count
+      FROM ALL_IND_COLUMNS created_column
+     WHERE created_column.INDEX_OWNER = 'RESQCITY_APP'
+       AND created_column.INDEX_NAME = 'RQC_M8_IDEMPOTENCY_ACTOR_IX'
+       AND created_column.TABLE_OWNER = 'RESQCITY_APP'
+       AND created_column.TABLE_NAME = 'IDEMPOTENCY_COMMANDS'
+       AND created_column.COLUMN_POSITION = 2
+       AND created_column.COLUMN_NAME = 'CREATED_AT';
+
+    IF l_direct_created_count = 1 THEN
+      l_created_expression_match := 1;
+    ELSE
+      FOR created_expression IN (
+        SELECT COLUMN_EXPRESSION
+          FROM ALL_IND_EXPRESSIONS
+         WHERE INDEX_OWNER = 'RESQCITY_APP'
+           AND INDEX_NAME = 'RQC_M8_IDEMPOTENCY_ACTOR_IX'
+           AND TABLE_OWNER = 'RESQCITY_APP'
+           AND TABLE_NAME = 'IDEMPOTENCY_COMMANDS'
+           AND COLUMN_POSITION = 2
+      ) LOOP
+        l_expression := created_expression.COLUMN_EXPRESSION;
+        IF INSTR(UPPER(l_expression), 'CREATED_AT') > 0 THEN
+          l_created_expression_match := 1;
+        END IF;
+      END LOOP;
+    END IF;
+  END IF;
+
+  IF l_index_count <> 1 OR l_created_expression_match <> 1 THEN
+    RAISE_APPLICATION_ERROR(-20894, 'M8 contract violation: idempotency actor/creation index is missing or invalid');
   END IF;
 END;
 /
@@ -304,7 +332,7 @@ BEGIN
      AND TYPE IN ('PACKAGE', 'PACKAGE BODY')
      AND UPPER(TEXT) LIKE '%COMMIT%';
   IF l_bad <> 0 THEN
-    RAISE_APPLICATION_ERROR(-21000, 'M8 contract violation: business packages must remain caller-transactional');
+        RAISE_APPLICATION_ERROR(-20895, 'M8 contract violation: business packages must remain caller-transactional');
   END IF;
 
   SELECT COUNT(*)
@@ -315,7 +343,7 @@ BEGIN
      AND TYPE IN ('PACKAGE', 'PACKAGE BODY')
      AND UPPER(TEXT) LIKE '%ROLLBACK%';
   IF l_bad <> 0 THEN
-    RAISE_APPLICATION_ERROR(-21000, 'M8 contract violation: business packages must remain caller-transactional');
+        RAISE_APPLICATION_ERROR(-20895, 'M8 contract violation: business packages must remain caller-transactional');
   END IF;
 
   SELECT COUNT(*)
@@ -326,7 +354,7 @@ BEGIN
      AND TYPE = 'PACKAGE'
      AND UPPER(TEXT) LIKE '%APPROVE_DISPATCH%';
   IF l_bad = 0 THEN
-    RAISE_APPLICATION_ERROR(-21001, 'M8 contract violation: PKG_DISPATCH.APPROVE_DISPATCH is missing');
+        RAISE_APPLICATION_ERROR(-20896, 'M8 contract violation: PKG_DISPATCH.APPROVE_DISPATCH is missing');
   END IF;
 
   SELECT COUNT(*)
@@ -337,7 +365,7 @@ BEGIN
      AND TYPE = 'PACKAGE BODY'
      AND UPPER(TEXT) LIKE '%ORDER BY ALLOCATION_ID%';
   IF l_bad = 0 THEN
-    RAISE_APPLICATION_ERROR(-21003, 'M8 contract violation: allocation lock order is not deterministic');
+        RAISE_APPLICATION_ERROR(-20897, 'M8 contract violation: allocation lock order is not deterministic');
   END IF;
 END;
 /
@@ -416,7 +444,7 @@ BEGIN
        AND l_responder_line < l_vehicle_line
      )
   THEN
-    RAISE_APPLICATION_ERROR(-21004, 'M8 contract violation: dispatch approval lock order is not deterministic');
+        RAISE_APPLICATION_ERROR(-20898, 'M8 contract violation: dispatch approval lock order is not deterministic');
   END IF;
 END;
 /
@@ -433,7 +461,7 @@ BEGIN
     FROM RESQCITY_APP.IDEMPOTENCY_COMMANDS
    WHERE STATUS_CODE = 'STARTED';
   IF l_count <> 0 THEN
-    RAISE_APPLICATION_ERROR(-21002, 'M8 contract violation: committed idempotency commands remain STARTED; found=' || l_count);
+        RAISE_APPLICATION_ERROR(-20899, 'M8 contract violation: committed idempotency commands remain STARTED; found=' || l_count);
   END IF;
 END;
 /

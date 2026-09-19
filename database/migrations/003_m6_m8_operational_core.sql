@@ -830,6 +830,21 @@ DROP PROCEDURE RESQCITY_APP.RQC_M7_VALIDATE_POINTS_TMP;
 
 PROMPT M6_M8_POINT_GEOMETRY_POSTFLIGHT|PASS
 
+-- Recompile M2 dependents invalidated by additive M6-M8 DDL.
+-- Oracle invalidates dependent program objects when a referenced table gains
+-- columns, even when their referenced columns are unchanged. Recompile the
+-- existing packages/views before the final validity gate; do not replace or
+-- recreate any M1/M2 object here.
+ALTER PACKAGE RESQCITY_APP.PKG_AUDIT COMPILE BODY;
+ALTER PACKAGE RESQCITY_APP.PKG_DISPATCH COMPILE BODY;
+ALTER PACKAGE RESQCITY_APP.PKG_INCIDENT COMPILE BODY;
+ALTER PACKAGE RESQCITY_APP.PKG_RESOURCE COMPILE BODY;
+ALTER PACKAGE RESQCITY_APP.PKG_SOS COMPILE BODY;
+ALTER VIEW RESQCITY_APP.V_ACTIVE_DISPATCHES COMPILE;
+ALTER VIEW RESQCITY_APP.V_AVAILABLE_RESPONDERS COMPILE;
+ALTER VIEW RESQCITY_APP.V_AVAILABLE_RESPONSE_ASSETS COMPILE;
+ALTER VIEW RESQCITY_APP.V_RESOURCE_STOCK COMPILE;
+
 -- Boundary rows remain empty until an authoritative polygon feature
 -- collection is available; this migration never fabricates or approximates one.
 DECLARE

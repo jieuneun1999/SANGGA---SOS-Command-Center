@@ -15,6 +15,11 @@ import {
   type DispatchRepository,
   type DispatchTimelineResponse,
 } from './../src/dispatches/dispatch.types.js';
+import {
+  RESOURCES_REPOSITORY,
+  type ResourceAllocation,
+  type ResourcesRepository,
+} from './../src/resources/resources.types.js';
 import { OracleTransactionService } from './../src/oracle/oracle-transaction.service.js';
 import type { OperationalEventEnvelope } from './../src/realtime/realtime.contract.js';
 import type { OperationalEventTransport } from './../src/realtime/realtime-publisher.js';
@@ -160,6 +165,19 @@ const approvedDispatch: DispatchDetail = {
   ],
 };
 
+const issuedAllocation: ResourceAllocation = {
+  allocationId: 701,
+  dispatchId: 44,
+  inventoryId: 301,
+  quantityReserved: 2,
+  quantityIssued: 2,
+  statusCode: 'ISSUED',
+  reservedAt: '2026-09-13T00:05:01.000Z',
+  issuedAt: '2026-09-13T00:06:01.000Z',
+  releasedAt: null,
+  updatedAt: '2026-09-13T00:06:01.000Z',
+};
+
 const {
   resourceAllocations: _resourceAllocations,
   timeline: _timeline,
@@ -207,6 +225,7 @@ describe('M6 dispatch API routes', () => {
   let password: string;
   let authRepository: InMemoryAuthRepository;
   let dispatchRepository: DispatchRepository;
+  let resourcesRepository: ResourcesRepository;
   let operatorToken: string;
   let citizenToken: string;
   let eventTransport: CapturingOperationalEventTransport;
@@ -254,6 +273,18 @@ describe('M6 dispatch API routes', () => {
       complete: vi.fn().mockResolvedValue(dispatch),
       cancel: vi.fn().mockResolvedValue(dispatch),
     };
+    resourcesRepository = {
+      listInventory: vi.fn(),
+      findInventory: vi.fn(),
+      listMovements: vi.fn(),
+      receiveStock: vi.fn(),
+      issueStock: vi.fn(),
+      transferStock: vi.fn(),
+      reserveForDispatch: vi.fn(),
+      issueReserved: vi.fn().mockResolvedValue(issuedAllocation),
+      releaseReservation: vi.fn(),
+      assertAllocationForDispatch: vi.fn().mockResolvedValue(undefined),
+    };
     eventTransport = new CapturingOperationalEventTransport();
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
@@ -262,6 +293,8 @@ describe('M6 dispatch API routes', () => {
       .useValue(authRepository)
       .overrideProvider(DISPATCH_REPOSITORY)
       .useValue(dispatchRepository)
+      .overrideProvider(RESOURCES_REPOSITORY)
+      .useValue(resourcesRepository)
       .overrideProvider(OracleTransactionService)
       .useValue({
         runInTransaction: vi.fn(
@@ -306,11 +339,63 @@ describe('M6 dispatch API routes', () => {
         .post('/api/dispatches/44/cancel')
         .send({ reason: 'operator stop' }),
       request(app.getHttpServer()).get('/api/dispatches/44/timeline'),
+      request(app.getHttpServer())
+        .post('/api/dispatches/44/allocations/701/issue')
+        .send({ quantity: 2 }),
     ]);
 
     expect(responses.map((response) => response.status)).toEqual([
-      401, 401, 401, 401, 401, 401, 401, 401, 401,
+      401, 401, 401, 401, 401, 401, 401, 401, 401, 401,
     ]);
+  });
+
+  it('issues a reserved allocation only through an authenticated dispatch-owned route', async () => {
+    await request(app.getHttpServer())
+      .post('/api/dispatches/44/allocations/701/issue')
+      .set('Authorization', `Bearer ${operatorToken}`)
+      .set('X-Correlation-Id', 'resource-issue-001')
+      .send({ quantity: 2 })
+      .expect(200)
+      .expect(issuedAllocation);
+
+    expect(resourcesRepository.assertAllocationForDispatch).toHaveBeenCalledWith(
+      expect.anything(),
+      44,
+      701,
+    );
+    expect(resourcesRepository.issueReserved).toHaveBeenCalledWith(
+      expect.anything(),
+      { allocationId: 701, quantity: 2 },
+      7,
+      'resource-issue-001',
+    );
+    expect(eventTransport.events).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          eventName: 'resource.allocation.updated',
+          entityId: 701,
+          correlationId: 'resource-issue-001',
+        }),
+        expect.objectContaining({
+          eventName: 'resource.inventory.updated',
+          entityId: 301,
+          correlationId: 'resource-issue-001',
+        }),
+      ]),
+    );
+
+    const forbidden = await request(app.getHttpServer())
+      .post('/api/dispatches/44/allocations/701/issue')
+      .set('Authorization', `Bearer ${citizenToken}`)
+      .send({ quantity: 2 });
+    expect(forbidden.status).toBe(403);
+
+    const invalid = await request(app.getHttpServer())
+      .post('/api/dispatches/44/allocations/701/issue')
+      .set('Authorization', `Bearer ${operatorToken}`)
+      .send({ allocationId: 701, quantity: 2 });
+    expect(invalid.status).toBe(400);
+    expect(resourcesRepository.issueReserved).toHaveBeenCalledOnce();
   });
 
   it('serves authoritative list/detail/timeline and lifecycle commands including atomic approval', async () => {

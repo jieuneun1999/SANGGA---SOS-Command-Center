@@ -1,8 +1,9 @@
 # ResQCity Milestone 6–8 operational core ERD
 
-**Status:** additive M6–M8 relational/spatial delta; static documentation only
+**Status:** additive M6–M8 relational/spatial delta; live Oracle contracts
+verified locally; no authoritative barangay polygons are seeded
 
-**Date:** 2026-09-14 (Asia/Manila)
+**Date:** 2026-09-20 (Asia/Manila)
 
 The M1 and M2 ERDs remain the authoritative relational base. This document is
 the additive M6–M8 delta: it records only the persistent entities, columns, and
@@ -172,7 +173,12 @@ persistent entity relationships and must not be read as additional ERD edges.
 executed, and dropped inside migration 003 to register the eight metadata rows.
 It is migration-only and is not a persistent ERD entity.
 
-The live migration is not yet verified because the active Oracle volume is
-awaiting a guarded clean restore before migration 003 is rerun. This static
-delta makes no M6–M8 completion or release claim. No credential, token, or
-secret value is recorded here.
+The guarded migration has now been applied once to the active local
+`FREEPDB1` environment and the read-only contracts `005`, `006`, and `007`
+pass. Postflight readback confirms migration version 3 exactly once, eight
+Spatial metadata rows, eight valid `SPATIAL_INDEX_V2` indexes, zero invalid
+owner objects, zero temporary helper objects, and zero temporary owner
+privileges. `BARANGAY_BOUNDARIES` remains intentionally empty and the
+contract reports `NO_BOUNDARY_DATA`; no fabricated polygon is claimed.
+This ERD still does not claim production deployment or release. No credential,
+token, or secret value is recorded here.

@@ -71,6 +71,10 @@ export interface IssueReservedInput {
   quantity: number;
 }
 
+export interface IssueReservedForDispatchInput extends IssueReservedInput {
+  dispatchId: number;
+}
+
 export interface ReleaseReservationInput {
   allocationId: number;
 }
@@ -127,6 +131,11 @@ export interface ResourcesRepository {
     actorUserId: number,
     correlationId: string,
   ): Promise<ResourceAllocation>;
+  assertAllocationForDispatch(
+    connection: OracleConnection,
+    dispatchId: number,
+    allocationId: number,
+  ): Promise<void>;
   releaseReservation(
     connection: OracleConnection,
     input: ReleaseReservationInput,

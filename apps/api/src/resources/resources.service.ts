@@ -15,6 +15,7 @@ import type {
   InventoryDetail,
   InventoryItem,
   InventoryQuery,
+  IssueReservedForDispatchInput,
   IssueReservedInput,
   IssueStockInput,
   ReceiveStockInput,
@@ -142,6 +143,31 @@ export class ResourcesService {
           actor.userId,
           correlationId,
         ),
+      (result, correlationId) =>
+        this.publishAllocationEvents('issue-reserved', result, correlationId),
+    );
+  }
+
+  issueReservedForDispatch(
+    input: IssueReservedForDispatchInput,
+    actor: AuthenticatedActor,
+  ): Promise<ResourceAllocation> {
+    return this.runCommand(
+      'issue-reserved-for-dispatch',
+      actor,
+      async (connection, correlationId) => {
+        await this.repository.assertAllocationForDispatch(
+          connection,
+          input.dispatchId,
+          input.allocationId,
+        );
+        return this.repository.issueReserved(
+          connection,
+          { allocationId: input.allocationId, quantity: input.quantity },
+          actor.userId,
+          correlationId,
+        );
+      },
       (result, correlationId) =>
         this.publishAllocationEvents('issue-reserved', result, correlationId),
     );

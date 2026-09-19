@@ -211,13 +211,46 @@ function coordinates(latitude: unknown, longitude: unknown): AssetCoordinates {
   return { latitude: toSafeNumber(latitude), longitude: toSafeNumber(longitude) };
 }
 
-function binds(query: AssetQuery = {}): Record<string, unknown> {
+function filterValues(query: AssetQuery = {}): {
+  availableOnly: number;
+  capabilityCode: string | null;
+  statusCode: string | null;
+  teamId: number | null;
+} {
   return {
     availableOnly: query.availableOnly ? 1 : 0,
     capabilityCode: query.capabilityCode ?? null,
     statusCode: query.statusCode ?? null,
     teamId: query.teamId ?? null,
   };
+}
+
+/**
+ * Oracle's node driver binds arrays by position. These read queries repeat
+ * filter placeholders (for the null check and the equality check), so the
+ * value must be supplied once per placeholder occurrence.
+ */
+function teamBinds(query?: AssetQuery): unknown[] {
+  const values = filterValues(query);
+  return [values.statusCode, values.statusCode, values.teamId, values.teamId, values.availableOnly];
+}
+
+function responderBinds(query?: AssetQuery): unknown[] {
+  const values = filterValues(query);
+  return [
+    values.statusCode,
+    values.statusCode,
+    values.teamId,
+    values.teamId,
+    values.availableOnly,
+    values.capabilityCode,
+    values.capabilityCode,
+  ];
+}
+
+function vehicleBinds(query?: AssetQuery): unknown[] {
+  const values = filterValues(query);
+  return [values.statusCode, values.statusCode, values.teamId, values.teamId, values.availableOnly];
 }
 
 function mapTeam(row: Row): TeamAsset {
@@ -328,7 +361,7 @@ export class OracleAssetsRepository implements AssetsRepository {
 
   listTeams(query?: AssetQuery): Promise<TeamAsset[]> {
     return this.withReadConnection(async (connection) => {
-      const result = await connection.execute<Row>(TEAM_LIST_SQL, binds(query), {
+      const result = await connection.execute<Row>(TEAM_LIST_SQL, teamBinds(query), {
         outFormat: OUT_FORMAT_OBJECT,
       });
       return (result.rows ?? []).map(mapTeam);
@@ -337,7 +370,7 @@ export class OracleAssetsRepository implements AssetsRepository {
 
   listResponders(query?: AssetQuery): Promise<ResponderAsset[]> {
     return this.withReadConnection(async (connection) => {
-      const result = await connection.execute<Row>(RESPONDER_LIST_SQL, binds(query), {
+      const result = await connection.execute<Row>(RESPONDER_LIST_SQL, responderBinds(query), {
         outFormat: OUT_FORMAT_OBJECT,
       });
       const capabilityResult = await connection.execute<Row>(RESPONDER_CAPABILITIES_SQL, {}, {
@@ -360,7 +393,7 @@ export class OracleAssetsRepository implements AssetsRepository {
 
   listVehicles(query?: AssetQuery): Promise<VehicleAsset[]> {
     return this.withReadConnection(async (connection) => {
-      const result = await connection.execute<Row>(VEHICLE_LIST_SQL, binds(query), {
+      const result = await connection.execute<Row>(VEHICLE_LIST_SQL, vehicleBinds(query), {
         outFormat: OUT_FORMAT_OBJECT,
       });
       return (result.rows ?? []).map(mapVehicle);
@@ -371,7 +404,7 @@ export class OracleAssetsRepository implements AssetsRepository {
     return this.withReadConnection(async (connection) => {
       const result = await connection.execute<Row>(
         EVACUATION_CENTER_LIST_SQL,
-        { statusCode: query?.statusCode ?? null },
+        [query?.statusCode ?? null, query?.statusCode ?? null],
         { outFormat: OUT_FORMAT_OBJECT },
       );
       return (result.rows ?? []).map(mapEvacuationCenter);
@@ -382,7 +415,7 @@ export class OracleAssetsRepository implements AssetsRepository {
     return this.withReadConnection(async (connection) => {
       const result = await connection.execute<Row>(
         HOSPITAL_LIST_SQL,
-        { statusCode: query?.statusCode ?? null },
+        [query?.statusCode ?? null, query?.statusCode ?? null],
         { outFormat: OUT_FORMAT_OBJECT },
       );
       return (result.rows ?? []).map(mapHospital);

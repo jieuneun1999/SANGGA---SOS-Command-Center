@@ -1255,6 +1255,15 @@ async function cleanupFixture(fixture: Fixture): Promise<void> {
         'INCIDENT_ID',
         fixture.ids.incidentIds,
       );
+      if (fixture.ids.inventoryIds.length > 0) {
+        const movementBinds = boundList(fixture.ids.inventoryIds, 'movementInventory');
+        await execute(
+          connection,
+          `DELETE FROM ${DB_OWNER}.RESOURCE_MOVEMENTS
+            WHERE INVENTORY_ID IN (${movementBinds.clause})`,
+          movementBinds.binds,
+        );
+      }
       await deleteByNumberIds(
         connection,
         'RESOURCE_INVENTORY',
@@ -1962,6 +1971,406 @@ describe('M8 live Oracle/Nest operational response gate', () => {
         correlationId,
       });
     } finally {
+      await cleanupFixture(fixture);
+    }
+  });
+
+  it('proves the authenticated M6 report-to-incident operational flow against Oracle', async () => {
+    const fixture = newFixture();
+    const sosReportIds: number[] = [];
+    let incidentId: number | undefined;
+    try {
+      const scenario = await createScenario(
+        fixture,
+        {
+          incidentCount: 0,
+          teamCount: 1,
+          vehicleMode: 'PER_TEAM',
+          inventory: [{ label: 'M6-FLOW', quantityOnHand: 5 }],
+        },
+        currentOperator().userId,
+      );
+
+      const inactiveUsername = `${fixture.prefix}-INACTIVE`;
+      const citizenUsername = `${fixture.prefix}-CITIZEN`;
+      const passwordHash = await bcrypt.hash(liveConfig.testPassword, 10);
+      await withTransaction('creating M6 authorization fixtures', async (connection) => {
+        for (const [username, roleCode, statusCode] of [
+          [inactiveUsername, 'OPERATOR', 'DISABLED'],
+          [citizenUsername, 'CITIZEN', 'ACTIVE'],
+        ] as const) {
+          await execute(
+            connection,
+            `INSERT INTO ${DB_OWNER}.USERS (
+               USERNAME, EMAIL, DISPLAY_NAME, ROLE_CODE, STATUS_CODE,
+               PASSWORD_HASH, CREATED_AT, UPDATED_AT
+             ) VALUES (
+               :username, :email, :displayName, :roleCode, :statusCode,
+               :passwordHash, SYSTIMESTAMP, SYSTIMESTAMP
+             )`,
+            {
+              username,
+              email: `${username.toLowerCase()}@example.test`,
+              displayName: `M6 live ${roleCode.toLowerCase()}`,
+              roleCode,
+              statusCode,
+              passwordHash,
+            },
+          );
+          fixture.ids.userIds.push(
+            await requiredId(
+              connection,
+              `SELECT USER_ID AS "id" FROM ${DB_OWNER}.USERS WHERE USERNAME = :username`,
+              { username },
+            ),
+          );
+        }
+      });
+
+      const citizenLogin = await request(currentApp().getHttpServer())
+        .post('/api/auth/login')
+        .send({ username: citizenUsername, password: liveConfig.testPassword });
+      expect(citizenLogin.status).toBe(200);
+      const citizenToken = citizenLogin.body.accessToken as string;
+      const inactiveLogin = await request(currentApp().getHttpServer())
+        .post('/api/auth/login')
+        .send({ username: inactiveUsername, password: liveConfig.testPassword });
+      expect(inactiveLogin.status).toBe(401);
+
+      expect(
+        (await request(currentApp().getHttpServer()).get('/api/incidents')).status,
+      ).toBe(401);
+      expect(
+        (
+          await request(currentApp().getHttpServer())
+            .get('/api/incidents')
+            .set('Authorization', `Bearer ${citizenToken}`)
+        ).status,
+      ).toBe(403);
+
+      const reportPayload = (suffix: string) => ({
+        clientReportId: `${fixture.prefix}-${suffix}`,
+        emergencyType: 'FIRE',
+        peopleCount: 2,
+        reportedAt: new Date(Date.now() - 5_000).toISOString(),
+        latitude: 14.676,
+        longitude: 121.0437,
+        gpsAccuracyMeters: 8,
+        description: `Synthetic M6 report ${suffix}`,
+      });
+      const firstReport = await request(currentApp().getHttpServer())
+        .post('/api/sos')
+        .send(reportPayload('REPORT-A'));
+      expect(firstReport.status).toBe(201);
+      const firstReportId = numeric(firstReport.body.sosReportId);
+      sosReportIds.push(firstReportId);
+      expect(firstReport.body.status).toBe('RECEIVED');
+
+      const secondReport = await request(currentApp().getHttpServer())
+        .post('/api/sos')
+        .send(reportPayload('REPORT-B'));
+      expect(secondReport.status).toBe(201);
+      const secondReportId = numeric(secondReport.body.sosReportId);
+      sosReportIds.push(secondReportId);
+
+      const me = await request(currentApp().getHttpServer())
+        .get('/api/auth/me')
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .expect(200);
+      expect(me.body.user.userId).toBe(currentOperator().userId);
+      expect(
+        (
+          await request(currentApp().getHttpServer())
+            .get('/api/incidents')
+            .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        ).status,
+      ).toBe(200);
+
+      const spoofed = await request(currentApp().getHttpServer())
+        .post('/api/incidents/from-report')
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .send({
+          sosReportId: firstReportId,
+          title: 'Synthetic M6 incident',
+          summary: 'Report-to-incident flow',
+          priorityCode: 'HIGH',
+          actorUserId: 999999,
+        });
+      expect(spoofed.status).toBe(400);
+
+      const created = await request(currentApp().getHttpServer())
+        .post('/api/incidents/from-report')
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .set('X-Correlation-Id', rememberCorrelation(fixture))
+        .send({
+          sosReportId: firstReportId,
+          title: 'Synthetic M6 incident',
+          summary: 'Report-to-incident flow',
+          priorityCode: 'HIGH',
+        });
+      expect(created.status).toBe(201);
+      incidentId = numeric(created.body.incidentId);
+      fixture.ids.incidentIds.push(incidentId);
+      expect(created.body.linkedReports).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ sosReportId: firstReportId, linkType: 'PRIMARY' }),
+        ]),
+      );
+
+      const detail = await request(currentApp().getHttpServer())
+        .get(`/api/incidents/${incidentId}`)
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .expect(200);
+      expect(detail.body.incidentId).toBe(incidentId);
+      expect(detail.body.linkedReports).toHaveLength(1);
+
+      const linked = await request(currentApp().getHttpServer())
+        .post(`/api/incidents/${incidentId}/reports`)
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .set('X-Correlation-Id', rememberCorrelation(fixture))
+        .send({ sosReportId: secondReportId, linkType: 'RELATED' });
+      expect(linked.status).toBe(200);
+      expect(linked.body.linkedReports).toHaveLength(2);
+
+      const duplicate = await request(currentApp().getHttpServer())
+        .post(`/api/incidents/${incidentId}/reports`)
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .send({ sosReportId: secondReportId, linkType: 'RELATED' });
+      expect(duplicate.status).toBe(409);
+      assertNoOracleDiagnostic(duplicate);
+
+      const priority = await request(currentApp().getHttpServer())
+        .post(`/api/incidents/${incidentId}/priority`)
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .set('X-Correlation-Id', rememberCorrelation(fixture))
+        .send({ priorityCode: 'CRITICAL' });
+      expect(priority.status).toBe(200);
+      expect(priority.body.priorityCode).toBe('CRITICAL');
+
+      const invalidTransition = await request(currentApp().getHttpServer())
+        .post(`/api/incidents/${incidentId}/status`)
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .send({ statusCode: 'CLOSED', changeReason: 'invalid direct close' });
+      expect(invalidTransition.status).toBe(409);
+      assertNoOracleDiagnostic(invalidTransition);
+
+      const acknowledged = await request(currentApp().getHttpServer())
+        .post(`/api/incidents/${incidentId}/status`)
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .set('X-Correlation-Id', rememberCorrelation(fixture))
+        .send({ statusCode: 'ACKNOWLEDGED', changeReason: 'operator accepted report' });
+      expect(acknowledged.status).toBe(200);
+      expect(acknowledged.body.statusCode).toBe('ACKNOWLEDGED');
+
+      const timeline = await request(currentApp().getHttpServer())
+        .get(`/api/incidents/${incidentId}/timeline`)
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .expect(200);
+      expect(timeline.body.timeline.length).toBeGreaterThanOrEqual(2);
+
+      for (const path of [
+        '/api/assets/teams',
+        '/api/assets/responders',
+        '/api/assets/vehicles',
+        '/api/facilities/hospitals',
+        '/api/facilities/evacuation-centers',
+        '/api/resources/inventory',
+      ]) {
+        const response = await request(currentApp().getHttpServer())
+          .get(path)
+          .set('Authorization', `Bearer ${currentOperator().accessToken}`);
+        expect(response.status, `${path} ${JSON.stringify(response.body)}`).toBe(200);
+        expect(Array.isArray(response.body), `${path} ${JSON.stringify(response.body)}`).toBe(true);
+      }
+
+      const beforeAvailability = await withConnection(
+        'reading M6 recommendation availability',
+        (connection) =>
+          firstRow(
+            connection,
+            `SELECT t.STATUS_CODE AS "teamStatus",
+                    r.STATUS_CODE AS "responderStatus",
+                    v.STATUS_CODE AS "vehicleStatus",
+                    i.QUANTITY_RESERVED AS "quantityReserved"
+               FROM ${DB_OWNER}.RESPONDER_TEAMS t
+               JOIN ${DB_OWNER}.RESPONDERS r ON r.TEAM_ID = t.TEAM_ID
+               JOIN ${DB_OWNER}.VEHICLES v ON v.TEAM_ID = t.TEAM_ID
+               JOIN ${DB_OWNER}.RESOURCE_INVENTORY i ON i.TEAM_ID = t.TEAM_ID
+              WHERE t.TEAM_ID = :teamId
+                AND r.RESPONDER_ID = :responderId
+                AND v.VEHICLE_ID = :vehicleId
+                AND i.INVENTORY_ID = :inventoryId`,
+            {
+              teamId: scenario.teams[0],
+              responderId: scenario.responders[0],
+              vehicleId: scenario.vehicles[0],
+              inventoryId: scenario.inventories[0],
+            },
+          ),
+      );
+      expect(beforeAvailability).toBeTruthy();
+
+      const recommendation = await postDispatch(
+        '/api/dispatches',
+        {
+          incidentId,
+          teamId: scenario.teams[0],
+          responderId: scenario.responders[0],
+          vehicleId: scenario.vehicles[0],
+          resourceRequests: [],
+        },
+        rememberKey(fixture),
+        rememberCorrelation(fixture),
+      );
+      expect(recommendation.status).toBe(201);
+      const dispatchId = extractDispatchId(recommendation);
+      fixture.ids.dispatchIds.push(dispatchId);
+      const readRecommendation = await request(currentApp().getHttpServer())
+        .get(`/api/dispatches/${dispatchId}`)
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .expect(200);
+      expect(readRecommendation.body.statusCode).toBe('RECOMMENDED');
+
+      const afterAvailability = await withConnection(
+        'reading M6 recommendation availability after create',
+        (connection) =>
+          firstRow(
+            connection,
+            `SELECT t.STATUS_CODE AS "teamStatus",
+                    r.STATUS_CODE AS "responderStatus",
+                    v.STATUS_CODE AS "vehicleStatus",
+                    i.QUANTITY_RESERVED AS "quantityReserved"
+               FROM ${DB_OWNER}.RESPONDER_TEAMS t
+               JOIN ${DB_OWNER}.RESPONDERS r ON r.TEAM_ID = t.TEAM_ID
+               JOIN ${DB_OWNER}.VEHICLES v ON v.TEAM_ID = t.TEAM_ID
+               JOIN ${DB_OWNER}.RESOURCE_INVENTORY i ON i.TEAM_ID = t.TEAM_ID
+              WHERE t.TEAM_ID = :teamId
+                AND r.RESPONDER_ID = :responderId
+                AND v.VEHICLE_ID = :vehicleId
+                AND i.INVENTORY_ID = :inventoryId`,
+            {
+              teamId: scenario.teams[0],
+              responderId: scenario.responders[0],
+              vehicleId: scenario.vehicles[0],
+              inventoryId: scenario.inventories[0],
+            },
+          ),
+      );
+      expect(afterAvailability).toEqual(beforeAvailability);
+
+      const approved = await approveDispatch(
+        fixture,
+        dispatchId,
+        [{ inventoryId: scenario.inventories[0] as number, quantity: 2 }],
+      );
+      expect(approved.status).toBe(200);
+      const approvedDetail = await request(currentApp().getHttpServer())
+        .get(`/api/dispatches/${dispatchId}`)
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .expect(200);
+      expect(approvedDetail.body.statusCode).toBe('APPROVED');
+      const allocation = (approvedDetail.body.resourceAllocations as Array<{
+        allocationId?: unknown;
+        statusCode?: unknown;
+        quantityReserved?: unknown;
+      }>).find(
+        (candidate) =>
+          candidate.statusCode === 'RESERVED' &&
+          candidate.quantityReserved === 2,
+      );
+      if (!allocation) throw new Error('M6 live approval returned no reserved allocation');
+      const allocationId = numeric(allocation.allocationId);
+      expect(await readInventoryState(scenario.inventories[0] as number)).toEqual({
+        quantityOnHand: 5,
+        quantityReserved: 2,
+      });
+
+      const issueCorrelation = rememberCorrelation(fixture);
+      const issued = await request(currentApp().getHttpServer())
+        .post(`/api/dispatches/${dispatchId}/allocations/${allocationId}/issue`)
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .set('X-Correlation-Id', issueCorrelation)
+        .send({ quantity: 2 });
+      expect(issued.status, JSON.stringify(issued.body)).toBe(200);
+      expect(issued.body).toMatchObject({
+        allocationId,
+        dispatchId,
+        inventoryId: scenario.inventories[0],
+        quantityIssued: 2,
+        statusCode: 'ISSUED',
+      });
+      expect(await readInventoryState(scenario.inventories[0] as number)).toEqual({
+        quantityOnHand: 3,
+        quantityReserved: 0,
+      });
+
+      const duplicateIssue = await request(currentApp().getHttpServer())
+        .post(`/api/dispatches/${dispatchId}/allocations/${allocationId}/issue`)
+        .set('Authorization', `Bearer ${currentOperator().accessToken}`)
+        .set('X-Correlation-Id', rememberCorrelation(fixture))
+        .send({ quantity: 2 });
+      expect(duplicateIssue.status, JSON.stringify(duplicateIssue.body)).toBe(409);
+      assertNoOracleDiagnostic(duplicateIssue);
+      expect(await readInventoryState(scenario.inventories[0] as number)).toEqual({
+        quantityOnHand: 3,
+        quantityReserved: 0,
+      });
+
+      const relational = await withConnection(
+        'reading M6 incident/report audit state',
+        async (connection) => ({
+          linkCount: await countRows(
+            connection,
+            `SELECT COUNT(*) AS "count"
+               FROM ${DB_OWNER}.INCIDENT_REPORT_LINKS
+              WHERE INCIDENT_ID = :incidentId
+                AND SOS_REPORT_ID IN (:firstReportId, :secondReportId)`,
+            { incidentId, firstReportId, secondReportId },
+          ),
+          historyCount: await countRows(
+            connection,
+            `SELECT COUNT(*) AS "count"
+               FROM ${DB_OWNER}.INCIDENT_STATUS_HISTORY
+              WHERE INCIDENT_ID = :incidentId`,
+            { incidentId },
+          ),
+          auditCount: await countRows(
+            connection,
+            `SELECT COUNT(*) AS "count"
+               FROM ${DB_OWNER}.AUDIT_LOG
+              WHERE ENTITY_TYPE = 'INCIDENT'
+                AND ENTITY_ID = :incidentId`,
+            { incidentId },
+          ),
+        }),
+      );
+      expect(relational.linkCount).toBe(2);
+      expect(relational.historyCount).toBeGreaterThanOrEqual(2);
+      expect(relational.auditCount).toEqual(expect.any(Number));
+      expect(relational.auditCount).toBeGreaterThanOrEqual(3);
+    } finally {
+      await withTransaction('cleaning exact M6 report and incident rows', async (connection) => {
+        if (incidentId !== undefined) {
+          await execute(
+            connection,
+            `DELETE FROM ${DB_OWNER}.INCIDENT_REPORT_LINKS WHERE INCIDENT_ID = :incidentId`,
+            { incidentId },
+          );
+        }
+        for (const sosReportId of sosReportIds) {
+          await execute(
+            connection,
+            `DELETE FROM ${DB_OWNER}.AUDIT_LOG
+              WHERE ENTITY_TYPE = 'SOS_REPORT' AND ENTITY_ID = :sosReportId`,
+            { sosReportId },
+          );
+          await execute(
+            connection,
+            `DELETE FROM ${DB_OWNER}.SOS_REPORTS WHERE SOS_REPORT_ID = :sosReportId`,
+            { sosReportId },
+          );
+        }
+      });
       await cleanupFixture(fixture);
     }
   });

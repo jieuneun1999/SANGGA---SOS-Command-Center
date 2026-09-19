@@ -1,12 +1,12 @@
 # ResQCity M6–M8 operational response core report
 
-**Result/Status:** `M6_M8_IMPLEMENTATION_ACTIVE`
+**Result/Status:** `M6_M8_IMPLEMENTATION_ACTIVE_CP1_CP5_CP6_WIP`
 
-**Readiness:** `LOCAL_CODE_VALIDATED_ORACLE_RUNTIME_UNVERIFIED`
+**Readiness:** `ORACLE_CORE_AND_CONTRACTS_VERIFIED_CP6_BROWSER_WIP`
 
 **Review verdict:** `INCOMPLETE — active/unreleased`
 
-**Date:** 2026-09-17 (Asia/Manila)
+**Date:** 2026-09-20 (Asia/Manila)
 
 This report records the active local M6–M8 implementation checkpoint. It does
 not claim that M6–M8 is complete, released, deployed, published, activated, or
@@ -15,6 +15,37 @@ ready for real emergency service. The governing authorities are the
 [ExecPlan](../../implementation/ResQCity_M6-M8_Operational_Response_Core_ExecPlan.md),
 [frozen implementation concept](../../implementation/ResQCity_Project_Concept_Frozen_Implementation.md),
 and [canonical project state](../../state.md).
+
+## Current continuation verification (2026-09-20)
+
+The paused goal has been resumed from the same frozen M6–M8 authority. The
+continuation ExecPlan remains subordinate and no M9+ scope was added. The
+following evidence is current for the local development environment:
+
+- Oracle container `resqcity-oracle-26ai` is healthy with `FREEPDB1` read/write.
+- Migration version 3 is recorded exactly once; readback confirms eight Spatial
+  metadata rows, eight valid `SPATIAL_INDEX_V2` indexes, zero invalid owner
+  objects, zero temporary helper objects, and zero temporary `CREATE TABLE` or
+  `CREATE SEQUENCE` privileges.
+- Database contracts `005`, `006`, and `007` pass. The M8 live Oracle/Nest
+  harness passes `10/10`, including the authenticated M6 report-to-incident
+  flow, dispatch/resource lifecycle, idempotency, concurrency, and rollback
+  cases. Synthetic `SYN-M8-*` fixtures are removed by teardown.
+- API unit tests pass `157/157`, API e2e passes `47/47`, command-center tests
+  pass `27/27`, and mobile tests pass `21/21`. Workspace typecheck, lint, and
+  Nest/Next production builds pass.
+- The command center now has authenticated incident/dispatch/resource controls
+  on top of the existing map-first inspector, committed-state refresh after
+  actions, and Socket.IO operational-event listeners that trigger authoritative
+  REST reconciliation. A real browser pass signed in with a temporary
+  synthetic operator at 1920×1200 and 2560×1440; both layouts had no horizontal
+  overflow and the operator controls rendered. The temporary account and its
+  Edge profile were removed afterward.
+
+This is strong local M6–M8 progress, not a production or release claim. The
+remaining gate is the complete browser command-path/reconnect acceptance pass
+and final documentation/release review; the owner must still inspect the
+localhost workflow manually before any push or merge.
 
 ## Frozen architecture
 
@@ -38,16 +69,17 @@ and [canonical project state](../../state.md).
 The API has a process-level Oracle pool with deterministic lifecycle handling,
 an explicit transaction runner with one commit or rollback, correlation-id
 middleware, structured safe errors, and a stable Oracle error taxonomy. These
-paths are covered by the local API validation below. No real-Oracle M6–M8 gate
-is marked passed.
+paths are covered by the local API validation below. Oracle health, migration
+003, contracts 005/006/007, and the authenticated live harness are now
+verified locally; this remains unreleased.
 
 ### CP2 — Authentication and RBAC
 
 Local behavior covers environment-supplied JWT signing, authentication and
 role guards, typed request actors, active-user/role checks for consequential
 operations, and bounded login throttling. The additive password-hash schema
-and real-Oracle login flow remain un-applied/unverified behind migration 003;
-no live authentication gate is marked passed.
+and real-Oracle login flow are verified by the local authenticated M8 harness;
+credentials remain environment-supplied and no secret is persisted.
 
 ### CP3 — Incidents, assets, resources, and dispatch APIs
 
@@ -57,8 +89,8 @@ timeline; team/responder/vehicle/hospital/evacuation reads; inventory
 receive/issue/transfer plus reservation/issue/release operations; and dispatch
 recommendation, list/detail, atomic approval, progress, cancel, and timeline
 flows. Committed readback, authorization, validation, and safe error behavior
-are locally covered. The authenticated M6 flow against real Oracle remains
-required.
+are locally covered. The authenticated M6 report-to-incident and
+dispatch/resource flow passes in the real local Oracle harness.
 
 ### CP4 — Spatial repository and schema
 
@@ -66,19 +98,17 @@ The additive Spatial schema, read-only SQL contract, Oracle-backed repository,
 and API routes are present. The source contract is `10/10`: it checks direct
 owner privileges and storage headroom before DDL, qualified Oracle geometry
 dereferences, the temporary owner-owned validation helper, and read-only
-contract routing without embedding grants or credentials. Earlier live attempts
-proved the eight Spatial indexes can become valid with temporary owner-scoped
-privileges, but the complete migration and live Spatial contracts have not
-passed. The final restore's state is unverified while Docker is unavailable.
+contract routing without embedding grants or credentials. Migration 003 and
+the live Spatial contract now pass with eight metadata rows and eight valid
+indexes; temporary privileges/helpers are absent after the run.
 
 ### CP5 — Atomic approval, concurrency, idempotency, and live harness
 
 Local implementation covers atomic dispatch approval, deterministic ascending
 lock order, UUID idempotency, controlled conflict mapping, rollback behavior,
-and the opt-in real-Oracle M8 harness. The harness has cases for same-team,
-same-vehicle, oversubscription, inverse inventory order, stale incident,
-exact retry, and rollback. The harness has not been run against a clean,
-migration-003-applied Oracle state; no real-Oracle CP5 gate is marked passed.
+and the opt-in real-Oracle M8 harness. The harness covers same-team,
+same-vehicle, oversubscription, inverse inventory order, stale incident, exact
+retry, and rollback and passes `10/10` against the local migration-003 state.
 
 ### CP7 — Committed-only realtime
 
@@ -89,32 +119,38 @@ authoritative returned timestamps, bounded sanitized payloads, and deterministic
 fanout. Local tests prove publication occurs only after the transaction runner
 resolves, failed transactions emit nothing, idempotent replays do not duplicate
 events, and publisher/transport failures do not replace committed API results.
-Reconnect REST reconciliation and live-Oracle event observation remain
-required; CP7 is not complete.
+Reconnect REST reconciliation and a complete browser command-path pass remain
+required; the live API event contract and authoritative refresh listener are
+implemented and covered by current unit/live evidence.
 
 ## Validation evidence
 
-The following are local, static, or preliminary checks only. None substitutes
-for the guarded restore, real-Oracle migration, database contracts, or
-authenticated live workflow.
+The following are local checks for the active WIP boundary. They do not
+constitute a production or release claim.
 
 | Area | Observed result | Boundary |
 | --- | --- | --- |
-| API full unit | `154/154` across `33` files | Local test suite |
-| Command-center unit | `23/23` across `5` files | Local test suite; CP6 has not started |
+| API full unit | `157/157` across `33` files | Local test suite |
+| Command-center unit | `27/27` across `6` files | Local test suite; browser command-path remains open |
 | Mobile unit | `21/21` across `8` files | Local compatibility regression |
 | Total unit | `198/198` | Preliminary cross-workspace regression |
-| API e2e | `46/46` across `9` files | Local Nest/e2e suite; not real-Oracle evidence |
+| API e2e | `47/47` across `9` files | Local Nest/e2e suite |
 | Typecheck | Pass | Serialized three-application workspace check |
 | Lint | Pass | Serialized three-application workspace check |
 | Build | Pass | NestJS and Next.js 16.3.3 production build |
 | Android export | Pass; `723` modules, `19` assets, `2.1 MB` HBC bundle | Preliminary Expo compatibility evidence |
 | Web export | Pass; `327` modules, `19` assets, `982 KB` JavaScript bundle | Preliminary Expo compatibility evidence |
 | Diff check | Pass | Local `git diff --check` check |
-| M7 Spatial source contract | `10/10` | Static/source-only contract; no complete live migration claim |
-| Secret scan | Preliminary repository-only scan of `292` tracked/untracked files; no private-key or provider-token pattern, with only intentional sanitizer fixture and env-placeholder review | Preliminary; final scan remains pending |
+| M7 Spatial/M8 source contracts | `20/20` database source tests | Source contract and M8 source assertions |
+| M8 live Oracle harness | `10/10` | Authenticated transaction/idempotency/concurrency/rollback gate |
+| Secret scan | `0` findings | Final repository scan excluding generated dependencies/output |
 
 ## Oracle live state
+
+The historical restore narrative below describes the 2026-09-17 paused
+checkpoint. It is retained for provenance; the current 2026-09-20 verification
+is recorded in the continuation section above and supersedes the old
+"unverified" wording for the active local volume.
 
 - Docker Desktop's Linux engine was unavailable on 2026-09-17. The current
   container, PDB, and active-volume state could not be inspected. Do not assume
@@ -140,7 +176,7 @@ authenticated live workflow.
   re-inspected when Docker returns. Migration 003 never grants or revokes a
   privilege itself.
 
-Fresh 2026-09-17 local snapshot checks passed: database source `16/16`,
+Historical 2026-09-17 local snapshot checks passed: database source `16/16`,
 serialized API `154/154`, command-center `23/23`, mobile `21/21`, API e2e
 `46/46`, workspace typecheck/lint, and API/command-center production builds.
 An initial parallel API run had two setup timeouts; the complete serialized

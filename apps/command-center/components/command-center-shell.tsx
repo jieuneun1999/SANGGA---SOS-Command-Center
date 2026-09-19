@@ -45,8 +45,13 @@ import {
   type OperationsState,
 } from "@/lib/operations-state";
 import type { OperationsAlert } from "@/lib/operations-types";
+import type {
+  OperationalSnapshot,
+  OperatorSession,
+} from "@/lib/operational-types";
 
 import { MapLoader } from "./map-loader";
+import { OperationalWorkspace } from "./operational-workspace";
 import styles from "../app/page.module.css";
 
 type StatusFilter = "ALL" | "RECEIVED" | "VERIFIED";
@@ -196,6 +201,17 @@ export function CommandCenterShell() {
     string | null
   >(null);
   const [headerClock, setHeaderClock] = useState<Date | null>(null);
+  const [operatorSession, setOperatorSession] = useState<OperatorSession | null>(
+    () => client.session(),
+  );
+  const [operationalSnapshot, setOperationalSnapshot] =
+    useState<OperationalSnapshot | null>(null);
+  const [operationalLoading, setOperationalLoading] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [loginUsername, setLoginUsername] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [loginBusy, setLoginBusy] = useState(false);
   const hydratedRef = useRef(false);
   const connectedOnceRef = useRef(false);
 
@@ -232,6 +248,26 @@ export function CommandCenterShell() {
     }
   }, [client]);
 
+  const loadOperational = useCallback(async () => {
+    if (!operatorSession) {
+      setOperationalSnapshot(null);
+      return;
+    }
+    setOperationalLoading(true);
+    try {
+      setOperationalSnapshot(await client.fetchOperationalSnapshot());
+    } catch (loadError) {
+      if (loadError instanceof OperationsClientError && loadError.status === 401) {
+        client.logout();
+        setOperatorSession(null);
+        setOperationalSnapshot(null);
+      }
+      setError(getSafeError(loadError));
+    } finally {
+      setOperationalLoading(false);
+    }
+  }, [client, operatorSession]);
+
   useEffect(() => {
     void loadSnapshot();
     const unsubscribe = client.subscribe(
@@ -243,12 +279,50 @@ export function CommandCenterShell() {
         setConnection(nextConnection);
         if (nextConnection === "connected") {
           if (connectedOnceRef.current) void loadSnapshot();
+          if (operatorSession) void loadOperational();
           connectedOnceRef.current = true;
         }
       },
+      () => {
+        if (operatorSession) void loadOperational();
+      },
     );
     return unsubscribe;
-  }, [client, loadSnapshot]);
+  }, [client, loadOperational, loadSnapshot, operatorSession]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void loadOperational();
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [loadOperational]);
+
+  const submitLogin = useCallback(
+    async (event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      setLoginBusy(true);
+      setLoginError(null);
+      try {
+        const session = await client.login(loginUsername.trim(), loginPassword);
+        setOperatorSession(session);
+        setLoginOpen(false);
+        setLoginPassword("");
+        setError(null);
+      } catch (loginFailure) {
+        setLoginError(getSafeError(loginFailure));
+      } finally {
+        setLoginBusy(false);
+      }
+    },
+    [client, loginPassword, loginUsername],
+  );
+
+  const signOut = useCallback(() => {
+    client.logout();
+    setOperatorSession(null);
+    setOperationalSnapshot(null);
+    setLoginError(null);
+  }, [client]);
 
   const derived = useMemo(
     () => deriveOperations(state, { status: filter }),
@@ -339,6 +413,26 @@ export function CommandCenterShell() {
             <strong>{formatHeaderClock(headerClock)}</strong>
             <small>{formatHeaderDate(headerClock)}</small>
           </div>
+          {operatorSession ? (
+            <div className={styles.operatorIdentity}>
+              <span>OPERATOR ONLINE</span>
+              <strong>{operatorSession.user.displayName || operatorSession.user.username}</strong>
+              <button className={styles.textAction} type="button" onClick={signOut}>
+                SIGN OUT
+              </button>
+            </div>
+          ) : (
+            <button
+              className={styles.operatorAccessButton}
+              type="button"
+              onClick={() => {
+                setLoginError(null);
+                setLoginOpen(true);
+              }}
+            >
+              OPERATOR ACCESS
+            </button>
+          )}
         </div>
       </header>
 
@@ -660,13 +754,19 @@ export function CommandCenterShell() {
                   {COMMAND_CENTER_COPY.acknowledged}
                 </div>
               )}
-              <div className={styles.quickActions} aria-label="Report actions">
-                <button type="button" className={styles.secondaryAction} disabled aria-label="Dispatch unit unavailable: dispatch workflow is not available" title="Dispatch workflow unavailable"><Truck size={15} weight="bold" aria-hidden="true" /> DISPATCH UNIT</button>
-                <button type="button" className={styles.secondaryAction} disabled aria-label="Request more information unavailable: request workflow is not available" title="Request workflow unavailable"><ShieldCheck size={15} weight="bold" aria-hidden="true" /> REQUEST MORE INFO</button>
-                <button type="button" className={styles.secondaryAction} disabled aria-label="Contact reporter unavailable: contact workflow is not available" title="Contact workflow unavailable"><Broadcast size={15} weight="bold" aria-hidden="true" /> CONTACT REPORTER</button>
-                <button type="button" className={styles.secondaryAction} disabled aria-label="Add note unavailable: notes workflow is not available" title="Notes workflow unavailable"><Package size={15} weight="bold" aria-hidden="true" /> ADD NOTE</button>
-              </div>
-              <p className={styles.lifecycleNote}>Additional response actions appear when their workflow is available.</p>
+              <OperationalWorkspace
+                key={selectedAlert.id}
+                alert={selectedAlert}
+                client={client}
+                session={operatorSession}
+                snapshot={operationalSnapshot}
+                loading={operationalLoading}
+                onOpenLogin={() => {
+                  setLoginError(null);
+                  setLoginOpen(true);
+                }}
+                onRefresh={loadOperational}
+              />
             </div>
           )}
         </aside>
@@ -717,6 +817,55 @@ export function CommandCenterShell() {
               <Funnel size={15} weight="bold" aria-hidden="true" /> CUSTOMIZE
             </button>
           </div>
+
+      {loginOpen ? (
+        <div className={styles.loginBackdrop} role="presentation">
+          <form className={styles.loginCard} onSubmit={submitLogin} aria-label="Operator sign in">
+            <div className={styles.loginHeader}>
+              <div>
+                <span className={styles.eyebrow}>SECURE CONTROL</span>
+                <h2>Operator access</h2>
+              </div>
+              <button
+                className={styles.inspectorClose}
+                type="button"
+                aria-label="Close operator access"
+                onClick={() => setLoginOpen(false)}
+              >
+                <X size={18} weight="bold" aria-hidden="true" />
+              </button>
+            </div>
+            <p className={styles.loginHint}>Use an authorized ResQCity operator account to commit Oracle-backed actions.</p>
+            <label className={styles.loginField}>
+              <span>USERNAME</span>
+              <input
+                autoComplete="username"
+                autoFocus
+                value={loginUsername}
+                onChange={(event) => setLoginUsername(event.target.value)}
+                required
+              />
+            </label>
+            <label className={styles.loginField}>
+              <span>PASSWORD</span>
+              <input
+                autoComplete="current-password"
+                type="password"
+                value={loginPassword}
+                onChange={(event) => setLoginPassword(event.target.value)}
+                required
+              />
+            </label>
+            {loginError ? <p className={styles.operationalError} role="alert">{loginError}</p> : null}
+            <div className={styles.loginActions}>
+              <button className={styles.secondaryAction} type="button" onClick={() => setLoginOpen(false)}>CANCEL</button>
+              <button className={styles.primaryAction} type="submit" disabled={loginBusy}>
+                {loginBusy ? "AUTHENTICATING…" : "SIGN IN"}
+              </button>
+            </div>
+          </form>
+        </div>
+      ) : null}
     </main>
   );
 }

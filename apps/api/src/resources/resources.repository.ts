@@ -164,6 +164,19 @@ SELECT ALLOCATION_ID AS "allocationId",
   FROM RESQCITY_APP.DISPATCH_RESOURCE_ALLOCATIONS
  WHERE ALLOCATION_ID = :allocationId`;
 
+export const LOCK_ISSUE_RESERVED_DISPATCH_SQL = `
+SELECT STATUS_CODE AS "statusCode"
+  FROM RESQCITY_APP.DISPATCHES
+ WHERE DISPATCH_ID = :dispatchId
+ FOR UPDATE`;
+
+export const LOCK_ISSUE_RESERVED_ALLOCATION_SQL = `
+SELECT ALLOCATION_ID AS "allocationId"
+  FROM RESQCITY_APP.DISPATCH_RESOURCE_ALLOCATIONS
+ WHERE ALLOCATION_ID = :allocationId
+   AND DISPATCH_ID = :dispatchId
+ FOR UPDATE`;
+
 function firstRow(result: { rows?: Row[] }): Row | undefined {
   return result.rows?.[0];
 }
@@ -188,6 +201,12 @@ function requiredString(value: unknown, label: string): string {
   const result = toSafeString(value)?.trim();
   if (!result) throw new ServiceUnavailableException(`Oracle returned an invalid ${label}`);
   return result;
+}
+
+function oracleDomainError(errorNum: number, message: string): Error & { errorNum: number } {
+  const error = new Error(message) as Error & { errorNum: number };
+  error.errorNum = errorNum;
+  return error;
 }
 
 function inventoryBinds(query: InventoryQuery = {}): Record<string, unknown> {
@@ -351,6 +370,35 @@ export class OracleResourcesRepository implements ResourcesRepository {
       correlationId,
     });
     return this.requireAllocation(connection, input.allocationId);
+  }
+
+  async assertAllocationForDispatch(
+    connection: OracleConnection,
+    dispatchId: number,
+    allocationId: number,
+  ): Promise<void> {
+    const dispatchResult = await connection.execute<Row>(
+      LOCK_ISSUE_RESERVED_DISPATCH_SQL,
+      { dispatchId },
+      { outFormat: OUT_FORMAT_OBJECT },
+    );
+    const dispatch = firstRow(dispatchResult);
+    if (!dispatch) {
+      throw oracleDomainError(20421, 'PKG_RESOURCE dispatch does not exist');
+    }
+    const dispatchStatus = requiredString(dispatch.statusCode, 'dispatch status');
+    if (!['RECOMMENDED', 'APPROVED', 'EN_ROUTE', 'ARRIVED'].includes(dispatchStatus)) {
+      throw oracleDomainError(20423, 'PKG_RESOURCE dispatch is not open for resource operations');
+    }
+
+    const allocationResult = await connection.execute<Row>(
+      LOCK_ISSUE_RESERVED_ALLOCATION_SQL,
+      { dispatchId, allocationId },
+      { outFormat: OUT_FORMAT_OBJECT },
+    );
+    if (!firstRow(allocationResult)) {
+      throw new NotFoundException('Resource allocation was not found for dispatch');
+    }
   }
 
   async releaseReservation(

@@ -144,6 +144,7 @@ describe('M6 resource routes', () => {
       reserveForDispatch: vi.fn(),
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
+      assertAllocationForDispatch: vi.fn(),
     };
     eventTransport = new CapturingOperationalEventTransport();
 

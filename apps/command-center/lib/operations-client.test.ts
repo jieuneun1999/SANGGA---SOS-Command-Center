@@ -1,0 +1,141 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { createOperationsClient } from "./operations-client";
+
+const socketHarness = vi.hoisted(() => {
+  const handlers = new Map<string, (payload?: unknown) => void>();
+  return {
+    handlers,
+    on: vi.fn((event: string, handler: (payload?: unknown) => void) => {
+      handlers.set(event, handler);
+    }),
+    off: vi.fn((event: string) => {
+      handlers.delete(event);
+    }),
+    disconnect: vi.fn(),
+  };
+});
+
+vi.mock("socket.io-client", () => ({
+  io: vi.fn(() => socketHarness),
+}));
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json: async () => body,
+  } as Response;
+}
+
+const session = {
+  accessToken: "operator-token",
+  expiresIn: 3600,
+  tokenType: "Bearer" as const,
+  user: {
+    userId: 7,
+    username: "operator",
+    displayName: "Command Operator",
+    role: "OPERATOR",
+  },
+};
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  socketHarness.handlers.clear();
+});
+
+describe("operations client", () => {
+  it("logs in, attaches the bearer token, and reads the operational snapshot", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const path = new URL(String(input)).pathname;
+      if (path === "/api/auth/login") return jsonResponse(session);
+      if (path === "/api/incidents") return jsonResponse([]);
+      if (path === "/api/dispatches") return jsonResponse([]);
+      if (path === "/api/assets/teams") return jsonResponse([]);
+      if (path === "/api/assets/responders") return jsonResponse([]);
+      if (path === "/api/assets/vehicles") return jsonResponse([]);
+      if (path === "/api/resources/inventory") return jsonResponse([]);
+      throw new Error(`unexpected request ${path} ${init?.method ?? "GET"}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const client = createOperationsClient();
+    await expect(client.login("operator", "secret")).resolves.toEqual(session);
+    await expect(client.fetchOperationalSnapshot()).resolves.toEqual({
+      incidents: [],
+      dispatches: [],
+      teams: [],
+      responders: [],
+      vehicles: [],
+      inventory: [],
+    });
+
+    const protectedCalls = fetchMock.mock.calls.slice(1);
+    expect(protectedCalls).toHaveLength(6);
+    for (const [, init] of protectedCalls) {
+      expect(new Headers(init?.headers).get("Authorization")).toBe("Bearer operator-token");
+    }
+  });
+
+  it("creates an idempotent command and maps Oracle conflict responses safely", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(session))
+      .mockResolvedValueOnce(jsonResponse({ incidentId: 11, incidentReference: "INC-11" }))
+      .mockResolvedValueOnce(jsonResponse({ error: "state conflict" }, 409));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const client = createOperationsClient();
+    await client.login("operator", "secret");
+    await client.createIncidentFromReport({
+      sosReportId: 9,
+      title: "Medical response",
+      summary: null,
+      priorityCode: "HIGH",
+    });
+
+    const [, commandCall] = fetchMock.mock.calls;
+    const headers = new Headers(commandCall[1]?.headers);
+    expect(commandCall[1]?.method).toBe("POST");
+    expect(headers.get("Authorization")).toBe("Bearer operator-token");
+    expect(headers.get("Idempotency-Key")).toMatch(/.+/);
+    expect(headers.get("X-Correlation-Id")).toMatch(/.+/);
+
+    await expect(
+      client.setPriority(11, "CRITICAL"),
+    ).rejects.toMatchObject({
+      status: 409,
+      message: "Oracle rejected the action because operational state changed. Refresh and review it.",
+    });
+  });
+
+  it("clears the local operator session after logout", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(session)));
+    const client = createOperationsClient();
+    await client.login("operator", "secret");
+    expect(client.session()?.user.username).toBe("operator");
+    client.logout();
+    expect(client.session()).toBeNull();
+  });
+
+  it("subscribes to committed operational events and removes listeners on cleanup", () => {
+    const client = createOperationsClient();
+    const events: string[] = [];
+    const stop = client.subscribe(
+      () => undefined,
+      () => undefined,
+      (event) => events.push(event.eventName),
+    );
+
+    socketHarness.handlers.get("dispatch.updated")?.({
+      eventName: "dispatch.updated",
+      entityId: 41,
+    });
+    expect(events).toEqual(["dispatch.updated"]);
+
+    stop();
+    expect(socketHarness.disconnect).toHaveBeenCalledOnce();
+    expect(socketHarness.handlers.has("dispatch.updated")).toBe(false);
+  });
+});

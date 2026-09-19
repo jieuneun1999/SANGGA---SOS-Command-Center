@@ -1,10 +1,10 @@
 # ResQCity M6-M8 Operational Response Core ExecPlan
 
-STATUS: PAUSED_WIP_SNAPSHOT
+STATUS: ACTIVE_WIP_VALIDATION
 MODE: GUARDED
 OWNER: Sol orchestrator
 IMPLEMENTATION_WORKERS: Luna implementation workers, one writer at a time
-UPDATED: 2026-09-17 (Asia/Manila)
+UPDATED: 2026-09-20 (Asia/Manila)
 
 ## Authority and boundary
 
@@ -23,6 +23,16 @@ while pausing implementation. This is a WIP checkpoint on a separate
 `codex/m6-m8-wip` branch, not a release or proof of the remaining gates. The
 stable `main` branch remains untouched by the interim push.
 
+## Current continuation verification (2026-09-20)
+
+The local WIP remains subordinate to this plan and the frozen architecture.
+Migration `003`, SQL contracts `005`/`006`/`007`, and the authenticated M8
+Oracle harness now pass locally. The command-center workflow is implemented,
+authenticated, and layout-verified through real Edge browser automation at
+large-screen dimensions. Remaining gates are browser-side action/reconnect
+reconciliation, final release/reconciliation review, and an explicit release decision;
+this document does not claim completion or authorize a push.
+
 ## Direction contract
 
 - Oracle remains the system of record and authoritative Spatial engine.
@@ -39,6 +49,11 @@ stable `main` branch remains untouched by the interim push.
 - Every synthetic operational value remains labelled synthetic.
 
 ## Preflight evidence
+
+The baseline bullets in this section are the 2026-09-17 pre-recovery snapshot
+retained for provenance. The current 2026-09-20 continuation verification near
+the top of this document supersedes their counts and open-state claims where
+fresh evidence now exists.
 
 ### Repository baseline
 

@@ -75,6 +75,10 @@ export function parsePositiveInventoryId(value: string): number | null {
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
 }
 
+export function parsePositiveAllocationId(value: string): number | null {
+  return parsePositiveInventoryId(value);
+}
+
 export function validateInventoryQuery(value: unknown): ResourceValidationResult<InventoryQuery> {
   if (value === undefined || value === null) return { success: true, data: {} };
   if (!isRecord(value)) return { success: false, errors: ['query must be an object'] };
@@ -150,6 +154,18 @@ export function validateIssueReservedPayload(value: unknown): ResourceValidation
   errors.push(...allocationId.errors, ...quantity.errors);
   if (errors.length > 0) return { success: false, errors };
   return { success: true, data: { allocationId: allocationId.value as number, quantity: quantity.value as number } };
+}
+
+export function validateIssueReservedQuantityPayload(
+  value: unknown,
+): ResourceValidationResult<Pick<IssueReservedInput, 'quantity'>> {
+  const object = requireObject(value);
+  if (!object.record) return { success: false, errors: object.errors };
+  const errors = unsupportedFields(object.record, ['quantity']);
+  const quantity = positiveQuantity(object.record.quantity);
+  errors.push(...quantity.errors);
+  if (errors.length > 0) return { success: false, errors };
+  return { success: true, data: { quantity: quantity.value as number } };
 }
 
 export function validateReleaseReservationPayload(value: unknown): ResourceValidationResult<ReleaseReservationInput> {

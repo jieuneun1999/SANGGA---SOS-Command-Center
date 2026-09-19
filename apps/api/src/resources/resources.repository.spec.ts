@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type { OracleConnection } from '../oracle-feasibility.service.js';
 import {
   ALLOCATION_DETAIL_SQL,
+  LOCK_ISSUE_RESERVED_ALLOCATION_SQL,
+  LOCK_ISSUE_RESERVED_DISPATCH_SQL,
   INVENTORY_DETAIL_SQL,
   INVENTORY_LIST_SQL,
   ISSUE_RESERVED_SQL,
@@ -74,6 +76,32 @@ function repositoryFor(rowsBySql: Map<string, unknown[]>) {
 }
 
 describe('OracleResourcesRepository', () => {
+  it('locks the dispatch before the allocation and rejects ownership/state mismatches', async () => {
+    const { connection, execute, repository } = repositoryFor(new Map());
+    execute
+      .mockResolvedValueOnce({ rows: [{ statusCode: 'EN_ROUTE' }] })
+      .mockResolvedValueOnce({ rows: [{ allocationId: 901 }] });
+
+    await expect(repository.assertAllocationForDispatch(connection, 44, 901)).resolves.toBeUndefined();
+    expect(execute.mock.calls[0]).toEqual([
+      LOCK_ISSUE_RESERVED_DISPATCH_SQL,
+      { dispatchId: 44 },
+      { outFormat: expect.any(Number) },
+    ]);
+    expect(execute.mock.calls[1]).toEqual([
+      LOCK_ISSUE_RESERVED_ALLOCATION_SQL,
+      { dispatchId: 44, allocationId: 901 },
+      { outFormat: expect.any(Number) },
+    ]);
+
+    execute.mockResolvedValueOnce({ rows: [{ statusCode: 'COMPLETED' }] });
+    await expect(repository.assertAllocationForDispatch(connection, 44, 901)).rejects.toMatchObject({ errorNum: 20423 });
+
+    execute.mockResolvedValueOnce({ rows: [{ statusCode: 'EN_ROUTE' }] });
+    execute.mockResolvedValueOnce({ rows: [] });
+    await expect(repository.assertAllocationForDispatch(connection, 44, 901)).rejects.toBeInstanceOf(Error);
+  });
+
   it('reads inventory and movement history from the pooled connection without owning a transaction', async () => {
     const { connection, execute, repository } = repositoryFor(
       new Map([

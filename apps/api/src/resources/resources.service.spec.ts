@@ -91,6 +91,7 @@ describe('ResourcesService', () => {
       reserveForDispatch: vi.fn(),
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
+      assertAllocationForDispatch: vi.fn(),
     };
     const runInTransaction = vi.fn(
       async (
@@ -147,6 +148,7 @@ describe('ResourcesService', () => {
       reserveForDispatch: vi.fn().mockResolvedValue(allocation),
       issueReserved: vi.fn().mockResolvedValue(allocation),
       releaseReservation: vi.fn().mockResolvedValue(allocation),
+      assertAllocationForDispatch: vi.fn(),
     };
     const runInTransaction = vi.fn();
     const service = new ResourcesService(
@@ -190,6 +192,39 @@ describe('ResourcesService', () => {
     );
   });
 
+  it('locks dispatch ownership before issuing a reserved allocation and publishes only after commit', async () => {
+    const result = allocation(901, '2026-09-14T03:00:00.000Z', {
+      reservedAt: '2026-09-14T02:00:00.000Z',
+      issuedAt: '2026-09-14T03:00:00.000Z',
+      releasedAt: null,
+    }, 'ISSUED');
+    const repository: ResourcesRepository = {
+      listInventory: vi.fn(),
+      findInventory: vi.fn(),
+      listMovements: vi.fn(),
+      receiveStock: vi.fn(),
+      issueStock: vi.fn(),
+      transferStock: vi.fn(),
+      reserveForDispatch: vi.fn(),
+      issueReserved: vi.fn().mockResolvedValue(result),
+      releaseReservation: vi.fn(),
+      assertAllocationForDispatch: vi.fn().mockResolvedValue(undefined),
+    };
+    const publisher = publisherMock();
+    const runInTransaction = vi.fn(async (_context: unknown, work: (connection: OracleConnection) => Promise<unknown>) => work({} as OracleConnection));
+    const service = new ResourcesService(
+      repository,
+      { runInTransaction } as unknown as OracleTransactionService,
+      new CorrelationContext(),
+      asPublisher(publisher),
+    );
+
+    await expect(service.issueReservedForDispatch({ dispatchId: 44, allocationId: 901, quantity: 2 }, actor)).resolves.toBe(result);
+    expect(repository.assertAllocationForDispatch).toHaveBeenCalledWith(expect.anything(), 44, 901);
+    expect(repository.issueReserved).toHaveBeenCalledWith(expect.anything(), { allocationId: 901, quantity: 2 }, 7, expect.any(String));
+    expect(publisher.publish).toHaveBeenCalledWith(expect.objectContaining({ eventName: 'resource.allocation.updated', entityId: 901 }));
+  });
+
   it('commits a successful stock command once and rolls back a failed command once', async () => {
     const detail = inventoryDetail(201, '2026-09-14T00:00:00.000Z');
     const publisher = publisherMock();
@@ -208,6 +243,7 @@ describe('ResourcesService', () => {
       reserveForDispatch: vi.fn(),
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
+      assertAllocationForDispatch: vi.fn(),
     };
     const transactions = new OracleTransactionService({
       getConnection: vi.fn().mockResolvedValue(connection),
@@ -264,6 +300,7 @@ describe('ResourcesService', () => {
       reserveForDispatch: vi.fn(),
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
+      assertAllocationForDispatch: vi.fn(),
     };
     const runInTransaction = vi.fn(
       async (
@@ -333,6 +370,7 @@ describe('ResourcesService', () => {
       reserveForDispatch: vi.fn(),
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
+      assertAllocationForDispatch: vi.fn(),
     };
     const runInTransaction = vi.fn(
       async (
@@ -435,6 +473,7 @@ describe('ResourcesService', () => {
       reserveForDispatch: vi.fn().mockResolvedValue(reserved),
       issueReserved: vi.fn().mockResolvedValue(issued),
       releaseReservation: vi.fn().mockResolvedValue(released),
+      assertAllocationForDispatch: vi.fn(),
     };
     const runInTransaction = vi.fn(
       async (
@@ -546,6 +585,7 @@ describe('ResourcesService', () => {
       reserveForDispatch: vi.fn().mockResolvedValue(result),
       issueReserved: vi.fn().mockResolvedValue(result),
       releaseReservation: vi.fn().mockResolvedValue(result),
+      assertAllocationForDispatch: vi.fn(),
     };
     const runInTransaction = vi.fn();
     const service = new ResourcesService(
@@ -593,6 +633,7 @@ describe('ResourcesService', () => {
       reserveForDispatch: vi.fn(),
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
+      assertAllocationForDispatch: vi.fn(),
     };
     const rejectedService = new ResourcesService(
       rejectedRepository,
@@ -629,6 +670,7 @@ describe('ResourcesService', () => {
       reserveForDispatch: vi.fn(),
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
+      assertAllocationForDispatch: vi.fn(),
     };
     const successfulService = new ResourcesService(
       successfulRepository,

@@ -136,7 +136,7 @@ describe('OracleAssetsRepository', () => {
     expect(hospitals[0]).toMatchObject({ hospitalId: 1, isActive: true });
     expect(execute).toHaveBeenCalledWith(
       TEAM_LIST_SQL,
-      { availableOnly: 1, capabilityCode: null, statusCode: null, teamId: null },
+      [null, null, null, null, 1],
       { outFormat: expect.any(Number) },
     );
     expect(connection.close).toHaveBeenCalledTimes(5);

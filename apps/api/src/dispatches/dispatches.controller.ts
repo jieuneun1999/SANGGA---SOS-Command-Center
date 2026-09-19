@@ -21,6 +21,11 @@ import {
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { Roles } from '../auth/roles.decorator.js';
 import { RolesGuard } from '../auth/roles.guard.js';
+import { ResourcesService } from '../resources/resources.service.js';
+import {
+  parsePositiveAllocationId,
+  validateIssueReservedQuantityPayload,
+} from '../resources/resources.contract.js';
 import {
   normalizeIdempotencyKey,
   parsePositiveDispatchId,
@@ -35,7 +40,10 @@ import { DispatchService } from './dispatch.service.js';
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(Role.OPERATOR, Role.ADMIN)
 export class DispatchesController {
-  constructor(private readonly service: DispatchService) {}
+  constructor(
+    private readonly service: DispatchService,
+    private readonly resources: ResourcesService,
+  ) {}
 
   @Get()
   list(): ReturnType<DispatchService['list']> {
@@ -154,6 +162,30 @@ export class DispatchesController {
       validation.data,
       this.actor(request),
       this.idempotencyKey(request),
+    );
+  }
+
+  @Post(':dispatchId/allocations/:allocationId/issue')
+  @HttpCode(HttpStatus.OK)
+  @Roles(Role.OPERATOR, Role.ADMIN)
+  issueReservedAllocation(
+    @Param('dispatchId') dispatchValue: string,
+    @Param('allocationId') allocationValue: string,
+    @Body() body: unknown,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    const dispatchId = this.requireId(dispatchValue);
+    const allocationId = parsePositiveAllocationId(allocationValue);
+    if (allocationId === null) {
+      throw new BadRequestException({
+        message: 'allocationId must be a positive safe integer',
+      });
+    }
+    const validation = validateIssueReservedQuantityPayload(body);
+    if (!validation.success) throw this.invalidPayload(validation.errors);
+    return this.resources.issueReservedForDispatch(
+      { dispatchId, allocationId, quantity: validation.data.quantity },
+      this.actor(request),
     );
   }
 

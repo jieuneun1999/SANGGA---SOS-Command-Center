@@ -8,6 +8,7 @@ const path = require('node:path');
 const MIGRATION_PATH = path.resolve(__dirname, '..', 'migrations', '003_m6_m8_operational_core.sql');
 const SCHEMA_PATH = path.resolve(__dirname, '..', 'schema', '009_m7_spatial.sql');
 const SPATIAL_CONTRACT_PATH = path.resolve(__dirname, '006_m7_spatial_contract.sql');
+const M8_CONTRACT_PATH = path.resolve(__dirname, '007_m8_atomic_dispatch_contract.sql');
 const HELPER_NAME = 'RQC_M7_REGISTER_METADATA_TMP';
 const POINT_VALIDATION_HELPER_NAME = 'RQC_M7_VALIDATE_POINTS_TMP';
 const POINT_TABLES = Object.freeze([
@@ -43,6 +44,11 @@ function readMigration() {
 function readSpatialContract() {
   assert.ok(fs.existsSync(SPATIAL_CONTRACT_PATH), `M7 Spatial contract is missing: ${SPATIAL_CONTRACT_PATH}`);
   return fs.readFileSync(SPATIAL_CONTRACT_PATH, 'utf8').replace(/\r\n/g, '\n');
+}
+
+function readM8Contract() {
+  assert.ok(fs.existsSync(M8_CONTRACT_PATH), `M8 contract is missing: ${M8_CONTRACT_PATH}`);
+  return fs.readFileSync(M8_CONTRACT_PATH, 'utf8').replace(/\r\n/g, '\n');
 }
 
 function sourceSection(source, startMarker, endMarker, label) {
@@ -558,5 +564,92 @@ test('M7 point-geometry validation queries alias all LOCATION dereferences in mi
     responderBackfillQuery,
     /(?:^|[^.\w])LOCATION\.SDO_POINT\.[XY]\b/i,
     'contract responder-team backfill query must not use unqualified SDO_POINT dereferences',
+  );
+});
+
+test('M6-M8 migration recompiles M2 dependents before its invalid-object gate', () => {
+  const source = readMigration();
+  const compileMarker = source.indexOf('-- Recompile M2 dependents invalidated by additive M6-M8 DDL');
+  const invalidGate = source.indexOf('RESQCITY_APP contains invalid objects');
+
+  assert.ok(compileMarker >= 0, 'migration must declare its dependent-object recompilation block');
+  assert.ok(invalidGate > compileMarker, 'dependent-object recompilation must precede the invalid-object gate');
+
+  for (const packageName of ['PKG_AUDIT', 'PKG_DISPATCH', 'PKG_INCIDENT', 'PKG_RESOURCE', 'PKG_SOS']) {
+    assert.match(
+      source.slice(compileMarker, invalidGate),
+      new RegExp(`ALTER\\s+PACKAGE\\s+RESQCITY_APP\\.${packageName}\\s+COMPILE\\s+BODY\\s*;`, 'i'),
+      `${packageName} body must be recompiled after additive DDL`,
+    );
+  }
+
+  for (const viewName of [
+    'V_ACTIVE_DISPATCHES',
+    'V_AVAILABLE_RESPONDERS',
+    'V_AVAILABLE_RESPONSE_ASSETS',
+    'V_RESOURCE_STOCK',
+  ]) {
+    assert.match(
+      source.slice(compileMarker, invalidGate),
+      new RegExp(`ALTER\\s+VIEW\\s+RESQCITY_APP\\.${viewName}\\s+COMPILE\\s*;`, 'i'),
+      `${viewName} must be recompiled after additive DDL`,
+    );
+  }
+});
+
+test('M7 Spatial contract preserves Oracle timestamp precision in boundary columns', () => {
+  const source = readSpatialContract();
+  assert.equal(
+    (source.match(/TIMESTAMP WITH TIME ZONE/gi) ?? []).length,
+    0,
+    'boundary column contract must use Oracle dictionary timestamp precision',
+  );
+  assert.equal(
+    (source.match(/TIMESTAMP\(6\) WITH TIME ZONE/gi) ?? []).length,
+    3,
+    'boundary column contract must check all three TIMESTAMP(6) WITH TIME ZONE columns',
+  );
+});
+
+test('M8 contract preserves Oracle timestamp precision in idempotency columns', () => {
+  const source = readM8Contract();
+  assert.equal(
+    (source.match(/TIMESTAMP WITH TIME ZONE/gi) ?? []).length,
+    0,
+    'idempotency column contract must use Oracle dictionary timestamp precision',
+  );
+  assert.equal(
+    (source.match(/TIMESTAMP\(6\) WITH TIME ZONE/gi) ?? []).length,
+    2,
+    'idempotency column contract must check both TIMESTAMP(6) WITH TIME ZONE columns',
+  );
+});
+
+test('M8 contract accepts Oracle timezone index representation and valid error ranges', () => {
+  const source = readM8Contract();
+  assert.match(
+    source,
+    /ALL_IND_EXPRESSIONS/i,
+    'idempotency actor/creation index contract must inspect Oracle function-based index expressions',
+  );
+  assert.match(
+    source,
+    /SYS_EXTRACT_UTC|CREATED_AT/i,
+    'idempotency actor/creation index contract must prove the CREATED_AT expression',
+  );
+  assert.match(
+    source,
+    /l_created_expression_match/i,
+    'idempotency actor/creation index contract must inspect LONG expressions in PL/SQL',
+  );
+  assert.doesNotMatch(
+    source,
+    /UPPER\s*\(\s*created_expression\.COLUMN_EXPRESSION\s*\)/i,
+    'LONG index expressions must not be passed directly to SQL string functions',
+  );
+  assert.doesNotMatch(
+    source,
+    /RAISE_APPLICATION_ERROR\s*\(\s*-21\d{3}\b/i,
+    'Oracle raise_application_error codes must remain within the -20000..-20999 range',
   );
 });

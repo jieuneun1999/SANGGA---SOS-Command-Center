@@ -24,7 +24,9 @@ describe('JwtTokenService', () => {
     vi.stubEnv('RESQCITY_JWT_SECRET', randomBytes(32).toString('base64url'));
     const service = new JwtTokenService();
     const token = await service.sign(42);
-    const tampered = `${token.slice(0, -1)}${token.endsWith('a') ? 'b' : 'a'}`;
+    const [header, payload, signature] = token.split('.');
+    const tamperedSignature = `${signature[0] === 'a' ? 'b' : 'a'}${signature.slice(1)}`;
+    const tampered = `${header}.${payload}.${tamperedSignature}`;
 
     await expect(service.verify(tampered)).rejects.toMatchObject({
       getStatus: expect.any(Function),
