@@ -5,7 +5,7 @@
 **Combined release:** Milestones 6–8 — Operational Response Core
 **Purpose:** Resume and complete the existing M6–M8 WIP implementation without architectural drift, duplicated work, or premature M9+ scope
 **Target branch:** `codex/m6-m8-wip`
-**Current WIP snapshot:** `cff100f37334dbb6d0caa9efb0249729f38be730`
+**Current WIP snapshot:** `66704355fcf3ae9c333a2994eba1fc5aa6ba113a`
 **Stable branch:** `main`
 **Implementation authority:** `implementation/ResQCity_M6-M8_Operational_Response_Core_Implementation_Plan.md`
 **Frozen architecture authority:** `implementation/ResQCity_Project_Concept_Frozen_Implementation.md`

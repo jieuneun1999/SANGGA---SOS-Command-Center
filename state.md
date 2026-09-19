@@ -91,6 +91,7 @@ claims where the live evidence now exists.
 - Local WIP branch: `codex/m6-m8-wip`; the existing `main` branch remains the stable M3–M5 snapshot.
 - GitHub origin: `https://github.com/jieuneun1999/ResQCity.git`.
 - GitHub visibility: `PRIVATE`; default branch: `main`.
+- Current M6–M8 WIP checkpoint `66704355fcf3ae9c333a2994eba1fc5aa6ba113a` is pushed to private `origin/codex/m6-m8-wip`; this is an unreleased progress snapshot.
 - The immutable M3–M5 first-slice implementation snapshot is commit `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f`.
 - That M3–M5 implementation commit is pushed to private `origin/main`, and `git ls-remote origin refs/heads/main` matched the exact hash.
 - The exact immutable M2 implementation snapshot is commit `3c0dbc4bae4613c62e441dcfa36798209b2979a8`.
