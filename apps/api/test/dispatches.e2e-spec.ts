@@ -178,6 +178,14 @@ const issuedAllocation: ResourceAllocation = {
   updatedAt: '2026-09-13T00:06:01.000Z',
 };
 
+const releasedAllocation: ResourceAllocation = {
+  ...issuedAllocation,
+  statusCode: 'RELEASED',
+  quantityIssued: 0,
+  releasedAt: '2026-09-13T00:07:01.000Z',
+  updatedAt: '2026-09-13T00:07:01.000Z',
+};
+
 const {
   resourceAllocations: _resourceAllocations,
   timeline: _timeline,
@@ -282,7 +290,7 @@ describe('M6 dispatch API routes', () => {
       transferStock: vi.fn(),
       reserveForDispatch: vi.fn(),
       issueReserved: vi.fn().mockResolvedValue(issuedAllocation),
-      releaseReservation: vi.fn(),
+      releaseReservation: vi.fn().mockResolvedValue(releasedAllocation),
       assertAllocationForDispatch: vi.fn().mockResolvedValue(undefined),
     };
     eventTransport = new CapturingOperationalEventTransport();
@@ -342,10 +350,13 @@ describe('M6 dispatch API routes', () => {
       request(app.getHttpServer())
         .post('/api/dispatches/44/allocations/701/issue')
         .send({ quantity: 2 }),
+      request(app.getHttpServer())
+        .post('/api/dispatches/44/allocations/701/release')
+        .send({}),
     ]);
 
     expect(responses.map((response) => response.status)).toEqual([
-      401, 401, 401, 401, 401, 401, 401, 401, 401, 401,
+      401, 401, 401, 401, 401, 401, 401, 401, 401, 401, 401,
     ]);
   });
 
@@ -396,6 +407,34 @@ describe('M6 dispatch API routes', () => {
       .send({ allocationId: 701, quantity: 2 });
     expect(invalid.status).toBe(400);
     expect(resourcesRepository.issueReserved).toHaveBeenCalledOnce();
+  });
+
+  it('releases a reserved allocation only through an authenticated dispatch-owned route', async () => {
+    await request(app.getHttpServer())
+      .post('/api/dispatches/44/allocations/701/release')
+      .set('Authorization', `Bearer ${operatorToken}`)
+      .set('X-Correlation-Id', 'resource-release-001')
+      .send({})
+      .expect(200)
+      .expect(releasedAllocation);
+
+    expect(resourcesRepository.assertAllocationForDispatch).toHaveBeenCalledWith(
+      expect.anything(),
+      44,
+      701,
+    );
+    expect(resourcesRepository.releaseReservation).toHaveBeenCalledWith(
+      expect.anything(),
+      { allocationId: 701 },
+      7,
+      'resource-release-001',
+    );
+
+    const forbidden = await request(app.getHttpServer())
+      .post('/api/dispatches/44/allocations/701/release')
+      .set('Authorization', `Bearer ${citizenToken}`)
+      .send({});
+    expect(forbidden.status).toBe(403);
   });
 
   it('serves authoritative list/detail/timeline and lifecycle commands including atomic approval', async () => {

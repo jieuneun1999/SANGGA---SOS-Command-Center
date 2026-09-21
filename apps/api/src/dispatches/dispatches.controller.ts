@@ -189,6 +189,30 @@ export class DispatchesController {
     );
   }
 
+  @Post(':dispatchId/allocations/:allocationId/release')
+  @HttpCode(HttpStatus.OK)
+  @Roles(Role.OPERATOR, Role.ADMIN)
+  releaseReservedAllocation(
+    @Param('dispatchId') dispatchValue: string,
+    @Param('allocationId') allocationValue: string,
+    @Body() body: unknown,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    const dispatchId = this.requireId(dispatchValue);
+    const allocationId = parsePositiveAllocationId(allocationValue);
+    if (allocationId === null) {
+      throw new BadRequestException({
+        message: 'allocationId must be a positive safe integer',
+      });
+    }
+    const validation = validateLifecycleCommandPayload(body);
+    if (!validation.success) throw this.invalidPayload(validation.errors);
+    return this.resources.releaseReservationForDispatch(
+      { dispatchId, allocationId },
+      this.actor(request),
+    );
+  }
+
   private requireId(value: string): number {
     const dispatchId = parsePositiveDispatchId(value);
     if (dispatchId === null) {

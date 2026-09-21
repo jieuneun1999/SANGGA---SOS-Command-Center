@@ -1,9 +1,16 @@
+import { randomBytes, randomUUID } from 'node:crypto';
+import bcrypt from 'bcryptjs';
 import { INestApplication } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AppModule } from './../src/app.module.js';
+import {
+  AUTH_REPOSITORY,
+  type AuthRepository,
+} from './../src/auth/auth.service.js';
+import type { AuthUserRecord } from './../src/auth/auth.types.js';
 import { OperationsService } from './../src/sos/operations.service.js';
 import { SosService } from './../src/sos/sos.service.js';
 
@@ -57,8 +64,30 @@ const snapshotResponse = {
   statusCounts: { RECEIVED: 1 },
 };
 
+class InMemoryAuthRepository implements AuthRepository {
+  constructor(public readonly users: AuthUserRecord[]) {}
+
+  async findByUsername(username: string): Promise<AuthUserRecord | null> {
+    return this.users.find((user) => user.username === username) ?? null;
+  }
+
+  async findActiveById(userId: number): Promise<AuthUserRecord | null> {
+    return (
+      this.users.find(
+        (user) => user.userId === userId && user.statusCode === 'ACTIVE',
+      ) ?? null
+    );
+  }
+
+  async updateLastLogin(): Promise<void> {}
+}
+
 describe('M3-M5 API endpoint contract', () => {
   let app: INestApplication | undefined;
+  let authRepository: InMemoryAuthRepository;
+  let password: string;
+  let operatorToken: string;
+  let citizenToken: string;
   const sosServiceMock = {
     createReport: vi.fn().mockResolvedValue(createdResponse),
     acknowledge: vi
@@ -70,11 +99,37 @@ describe('M3-M5 API endpoint contract', () => {
   };
 
   beforeEach(async () => {
+    vi.stubEnv('NODE_ENV', 'test');
+    vi.stubEnv('RESQCITY_JWT_SECRET', randomBytes(32).toString('base64url'));
+    vi.stubEnv('RESQCITY_JWT_TTL_SECONDS', '300');
     vi.clearAllMocks();
+    password = randomUUID();
+    authRepository = new InMemoryAuthRepository([
+      {
+        userId: 7,
+        username: 'SIM-OP-01',
+        email: 'operator@example.test',
+        displayName: 'Synthetic Operator',
+        roleCode: 'OPERATOR',
+        statusCode: 'ACTIVE',
+        passwordHash: await bcrypt.hash(password, 4),
+      },
+      {
+        userId: 8,
+        username: 'SIM-CITIZEN-01',
+        email: 'citizen@example.test',
+        displayName: 'Synthetic Citizen',
+        roleCode: 'CITIZEN',
+        statusCode: 'ACTIVE',
+        passwordHash: await bcrypt.hash(password, 4),
+      },
+    ]);
 
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     })
+      .overrideProvider(AUTH_REPOSITORY)
+      .useValue(authRepository)
       .overrideProvider(SosService)
       .useValue(sosServiceMock)
       .overrideProvider(OperationsService)
@@ -83,11 +138,22 @@ describe('M3-M5 API endpoint contract', () => {
 
     app = moduleFixture.createNestApplication();
     await app.init();
+
+    const operatorLogin = await request(app.getHttpServer())
+      .post('/api/auth/login')
+      .send({ username: 'SIM-OP-01', password });
+    operatorToken = operatorLogin.body.accessToken as string;
+
+    const citizenLogin = await request(app.getHttpServer())
+      .post('/api/auth/login')
+      .send({ username: 'SIM-CITIZEN-01', password });
+    citizenToken = citizenLogin.body.accessToken as string;
   });
 
   afterEach(async () => {
     await app?.close();
     app = undefined;
+    vi.unstubAllEnvs();
   });
 
   it('POST /api/sos accepts JSON, returns 201, and exposes only the persisted report', async () => {
@@ -118,10 +184,40 @@ describe('M3-M5 API endpoint contract', () => {
     expect(operationsServiceMock.getSnapshot).toHaveBeenCalledOnce();
   });
 
-  it('POST /api/sos/:id/acknowledge returns the persisted verified state', async () => {
+  it('requires authentication before acknowledging a report', async () => {
     await request(app!.getHttpServer())
       .post('/api/sos/101/acknowledge')
       .set('Origin', 'http://localhost:3001')
+      .send({})
+      .expect(401);
+
+    expect(sosServiceMock.acknowledge).not.toHaveBeenCalled();
+  });
+
+  it('rejects a citizen role before acknowledging a report', async () => {
+    await request(app!.getHttpServer())
+      .post('/api/sos/101/acknowledge')
+      .set('Authorization', `Bearer ${citizenToken}`)
+      .send({})
+      .expect(403);
+
+    expect(sosServiceMock.acknowledge).not.toHaveBeenCalled();
+  });
+
+  it('acknowledges with the authenticated actor and rejects client actor identity', async () => {
+    await request(app!.getHttpServer())
+      .post('/api/sos/101/acknowledge')
+      .set('Origin', 'http://localhost:3001')
+      .set('Authorization', `Bearer ${operatorToken}`)
+      .send({ actorUserId: 999 })
+      .expect(400);
+
+    expect(sosServiceMock.acknowledge).not.toHaveBeenCalled();
+
+    await request(app!.getHttpServer())
+      .post('/api/sos/101/acknowledge')
+      .set('Origin', 'http://localhost:3001')
+      .set('Authorization', `Bearer ${operatorToken}`)
       .send({})
       .expect(200)
       .expect('Content-Type', /json/)
@@ -134,10 +230,7 @@ describe('M3-M5 API endpoint contract', () => {
         );
       });
 
-    expect(sosServiceMock.acknowledge).toHaveBeenCalledWith(
-      101,
-      expect.anything(),
-    );
+    expect(sosServiceMock.acknowledge).toHaveBeenCalledWith(101, 7);
   });
 
   it('returns 400 for invalid input without invoking persistence', async () => {

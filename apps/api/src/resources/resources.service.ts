@@ -196,6 +196,35 @@ export class ResourcesService {
     );
   }
 
+  releaseReservationForDispatch(
+    input: { dispatchId: number; allocationId: number },
+    actor: AuthenticatedActor,
+  ): Promise<ResourceAllocation> {
+    return this.runCommand(
+      'release-reservation-for-dispatch',
+      actor,
+      async (connection, correlationId) => {
+        await this.repository.assertAllocationForDispatch(
+          connection,
+          input.dispatchId,
+          input.allocationId,
+        );
+        return this.repository.releaseReservation(
+          connection,
+          { allocationId: input.allocationId },
+          actor.userId,
+          correlationId,
+        );
+      },
+      (result, correlationId) =>
+        this.publishAllocationEvents(
+          'release-reservation',
+          result,
+          correlationId,
+        ),
+    );
+  }
+
   reserveForDispatchOnConnection(
     connection: OracleConnection,
     input: ReserveForDispatchInput,

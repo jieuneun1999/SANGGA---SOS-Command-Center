@@ -4,6 +4,7 @@ import {
   applyOperationsEvent,
   createOperationsState,
   deriveOperations,
+  deriveOperationalMetrics,
   initialSelectedAlertId,
   reconcileOperationsSnapshot,
 } from "./operations-state.js";
@@ -168,5 +169,41 @@ describe("command-center operations state contract", () => {
     expect(initialSelectedAlertId([firstAlert, createdAlert], null)).toBe(firstAlert.id);
     expect(initialSelectedAlertId([firstAlert, createdAlert], createdAlert.id)).toBe(createdAlert.id);
     expect(initialSelectedAlertId([], null)).toBeNull();
+  });
+
+  it("uses operational incidents and dispatches for authenticated metrics", () => {
+    expect(
+      deriveOperationalMetrics(
+        {
+          incidents: [
+            { statusCode: "OPEN" },
+            { statusCode: "CLOSED" },
+          ],
+          dispatches: [
+            { statusCode: "EN_ROUTE" },
+            { statusCode: "APPROVED" },
+            { statusCode: "COMPLETED" },
+          ],
+        } as never,
+        true,
+        5,
+      ),
+    ).toEqual({
+      activeLabel: "Active incidents",
+      activeValue: "1",
+      activeSubline: "5 total reports",
+      telemetryValue: "2 active",
+      telemetrySubline: "1 APPROVED · 1 EN_ROUTE",
+    });
+  });
+
+  it("uses truthful report and locked telemetry wording before operator sign-in", () => {
+    expect(deriveOperationalMetrics(null, false, 5)).toEqual({
+      activeLabel: "SOS reports",
+      activeValue: "5",
+      activeSubline: "Oracle report inbox",
+      telemetryValue: "LOCKED",
+      telemetrySubline: "Sign in for dispatch telemetry",
+    });
   });
 });

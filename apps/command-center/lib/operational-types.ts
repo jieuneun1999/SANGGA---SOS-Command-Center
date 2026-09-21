@@ -40,12 +40,16 @@ export type OperationalLinkedReport = {
 export type OperationalIncidentDetail = OperationalIncident & {
   linkedReports: OperationalLinkedReport[];
   timeline: Array<{
+    eventId: number;
+    eventType: "STATUS" | "AUDIT";
     actionType: string;
     statusCode: string | null;
     priorStatusCode: string | null;
     occurredAt: string | null;
+    actorUserId: number | null;
     actorUsername: string | null;
     reason: string | null;
+    correlationId: string | null;
   }>;
 };
 
@@ -113,6 +117,76 @@ export type OperationalAllocation = {
 
 export type OperationalDispatchDetail = OperationalDispatch & {
   resourceAllocations: OperationalAllocation[];
+  timeline: Array<{
+    eventId: number;
+    eventType: "AUDIT" | "HISTORY";
+    actionType: string;
+    statusCode: string | null;
+    priorStatusCode: string | null;
+    occurredAt: string | null;
+    actorUserId: number | null;
+    actorUsername: string | null;
+    reason: string | null;
+    correlationId: string | null;
+  }>;
+};
+
+export type OperationalBarangayResolution = {
+  matchStatus: "MATCH" | "NO_MATCH" | "NO_BOUNDARY_DATA";
+  barangayId: number | null;
+  barangayDisplayName: string | null;
+  districtNo: number | null;
+};
+
+export type OperationalNearbyIncident = {
+  incidentId: number;
+  incidentReference: string;
+  statusCode: string;
+  priorityCode: string;
+  linkedReportCount: number;
+  distanceMeters: number;
+};
+
+export type OperationalSuitableTeam = {
+  teamId: number;
+  teamCode: string;
+  teamName: string;
+  statusCode: string;
+  distanceMeters: number;
+  availableResponderCount: number;
+  capabilityCode: string | null;
+};
+
+export type OperationalNearbyHospital = {
+  hospitalId: number;
+  hospitalCode: string;
+  hospitalName: string;
+  ownershipCode: string;
+  addressText: string;
+  barangayDisplayName: string | null;
+  distanceMeters: number;
+};
+
+export type OperationalSuitableEvacuationCenter = {
+  evacuationCenterId: number;
+  centerCode: string;
+  centerName: string;
+  statusCode: string;
+  capacity: number;
+  occupiedCapacity: number;
+  availableCapacity: number;
+  addressText: string;
+  barangayDisplayName: string | null;
+  operationalValuesSynthetic: boolean;
+  distanceMeters: number;
+};
+
+export type OperationalSpatialContext = {
+  barangay: OperationalBarangayResolution | null;
+  nearbyIncidents: OperationalNearbyIncident[];
+  suitableTeams: OperationalSuitableTeam[];
+  hospitals: OperationalNearbyHospital[];
+  evacuationCenters: OperationalSuitableEvacuationCenter[];
 };
 
 export type OperationalSnapshot = {

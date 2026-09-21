@@ -6,6 +6,7 @@ import type {
   OperationsResponder,
   OperationsSnapshot,
 } from "./operations-types";
+import type { OperationalSnapshot } from "./operational-types";
 
 export type { OperationsAlert } from "./operations-types";
 
@@ -553,4 +554,50 @@ export function deriveOperations(
     statusCounts[status] = (statusCounts[status] ?? 0) + 1;
   }
   return { filteredAlerts, statusCounts };
+}
+
+export function deriveOperationalMetrics(
+  snapshot: OperationalSnapshot | null,
+  authenticated: boolean,
+  reportCount: number,
+): {
+  activeLabel: string;
+  activeValue: string;
+  activeSubline: string;
+  telemetryValue: string;
+  telemetrySubline: string;
+} {
+  if (!authenticated || !snapshot) {
+    return {
+      activeLabel: "SOS reports",
+      activeValue: String(reportCount),
+      activeSubline: "Oracle report inbox",
+      telemetryValue: "LOCKED",
+      telemetrySubline: "Sign in for dispatch telemetry",
+    };
+  }
+
+  const activeIncidents = snapshot.incidents.filter(
+    (incident) => incident.statusCode.toUpperCase() !== "CLOSED",
+  ).length;
+  const activeDispatches = snapshot.dispatches.filter(
+    (dispatch) => !["COMPLETED", "CANCELLED"].includes(dispatch.statusCode.toUpperCase()),
+  );
+  const statusCounts = new Map<string, number>();
+  for (const dispatch of activeDispatches) {
+    const status = dispatch.statusCode.toUpperCase();
+    statusCounts.set(status, (statusCounts.get(status) ?? 0) + 1);
+  }
+  const telemetrySubline = [...statusCounts.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([status, count]) => `${count} ${status}`)
+    .join(" · ");
+
+  return {
+    activeLabel: "Active incidents",
+    activeValue: String(activeIncidents),
+    activeSubline: `${reportCount} total reports`,
+    telemetryValue: activeDispatches.length > 0 ? `${activeDispatches.length} active` : "—",
+    telemetrySubline: telemetrySubline || "No active dispatches",
+  };
 }

@@ -4,6 +4,7 @@ import {
   Inject,
   Injectable,
   ServiceUnavailableException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import oracledb from 'oracledb';
 
@@ -69,12 +70,6 @@ SELECT d.DEVICE_ID, c.USER_ID
     ON c.CITIZEN_ID = d.CITIZEN_ID
  WHERE d.INSTALLATION_ID = :installationId
    AND d.STATUS_CODE = 'ACTIVE'`;
-
-const OPERATOR_SQL = `
-SELECT USER_ID
-  FROM RESQCITY_APP.USERS
- WHERE USERNAME = :username
-   AND STATUS_CODE = 'ACTIVE'`;
 
 export const CREATE_SOS_REPORT_SQL = `
 BEGIN
@@ -265,21 +260,15 @@ export class OracleSosRepository implements SosRepository {
     });
   }
 
-  async markVerified(sosReportId: number, actorUserId = 0): Promise<SosReport> {
+  async markVerified(sosReportId: number, actorUserId: number): Promise<SosReport> {
     return withOracleConnection(this.driver, async (connection) => {
-      const resolvedActor =
-        Number.isSafeInteger(actorUserId) && actorUserId > 0
-          ? actorUserId
-          : await this.findDefaultOperator(connection);
-      if (resolvedActor === null) {
-        throw new ServiceUnavailableException(
-          'Configured SOS operator is unavailable',
-        );
+      if (!Number.isSafeInteger(actorUserId) || actorUserId <= 0) {
+        throw new UnauthorizedException('Authentication is required');
       }
 
       await connection.execute(MARK_SOS_VERIFIED_SQL, {
         sosReportId,
-        actorUserId: resolvedActor,
+        actorUserId,
         correlationId: randomUUID(),
       });
 
@@ -337,15 +326,4 @@ export class OracleSosRepository implements SosRepository {
     return deviceId !== null && userId !== null ? { deviceId, userId } : null;
   }
 
-  private async findDefaultOperator(
-    connection: OracleConnection,
-  ): Promise<number | null> {
-    const username = process.env.RESQCITY_SOS_OPERATOR_USERNAME ?? 'SIM-OP-01';
-    const result = await connection.execute<OracleRow>(
-      OPERATOR_SQL,
-      { username },
-      { outFormat: this.driver.OUT_FORMAT_OBJECT },
-    );
-    return toSafeNumber(firstRow(result)?.USER_ID);
-  }
 }

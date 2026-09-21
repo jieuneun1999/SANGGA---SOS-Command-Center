@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 
 import { SOS_PUBLISHER, SOS_REPOSITORY } from './sos.tokens.js';
 import type { SosPayload } from './sos.contract.js';
@@ -28,7 +28,10 @@ export class SosService {
     return result.report;
   }
 
-  async acknowledge(sosReportId: number, actorUserId = 0): Promise<SosReport> {
+  async acknowledge(sosReportId: number, actorUserId: number): Promise<SosReport> {
+    if (!Number.isSafeInteger(actorUserId) || actorUserId <= 0) {
+      throw new UnauthorizedException('Authentication is required');
+    }
     const report = await this.repository.markVerified(sosReportId, actorUserId);
     await this.publisher.publish('sos.updated', report);
     return report;

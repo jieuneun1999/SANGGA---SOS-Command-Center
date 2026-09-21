@@ -153,4 +153,18 @@ describe('SOS service transaction and event contract', () => {
     ).rejects.toThrow('acknowledgement failed');
     expect(publisher.publish).not.toHaveBeenCalled();
   });
+
+  it('requires a positive server-derived actor before acknowledgement', async () => {
+    const repository: Repository = {
+      createReport: vi.fn(),
+      markVerified: vi.fn(),
+    };
+    const publisher: RealtimePublisher = { publish: vi.fn() };
+
+    await expect(
+      makeService(repository, publisher).acknowledge(101, 0),
+    ).rejects.toMatchObject({ status: 401 });
+    expect(repository.markVerified).not.toHaveBeenCalled();
+    expect(publisher.publish).not.toHaveBeenCalled();
+  });
 });

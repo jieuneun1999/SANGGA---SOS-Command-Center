@@ -1,5 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createElement } from "react";
 import type { OperationsAlert } from "../lib/operations-types";
 
 import {
@@ -8,10 +10,34 @@ import {
   SVG_MAP_WIDTH,
   getSelectionCameraTarget,
   getSelectionTransition,
+  installMissingStyleImageResolver,
+  MapLoadingSurface,
+  default as MapView,
   prepareFallbackMarker,
   projectQcCoordinate,
   syncSelectedAlertMarker,
 } from "./map-view";
+
+const emptyMapProps = {
+  alerts: [
+    {
+      id: "initial-report",
+      reference: "SIM-INIT-001",
+      status: "RECEIVED",
+      emergencyType: "FIRE",
+      peopleCount: 1,
+      latitude: 14.695,
+      longitude: 121.04,
+    } satisfies OperationsAlert,
+  ],
+  responders: [],
+  evacuationCenters: [],
+  hospitals: [],
+  selectedAlertId: null,
+  newAlertIds: [],
+  layers: { responders: true, evacuationCenters: true, hospitals: true },
+  onSelectAlert: () => undefined,
+};
 
 describe("local QC schematic projection", () => {
   it("projects the fixed QC bounding-box corners into the SVG viewBox", () => {
@@ -153,5 +179,49 @@ describe("map HUD surface contract", () => {
     expect(beforePseudoElement).not.toContain("linear-gradient(90deg");
     expect(beforePseudoElement).not.toContain("linear-gradient(0deg");
     expect(beforePseudoElement).not.toContain("radial-gradient(");
+  });
+});
+
+describe("missing style image handling", () => {
+  it("registers a transparent fallback for wood-pattern only", async () => {
+    let resolver: ((id: string) => void | Promise<void>) | undefined;
+    const map = {
+      addImage: vi.fn(),
+      hasImage: vi.fn(() => false),
+      setMissingStyleImageResolver: vi.fn((next) => {
+        resolver = next ?? undefined;
+      }),
+    };
+
+    installMissingStyleImageResolver(map);
+
+    expect(map.setMissingStyleImageResolver).toHaveBeenCalledOnce();
+    await resolver?.("other-missing-image");
+    expect(map.addImage).not.toHaveBeenCalled();
+
+    await resolver?.("wood-pattern");
+    expect(map.addImage).toHaveBeenCalledWith(
+      "wood-pattern",
+      expect.objectContaining({ width: 1, height: 1, data: expect.any(Uint8Array) }),
+    );
+  });
+});
+
+describe("initial map loading surface", () => {
+  it("shows truthful startup status without exposing the legacy schematic or markers", () => {
+    const markup = renderToStaticMarkup(createElement(MapView, emptyMapProps));
+
+    expect(markup).toContain("INITIALIZING LIVE MAP");
+    expect(markup).toContain("Loading verified map context and response layers.");
+    expect(markup).not.toContain("RESQCITY / COMMAND CENTER");
+    expect(markup).not.toContain("street map");
+    expect(markup).not.toContain("data-map-marker");
+  });
+
+  it("hides the startup surface from accessibility and input once the live map is ready", () => {
+    const markup = renderToStaticMarkup(createElement(MapLoadingSurface, { mapReady: true }));
+
+    expect(markup).toContain('aria-hidden="true"');
+    expect(markup).toContain("mapLoadingSurfaceReady");
   });
 });

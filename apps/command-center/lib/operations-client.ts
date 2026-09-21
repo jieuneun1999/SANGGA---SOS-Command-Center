@@ -3,8 +3,13 @@ import { io, type Socket } from "socket.io-client";
 import type { OperationsEvent } from "./operations-state";
 import type { OperationsSnapshot } from "./operations-types";
 import type {
+  OperationalBarangayResolution,
   OperationalDispatchDetail,
   OperationalIncidentDetail,
+  OperationalNearbyHospital,
+  OperationalNearbyIncident,
+  OperationalSuitableEvacuationCenter,
+  OperationalSuitableTeam,
   OperatorSession,
   OperationalSnapshot,
 } from "./operational-types";
@@ -59,6 +64,11 @@ export type OperationsClient = {
   fetchOperationalSnapshot(): Promise<OperationalSnapshot>;
   fetchIncidentDetail(incidentId: number): Promise<OperationalIncidentDetail>;
   fetchDispatchDetail(dispatchId: number): Promise<OperationalDispatchDetail>;
+  resolveBarangay(input: { latitude: number; longitude: number }): Promise<OperationalBarangayResolution>;
+  fetchNearbyIncidents(input: { latitude: number; longitude: number; radiusMeters?: number }): Promise<OperationalNearbyIncident[]>;
+  fetchSuitableTeams(input: { incidentId: number; capabilityCode?: string; limit?: number }): Promise<OperationalSuitableTeam[]>;
+  fetchNearbyHospitals(input: { incidentId: number; limit?: number }): Promise<OperationalNearbyHospital[]>;
+  fetchSuitableEvacuationCenters(input: { incidentId: number; requiredCapacity?: number; limit?: number }): Promise<OperationalSuitableEvacuationCenter[]>;
   acknowledge(sosReportId: string | number): Promise<unknown>;
   createIncidentFromReport(input: {
     sosReportId: number;
@@ -90,6 +100,7 @@ export type OperationsClient = {
     action: "en-route" | "arrived" | "complete" | "cancel",
   ): Promise<OperationalDispatchDetail>;
   issueReserved(dispatchId: number, allocationId: number, quantity: number): Promise<unknown>;
+  releaseReserved(dispatchId: number, allocationId: number): Promise<unknown>;
   subscribe(
     onEvent: (event: OperationsEvent) => void,
     onConnection: (state: OperationsConnectionState) => void,
@@ -138,6 +149,14 @@ function commandHeaders(token: string, correlationId = commandId()): HeadersInit
     "Idempotency-Key": commandId(),
     "X-Correlation-Id": correlationId,
   };
+}
+
+function spatialQuery(values: Record<string, number | string | undefined>): string {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(values)) {
+    if (value !== undefined) query.set(key, String(value));
+  }
+  return query.toString();
 }
 
 export function createOperationsClient(): OperationsClient {
@@ -251,13 +270,51 @@ export function createOperationsClient(): OperationsClient {
     async fetchDispatchDetail(dispatchId) {
       return requestJson<OperationalDispatchDetail>(`/api/dispatches/${positiveId(dispatchId)}`);
     },
+    async resolveBarangay(input) {
+      await requireSession();
+      const query = spatialQuery({ lat: input.latitude, lng: input.longitude });
+      return requestJson<OperationalBarangayResolution>(`/api/spatial/resolve-barangay?${query}`);
+    },
+    async fetchNearbyIncidents(input) {
+      await requireSession();
+      const query = spatialQuery({
+        lat: input.latitude,
+        lng: input.longitude,
+        radiusMeters: input.radiusMeters ?? 5_000,
+      });
+      return requestJson<OperationalNearbyIncident[]>(`/api/spatial/nearby-incidents?${query}`);
+    },
+    async fetchSuitableTeams(input) {
+      await requireSession();
+      const query = spatialQuery({
+        incidentId: input.incidentId,
+        capabilityCode: input.capabilityCode,
+        limit: input.limit ?? 10,
+      });
+      return requestJson<OperationalSuitableTeam[]>(`/api/spatial/teams?${query}`);
+    },
+    async fetchNearbyHospitals(input) {
+      await requireSession();
+      const query = spatialQuery({ incidentId: input.incidentId, limit: input.limit ?? 5 });
+      return requestJson<OperationalNearbyHospital[]>(`/api/spatial/hospitals?${query}`);
+    },
+    async fetchSuitableEvacuationCenters(input) {
+      await requireSession();
+      const query = spatialQuery({
+        incidentId: input.incidentId,
+        requiredCapacity: input.requiredCapacity,
+        limit: input.limit ?? 5,
+      });
+      return requestJson<OperationalSuitableEvacuationCenter[]>(`/api/spatial/evacuation-centers?${query}`);
+    },
     async acknowledge(sosReportId) {
       const id = positiveId(sosReportId);
+      const session = await requireSession();
       return requestJson(`/api/sos/${id}/acknowledge`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: commandHeaders(session.accessToken),
         body: "{}",
-      }, false);
+      });
     },
     async createIncidentFromReport(input) {
       return command<OperationalIncidentDetail>("/api/incidents/from-report", input);
@@ -291,6 +348,14 @@ export function createOperationsClient(): OperationsClient {
         method: "POST",
         headers: commandHeaders(session.accessToken),
         body: JSON.stringify({ quantity }),
+      });
+    },
+    async releaseReserved(dispatchId, allocationId) {
+      const session = await requireSession();
+      return requestJson(`/api/dispatches/${positiveId(dispatchId)}/allocations/${positiveId(allocationId)}/release`, {
+        method: "POST",
+        headers: commandHeaders(session.accessToken),
+        body: "{}",
       });
     },
     subscribe(onEvent, onConnection, onOperationalEvent) {

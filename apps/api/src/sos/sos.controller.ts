@@ -7,8 +7,19 @@ import {
   InternalServerErrorException,
   Param,
   Post,
+  Req,
+  UnauthorizedException,
+  UseGuards,
 } from '@nestjs/common';
 
+import {
+  Role,
+  type AuthenticatedActor,
+  type AuthenticatedRequest,
+} from '../auth/auth.types.js';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { Roles } from '../auth/roles.decorator.js';
+import { RolesGuard } from '../auth/roles.guard.js';
 import { validateSosPayload } from './sos.contract.js';
 import { SosService } from './sos.service.js';
 
@@ -47,9 +58,12 @@ export class SosController {
 
   @Post(':sosReportId/acknowledge')
   @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.OPERATOR, Role.ADMIN)
   async acknowledge(
     @Param('sosReportId') sosReportId: string,
     @Body() body: unknown,
+    @Req() request: AuthenticatedRequest,
   ) {
     const id = parsePositiveId(sosReportId);
     if (id === null) {
@@ -58,26 +72,23 @@ export class SosController {
       });
     }
 
-    let actorUserId = 0;
-    if (isRecord(body) && body.actorUserId !== undefined) {
-      if (
-        typeof body.actorUserId !== 'number' ||
-        !Number.isSafeInteger(body.actorUserId) ||
-        body.actorUserId <= 0
-      ) {
-        throw new BadRequestException({
-          message: 'actorUserId must be a positive integer',
-        });
-      }
-      actorUserId = body.actorUserId;
+    if (body !== undefined && (!isRecord(body) || Object.keys(body).length > 0)) {
+      throw new BadRequestException({
+        message: 'Acknowledgement body must be empty',
+      });
     }
 
     try {
-      return await this.service.acknowledge(id, actorUserId);
+      return await this.service.acknowledge(id, this.actor(request).userId);
     } catch {
       throw new InternalServerErrorException(
         'Unable to acknowledge SOS report',
       );
     }
+  }
+
+  private actor(request: AuthenticatedRequest): AuthenticatedActor {
+    if (!request.user) throw new UnauthorizedException('Authentication is required');
+    return request.user;
   }
 }

@@ -39,11 +39,16 @@ import {
   applyOperationsEvent,
   createOperationsState,
   deriveOperations,
+  deriveOperationalMetrics,
   getAlertCoordinates,
   initialSelectedAlertId,
   reconcileOperationsSnapshot,
   type OperationsState,
 } from "@/lib/operations-state";
+import {
+  createReconciliationCursor,
+  planOperationalReconciliation,
+} from "@/lib/operational-reconciliation";
 import type { OperationsAlert } from "@/lib/operations-types";
 import type {
   OperationalSnapshot,
@@ -179,12 +184,6 @@ function getSafeError(error: unknown): string {
   return "The operations snapshot could not be loaded.";
 }
 
-export function countActiveIncidents(
-  alerts: ReadonlyArray<Pick<OperationsAlert, "status">>,
-): number {
-  return alerts.filter((alert) => alert.status.toUpperCase() === "RECEIVED").length;
-}
-
 export function CommandCenterShell() {
   const [client] = useState<OperationsClient>(() => createOperationsClient());
   const [state, setState] = useState<OperationsState>(() =>
@@ -214,6 +213,8 @@ export function CommandCenterShell() {
   const [loginBusy, setLoginBusy] = useState(false);
   const hydratedRef = useRef(false);
   const connectedOnceRef = useRef(false);
+  const reconciliationCursorRef = useRef(createReconciliationCursor());
+  const [reconciliationVersion, setReconciliationVersion] = useState(0);
 
   useEffect(() => {
     const updateClock = () => setHeaderClock(new Date());
@@ -254,6 +255,7 @@ export function CommandCenterShell() {
       return;
     }
     setOperationalLoading(true);
+    setReconciliationVersion((version) => version + 1);
     try {
       setOperationalSnapshot(await client.fetchOperationalSnapshot());
     } catch (loadError) {
@@ -283,8 +285,18 @@ export function CommandCenterShell() {
           connectedOnceRef.current = true;
         }
       },
-      () => {
-        if (operatorSession) void loadOperational();
+      (event) => {
+        const plan = planOperationalReconciliation(
+          {
+            trigger: "event",
+            event,
+            selectedIncidentId: null,
+            selectedDispatchId: null,
+          },
+          reconciliationCursorRef.current,
+        );
+        reconciliationCursorRef.current = plan.cursor;
+        if (operatorSession && plan.intent.accepted) void loadOperational();
       },
     );
     return unsubscribe;
@@ -305,6 +317,8 @@ export function CommandCenterShell() {
       try {
         const session = await client.login(loginUsername.trim(), loginPassword);
         setOperatorSession(session);
+        reconciliationCursorRef.current = createReconciliationCursor();
+        setReconciliationVersion((version) => version + 1);
         setLoginOpen(false);
         setLoginPassword("");
         setError(null);
@@ -319,6 +333,7 @@ export function CommandCenterShell() {
 
   const signOut = useCallback(() => {
     client.logout();
+    reconciliationCursorRef.current = createReconciliationCursor();
     setOperatorSession(null);
     setOperationalSnapshot(null);
     setLoginError(null);
@@ -337,7 +352,11 @@ export function CommandCenterShell() {
           null,
     [state.alerts, state.selectedAlertId],
   );
-  const activeCount = countActiveIncidents(state.alerts);
+  const operationalMetrics = deriveOperationalMetrics(
+    operationalSnapshot,
+    operatorSession !== null,
+    state.alerts.length,
+  );
   const availableAssets = state.responders.filter(
     (responder) => responder.status.toUpperCase() === "AVAILABLE",
   ).length;
@@ -355,16 +374,17 @@ export function CommandCenterShell() {
     if (!selectedAlert || selectedAlert.status.toUpperCase() !== "RECEIVED") {
       return;
     }
+    if (!operatorSession) {
+      setLoginError(null);
+      setLoginOpen(true);
+      return;
+    }
     setAcknowledgingId(selectedAlert.id);
     setAcknowledgementMessage(null);
     try {
-      const response = await client.acknowledge(selectedAlert.id);
-      setState((previous) =>
-        applyOperationsEvent(previous, {
-          type: "sos.updated",
-          payload: response,
-        }),
-      );
+      await client.acknowledge(selectedAlert.id);
+      await loadSnapshot();
+      await loadOperational();
       setAcknowledgementMessage(COMMAND_CENTER_COPY.acknowledged);
       setError(null);
     } catch (acknowledgeError) {
@@ -372,7 +392,11 @@ export function CommandCenterShell() {
     } finally {
       setAcknowledgingId(null);
     }
-  }, [client, selectedAlert]);
+  }, [client, loadOperational, loadSnapshot, operatorSession, selectedAlert]);
+
+  const activeCount = operatorSession
+    ? Number(operationalMetrics.activeValue)
+    : state.alerts.length;
 
   return (
     <main className={styles.page}>
@@ -446,9 +470,9 @@ export function CommandCenterShell() {
            <span className={styles.metricSubline}>{feedHealthy ? "Oracle OK" : "Feed issue"}</span>
         </div>
         <div className={styles.metric}>
-          <span className={styles.metricLabel}>Active incidents</span>
-          <strong className={styles.metricValue}>{activeCount}</strong>
-          <span className={styles.metricDelta}>{state.alerts.length} total reports</span>
+          <span className={styles.metricLabel}>{operationalMetrics.activeLabel}</span>
+          <strong className={styles.metricValue}>{operationalMetrics.activeValue}</strong>
+          <span className={styles.metricDelta}>{operationalMetrics.activeSubline}</span>
           <BellRinging size={18} weight="bold" aria-hidden="true" />
         </div>
         <div className={styles.metric}>
@@ -459,8 +483,8 @@ export function CommandCenterShell() {
         </div>
         <div className={styles.metric}>
           <span className={styles.metricLabel}>Response telemetry</span>
-          <strong className={styles.metricValue}>—</strong>
-          <span className={styles.metricDelta}>Awaiting dispatch data</span>
+          <strong className={styles.metricValue}>{operationalMetrics.telemetryValue}</strong>
+          <span className={styles.metricDelta}>{operationalMetrics.telemetrySubline}</span>
           <Crosshair size={18} weight="bold" aria-hidden="true" />
         </div>
         <div className={styles.metric}>
@@ -683,7 +707,7 @@ export function CommandCenterShell() {
                 <span className={styles.inspectorTabActive} role="tab" aria-selected="true">DETAILS</span>
                 <button className={styles.inspectorTab} type="button" role="tab" aria-selected="false" disabled aria-label="Media unavailable: media records are not available" title="Media records unavailable">MEDIA</button>
                 <button className={styles.inspectorTab} type="button" role="tab" aria-selected="false" disabled aria-label="Notes unavailable: notes workflow is not available" title="Notes workflow unavailable">NOTES</button>
-                <button className={styles.inspectorTab} type="button" role="tab" aria-selected="false" disabled aria-label="History unavailable: history records are not available" title="History records unavailable">HISTORY</button>
+                <span className={styles.inspectorTab} role="tab" aria-selected="false" title="Operational history is shown below after sign-in">HISTORY</span>
               </div>
 
               <div className={styles.inspectorDetailSplit}>
@@ -746,7 +770,11 @@ export function CommandCenterShell() {
                   onClick={() => void acknowledge()}
                 >
                   <ShieldCheck size={18} weight="bold" aria-hidden="true" />
-                  {acknowledgingId === selectedAlert.id ? "Saving acknowledgement…" : COMMAND_CENTER_COPY.acknowledge}
+                  {!operatorSession
+                    ? "SIGN IN TO ACKNOWLEDGE"
+                    : acknowledgingId === selectedAlert.id
+                      ? "Saving acknowledgement…"
+                      : COMMAND_CENTER_COPY.acknowledge}
                 </button>
               ) : (
                 <div className={styles.verifiedNotice}>
@@ -761,6 +789,7 @@ export function CommandCenterShell() {
                 session={operatorSession}
                 snapshot={operationalSnapshot}
                 loading={operationalLoading}
+                reconciliationVersion={reconciliationVersion}
                 onOpenLogin={() => {
                   setLoginError(null);
                   setLoginOpen(true);

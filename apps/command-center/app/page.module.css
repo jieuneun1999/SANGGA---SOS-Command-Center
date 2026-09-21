@@ -1363,6 +1363,66 @@
   color: #82e1c1;
 }
 
+.historyGrid,
+.spatialGrid {
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.historyGrid > div,
+.spatialCard {
+  background: rgb(8 25 36 / 0.78);
+  border: 1px solid #1d4557;
+  border-radius: 0.26rem;
+  display: grid;
+  gap: 0.22rem;
+  min-width: 0;
+  padding: 0.38rem;
+}
+
+.spatialCard strong {
+  color: #d7f0ef;
+  font-size: 0.56rem;
+  line-height: 1.25;
+}
+
+.spatialCard small,
+.operationalList small {
+  color: #7796a1;
+  font-size: 0.48rem;
+  line-height: 1.35;
+}
+
+.operationalList {
+  display: grid;
+  gap: 0.28rem;
+  list-style: none;
+  margin: 0.28rem 0 0;
+  padding: 0;
+}
+
+.operationalList li {
+  border-left: 2px solid #2a6f80;
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  padding-left: 0.38rem;
+}
+
+.operationalList strong {
+  color: #d9eeee;
+  font-size: 0.52rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.operationalList span {
+  color: #90c4c8;
+  font-size: 0.48rem;
+}
+
 .loginBackdrop {
   align-items: center;
   background: rgb(2 10 17 / 0.78);

@@ -35,222 +35,6 @@
   filter: saturate(1.45) brightness(1.22) contrast(1.18);
 }
 
-.fallbackMap {
-  background: #030d15;
-  inset: 0;
-  overflow: hidden;
-  position: absolute;
-  width: 100%;
-  z-index: 0;
-}
-
-.fallbackSvg {
-  display: block;
-  height: 100%;
-  width: 100%;
-}
-
-.fallbackBackground {
-  fill: #0b0f19;
-}
-
-.fallbackGrid {
-  fill: none;
-  opacity: 0.33;
-  stroke: #2b5260;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.fallbackWater {
-  fill: #102b3c;
-  opacity: 0.86;
-}
-
-.fallbackDistricts {
-  fill: none;
-}
-
-.fallbackDistrict {
-  fill: none;
-  opacity: 0.74;
-  stroke: #466b79;
-  stroke-dasharray: 5 7;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.fallbackMinorRoads,
-.fallbackMajorRoads {
-  fill: none;
-}
-
-.fallbackMinorRoad {
-  fill: none;
-  opacity: 0.68;
-  stroke: #2c5968;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.fallbackMajorRoad {
-  fill: none;
-  opacity: 0.85;
-  stroke: #86a8b2;
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
-
-.fallbackLabels {
-  font-family: inherit;
-  pointer-events: none;
-}
-
-.fallbackLabel,
-.fallbackCityLabel,
-.fallbackCoordinateLabel {
-  paint-order: stroke;
-  stroke: #0b0f19;
-  stroke-linejoin: round;
-}
-
-.fallbackLabel {
-  fill: #79aebb;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  stroke-width: 3px;
-  text-anchor: middle;
-}
-
-.fallbackCityLabel {
-  fill: #b8e0e6;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 4px;
-  stroke-width: 5px;
-  text-anchor: middle;
-}
-
-.fallbackCoordinateLabel {
-  fill: #648595;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  stroke-width: 3px;
-}
-
-.fallbackMarkerLayer {
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-  z-index: 2;
-}
-
-.fallbackMarker {
-  cursor: pointer;
-  pointer-events: auto;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-}
-
-.fallbackOverlayMarker {
-  pointer-events: auto;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-}
-
-.fallbackMarker:hover,
-.fallbackMarker:focus-visible,
-.fallbackMarker.markerSelected {
-  transform: translate(-50%, -50%) scale(1.08);
-}
-
-.fallbackMarker.markerSelected {
-  z-index: 6;
-}
-
-.fallbackMapLegend {
-  align-items: flex-start;
-  background: rgb(6 14 22 / 0.9);
-  border: 1px solid rgb(130 174 188 / 0.3);
-  border-radius: 0.45rem;
-  color: #81a8b7;
-  display: flex;
-  flex-direction: column;
-  font-size: 0.56rem;
-  gap: 0.32rem;
-  letter-spacing: 0.1em;
-  padding: 0.55rem 0.65rem;
-  pointer-events: none;
-  bottom: 0.9rem;
-  left: 0.9rem;
-  position: absolute;
-  z-index: 4;
-}
-
-.fallbackLegendTitle {
-  color: #d4f0f1;
-  font-size: 0.62rem;
-  font-weight: 800;
-}
-
-.fallbackLegendKey {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-}
-
-.fallbackLegendKey i {
-  border-radius: 50%;
-  display: inline-block;
-  height: 0.42rem;
-  margin-left: 0.1rem;
-  width: 0.42rem;
-}
-
-.fallbackLegendIncident {
-  background: #ef6a54;
-}
-
-.fallbackLegendResponder {
-  background: #75d4bf;
-}
-
-.fallbackLegendFacility {
-  background: #8ec7ed;
-}
-
-.fallbackCompass {
-  align-items: center;
-  background: rgb(6 14 22 / 0.84);
-  border: 1px solid rgb(130 174 188 / 0.28);
-  border-radius: 50%;
-  color: #a9d9df;
-  display: flex;
-  flex-direction: column;
-  font-size: 0.58rem;
-  font-weight: 800;
-  gap: 0.02rem;
-  height: 2.2rem;
-  justify-content: center;
-  left: 0.9rem;
-  line-height: 1;
-  pointer-events: none;
-  position: absolute;
-  top: 0.9rem;
-  width: 2.2rem;
-  z-index: 4;
-}
-
-.fallbackCompass span {
-  color: #5bc4df;
-  font-size: 0.9rem;
-}
-
 .loading {
   align-items: center;
   background: #0b0f19;
@@ -474,60 +258,6 @@
     min-height: 24rem;
   }
 
-  .fallbackMapLegend {
-    bottom: 0.65rem;
-    left: 0.65rem;
-  }
-
-  .fallbackCityLabel {
-    font-size: 15px;
-  }
-}
-
-/* Shared map chrome keeps the fallback and vector basemap visually coherent. */
-.fallbackBackground {
-  fill: #061622;
-}
-
-.fallbackGrid {
-  opacity: 0.42;
-  stroke: #1a4d63;
-}
-
-.fallbackWater {
-  fill: #082940;
-  opacity: 0.9;
-}
-
-.fallbackDistrict {
-  opacity: 0.62;
-  stroke: #2b6379;
-}
-
-.fallbackMinorRoad {
-  opacity: 0.72;
-  stroke: #1b5971;
-  stroke-width: 1.2;
-}
-
-.fallbackMajorRoad {
-  opacity: 0.9;
-  stroke: #3c8bae;
-  stroke-width: 2.1;
-}
-
-.fallbackLabel {
-  fill: #75a9b9;
-}
-
-.fallbackCityLabel {
-  fill: #d1eef3;
-  font-size: 20px;
-}
-
-.fallbackMapLegend,
-.fallbackCompass {
-  display: none;
 }
 
 .mapControls {
@@ -661,6 +391,84 @@
 
 .mapEnhanced {
   transition: opacity 180ms ease;
+}
+
+.mapSurfaceLoading .mapControls,
+.mapSurfaceLoading .mapLegendPanel,
+.mapSurfaceLoading .mapStatus {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mapLoadingSurface {
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 43%, rgb(22 105 137 / 0.2), transparent 38%),
+    linear-gradient(135deg, #071c2b 0%, #04121e 54%, #020a12 100%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  opacity: 1;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 220ms ease;
+  z-index: 4;
+}
+
+.mapLoadingSurface::before {
+  border: 1px solid rgb(92 177 198 / 0.18);
+  content: "";
+  inset: 1rem;
+  pointer-events: none;
+  position: absolute;
+}
+
+.mapLoadingSurfaceReady {
+  opacity: 0;
+}
+
+.mapLoadingContent {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+  transform: translateY(-0.8rem);
+}
+
+.mapLoadingSignal {
+  display: flex;
+  gap: 0.24rem;
+  margin-bottom: 0.15rem;
+}
+
+.mapLoadingSignal i {
+  background: #54c9dd;
+  border-radius: 50%;
+  display: block;
+  height: 0.36rem;
+  opacity: 0.45;
+  width: 0.36rem;
+}
+
+.mapLoadingSignal i:nth-child(2) {
+  opacity: 0.75;
+}
+
+.mapLoadingSignal i:nth-child(3) {
+  opacity: 1;
+}
+
+.mapLoadingContent strong {
+  color: #e6f5f6;
+  font-size: clamp(0.75rem, 1vw, 1.05rem);
+  letter-spacing: 0.16em;
+}
+
+.mapLoadingContent p {
+  color: #86a8b2;
+  font-size: 0.62rem;
+  margin: 0;
 }
 
 .mapSurface::before {
@@ -851,6 +659,10 @@
 @media (prefers-reduced-motion: reduce) {
   .mapEnhanced {
     animation: none;
+    transition: none;
+  }
+
+  .mapLoadingSurface {
     transition: none;
   }
 }

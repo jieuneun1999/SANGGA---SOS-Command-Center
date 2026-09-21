@@ -225,6 +225,37 @@ describe('ResourcesService', () => {
     expect(publisher.publish).toHaveBeenCalledWith(expect.objectContaining({ eventName: 'resource.allocation.updated', entityId: 901 }));
   });
 
+  it('locks dispatch ownership before releasing a reserved allocation', async () => {
+    const result = allocation(901, '2026-09-14T03:00:00.000Z', {
+      reservedAt: '2026-09-14T02:00:00.000Z',
+      issuedAt: null,
+      releasedAt: '2026-09-14T03:00:00.000Z',
+    }, 'RELEASED');
+    const repository: ResourcesRepository = {
+      listInventory: vi.fn(),
+      findInventory: vi.fn(),
+      listMovements: vi.fn(),
+      receiveStock: vi.fn(),
+      issueStock: vi.fn(),
+      transferStock: vi.fn(),
+      reserveForDispatch: vi.fn(),
+      issueReserved: vi.fn(),
+      releaseReservation: vi.fn().mockResolvedValue(result),
+      assertAllocationForDispatch: vi.fn().mockResolvedValue(undefined),
+    };
+    const runInTransaction = vi.fn(async (_context: unknown, work: (connection: OracleConnection) => Promise<unknown>) => work({} as OracleConnection));
+    const service = new ResourcesService(
+      repository,
+      { runInTransaction } as unknown as OracleTransactionService,
+      new CorrelationContext(),
+      asPublisher(publisherMock()),
+    );
+
+    await expect(service.releaseReservationForDispatch({ dispatchId: 44, allocationId: 901 }, actor)).resolves.toBe(result);
+    expect(repository.assertAllocationForDispatch).toHaveBeenCalledWith(expect.anything(), 44, 901);
+    expect(repository.releaseReservation).toHaveBeenCalledWith(expect.anything(), { allocationId: 901 }, 7, expect.any(String));
+  });
+
   it('commits a successful stock command once and rolls back a failed command once', async () => {
     const detail = inventoryDetail(201, '2026-09-14T00:00:00.000Z');
     const publisher = publisherMock();

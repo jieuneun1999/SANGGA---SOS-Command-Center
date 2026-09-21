@@ -105,163 +105,6 @@ export function projectQcCoordinate(coordinates: {
   };
 }
 
-type LocalPoint = readonly [longitude: number, latitude: number];
-
-const FALLBACK_WATER: readonly LocalPoint[] = [
-  [120.947, 14.721],
-  [120.985, 14.716],
-  [121.018, 14.728],
-  [121.056, 14.721],
-  [121.093, 14.732],
-  [121.133, 14.719],
-  [121.133, 14.757],
-  [121.094, 14.788],
-  [120.947, 14.788],
-];
-
-const LOCAL_GRID_LONGITUDES = [
-  120.957, 120.971, 120.985, 120.999, 121.013, 121.027, 121.041,
-  121.055, 121.069, 121.083, 121.097, 121.111, 121.125,
-];
-
-const LOCAL_GRID_LATITUDES = [
-  14.614, 14.628, 14.642, 14.656, 14.67, 14.684, 14.698, 14.712,
-  14.726, 14.74, 14.754, 14.768, 14.782,
-];
-
-const LOCAL_DISTRICT_LINES: readonly (readonly LocalPoint[])[] = [
-  [
-    [120.947, 14.654],
-    [121.133, 14.654],
-  ],
-  [
-    [120.947, 14.702],
-    [121.133, 14.702],
-  ],
-  [
-    [120.987, 14.602],
-    [120.989, 14.788],
-  ],
-  [
-    [121.044, 14.602],
-    [121.048, 14.788],
-  ],
-  [
-    [121.088, 14.602],
-    [121.084, 14.788],
-  ],
-];
-
-const LOCAL_MAJOR_ROADS: readonly (readonly LocalPoint[])[] = [
-  [
-    [120.948, 14.674],
-    [120.984, 14.672],
-    [121.031, 14.681],
-    [121.081, 14.687],
-    [121.132, 14.689],
-  ],
-  [
-    [120.958, 14.603],
-    [120.978, 14.646],
-    [121.016, 14.706],
-    [121.017, 14.787],
-  ],
-  [
-    [121.004, 14.603],
-    [121.029, 14.657],
-    [121.076, 14.717],
-    [121.11, 14.787],
-  ],
-  [
-    [121.069, 14.603],
-    [121.069, 14.65],
-    [121.081, 14.704],
-    [121.106, 14.787],
-  ],
-  [
-    [120.948, 14.718],
-    [120.99, 14.718],
-    [121.039, 14.699],
-    [121.092, 14.71],
-    [121.132, 14.716],
-  ],
-  [
-    [120.95, 14.63],
-    [120.997, 14.651],
-    [121.054, 14.646],
-    [121.132, 14.661],
-  ],
-  [
-    [120.947, 14.754],
-    [120.986, 14.748],
-    [121.035, 14.756],
-    [121.087, 14.748],
-    [121.133, 14.759],
-  ],
-];
-
-const LOCAL_MINOR_ROADS: readonly (readonly LocalPoint[])[] = [
-  ...Array.from({ length: 16 }, (_, index): LocalPoint[] => {
-    const longitude = 120.953 + index * 0.0115;
-    return [
-      [longitude, 14.606],
-      [longitude + 0.004, 14.642],
-      [longitude - 0.002, 14.681],
-      [longitude + 0.005, 14.724],
-      [longitude, 14.784],
-    ];
-  }),
-  ...Array.from({ length: 13 }, (_, index): LocalPoint[] => {
-    const latitude = 14.61 + index * 0.0135;
-    return [
-      [120.95, latitude],
-      [120.982, latitude + 0.004],
-      [121.017, latitude - 0.002],
-      [121.054, latitude + 0.003],
-      [121.092, latitude - 0.003],
-      [121.13, latitude + 0.002],
-    ];
-  }),
-];
-
-const LOCAL_DISTRICT_LABELS: readonly {
-  label: string;
-  point: LocalPoint;
-  city?: boolean;
-}[] = [
-  { label: "NOVALICHES", point: [120.975, 14.748] },
-  { label: "BAGBAG", point: [121.001, 14.706] },
-  { label: "BATASAN HILLS", point: [121.098, 14.727] },
-  { label: "COMMONWEALTH", point: [121.116, 14.681] },
-  { label: "DILIMAN", point: [121.054, 14.665] },
-  { label: "KAMUNING", point: [121.041, 14.626] },
-  { label: "CUBAO", point: [121.071, 14.619] },
-  { label: "QUEZON CITY", point: [121.041, 14.694], city: true },
-];
-
-function projectLocalPoint(point: LocalPoint): ProjectedQcCoordinate {
-  return projectQcCoordinate({ latitude: point[1], longitude: point[0] });
-}
-
-function svgPoint(point: LocalPoint): string {
-  const projected = projectLocalPoint(point);
-  return `${projected.x.toFixed(2)},${projected.y.toFixed(2)}`;
-}
-
-function svgPath(points: readonly LocalPoint[]): string {
-  return points.map(svgPoint).join(" ");
-}
-
-function markerStyle(position: ProjectedQcCoordinate): {
-  left: string;
-  top: string;
-} {
-  return {
-    left: `${(position.x / SVG_MAP_WIDTH) * 100}%`,
-    top: `${(position.y / SVG_MAP_HEIGHT) * 100}%`,
-  };
-}
-
 export function prepareFallbackMarker(
   id: string,
   kind: FallbackMarkerKind,
@@ -291,6 +134,28 @@ export type MapViewProps = {
   };
   onSelectAlert: (alertId: string) => void;
 };
+
+export function MapLoadingSurface({ mapReady }: { mapReady: boolean }) {
+  return (
+    <div
+      className={`${styles.mapLoadingSurface} ${mapReady ? styles.mapLoadingSurfaceReady : ""}`}
+      role="status"
+      aria-live="polite"
+      aria-hidden={mapReady}
+      data-map-loading-state={mapReady ? "ready" : "initializing"}
+    >
+      <div className={styles.mapLoadingContent}>
+        <span className={styles.mapLoadingSignal} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <strong>INITIALIZING LIVE MAP</strong>
+        <p>Loading verified map context and response layers.</p>
+      </div>
+    </div>
+  );
+}
 
 const REFERENCE_MAP_WIDTH = 970;
 
@@ -348,6 +213,34 @@ export function getSelectionCameraTarget(
 }
 
 type MarkerOffset = [number, number];
+
+export const WOOD_PATTERN_IMAGE_ID = "wood-pattern";
+
+type MissingStyleImageMap = {
+  addImage: (
+    id: string,
+    image: { width: number; height: number; data: Uint8Array },
+  ) => unknown;
+  hasImage: (id: string) => boolean;
+  setMissingStyleImageResolver: (
+    resolver: ((id: string) => void | Promise<void>) | null,
+  ) => unknown;
+};
+
+export function installMissingStyleImageResolver(
+  map: MissingStyleImageMap,
+): () => void {
+  const resolver = (id: string) => {
+    if (id !== WOOD_PATTERN_IMAGE_ID || map.hasImage(id)) return;
+    map.addImage(id, {
+      width: 1,
+      height: 1,
+      data: new Uint8Array(4),
+    });
+  };
+  map.setMissingStyleImageResolver(resolver);
+  return () => map.setMissingStyleImageResolver(null);
+}
 
 function coordinateKey(coordinates: { latitude: number; longitude: number }): string {
   return `${coordinates.latitude.toFixed(5)}:${coordinates.longitude.toFixed(5)}`;
@@ -410,18 +303,6 @@ function appendMarkerText(element: HTMLElement, label: string): void {
   text.setAttribute("aria-hidden", "true");
   text.textContent = label;
   element.appendChild(text);
-}
-
-function MarkerGlyph({ label }: { label: string }) {
-  return (
-    <svg
-      className={styles.markerGlyph}
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-      dangerouslySetInnerHTML={{ __html: markerGlyphMarkup(label) }}
-    />
-  );
 }
 
 function createAlertMarker(
@@ -494,306 +375,6 @@ function createOverlayMarker(
   return element;
 }
 
-type LocalSchematicMapProps = Pick<
-  MapViewProps,
-  | "alerts"
-  | "responders"
-  | "evacuationCenters"
-  | "hospitals"
-  | "selectedAlertId"
-  | "newAlertIds"
-  | "layers"
-  | "onSelectAlert"
-> & {
-  reducedMotion: boolean;
-  mapReady: boolean;
-};
-
-/**
- * This is an explicitly labelled local fallback for browsers that cannot load
- * the real OpenFreeMap vector basemap. It is never rendered over a ready map.
- */
-function FallbackSchematicMap({
-  alerts,
-  responders,
-  evacuationCenters,
-  hospitals,
-  selectedAlertId,
-  newAlertIds,
-  layers,
-  onSelectAlert,
-  reducedMotion,
-  mapReady,
-}: LocalSchematicMapProps) {
-  return (
-    <div
-      className={styles.fallbackMap}
-      role="region"
-      aria-label="Quezon City operations map"
-      aria-hidden={mapReady}
-    >
-      <svg
-        className={styles.fallbackSvg}
-        viewBox={`0 0 ${SVG_MAP_WIDTH} ${SVG_MAP_HEIGHT}`}
-        preserveAspectRatio="none"
-        role="img"
-        aria-label="Quezon City operations street map with districts and road network"
-      >
-        <title>Quezon City operations street-map context</title>
-        <rect
-          className={styles.fallbackBackground}
-          x="0"
-          y="0"
-          width={SVG_MAP_WIDTH}
-          height={SVG_MAP_HEIGHT}
-        />
-        <g className={styles.fallbackGrid} aria-hidden="true">
-          {LOCAL_GRID_LONGITUDES.map((longitude) => {
-            const top = projectQcCoordinate({
-              latitude: QC_MAP_BOUNDS.maxLatitude,
-              longitude,
-            });
-            const bottom = projectQcCoordinate({
-              latitude: QC_MAP_BOUNDS.minLatitude,
-              longitude,
-            });
-            return (
-              <line
-                key={`grid-longitude-${longitude}`}
-                x1={top.x}
-                y1={top.y}
-                x2={bottom.x}
-                y2={bottom.y}
-              />
-            );
-          })}
-          {LOCAL_GRID_LATITUDES.map((latitude) => {
-            const left = projectQcCoordinate({
-              latitude,
-              longitude: QC_MAP_BOUNDS.minLongitude,
-            });
-            const right = projectQcCoordinate({
-              latitude,
-              longitude: QC_MAP_BOUNDS.maxLongitude,
-            });
-            return (
-              <line
-                key={`grid-latitude-${latitude}`}
-                x1={left.x}
-                y1={left.y}
-                x2={right.x}
-                y2={right.y}
-              />
-            );
-          })}
-        </g>
-        <polygon
-          className={styles.fallbackWater}
-           points={svgPath(FALLBACK_WATER)}
-          aria-hidden="true"
-        />
-        <g className={styles.fallbackDistricts} aria-hidden="true">
-          {LOCAL_DISTRICT_LINES.map((line, index) => (
-            <polyline
-              key={`district-line-${index}`}
-              className={styles.fallbackDistrict}
-              points={svgPath(line)}
-            />
-          ))}
-        </g>
-        <g className={styles.fallbackMinorRoads} aria-hidden="true">
-          {LOCAL_MINOR_ROADS.map((road, index) => (
-            <polyline
-              key={`minor-road-${index}`}
-              className={styles.fallbackMinorRoad}
-              points={svgPath(road)}
-            />
-          ))}
-        </g>
-        <g className={styles.fallbackMajorRoads} aria-hidden="true">
-          {LOCAL_MAJOR_ROADS.map((road, index) => (
-            <polyline
-              key={`major-road-${index}`}
-              className={styles.fallbackMajorRoad}
-              points={svgPath(road)}
-            />
-          ))}
-        </g>
-        <g className={styles.fallbackLabels} aria-hidden="true">
-          {LOCAL_DISTRICT_LABELS.map(({ label, point, city }) => {
-            const position = projectLocalPoint(point);
-            return (
-              <text
-                key={label}
-                className={city ? styles.fallbackCityLabel : styles.fallbackLabel}
-                x={position.x}
-                y={position.y}
-                dominantBaseline="middle"
-              >
-                {label}
-              </text>
-            );
-          })}
-          <text
-            className={styles.fallbackCoordinateLabel}
-            x="18"
-            y="22"
-            dominantBaseline="middle"
-          >
-            14.78°N / 120.95°E
-          </text>
-          <text
-            className={styles.fallbackCoordinateLabel}
-            x={SVG_MAP_WIDTH - 18}
-            y={SVG_MAP_HEIGHT - 18}
-            dominantBaseline="middle"
-            textAnchor="end"
-          >
-            14.60°N / 121.13°E
-          </text>
-        </g>
-      </svg>
-
-      <div
-        className={styles.fallbackMarkerLayer}
-        role="group"
-         aria-label="Map markers and exact report locations"
-      >
-        {alerts.map((alert) => {
-          const coordinates = getAlertCoordinates(alert);
-          const marker = prepareFallbackMarker(alert.id, "alert", coordinates);
-          if (!marker) return null;
-          const position = marker;
-          const label = emergencyLabel(alert.emergencyType);
-          const selected = alert.id === selectedAlertId;
-          const isNew =
-            newAlertIds.includes(alert.id) || alert.status === "RECEIVED";
-          const markerType = alert.emergencyType.toUpperCase();
-          return (
-            <button
-              key={`fallback-alert-${alert.id}`}
-              type="button"
-              className={[
-                styles.alertMarker,
-                styles.fallbackMarker,
-                styles[`marker${markerType}`],
-                alert.status === "RECEIVED"
-                  ? styles.markerStatusReceived
-                  : styles.markerStatusVerified,
-                selected ? styles.markerSelected : "",
-                isNew && !reducedMotion ? styles.markerPulse : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-              style={markerStyle(position)}
-              data-map-marker="alert"
-              data-alert-id={alert.id}
-              data-latitude={String(coordinates.latitude)}
-              data-longitude={String(coordinates.longitude)}
-              data-in-bounds={String(position.inBounds)}
-              aria-label={`${label} SOS ${alert.reference}; ${alert.status.toLowerCase()}; exact coordinates ${coordinates.latitude}, ${coordinates.longitude}`}
-              title={`${label} · ${alert.reference} · ${alert.status}`}
-              onClick={() => onSelectAlert(alert.id)}
-            >
-              <MarkerGlyph label={label} />
-              <span className={styles.markerLabel}>{label}</span>
-            </button>
-          );
-        })}
-
-        {layers.responders &&
-          responders.map((responder) => {
-            const marker = prepareFallbackMarker(
-              responder.id,
-              "responder",
-              responder.coordinates,
-            );
-            if (!marker) return null;
-            const position = marker;
-            const label = responder.vehicleCode?.slice(-2) || "R";
-            const description = `${responder.teamName || responder.teamCode || "Response asset"} · ${responder.status.toLowerCase()}`;
-            return (
-              <div
-                key={`fallback-responder-${responder.id}`}
-                className={`${styles.overlayMarker} ${styles.fallbackOverlayMarker} ${styles.overlayresponders}`}
-                style={markerStyle(position)}
-                role="img"
-                aria-label={`${description}; exact coordinates ${responder.coordinates.latitude}, ${responder.coordinates.longitude}`}
-                title={description}
-                data-map-marker="responder"
-                data-latitude={String(responder.coordinates.latitude)}
-                data-longitude={String(responder.coordinates.longitude)}
-                data-in-bounds={String(position.inBounds)}
-              >
-                <MarkerGlyph label="R" />
-                <span className={styles.markerLabel}>{label}</span>
-              </div>
-            );
-          })}
-
-        {layers.evacuationCenters &&
-          evacuationCenters.map((center) => {
-            const marker = prepareFallbackMarker(
-              center.id,
-              "evacuation-center",
-              center.coordinates,
-            );
-            if (!marker) return null;
-            const position = marker;
-            const description = `${center.name || center.code || "Evacuation site"} · ${center.statusLabel || center.status || "status unknown"}`;
-            return (
-              <div
-                key={`fallback-center-${center.id}`}
-                className={`${styles.overlayMarker} ${styles.fallbackOverlayMarker} ${styles.overlayevacuationCenters}`}
-                style={markerStyle(position)}
-                role="img"
-                aria-label={`${description}; exact coordinates ${center.coordinates.latitude}, ${center.coordinates.longitude}`}
-                title={description}
-                data-map-marker="evacuation-center"
-                data-latitude={String(center.coordinates.latitude)}
-                data-longitude={String(center.coordinates.longitude)}
-                data-in-bounds={String(position.inBounds)}
-              >
-                <MarkerGlyph label="E" />
-                <span className={styles.markerLabel}>E</span>
-              </div>
-            );
-          })}
-
-        {layers.hospitals &&
-          hospitals.map((hospital) => {
-            const marker = prepareFallbackMarker(
-              hospital.id,
-              "hospital",
-              hospital.coordinates,
-            );
-            if (!marker) return null;
-            const position = marker;
-            const description = `${hospital.name || hospital.code || "Hospital"} · ${hospital.status || "status unknown"}`;
-            return (
-              <div
-                key={`fallback-hospital-${hospital.id}`}
-                className={`${styles.overlayMarker} ${styles.fallbackOverlayMarker} ${styles.overlayhospitals}`}
-                style={markerStyle(position)}
-                role="img"
-                aria-label={`${description}; exact coordinates ${hospital.coordinates.latitude}, ${hospital.coordinates.longitude}`}
-                title={description}
-                data-map-marker="hospital"
-                data-latitude={String(hospital.coordinates.latitude)}
-                data-longitude={String(hospital.coordinates.longitude)}
-                data-in-bounds={String(position.inBounds)}
-              >
-                <MarkerGlyph label="H" />
-                <span className={styles.markerLabel}>H</span>
-              </div>
-            );
-          })}
-      </div>
-
-    </div>
-  );
-}
-
 export default function MapView({
   alerts,
   responders,
@@ -838,7 +419,7 @@ export default function MapView({
     // Next's client bundle does not publish MapLibre's sibling worker module
     // at the URL inferred from import.meta.url. Point MapLibre at the matching
     // versioned worker artifact so vector tiles can be parsed in a real worker
-    // while keeping the immediate local schematic underneath during startup.
+    // while keeping the MapLibre surface mounted during startup.
     const mapLibreWorkerFile =
       process.env.NODE_ENV === "production"
         ? "maplibre-gl-worker.mjs"
@@ -855,6 +436,7 @@ export default function MapView({
       attributionControl: false,
     });
     mapRef.current = map;
+    const removeMissingStyleImageResolver = installMissingStyleImageResolver(map);
     map.addControl(new NavigationControl({ showCompass: true }), "top-right");
     map.addControl(
       new AttributionControl({
@@ -940,6 +522,7 @@ export default function MapView({
       map.off("idle", markReady);
       map.off("render", markReady);
       map.off("error", reportMapError);
+      removeMissingStyleImageResolver();
       markers.forEach((marker) => marker.remove());
       markers.clear();
       map.remove();
@@ -1140,19 +723,8 @@ export default function MapView({
   }, [alerts, mapReady, selectedAlertId]);
 
   return (
-    <div className={styles.mapSurface}>
-      <FallbackSchematicMap
-        alerts={alerts}
-        responders={responders}
-        evacuationCenters={evacuationCenters}
-        hospitals={hospitals}
-        selectedAlertId={selectedAlertId}
-        newAlertIds={newAlertIds}
-        layers={layers}
-        onSelectAlert={onSelectAlert}
-        reducedMotion={reducedMotion}
-        mapReady={mapReady}
-      />
+    <div className={`${styles.mapSurface} ${mapReady ? styles.mapSurfaceReady : styles.mapSurfaceLoading}`}>
+      <MapLoadingSurface mapReady={mapReady} />
       <div
         ref={mapContainerRef}
         className={`${styles.map} ${mapReady ? styles.mapEnhanced : ""}`}
@@ -1160,12 +732,13 @@ export default function MapView({
         aria-label="Interactive Quezon City operations map"
         aria-hidden={!mapReady}
       />
-      <div className={styles.mapControls} role="group" aria-label="Map controls">
+      <div className={styles.mapControls} role="group" aria-label="Map controls" aria-hidden={!mapReady}>
         <button
           type="button"
           aria-label="Toggle 3D map view"
           title="Toggle 3D map view"
           aria-pressed={is3d}
+          disabled={!mapReady}
           onClick={() => {
             const map = mapRef.current;
             if (!map) return;
@@ -1184,6 +757,7 @@ export default function MapView({
           type="button"
           aria-label="Zoom in"
           title="Zoom in"
+          disabled={!mapReady}
           onClick={() => mapRef.current?.zoomIn({ duration: reducedMotion ? 0 : 260 })}
         >
           <Plus size={16} weight="bold" aria-hidden="true" />
@@ -1192,6 +766,7 @@ export default function MapView({
           type="button"
           aria-label="Zoom out"
           title="Zoom out"
+          disabled={!mapReady}
           onClick={() => mapRef.current?.zoomOut({ duration: reducedMotion ? 0 : 260 })}
         >
           <Minus size={16} weight="bold" aria-hidden="true" />
@@ -1200,6 +775,7 @@ export default function MapView({
           type="button"
           aria-label="Recenter Quezon City map"
           title="Recenter Quezon City map"
+          disabled={!mapReady}
           onClick={() => {
             const map = mapRef.current;
             const config = configRef.current;
@@ -1228,14 +804,14 @@ export default function MapView({
           <StackSimple size={15} weight="bold" aria-hidden="true" />
         </button>
       </div>
-      <div className={styles.mapLegendPanel} aria-label="Map legend">
+      <div className={styles.mapLegendPanel} aria-label="Map legend" aria-hidden={!mapReady}>
         <strong>MAP LEGEND</strong>
         <span><i className={styles.legendIncidentMarker} /> Active incident</span>
         <span><i className={styles.legendIncomingMarker} /> Incoming report</span>
         <span><i className={styles.legendMedicalMarker} /> Medical emergency</span>
         <span><i className={styles.legendFacilityMarker} /> Response facility</span>
       </div>
-      <div className={styles.mapStatus} role="status" aria-live="polite">
+      <div className={styles.mapStatus} role="status" aria-live="polite" aria-hidden={!mapReady}>
         <span>
           QUEZON CITY OPERATIONS · EXACT REPORT COORDINATES
         </span>
