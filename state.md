@@ -1,15 +1,15 @@
 # ResQCity canonical project state
 
-STATE_VERSION: 6
+STATE_VERSION: 7
 STATE_MARKERS: 7/7
-UPDATED: 2026-09-20 (Asia/Manila)
+UPDATED: 2026-09-21 (Asia/Manila)
 PROJECT: ResQCity
 ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 
 ## Lifecycle
 
 STATUS: M6_M8_ACTIVE_WIP_VALIDATION
-READINESS: CP1-CP5 and CP7 are verified against the live local Oracle runtime; CP6 browser workflow is authenticated and layout-verified, with action/reconnect acceptance and final reconciliation still open. No release claim is made.
+READINESS: CP1-CP5 and CP7 are verified against the live local Oracle runtime. CP6 implementation and browser layout checks are current, but the credentialed citizen-SOS-to-Oracle-to-command-center browser flow, action/reconnect acceptance, and final reconciliation remain open. No release claim is made.
 SCOPE: Preserved M0–M5 foundation and first slice; M6–M8 is active/incomplete, not excluded.
 NEXT_ACTION: Finish the browser-side command-center action/reconnect acceptance and final release review. Do not push or release without explicit authorization.
 
@@ -67,13 +67,13 @@ The complete local evidence and finish verdict are in the [M3–M5 first-slice r
 
 ## M6–M8 active checkpoint
 
-### Current continuation verification (2026-09-20)
+### Current continuation verification (2026-09-21)
 
 - Oracle `resqcity-oracle-26ai` is healthy on `FREEPDB1`; migration ledger versions `1`, `2`, and `3` are each present once. Contracts `005`, `006`, and `007` pass; Spatial metadata/index counts are `8/8`, invalid objects are `0`, and temporary privileges/helpers/browser users are `0`.
 - The authenticated M8 live harness passes `10/10`, including transaction rollback, idempotency, concurrency, and atomic dispatch/resource issuance. Oracle and Spatial/VECTOR health endpoints pass.
-- Current regression evidence is API `157` unit tests, API e2e `47` tests, command center `27` tests, mobile `21` tests, database source contracts `20` tests, and the workspace typecheck/lint/build checks.
+- Current regression evidence is API `159` unit tests, API e2e `50` tests, command center `46` tests, mobile `21` tests, database source contracts `20` tests, and clean workspace typecheck/lint/build checks.
 - Pre-push verification on 2026-09-20 repeated the complete workspace suite, live M8 harness, database source contracts, Oracle health/Spatial/VECTOR probes, and localhost command-center HTTP check with passing results.
-- Real Edge browser automation authenticated a synthetic operator, rendered the map-first command center at `1920x1200` and `2560x1440` without overflow, and cleaned the temporary account. Full browser action/reconnect acceptance remains the final WIP gate.
+- Real Edge browser automation authenticated a synthetic operator, rendered the map-first command center at `1920x1200` and `2560x1440` without overflow, and cleaned the temporary account. A later in-app browser check verified that startup no longer renders the legacy schematic, the real MapLibre canvas reaches ready state, and the loading layer becomes hidden. The API was not running for that visual check, so the credentialed citizen-SOS-to-Oracle-to-command-center browser path and action/reconnect acceptance remain open.
 
 The bullets below are the historical 2026-09-17 checkpoint and are retained for
 recovery context; the current verification above supersedes their open-state
@@ -91,7 +91,7 @@ claims where the live evidence now exists.
 - Local WIP branch: `codex/m6-m8-wip`; the existing `main` branch remains the stable M3–M5 snapshot.
 - GitHub origin: `https://github.com/jieuneun1999/ResQCity.git`.
 - GitHub visibility: `PRIVATE`; default branch: `main`.
-- Current M6–M8 WIP checkpoint `66704355fcf3ae9c333a2994eba1fc5aa6ba113a` is pushed to private `origin/codex/m6-m8-wip`; this is an unreleased progress snapshot.
+- Current M6–M8 implementation checkpoint `83f23e0f5da7ec0562c2c15262ad5895fa0ef56d` is pushed to private `origin/codex/m6-m8-wip`; this state-document successor intentionally does not self-record its own future hash. This remains an unreleased progress snapshot.
 - The immutable M3–M5 first-slice implementation snapshot is commit `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f`.
 - That M3–M5 implementation commit is pushed to private `origin/main`, and `git ls-remote origin refs/heads/main` matched the exact hash.
 - The exact immutable M2 implementation snapshot is commit `3c0dbc4bae4613c62e441dcfa36798209b2979a8`.
