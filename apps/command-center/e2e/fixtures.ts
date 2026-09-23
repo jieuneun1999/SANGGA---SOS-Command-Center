@@ -1,0 +1,622 @@
+import type { Page } from "@playwright/test";
+
+import type { OperationsSnapshot } from "../lib/operations-types";
+import type {
+  OperationalDispatch,
+  OperationalDispatchDetail,
+  OperationalIncident,
+  OperationalIncidentDetail,
+  OperationalInventory,
+  OperationalResponder,
+  OperationalSnapshot,
+  OperationalTeam,
+  OperationalVehicle,
+  OperatorSession,
+} from "../lib/operational-types";
+
+export const ADMIN_SESSION = {
+  accessToken: "e2e-admin-session",
+  expiresIn: 3600,
+  tokenType: "Bearer",
+  user: {
+    userId: 9901,
+    username: "e2e-admin",
+    displayName: "E2E Admin",
+    role: "ADMIN",
+  },
+} satisfies OperatorSession;
+
+const ALERT_RECEIVED = "2026-09-21T10:00:00.000Z";
+const ALERT_VERIFIED = "2026-09-21T09:42:00.000Z";
+
+export const E2E_SNAPSHOT = {
+  sosInbox: [
+    {
+      id: 7001,
+      reference: "SOS-E2E-7001",
+      clientReportId: "client-e2e-7001",
+      emergencyType: "FLOOD",
+      peopleCount: 4,
+      description: "E2E fixture report for a flooded residential lane.",
+      status: "RECEIVED",
+      reportedAt: ALERT_RECEIVED,
+      receivedAt: ALERT_RECEIVED,
+      gpsAccuracyMeters: 8,
+      connectivityCode: "ONLINE",
+      transportCode: "HTTPS",
+      coordinates: { latitude: 14.6768, longitude: 121.0564 },
+      barangayId: 11,
+      barangayDisplayName: "Pansol",
+      districtNo: 3,
+      deviceId: 17001,
+    },
+    {
+      id: 7002,
+      reference: "SOS-E2E-7002",
+      clientReportId: "client-e2e-7002",
+      emergencyType: "MEDICAL",
+      peopleCount: 1,
+      description: "E2E fixture report for a medical response check.",
+      status: "VERIFIED",
+      reportedAt: ALERT_VERIFIED,
+      receivedAt: ALERT_VERIFIED,
+      gpsAccuracyMeters: 12,
+      connectivityCode: "ONLINE",
+      transportCode: "HTTPS",
+      coordinates: { latitude: 14.6509, longitude: 121.0431 },
+      barangayId: 12,
+      barangayDisplayName: "Loyola Heights",
+      districtNo: 4,
+      deviceId: 17002,
+    },
+  ],
+  responders: [
+    {
+      id: 8101,
+      teamId: 4101,
+      vehicleCode: "QC-E2E-01",
+      vehicleType: "Rescue truck",
+      teamCode: "TEAM-E2E-01",
+      teamName: "Pansol Response Unit",
+      status: "AVAILABLE",
+      coordinates: { latitude: 14.6721, longitude: 121.0514 },
+    },
+    {
+      id: 8102,
+      teamId: 4102,
+      vehicleCode: "QC-E2E-02",
+      vehicleType: "Ambulance",
+      teamCode: "TEAM-E2E-02",
+      teamName: "Loyola Medical Unit",
+      status: "AVAILABLE",
+      coordinates: { latitude: 14.6498, longitude: 121.0473 },
+    },
+  ],
+  evacuationCenters: [
+    {
+      id: 5101,
+      code: "EVAC-E2E-01",
+      name: "Pansol Covered Court",
+      status: "OPEN",
+      statusLabel: "Open",
+      capacity: 240,
+      occupied: 86,
+      available: 154,
+      coordinates: { latitude: 14.6782, longitude: 121.0582 },
+      address: "Pansol, Quezon City",
+      contactNumber: "+63 2 8000 7001",
+      barangayId: 11,
+      barangayDisplayName: "Pansol",
+      districtNo: 3,
+      publicSiteId: 6101,
+      operationalValuesSynthetic: "true",
+    },
+    {
+      id: 5102,
+      code: "EVAC-E2E-02",
+      name: "Loyola Heights Gymnasium",
+      status: "OPEN",
+      statusLabel: "Open",
+      capacity: 180,
+      occupied: 24,
+      available: 156,
+      coordinates: { latitude: 14.652, longitude: 121.0442 },
+      address: "Loyola Heights, Quezon City",
+      contactNumber: "+63 2 8000 7002",
+      barangayId: 12,
+      barangayDisplayName: "Loyola Heights",
+      districtNo: 4,
+      publicSiteId: 6102,
+      operationalValuesSynthetic: "true",
+    },
+  ],
+  hospitals: [
+    {
+      id: 5201,
+      code: "HOSP-E2E-01",
+      name: "Quezon City General Hospital",
+      ownershipCode: "PUBLIC",
+      status: "OPERATIONAL",
+      address: "Seminary Road, Quezon City",
+      contactText: "+63 2 8000 7101",
+      barangayId: 11,
+      barangayDisplayName: "Pansol",
+      districtNo: 3,
+      isActive: "Y",
+      coordinates: { latitude: 14.6736, longitude: 121.0499 },
+    },
+    {
+      id: 5202,
+      code: "HOSP-E2E-02",
+      name: "Loyola Medical Center",
+      ownershipCode: "PRIVATE",
+      status: "OPERATIONAL",
+      address: "Katipunan Avenue, Quezon City",
+      contactText: "+63 2 8000 7102",
+      barangayId: 12,
+      barangayDisplayName: "Loyola Heights",
+      districtNo: 4,
+      isActive: "Y",
+      coordinates: { latitude: 14.6499, longitude: 121.0461 },
+    },
+  ],
+  statusCounts: { RECEIVED: 1, VERIFIED: 1 },
+} satisfies OperationsSnapshot;
+
+export const E2E_INCIDENTS: OperationalIncident[] = [
+  {
+    incidentId: 5001,
+    incidentReference: "INC-E2E-5001 · SOS-E2E-7001",
+    incidentTypeCode: "FLOOD",
+    title: "Flood response · SOS-E2E-7001",
+    summary: "Flooded residential lane requires a verified response team.",
+    statusCode: "IN_PROGRESS",
+    priorityCode: "HIGH",
+    coordinates: { latitude: 14.6768, longitude: 121.0564 },
+    linkedReportCount: 1,
+    activeDispatchCount: 1,
+    latestStatusChangeAt: ALERT_RECEIVED,
+  },
+  {
+    incidentId: 5002,
+    incidentReference: "INC-E2E-5002 · SOS-E2E-7002",
+    incidentTypeCode: "MEDICAL",
+    title: "Medical response · SOS-E2E-7002",
+    summary: "Terminal fixture incident retained for history acceptance.",
+    statusCode: "RESOLVED",
+    priorityCode: "MEDIUM",
+    coordinates: { latitude: 14.6509, longitude: 121.0431 },
+    linkedReportCount: 1,
+    activeDispatchCount: 0,
+    latestStatusChangeAt: "2026-09-21T09:50:00.000Z",
+  },
+];
+
+export const E2E_DISPATCHES: OperationalDispatch[] = [
+  {
+    dispatchId: 6001,
+    dispatchReference: "DSP-E2E-6001",
+    incidentId: 5001,
+    incidentReference: E2E_INCIDENTS[0].incidentReference,
+    teamId: 4101,
+    teamCode: "TEAM-E2E-01",
+    responderId: 8101,
+    responderCode: "RESP-E2E-01",
+    vehicleId: 8101,
+    vehicleCode: "QC-E2E-01",
+    statusCode: "EN_ROUTE",
+    requestedAt: ALERT_RECEIVED,
+    updatedAt: "2026-09-21T10:04:00.000Z",
+  },
+  {
+    dispatchId: 6002,
+    dispatchReference: "DSP-E2E-6002",
+    incidentId: 5002,
+    incidentReference: E2E_INCIDENTS[1].incidentReference,
+    teamId: 4102,
+    teamCode: "TEAM-E2E-02",
+    responderId: 8102,
+    responderCode: "RESP-E2E-02",
+    vehicleId: 8102,
+    vehicleCode: "QC-E2E-02",
+    statusCode: "COMPLETED",
+    requestedAt: "2026-09-21T09:40:00.000Z",
+    updatedAt: "2026-09-21T09:49:00.000Z",
+  },
+];
+
+export const E2E_TEAMS: OperationalTeam[] = [
+  {
+    teamId: 4101,
+    teamCode: "TEAM-E2E-01",
+    teamName: "Pansol Response Unit",
+    statusCode: "AVAILABLE",
+    availableResponderCount: 3,
+    activeDispatchCount: 1,
+    baseLocation: { latitude: 14.6721, longitude: 121.0514 },
+  },
+  {
+    teamId: 4102,
+    teamCode: "TEAM-E2E-02",
+    teamName: "Loyola Medical Unit",
+    statusCode: "AVAILABLE",
+    availableResponderCount: 2,
+    activeDispatchCount: 0,
+    baseLocation: { latitude: 14.6498, longitude: 121.0473 },
+  },
+];
+
+export const E2E_RESPONDERS: OperationalResponder[] = [
+  {
+    responderId: 8101,
+    responderCode: "RESP-E2E-01",
+    displayName: "Alex Rivera",
+    teamId: 4101,
+    teamCode: "TEAM-E2E-01",
+    statusCode: "AVAILABLE",
+  },
+  {
+    responderId: 8102,
+    responderCode: "RESP-E2E-02",
+    displayName: "Jamie Santos",
+    teamId: 4102,
+    teamCode: "TEAM-E2E-02",
+    statusCode: "AVAILABLE",
+  },
+];
+
+export const E2E_VEHICLES: OperationalVehicle[] = [
+  {
+    vehicleId: 8101,
+    vehicleCode: "QC-E2E-01",
+    vehicleType: "Rescue truck",
+    teamId: 4101,
+    statusCode: "AVAILABLE",
+  },
+  {
+    vehicleId: 8102,
+    vehicleCode: "QC-E2E-02",
+    vehicleType: "Ambulance",
+    teamId: 4102,
+    statusCode: "AVAILABLE",
+  },
+];
+
+export const E2E_INVENTORY: OperationalInventory[] = [
+  {
+    inventoryId: 9101,
+    resourceCode: "MED-KIT-E2E",
+    resourceName: "Emergency medical kit",
+    categoryCode: "MEDICAL",
+    categoryLabel: "Medical supplies",
+    unitOfMeasure: "kit",
+    holderType: "TEAM",
+    holderCode: "TEAM-E2E-02",
+    holderName: "Loyola Medical Unit",
+    quantityOnHand: 18,
+    quantityReserved: 2,
+    availableQuantity: 16,
+    updatedAt: "2026-09-21T09:30:00.000Z",
+  },
+  {
+    inventoryId: 9102,
+    resourceCode: "WATER-E2E",
+    resourceName: "Drinking water",
+    categoryCode: "RELIEF",
+    categoryLabel: "Relief supplies",
+    unitOfMeasure: "case",
+    holderType: "WAREHOUSE",
+    holderCode: "WH-E2E-01",
+    holderName: "Quezon City Response Warehouse",
+    quantityOnHand: 80,
+    quantityReserved: 10,
+    availableQuantity: 70,
+    updatedAt: "2026-09-21T09:25:00.000Z",
+  },
+];
+
+export const E2E_OPERATIONAL_SNAPSHOT = {
+  incidents: E2E_INCIDENTS,
+  dispatches: E2E_DISPATCHES,
+  teams: E2E_TEAMS,
+  responders: E2E_RESPONDERS,
+  vehicles: E2E_VEHICLES,
+  inventory: E2E_INVENTORY,
+} satisfies OperationalSnapshot;
+
+const linkedReport = {
+  sosReportId: 7001,
+  sosReference: "SOS-E2E-7001",
+  emergencyType: "FLOOD",
+  statusCode: "RECEIVED",
+  peopleCount: 4,
+  description: "E2E fixture report for a flooded residential lane.",
+  reportedAt: ALERT_RECEIVED,
+  receivedAt: ALERT_RECEIVED,
+  coordinates: { latitude: 14.6768, longitude: 121.0564 },
+  linkType: "PRIMARY",
+};
+
+const terminalLinkedReport = {
+  ...linkedReport,
+  sosReportId: 7002,
+  sosReference: "SOS-E2E-7002",
+  emergencyType: "MEDICAL",
+  statusCode: "VERIFIED",
+  peopleCount: 1,
+  description: "E2E fixture report for a medical response check.",
+  reportedAt: ALERT_VERIFIED,
+  receivedAt: ALERT_VERIFIED,
+  coordinates: { latitude: 14.6509, longitude: 121.0431 },
+};
+
+export const E2E_INCIDENT_DETAILS: Record<number, OperationalIncidentDetail> = {
+  5001: {
+    ...E2E_INCIDENTS[0],
+    linkedReports: [linkedReport],
+    timeline: [
+      {
+        eventId: 9501,
+        eventType: "STATUS",
+        actionType: "STATUS_CHANGE",
+        statusCode: "IN_PROGRESS",
+        priorStatusCode: "ACKNOWLEDGED",
+        occurredAt: "2026-09-21T10:03:00.000Z",
+        actorUserId: 9901,
+        actorUsername: "e2e-admin",
+        reason: "E2E fixture status transition.",
+        correlationId: "corr-e2e-9501",
+      },
+      {
+        eventId: 9502,
+        eventType: "AUDIT",
+        actionType: "INCIDENT_REVIEWED",
+        statusCode: "IN_PROGRESS",
+        priorStatusCode: "ACKNOWLEDGED",
+        occurredAt: "2026-09-21T10:03:30.000Z",
+        actorUserId: 9901,
+        actorUsername: "e2e-admin",
+        reason: "E2E fixture audit event.",
+        correlationId: "corr-e2e-9502",
+      },
+    ],
+  },
+  5002: {
+    ...E2E_INCIDENTS[1],
+    linkedReports: [terminalLinkedReport],
+    timeline: [
+      {
+        eventId: 9601,
+        eventType: "STATUS",
+        actionType: "STATUS_CHANGE",
+        statusCode: "RESOLVED",
+        priorStatusCode: "IN_PROGRESS",
+        occurredAt: "2026-09-21T09:49:00.000Z",
+        actorUserId: 9901,
+        actorUsername: "e2e-admin",
+        reason: "E2E fixture status closure.",
+        correlationId: "corr-e2e-9601",
+      },
+      {
+        eventId: 9602,
+        eventType: "AUDIT",
+        actionType: "AUDIT_RECORDED",
+        statusCode: "RESOLVED",
+        priorStatusCode: "IN_PROGRESS",
+        occurredAt: "2026-09-21T09:50:00.000Z",
+        actorUserId: 9901,
+        actorUsername: "e2e-admin",
+        reason: "E2E fixture audit record.",
+        correlationId: "corr-e2e-9602",
+      },
+    ],
+  },
+};
+
+export const E2E_DISPATCH_DETAILS: Record<number, OperationalDispatchDetail> = {
+  6001: {
+    ...E2E_DISPATCHES[0],
+    resourceAllocations: [],
+    timeline: [
+      {
+        eventId: 9701,
+        eventType: "HISTORY",
+        actionType: "DISPATCH_EN_ROUTE",
+        statusCode: "EN_ROUTE",
+        priorStatusCode: "APPROVED",
+        occurredAt: "2026-09-21T10:04:00.000Z",
+        actorUserId: 9901,
+        actorUsername: "e2e-admin",
+        reason: "E2E fixture dispatch movement.",
+        correlationId: "corr-e2e-9701",
+      },
+      {
+        eventId: 9702,
+        eventType: "AUDIT",
+        actionType: "DISPATCH_AUDIT",
+        statusCode: "EN_ROUTE",
+        priorStatusCode: "APPROVED",
+        occurredAt: "2026-09-21T10:04:30.000Z",
+        actorUserId: 9901,
+        actorUsername: "e2e-admin",
+        reason: "E2E fixture dispatch audit.",
+        correlationId: "corr-e2e-9702",
+      },
+    ],
+  },
+  6002: {
+    ...E2E_DISPATCHES[1],
+    resourceAllocations: [],
+    timeline: [
+      {
+        eventId: 9801,
+        eventType: "HISTORY",
+        actionType: "DISPATCH_COMPLETED",
+        statusCode: "COMPLETED",
+        priorStatusCode: "ARRIVED",
+        occurredAt: "2026-09-21T09:49:00.000Z",
+        actorUserId: 9901,
+        actorUsername: "e2e-admin",
+        reason: "E2E fixture dispatch completion.",
+        correlationId: "corr-e2e-9801",
+      },
+      {
+        eventId: 9802,
+        eventType: "AUDIT",
+        actionType: "AUDIT_RECORDED",
+        statusCode: "COMPLETED",
+        priorStatusCode: "ARRIVED",
+        occurredAt: "2026-09-21T09:50:00.000Z",
+        actorUserId: 9901,
+        actorUsername: "e2e-admin",
+        reason: "E2E fixture dispatch audit.",
+        correlationId: "corr-e2e-9802",
+      },
+    ],
+  },
+};
+
+export async function installResQCityFixture(page: Page): Promise<void> {
+  await page.addInitScript((session: OperatorSession) => {
+    window.sessionStorage.setItem(
+      "resqcity.command-center.operator-session",
+      JSON.stringify(session),
+    );
+  }, ADMIN_SESSION);
+
+  await page.route("**/api/**", async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    const requestOrigin = request.headers().origin;
+    const corsHeaders = {
+      "access-control-allow-origin": requestOrigin || "http://localhost:3100",
+      "access-control-allow-credentials": "true",
+      "access-control-allow-methods": "GET, OPTIONS",
+      "access-control-allow-headers":
+        "Accept, Authorization, Content-Type, Idempotency-Key, X-Correlation-Id",
+      "access-control-max-age": "600",
+      Vary: "Origin",
+    };
+
+    if (request.method() === "OPTIONS") {
+      await route.fulfill({ status: 204, headers: corsHeaders });
+      return;
+    }
+
+    // Every HTTP API call is handled locally. Any non-GET is deliberately
+    // rejected so a harness test cannot accidentally write to a real service.
+    if (request.method() !== "GET") {
+      await route.fulfill({
+        status: 405,
+        contentType: "application/json",
+        headers: corsHeaders,
+        body: JSON.stringify({ message: "E2E fixture does not permit writes." }),
+      });
+      return;
+    }
+
+    const json = (() => {
+      switch (url.pathname) {
+        case "/api/operations/snapshot":
+          return E2E_SNAPSHOT;
+        case "/api/incidents":
+          return E2E_INCIDENTS;
+        case "/api/dispatches":
+          return E2E_DISPATCHES;
+        case "/api/assets/teams":
+          return E2E_TEAMS;
+        case "/api/assets/responders":
+          return E2E_RESPONDERS;
+        case "/api/assets/vehicles":
+          return E2E_VEHICLES;
+        case "/api/resources/inventory":
+          return E2E_INVENTORY;
+        case "/api/spatial/resolve-barangay":
+          return {
+            matchStatus: "MATCH",
+            barangayId: 11,
+            barangayDisplayName: "Pansol",
+            districtNo: 3,
+          };
+        case "/api/spatial/nearby-incidents":
+          return [
+            {
+              incidentId: 5001,
+              incidentReference: E2E_INCIDENTS[0].incidentReference,
+              statusCode: "IN_PROGRESS",
+              priorityCode: "HIGH",
+              linkedReportCount: 1,
+              distanceMeters: 240,
+            },
+          ];
+        case "/api/spatial/teams":
+          return [
+            {
+              teamId: 4101,
+              teamCode: "TEAM-E2E-01",
+              teamName: "Pansol Response Unit",
+              statusCode: "AVAILABLE",
+              distanceMeters: 180,
+              availableResponderCount: 3,
+              capabilityCode: "FLOOD_RESPONSE",
+            },
+          ];
+        case "/api/spatial/hospitals":
+          return [
+            {
+              hospitalId: 5201,
+              hospitalCode: "HOSP-E2E-01",
+              hospitalName: "Quezon City General Hospital",
+              ownershipCode: "PUBLIC",
+              addressText: "Seminary Road, Quezon City",
+              barangayDisplayName: "Pansol",
+              distanceMeters: 850,
+            },
+          ];
+        case "/api/spatial/evacuation-centers":
+          return [
+            {
+              evacuationCenterId: 5101,
+              centerCode: "EVAC-E2E-01",
+              centerName: "Pansol Covered Court",
+              statusCode: "OPEN",
+              capacity: 240,
+              occupiedCapacity: 86,
+              availableCapacity: 154,
+              addressText: "Pansol, Quezon City",
+              barangayDisplayName: "Pansol",
+              operationalValuesSynthetic: true,
+              distanceMeters: 320,
+            },
+          ];
+        default: {
+          const detailMatch = url.pathname.match(/^\/api\/(incidents|dispatches)\/(\d+)$/);
+          if (detailMatch) {
+            const id = Number(detailMatch[2]);
+            return detailMatch[1] === "incidents"
+              ? E2E_INCIDENT_DETAILS[id]
+              : E2E_DISPATCH_DETAILS[id];
+          }
+          return undefined;
+        }
+      }
+    })();
+
+    if (json === undefined) {
+      await route.fulfill({
+        status: 404,
+        contentType: "application/json",
+        headers: corsHeaders,
+        body: JSON.stringify({ message: `Unmapped E2E GET: ${url.pathname}` }),
+      });
+      return;
+    }
+
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: { ...corsHeaders, "cache-control": "no-store" },
+      body: JSON.stringify(json),
+    });
+  });
+}

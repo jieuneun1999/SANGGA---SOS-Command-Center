@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getMapConfig } from "./map-config";
+import { getMapCameraPolicy, getMapConfig } from "./map-config";
 import type { StyleSpecification } from "maplibre-gl";
 
 type FirstSliceMapConfig = {
@@ -74,5 +74,32 @@ describe("first-slice Quezon City map configuration", () => {
         },
       },
     });
+  });
+
+  it("keeps focused pitch subordinate to a desktop selected incident", () => {
+    expect(
+      getMapCameraPolicy({
+        viewportWidth: 1920,
+        selectedIncident: true,
+        zoom: 15,
+        reducedMotion: false,
+      }),
+    ).toEqual({ pitch: 26, transition: "ease", duration: 280 });
+    expect(
+      getMapCameraPolicy({
+        viewportWidth: 760,
+        selectedIncident: true,
+        zoom: 16,
+        reducedMotion: false,
+      }),
+    ).toEqual({ pitch: 0, transition: "jump", duration: 0 });
+    expect(
+      getMapCameraPolicy({
+        viewportWidth: 1920,
+        selectedIncident: true,
+        zoom: 16,
+        reducedMotion: true,
+      }),
+    ).toEqual({ pitch: 0, transition: "jump", duration: 0 });
   });
 });

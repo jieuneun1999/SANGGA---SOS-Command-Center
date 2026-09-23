@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
-import type { OperationsAlert } from "../lib/operations-types";
+import type { OperationsAlert, OperationsHospital } from "../lib/operations-types";
+import { EMPTY_OPERATIONAL_LINKS } from "../lib/operational-links";
 
 import {
   QC_MAP_BOUNDS,
@@ -10,6 +11,8 @@ import {
   SVG_MAP_WIDTH,
   getSelectionCameraTarget,
   getSelectionTransition,
+  getAlertMarkerPresentation,
+  getHospitalMarkerLabel,
   installMissingStyleImageResolver,
   MapLoadingSurface,
   default as MapView,
@@ -36,6 +39,7 @@ const emptyMapProps = {
   selectedAlertId: null,
   newAlertIds: [],
   layers: { responders: true, evacuationCenters: true, hospitals: true },
+  operationalLinks: EMPTY_OPERATIONAL_LINKS,
   onSelectAlert: () => undefined,
 };
 
@@ -166,6 +170,51 @@ describe("report selection camera contract", () => {
   });
 });
 
+describe("alert marker semantics", () => {
+  it("keeps the default Live Operations marker as an interactive SOS", () => {
+    expect(getAlertMarkerPresentation(emptyMapProps.alerts[0])).toEqual({
+      noun: "SOS",
+      accessibleName: "FIRE SOS SIM-INIT-001; received",
+      title: "FIRE · SIM-INIT-001",
+      interactive: true,
+    });
+  });
+
+  it("supports a noninteractive incident marker with incident labeling", () => {
+    expect(
+      getAlertMarkerPresentation(emptyMapProps.alerts[0], {
+        noun: "incident",
+        interactive: false,
+      }),
+    ).toEqual({
+      noun: "incident",
+      accessibleName: "FIRE incident SIM-INIT-001; received",
+      title: "FIRE incident · SIM-INIT-001",
+      interactive: false,
+    });
+  });
+});
+
+describe("facility marker semantics", () => {
+  const hospital = {
+    id: "hospital-1",
+    name: "Quezon City General",
+    coordinates: { latitude: 14.676, longitude: 121.0437 },
+  } satisfies OperationsHospital;
+
+  it("uses modeled hospital activity when the public record has no status", () => {
+    expect(getHospitalMarkerLabel({ ...hospital, isActive: "Y" })).toBe(
+      "Quezon City General · Active",
+    );
+    expect(getHospitalMarkerLabel({ ...hospital, isActive: "N" })).toBe(
+      "Quezon City General · Inactive",
+    );
+    expect(getHospitalMarkerLabel(hospital)).toBe(
+      "Quezon City General · Status unavailable",
+    );
+  });
+});
+
 describe("map HUD surface contract", () => {
   it("keeps basemap tint while omitting the fixed crosshair reticle", () => {
     const css = readFileSync(
@@ -179,6 +228,27 @@ describe("map HUD surface contract", () => {
     expect(beforePseudoElement).not.toContain("linear-gradient(90deg");
     expect(beforePseudoElement).not.toContain("linear-gradient(0deg");
     expect(beforePseudoElement).not.toContain("radial-gradient(");
+  });
+});
+
+describe("map legend modes", () => {
+  it("keeps the operations legend as the default", () => {
+    const markup = renderToStaticMarkup(createElement(MapView, emptyMapProps));
+
+    expect(markup).toContain("Active incident");
+    expect(markup).toContain("Incoming report");
+  });
+
+  it("uses a facility-only legend when requested", () => {
+    const markup = renderToStaticMarkup(
+      createElement(MapView, { ...emptyMapProps, legendMode: "facilities" }),
+    );
+
+    expect(markup).toContain("FACILITY LEGEND");
+    expect(markup).toContain("Facility location");
+    expect(markup).toContain("QUEZON CITY FACILITIES");
+    expect(markup).not.toContain("Active incident");
+    expect(markup).not.toContain("Incoming report");
   });
 });
 

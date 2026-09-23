@@ -5,10 +5,10 @@ import { Minus } from "@phosphor-icons/react/dist/csr/Minus";
 import { NavigationArrow } from "@phosphor-icons/react/dist/csr/NavigationArrow";
 import { Plus } from "@phosphor-icons/react/dist/csr/Plus";
 import { StackSimple } from "@phosphor-icons/react/dist/csr/StackSimple";
-import { Cube } from "@phosphor-icons/react/dist/csr/Cube";
 import {
   AttributionControl,
   ErrorEvent,
+  GeoJSONSource,
   Map as MapLibreMap,
   Marker,
   NavigationControl,
@@ -25,11 +25,17 @@ import type {
   OperationsHospital,
   OperationsResponder,
 } from "../lib/operations-types";
+import { getHospitalStatusLabel } from "../lib/facilities-workspace-model";
 import {
   getMapConfig,
+  getMapCameraPolicy,
   OPENFREEMAP_ATTRIBUTION,
   OPENFREEMAP_STYLE_URL,
 } from "../lib/map-config";
+import {
+  EMPTY_OPERATIONAL_LINKS,
+  type OperationalLinks,
+} from "../lib/operational-links";
 import {
   QUEZON_CITY_BOUNDARY,
   QUEZON_CITY_BOUNDARY_FILL_LAYER_ID,
@@ -132,8 +138,27 @@ export type MapViewProps = {
     evacuationCenters: boolean;
     hospitals: boolean;
   };
-  onSelectAlert: (alertId: string) => void;
+  operationalLinks?: OperationalLinks;
+  onSelectAlert?: (alertId: string) => void;
+  markerSemantics?: AlertMarkerSemantics;
+  legendMode?: MapLegendMode;
 };
+
+export type AlertMarkerSemantics = {
+  noun: "SOS" | "incident";
+  interactive: boolean;
+};
+
+export type MapLegendMode = "operations" | "facilities";
+
+export const DEFAULT_ALERT_MARKER_SEMANTICS: AlertMarkerSemantics = {
+  noun: "SOS",
+  interactive: true,
+};
+
+export const OPERATIONAL_LINK_SOURCE_ID = "resqcity-operational-links";
+export const OPERATIONAL_LINK_HALO_LAYER_ID = "resqcity-operational-links-halo";
+export const OPERATIONAL_LINK_LAYER_ID = "resqcity-operational-links-assigned";
 
 export function MapLoadingSurface({ mapReady }: { mapReady: boolean }) {
   return (
@@ -305,14 +330,37 @@ function appendMarkerText(element: HTMLElement, label: string): void {
   element.appendChild(text);
 }
 
+export type AlertMarkerPresentation = {
+  noun: AlertMarkerSemantics["noun"];
+  accessibleName: string;
+  title: string;
+  interactive: boolean;
+};
+
+export function getAlertMarkerPresentation(
+  alert: OperationsAlert,
+  semantics: AlertMarkerSemantics = DEFAULT_ALERT_MARKER_SEMANTICS,
+): AlertMarkerPresentation {
+  const label = emergencyLabel(alert.emergencyType);
+  return {
+    noun: semantics.noun,
+    accessibleName: `${label} ${semantics.noun} ${alert.reference}; ${alert.status.toLowerCase()}`,
+    title: semantics.noun === "SOS"
+      ? `${label} · ${alert.reference}`
+      : `${label} ${semantics.noun} · ${alert.reference}`,
+    interactive: semantics.interactive,
+  };
+}
+
 function createAlertMarker(
   alert: OperationsAlert,
   isNew: boolean,
   reducedMotion: boolean,
-  onSelectAlert: (alertId: string) => void,
+  onSelectAlert: ((alertId: string) => void) | undefined,
+  semantics: AlertMarkerSemantics,
 ): HTMLElement {
-  const element = document.createElement("button");
-  element.type = "button";
+  const element = document.createElement(semantics.interactive ? "button" : "div");
+  if (semantics.interactive) (element as HTMLButtonElement).type = "button";
   element.className = [
     styles.alertMarker,
     styles[`marker${alert.emergencyType.toUpperCase()}`],
@@ -323,21 +371,22 @@ function createAlertMarker(
   ]
     .filter(Boolean)
     .join(" ");
-  const label = emergencyLabel(alert.emergencyType);
-  element.setAttribute(
-    "aria-label",
-    `${label} SOS ${alert.reference}; ${alert.status.toLowerCase()}`,
-  );
-  element.title = `${label} · ${alert.reference}`;
-  appendMarkerText(element, label);
-  const activate = () => onSelectAlert(alert.id);
-  element.addEventListener("click", activate);
-  element.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      activate();
-    }
-  });
+  const presentation = getAlertMarkerPresentation(alert, semantics);
+  element.setAttribute("aria-label", presentation.accessibleName);
+  element.title = presentation.title;
+  if (!semantics.interactive) element.setAttribute("role", "img");
+  appendMarkerText(element, emergencyLabel(alert.emergencyType));
+  if (semantics.interactive && onSelectAlert) {
+    const button = element as HTMLButtonElement;
+    const activate = () => onSelectAlert(alert.id);
+    button.addEventListener("click", activate);
+    button.addEventListener("keydown", (event: KeyboardEvent) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        activate();
+      }
+    });
+  }
   return element;
 }
 
@@ -375,6 +424,11 @@ function createOverlayMarker(
   return element;
 }
 
+export function getHospitalMarkerLabel(hospital: OperationsHospital): string {
+  const name = hospital.name?.trim() || hospital.code?.trim() || "Hospital";
+  return `${name} · ${getHospitalStatusLabel(hospital)}`;
+}
+
 export default function MapView({
   alerts,
   responders,
@@ -383,7 +437,10 @@ export default function MapView({
   selectedAlertId,
   newAlertIds,
   layers,
+  operationalLinks = EMPTY_OPERATIONAL_LINKS,
   onSelectAlert,
+  markerSemantics = DEFAULT_ALERT_MARKER_SEMANTICS,
+  legendMode = "operations",
 }: MapViewProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -393,9 +450,9 @@ export default function MapView({
   const cameraSelectionRef = useRef<string | null>(null);
   const initialCameraStateRef = useRef(false);
   const selectedAlertIdRef = useRef<string | null>(selectedAlertId);
+  const operationalLinksRef = useRef<OperationalLinks>(operationalLinks);
   const [mapReady, setMapReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [is3d, setIs3d] = useState(false);
 
   useEffect(() => {
     const mapContainer = mapContainerRef.current;
@@ -488,6 +545,47 @@ export default function MapView({
         },
       });
     };
+    const addOperationalRelationshipLayers = () => {
+      if (map.getSource(OPERATIONAL_LINK_SOURCE_ID)) return;
+
+      map.addSource(OPERATIONAL_LINK_SOURCE_ID, {
+        type: "geojson",
+        data: operationalLinksRef.current,
+      });
+      map.addLayer({
+        id: OPERATIONAL_LINK_HALO_LAYER_ID,
+        type: "line",
+        source: OPERATIONAL_LINK_SOURCE_ID,
+        layout: {
+          "line-cap": "round",
+          "line-join": "round",
+        },
+        paint: {
+          "line-color": "#06111B",
+          "line-opacity": 0.9,
+          "line-blur": 1.1,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 10, 4.5, 16, 6.2],
+        },
+      });
+      map.addLayer({
+        id: OPERATIONAL_LINK_LAYER_ID,
+        type: "line",
+        source: OPERATIONAL_LINK_SOURCE_ID,
+        layout: {
+          "line-cap": "round",
+          "line-join": "round",
+        },
+        paint: {
+          "line-color": "#59B5E8",
+          "line-opacity": 0.86,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.7, 16, 2.15],
+        },
+      });
+    };
+    const addMapOverlays = () => {
+      addQuezonCityBoundary();
+      addOperationalRelationshipLayers();
+    };
     const markReady = () => {
       if (mapReadyRef.current) return;
       const canvas = map.getCanvas();
@@ -507,7 +605,7 @@ export default function MapView({
       console.error("[ResQCity] MapLibre error", event.error);
     };
     map.on("error", reportMapError);
-    map.on("style.load", addQuezonCityBoundary);
+    map.on("style.load", addMapOverlays);
     map.on("load", markReady);
     // `idle` is the reliable readiness signal when a style is fetched from a
     // URL. A final render check covers browsers where the initial load event
@@ -518,7 +616,7 @@ export default function MapView({
 
     return () => {
       map.off("load", markReady);
-      map.off("style.load", addQuezonCityBoundary);
+      map.off("style.load", addMapOverlays);
       map.off("idle", markReady);
       map.off("render", markReady);
       map.off("error", reportMapError);
@@ -533,7 +631,6 @@ export default function MapView({
       initialCameraStateRef.current = false;
       setMapReady(false);
       setReducedMotion(false);
-      setIs3d(false);
     };
   }, []);
 
@@ -544,9 +641,19 @@ export default function MapView({
       map.resize();
       const config = configRef.current;
       if (!config || map.isMoving()) return;
-      const zoom = responsiveQcZoom(map.getContainer().clientWidth, config.zoom);
+      const viewportWidth = map.getContainer().clientWidth;
+      const zoom = responsiveQcZoom(viewportWidth, config.zoom);
       if (Math.abs(map.getZoom() - zoom) > 0.15) {
         map.jumpTo({ zoom });
+      }
+      const cameraPolicy = getMapCameraPolicy({
+        viewportWidth,
+        selectedIncident: selectedAlertIdRef.current !== null,
+        zoom: map.getZoom(),
+        reducedMotion: config.camera.reducedMotion,
+      });
+      if (cameraPolicy.pitch === 0 && map.getPitch() !== 0) {
+        map.jumpTo({ pitch: 0 });
       }
     };
     window.addEventListener("resize", resizeMap);
@@ -556,6 +663,17 @@ export default function MapView({
   useEffect(() => {
     selectedAlertIdRef.current = selectedAlertId;
   }, [selectedAlertId]);
+
+  useEffect(() => {
+    operationalLinksRef.current = operationalLinks;
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+
+    const source = map.getSource(OPERATIONAL_LINK_SOURCE_ID);
+    if (source instanceof GeoJSONSource) {
+      source.setData(operationalLinks);
+    }
+  }, [mapReady, operationalLinks]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -586,6 +704,7 @@ export default function MapView({
           newAlertIds.includes(alert.id) || alert.status === "RECEIVED",
           reducedMotion,
           onSelectAlert,
+          markerSemantics,
         ),
         anchor: "center",
         offset: duplicateMarkerOffset(rank, duplicateCounts.get(key) ?? 0),
@@ -643,7 +762,7 @@ export default function MapView({
           element: createOverlayMarker(
             "hospitals",
             "H",
-            `${hospital.name || hospital.code || "Hospital"} · ${hospital.status || "status unknown"}`,
+            getHospitalMarkerLabel(hospital),
           ),
           anchor: "center",
         })
@@ -673,6 +792,7 @@ export default function MapView({
     newAlertIds,
     onSelectAlert,
     responders,
+    markerSemantics,
   ]);
 
   useEffect(() => {
@@ -703,6 +823,13 @@ export default function MapView({
 
     if (!selectedAlertId) {
       cameraSelectionRef.current = null;
+      if (map.getPitch() !== 0) {
+        if (configRef.current?.camera.reducedMotion) {
+          map.jumpTo({ pitch: 0 });
+        } else {
+          map.easeTo({ pitch: 0, duration: 220 });
+        }
+      }
       return;
     }
 
@@ -733,26 +860,6 @@ export default function MapView({
         aria-hidden={!mapReady}
       />
       <div className={styles.mapControls} role="group" aria-label="Map controls" aria-hidden={!mapReady}>
-        <button
-          type="button"
-          aria-label="Toggle 3D map view"
-          title="Toggle 3D map view"
-          aria-pressed={is3d}
-          disabled={!mapReady}
-          onClick={() => {
-            const map = mapRef.current;
-            if (!map) return;
-            const pitch = map.getPitch() > 5 ? 0 : 38;
-            setIs3d(pitch > 5);
-            if (configRef.current?.camera.reducedMotion) {
-              map.jumpTo({ pitch });
-            } else {
-              map.easeTo({ pitch, duration: 280 });
-            }
-          }}
-        >
-          <Cube size={15} weight="bold" aria-hidden="true" />
-        </button>
         <button
           type="button"
           aria-label="Zoom in"
@@ -787,7 +894,6 @@ export default function MapView({
                 bearing: 0,
                 pitch: 0,
               };
-              setIs3d(false);
               if (config.camera.reducedMotion) {
                 map.jumpTo(camera);
               } else {
@@ -804,21 +910,40 @@ export default function MapView({
           <StackSimple size={15} weight="bold" aria-hidden="true" />
         </button>
       </div>
-      <div className={styles.mapLegendPanel} aria-label="Map legend" aria-hidden={!mapReady}>
-        <strong>MAP LEGEND</strong>
-        <span><i className={styles.legendIncidentMarker} /> Active incident</span>
-        <span><i className={styles.legendIncomingMarker} /> Incoming report</span>
-        <span><i className={styles.legendMedicalMarker} /> Medical emergency</span>
-        <span><i className={styles.legendFacilityMarker} /> Response facility</span>
+      <div
+        className={styles.mapLegendPanel}
+        aria-label={legendMode === "facilities" ? "Facility map legend" : "Map legend"}
+        aria-hidden={!mapReady}
+      >
+        {legendMode === "facilities" ? (
+          <>
+            <strong>FACILITY LEGEND</strong>
+            <span><i className={styles.legendFacilityMarker} /> Facility location</span>
+          </>
+        ) : (
+          <>
+            <strong>MAP LEGEND</strong>
+            <span><i className={styles.legendIncidentMarker} /> Active incident</span>
+            <span><i className={styles.legendIncomingMarker} /> Incoming report</span>
+            <span><i className={styles.legendMedicalMarker} /> Medical emergency</span>
+            <span><i className={styles.legendFacilityMarker} /> Response facility</span>
+          </>
+        )}
       </div>
       <div className={styles.mapStatus} role="status" aria-live="polite" aria-hidden={!mapReady}>
         <span>
-          QUEZON CITY OPERATIONS · EXACT REPORT COORDINATES
+          {legendMode === "facilities"
+            ? "QUEZON CITY FACILITIES · PUBLIC COORDINATES"
+            : "QUEZON CITY OPERATIONS · EXACT REPORT COORDINATES"}
         </span>
         <span className={styles.mapStatusDetail}>
           {mapReady
-            ? "OpenStreetMap vector data · response overlays"
-            : "Response overlays · city map context"}
+            ? legendMode === "facilities"
+              ? "OpenStreetMap vector data · facility locations"
+              : "OpenStreetMap vector data · response overlays"
+            : legendMode === "facilities"
+              ? "Public facility records · city map context"
+              : "Response overlays · city map context"}
         </span>
       </div>
     </div>

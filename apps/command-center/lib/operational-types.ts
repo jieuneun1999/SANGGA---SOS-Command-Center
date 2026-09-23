@@ -84,10 +84,16 @@ export type OperationalInventory = {
   inventoryId: number;
   resourceCode: string;
   resourceName: string;
+  categoryCode?: string | null;
+  categoryLabel?: string | null;
+  unitOfMeasure?: string | null;
+  holderType?: string | null;
+  holderCode?: string | null;
   holderName: string;
   quantityOnHand: number;
   quantityReserved: number;
   availableQuantity: number;
+  updatedAt?: string | null;
 };
 
 export type OperationalDispatch = {

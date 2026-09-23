@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 
+import { AppShell } from "@/components/app-shell";
+import { OperationsProvider } from "@/components/operations-provider";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,7 +20,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <OperationsProvider>
+          <AppShell>{children}</AppShell>
+        </OperationsProvider>
+      </body>
     </html>
   );
 }

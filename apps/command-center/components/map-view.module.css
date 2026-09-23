@@ -1,5 +1,5 @@
 .mapSurface {
-  background: #030d15;
+  background: #09131d;
   height: 100%;
   min-height: 34rem;
   overflow: hidden;
@@ -32,7 +32,7 @@
  * semantic status colours.
  */
 .map :global(.maplibregl-canvas) {
-  filter: saturate(1.45) brightness(1.22) contrast(1.18);
+  filter: saturate(0.9) brightness(1.06) contrast(1.08);
 }
 
 .loading {
@@ -376,8 +376,8 @@
    source of truth after readiness; these overlays only add operator chrome. */
 .mapSurface {
   background:
-    radial-gradient(circle at 52% 49%, rgb(12 79 110 / 0.2), transparent 48%),
-    #04121e;
+    radial-gradient(circle at 52% 49%, rgb(46 91 108 / 0.1), transparent 48%),
+    #09131d;
   min-height: 0;
 }
 
@@ -386,7 +386,7 @@
 }
 
 .map :global(.maplibregl-canvas) {
-  filter: saturate(1.45) brightness(1.22) contrast(1.18);
+  filter: saturate(0.86) brightness(1.04) contrast(1.08);
 }
 
 .mapEnhanced {
@@ -472,7 +472,7 @@
 }
 
 .mapSurface::before {
-  background: linear-gradient(rgb(5 49 73 / 0.38), rgb(3 31 49 / 0.38));
+  background: linear-gradient(rgb(35 66 80 / 0.2), rgb(9 25 35 / 0.2));
   background-size: 100% 100%;
   content: "";
   inset: 0;
@@ -483,7 +483,7 @@
 }
 
 .mapSurface::after {
-  background: linear-gradient(145deg, rgb(4 50 76 / 0.34), rgb(2 25 42 / 0.14));
+  background: linear-gradient(145deg, rgb(26 56 70 / 0.18), rgb(6 18 27 / 0.08));
   content: "";
   inset: 0;
   mix-blend-mode: screen;
@@ -493,8 +493,8 @@
 }
 
 .mapControls {
-  background: rgb(4 18 29 / 0.94);
-  border: 1px solid #23566c;
+  background: rgb(9 19 29 / 0.94);
+  border: 1px solid #344a58;
   border-radius: 0.32rem;
   box-shadow: 0 0.45rem 1rem rgb(0 0 0 / 0.3);
   pointer-events: auto;
@@ -508,8 +508,8 @@
   align-items: center;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid #1b4458;
-  color: #b7dfe6;
+  border-bottom: 1px solid #2a414d;
+  color: #c1ccd2;
   cursor: pointer;
   display: flex;
   height: 1.9rem;
@@ -520,8 +520,8 @@
 
 .mapControls button:hover,
 .mapControls button:focus-visible {
-  background: #0d3a51;
-  color: #f2fcfc;
+  background: #1b3441;
+  color: #f2f5f6;
   outline: none;
 }
 
@@ -540,8 +540,8 @@
 }
 
 .mapLegendPanel {
-  background: rgb(4 17 27 / 0.95);
-  border: 1px solid #23566c;
+  background: rgb(9 19 29 / 0.95);
+  border: 1px solid #344a58;
   border-radius: 0.34rem;
   bottom: 0.7rem;
   color: #9fc3cc;
@@ -564,8 +564,8 @@
 }
 
 .mapStatus {
-  background: rgb(4 15 24 / 0.82);
-  border: 1px solid rgb(54 104 121 / 0.48);
+  background: rgb(9 19 29 / 0.86);
+  border: 1px solid rgb(83 112 125 / 0.44);
   border-radius: 0.25rem;
   bottom: 0.7rem;
   color: #b2d1d7;
@@ -664,5 +664,25 @@
 
   .mapLoadingSurface {
     transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .alertMarker {
+    height: 2.75rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    width: 2.75rem;
+  }
+
+  .mapControls {
+    min-width: 44px;
+    width: 44px;
+  }
+
+  .mapControls button {
+    height: 44px;
+    min-height: 44px;
+    min-width: 44px;
   }
 }

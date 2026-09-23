@@ -1,16 +1,38 @@
 :root {
-  --background: #020912;
-  --foreground: #edf5f7;
-  --navy-0: #020912;
-  --navy-1: #061522;
-  --navy-2: #091b2a;
-  --line: #163449;
-  --line-bright: #22516a;
-  --muted: #7793a3;
-  --cyan: #4ed8ed;
-  --green: #70df83;
-  --danger: #f04e42;
-  --amber: #f5a941;
+  --rc-canvas: #030810;
+
+  --rc-surface-1: #07111b;
+  --rc-surface-2: #0b1722;
+  --rc-surface-3: #0f1d29;
+
+  --rc-border: #1b3041;
+  --rc-border-strong: #29465b;
+
+  --rc-text: #eef4f7;
+  --rc-text-muted: #a8bac5;
+  --rc-text-subtle: #7e95a3;
+
+  --rc-accent: #59b5e8;
+
+  --rc-danger: #f45b52;
+  --rc-warning: #e3a744;
+  --rc-success: #62c986;
+
+  --rc-radius-sm: 4px;
+  --rc-radius-md: 8px;
+
+  --background: var(--rc-canvas);
+  --foreground: var(--rc-text);
+  --navy-0: var(--rc-canvas);
+  --navy-1: var(--rc-surface-1);
+  --navy-2: var(--rc-surface-2);
+  --line: var(--rc-border);
+  --line-bright: var(--rc-border-strong);
+  --muted: var(--rc-text-subtle);
+  --cyan: var(--rc-accent);
+  --green: var(--rc-success);
+  --danger: var(--rc-danger);
+  --amber: var(--rc-warning);
 }
 
 * {
@@ -27,22 +49,42 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Bahnschrift", "Arial Narrow", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Inter", "Inter var", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
   font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 button,
-input {
+input,
+select,
+summary,
+textarea {
   font: inherit;
 }
 
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid #ffb09a;
+:where(a, button, input, select, summary, textarea):focus-visible {
+  outline: 2px solid var(--rc-accent) !important;
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Keep framework development chrome from becoming part of the command wall. */

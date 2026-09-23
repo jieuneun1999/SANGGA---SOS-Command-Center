@@ -1,17 +1,17 @@
 # ResQCity canonical project state
 
 STATE_VERSION: 7
-STATE_MARKERS: 7/7
-UPDATED: 2026-09-21 (Asia/Manila)
+STATE_MARKERS: 8/8
+UPDATED: 2026-09-22 (Asia/Manila)
 PROJECT: ResQCity
 ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 
 ## Lifecycle
 
 STATUS: M6_M8_ACTIVE_WIP_VALIDATION
-READINESS: CP1-CP5 and CP7 are verified against the live local Oracle runtime. CP6 implementation and browser layout checks are current, but the credentialed citizen-SOS-to-Oracle-to-command-center browser flow, action/reconnect acceptance, and final reconciliation remain open. No release claim is made.
+READINESS: CP1-CP7 are verified against the live local Oracle/API/browser evidence, including CP6 action/reconnect; auxiliary UI-pass marker `UXP1_READY` is recorded. Final reconciliation and release/merge remain separate owner actions. No release claim is made.
 SCOPE: Preserved M0–M5 foundation and first slice; M6–M8 is active/incomplete, not excluded.
-NEXT_ACTION: Finish the browser-side command-center action/reconnect acceptance and final release review. Do not push or release without explicit authorization.
+NEXT_ACTION: Finish final CP8 reconciliation/release review. Keep release/merge as separate explicit owner actions; do not push or release without explicit authorization.
 
 The frozen implementation document remains the governing technical authority:
 [ResQCity_Project_Concept_Frozen_Implementation.md](./implementation/ResQCity_Project_Concept_Frozen_Implementation.md)
@@ -22,12 +22,13 @@ M2_PLAN_SHA256: 6DB599A9565B3EF4C8BF187F7843B33F6F71F59CF46094B7F33D30FCACAAF52F
 ## State markers
 
 1. LIFECYCLE: `M3_M5_FIRST_SLICE_READY` (historical predecessor); current lifecycle: `M6_M8_ACTIVE_WIP_VALIDATION`.
-2. READINESS: `ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED` is historical M3–M5 evidence; M6–M8 local Oracle/API/command-center validation is current but remains unreleased.
-3. RUNTIMES: Current Oracle, API, and command-center runtimes are healthy locally; the browser-authenticated 1920x1200 and 2560x1440 checks have no viewport overflow. Expo/mobile regression remains green.
-4. VALIDATION: M2 contracts and live queries remain verified; the first slice passed the documented 70 unit tests, 11 API e2e tests, workspace lint/typecheck/build, Android/web exports, native Android evidence, browser flow, and finish review.
+2. READINESS: `ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED` is historical M3–M5 evidence; current M6–M8 Oracle/API validation, the M8 `10/10` live harness, and CP6 action/reconnect are verified locally but remain unreleased. Auxiliary UI-pass marker: `UXP1_READY`.
+3. RUNTIMES: Oracle was healthy, and the API and command-center were healthy during the final local acceptance; final Microsoft Edge headless action/reconnect at `1920x1080` against the real local API/Oracle passed for synthetic report `SIM-SOS-062`, with no horizontal overflow, preserved selection, observed reconnect snapshot, and empty console errors. The earlier authenticated 1920x1200 and 2560x1440 checks also had no viewport overflow. Expo/mobile regression remains green.
+4. VALIDATION: M8 live harness `10/10`, API e2e `50/50`, command-center unit `104/104`, command-center Playwright e2e `59` passed/`76` skipped, mobile `21/21`, root `pnpm test` `284` total, database contracts `005`/`006`/`007`, and workspace typecheck/lint/build checks are current evidence.
 5. BOUNDARIES: M3–M5 implementation snapshot `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f` is pushed to private `origin/main` and `git ls-remote origin refs/heads/main` matched it. The M2 snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8` remains its predecessor/history. This state/documentation successor intentionally does not self-record its own future hash. No database/ERD change occurred.
-6. NEXT_ACTION: Complete the remaining browser action/reconnect acceptance and final release/reconciliation review. Keep temporary owner privileges absent except during an explicitly authorized migration attempt.
-7. M6_M8_ACTIVE: This private Git snapshot is intentionally WIP; live Oracle contracts and the M8 harness pass, but CP6 action/reconnect and final release gates remain open.
+6. NEXT_ACTION: Complete final CP8 reconciliation/release review. Keep temporary owner privileges absent except during an explicitly authorized migration attempt, and keep release/merge as separate owner actions.
+7. M6_M8_ACTIVE: This private Git snapshot is intentionally WIP; live Oracle contracts, the M8 harness, and CP6 action/reconnect pass, while final reconciliation/release remains open.
+8. UXP1_READY: Auxiliary UI-pass marker only; the UI/UX professionalization evidence is sandbox-verified and does not change canonical `STATUS` or promote this work to a canonical Milestone 9.
 
 ## Milestone 2 boundary
 
@@ -67,13 +68,13 @@ The complete local evidence and finish verdict are in the [M3–M5 first-slice r
 
 ## M6–M8 active checkpoint
 
-### Current continuation verification (2026-09-21)
+### Current continuation verification (2026-09-22)
 
 - Oracle `resqcity-oracle-26ai` is healthy on `FREEPDB1`; migration ledger versions `1`, `2`, and `3` are each present once. Contracts `005`, `006`, and `007` pass; Spatial metadata/index counts are `8/8`, invalid objects are `0`, and temporary privileges/helpers/browser users are `0`.
 - The authenticated M8 live harness passes `10/10`, including transaction rollback, idempotency, concurrency, and atomic dispatch/resource issuance. Oracle and Spatial/VECTOR health endpoints pass.
-- Current regression evidence is API `159` unit tests, API e2e `50` tests, command center `46` tests, mobile `21` tests, database source contracts `20` tests, and clean workspace typecheck/lint/build checks.
+- Current regression evidence is API e2e `50/50`, command-center unit `104/104`, command-center Playwright e2e `59` passed/`76` skipped, mobile `21/21`, root `pnpm test` `284` total, database source contracts `20` tests, and clean workspace typecheck/lint/build checks.
 - Pre-push verification on 2026-09-20 repeated the complete workspace suite, live M8 harness, database source contracts, Oracle health/Spatial/VECTOR probes, and localhost command-center HTTP check with passing results.
-- Real Edge browser automation authenticated a synthetic operator, rendered the map-first command center at `1920x1200` and `2560x1440` without overflow, and cleaned the temporary account. A later in-app browser check verified that startup no longer renders the legacy schematic, the real MapLibre canvas reaches ready state, and the loading layer becomes hidden. The API was not running for that visual check, so the credentialed citizen-SOS-to-Oracle-to-command-center browser path and action/reconnect acceptance remain open.
+- Final Microsoft Edge headless acceptance ran at `1920x1080` against the real local API and Oracle with the local synthetic operator ADMIN account. Synthetic report `SIM-SOS-062` (id `302`) moved from UI `Received` through an HTTP `200` acknowledge to UI/API `Verified`/`VERIFIED`; the state persisted through reload and realtime disconnect/reconnect, the selected reference was preserved, a reconnect snapshot was observed, and console errors were empty. Geometry was queue `x76 y80 width272`, map `x360 y80 width1216`, inspector `x1588 y80 width320`; map share was `67.3%` excluding gutters (approximately `66.4%` including them), with visible canvas and no horizontal overflow. Direct Oracle readback confirmed `VERIFIED`, one `MARK_VERIFIED` audit record by `operator`, and zero temporary owner privileges. Earlier authenticated Edge checks at `1920x1200` and `2560x1440` also had no viewport overflow; the temporary account/profile was cleaned up afterward.
 
 The bullets below are the historical 2026-09-17 checkpoint and are retained for
 recovery context; the current verification above supersedes their open-state
@@ -259,10 +260,10 @@ remain deferred below.
   post-commit realtime map alert, map-first operator view, and persisted
   acknowledgement are ready as recorded above; this is not global completion
   of every M3/M4/M5 ambition.
-- **M6–M8 active/unreleased boundary:** CP1–CP5 and CP7 local implementation
-  exists and is validated, but the live Oracle restore/migration/contracts/
-  harness gate, then command-center CP6/reconciliation and final CP8, remain
-  required; no completion or release claim is made.
+- **M6–M8 active/unreleased boundary:** CP1–CP7 local implementation and
+  validation, including the real CP6 action/reconnect acceptance, are current;
+  final CP8 reconciliation/release review remains required. No completion or
+  release claim is made.
 - **M9:** new production n8n orchestration flows.
 - **M10:** urgency, credibility, and abuse scoring.
 - **M11:** runtime weather/disaster API ingestion, including live weather/rain
@@ -279,9 +280,10 @@ No production deployment, publication, or activation is claimed by this state.
 2. Preserve the clean and rollback snapshots and keep temporary direct privileges
    absent after use. The guarded migration, contracts `005`/`006`/`007`, and live
    M8 harness are now verified locally.
-3. Complete command-center CP6 browser action/reconnect reconciliation and final
-   CP8 regression/review. M6–M8 remains active/incomplete until every gate is
-   proven; no completion or release claim is permitted.
+3. Complete final CP8 regression/reconciliation and release review. CP6
+   browser action/reconnect is verified by the current Edge/API/Oracle evidence;
+   M6–M8 remains active/unreleased until the owner completes the remaining
+   review and explicitly authorizes release or merge.
 4. Preserve the M0–M5 history and deferred boundaries; no production spatial,
    weather, AI, authentication, deployment, publication, or activation claim is
    implied.
