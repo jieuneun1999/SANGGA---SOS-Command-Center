@@ -14,6 +14,8 @@ describe("M3-M5 mobile SOS screen copy contract", () => {
     expect(visibleCopy).toMatch(/error|failed|try again/i);
     expect(visibleCopy).toMatch(/location|GPS/i);
     expect(visibleCopy).toMatch(/connectivity|online|offline/i);
+    expect(sosScreenCopy.sosActionHint).toBe('TAP TO REPORT');
+    expect(visibleCopy).not.toMatch(/tap to send/i);
   });
 
   it("removes Milestone 0 feasibility disclaimers and avoids promising help arrival", () => {

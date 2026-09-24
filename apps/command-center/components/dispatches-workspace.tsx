@@ -118,7 +118,9 @@ function DispatchList({
             >
               <span className={styles.dispatchesListTopline}>
                 <strong>{dispatch.dispatchReference}</strong>
-                <span className={styles.dispatchesStatus}>{humanizeDispatchCode(dispatch.statusCode)}</span>
+                <span className={styles.dispatchesStatus} data-status={dispatch.statusCode}>
+                  {humanizeDispatchCode(dispatch.statusCode)}
+                </span>
               </span>
               <span className={styles.dispatchesListIncident}>{dispatch.incidentReference}</span>
               <span className={styles.dispatchesListAssignment}>
@@ -453,7 +455,7 @@ export function DispatchesWorkspace() {
               <div className={styles.dispatchesSelectedIdentity}>
                 <span>{selectedProjection.dispatchReference}</span>
                 <strong>{selectedProjection.incidentReference}</strong>
-                <em>{selectedProjection.statusLabel}</em>
+                <em data-status={selectedProjection.statusCode}>{selectedProjection.statusLabel}</em>
               </div>
 
               <dl className={styles.dispatchesFacts}>

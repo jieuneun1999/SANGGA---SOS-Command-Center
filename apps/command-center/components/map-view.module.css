@@ -1,5 +1,5 @@
 .mapSurface {
-  background: #09131d;
+  background: var(--uxp02-canvas);
   height: 100%;
   min-height: 34rem;
   overflow: hidden;
@@ -37,10 +37,10 @@
 
 .loading {
   align-items: center;
-  background: #0b0f19;
-  color: #9bb2bf;
+  background: var(--uxp02-canvas-elevated);
+  color: var(--rc-text-muted);
   display: flex;
-  font-size: 0.76rem;
+  font-size: clamp(13px, 0.84rem, 15px);
   height: 100%;
   justify-content: center;
   min-height: 34rem;
@@ -81,13 +81,13 @@
 }
 
 .mapSurface :global(.maplibregl-ctrl-group) {
-  background: rgb(7 16 26 / 0.92);
-  border: 1px solid rgb(123 170 183 / 0.34);
-  box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 0.28);
+  background: var(--uxp02-surface-2);
+  border: 1px solid var(--uxp02-border-strong);
+  box-shadow: 0 0.35rem 0.8rem rgb(0 0 0 / 0.24);
 }
 
 .mapSurface :global(.maplibregl-ctrl-group button) {
-  filter: invert(0.84) sepia(0.22) saturate(0.65);
+  filter: brightness(0) invert(0.86);
 }
 
 .alertMarker,
@@ -109,9 +109,9 @@
 }
 
 .alertMarker {
-  background: #d44942;
+  background: var(--rc-danger);
   border-radius: 50%;
-  color: #fff5f3;
+  color: #fff;
   cursor: pointer;
   font-size: 0.62rem;
   font-weight: 800;
@@ -121,63 +121,72 @@
 }
 
 .markerStatusReceived {
-  outline: 1px solid rgb(255 135 103 / 0.55);
+  outline: 1px solid color-mix(in srgb, var(--rc-danger-bright) 65%, transparent);
 }
 
 .markerStatusVerified {
-  opacity: 0.86;
+  opacity: 0.94;
 }
 
 .markerFIRE,
 .markerTRAPPED {
-  background: #d44942;
+  background: var(--rc-danger);
 }
 
 .markerFLOOD {
-  background: #287c97;
+  background: var(--rc-accent-action);
 }
 
 .markerMEDICAL {
-  background: #368b6b;
+  background: var(--rc-success-action);
 }
 
 .markerSUPPLIES {
-  background: #ae7d2e;
+  background: var(--rc-warning);
+  color: var(--uxp02-canvas);
 }
 
 .markerOTHER {
-  background: #64778a;
+  background: var(--uxp02-surface-3);
+  color: var(--rc-text);
 }
 
-.alertMarker:hover,
-.alertMarker:focus-visible,
-.markerSelected {
-  box-shadow: 0 0 0 3px #07101a, 0 0 0 5px #ff8b67, 0 8px 20px rgb(0 0 0 / 0.45);
-  outline: none;
-  transform: scale(1.08);
+.alertMarker:hover {
+  transform: scale(1.04);
+}
+
+.alertMarker:focus-visible {
+  outline: 2px solid var(--rc-accent-bright);
+  outline-offset: 3px;
 }
 
 .markerPulse {
-  animation: marker-pulse 1.8s ease-out infinite;
+  animation: marker-pulse 2.8s ease-out 1;
+}
+
+.markerStatusVerified.markerPulse {
+  animation: none;
 }
 
 .overlayMarker {
-  color: #08111a;
+  color: var(--uxp02-canvas);
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.04em;
 }
 
 .overlayresponders {
-  background: #75d4bf;
+  background: var(--uxp02-surface-3);
+  border: 1px solid var(--uxp02-border);
+  color: var(--rc-accent-bright);
 }
 
 .overlayevacuationCenters {
-  background: #e9bd68;
+  background: var(--rc-warning);
 }
 
 .overlayhospitals {
-  background: #8ec7ed;
+  background: var(--rc-success);
 }
 
 .markerGlyph {
@@ -201,32 +210,15 @@
 
 @keyframes marker-pulse {
   0% {
-    box-shadow: 0 0 0 2px rgb(5 9 14 / 0.8), 0 0 0 0 rgb(255 119 94 / 0.75);
+    box-shadow: 0 0 0 2px var(--uxp02-canvas), 0 0 0 0 color-mix(in srgb, var(--rc-danger-bright) 75%, transparent);
   }
 
   70% {
-    box-shadow: 0 0 0 2px rgb(5 9 14 / 0.8), 0 0 0 13px rgb(255 119 94 / 0);
+    box-shadow: 0 0 0 2px var(--uxp02-canvas), 0 0 0 13px color-mix(in srgb, var(--rc-danger-bright) 0%, transparent);
   }
 
   100% {
-    box-shadow: 0 0 0 2px rgb(5 9 14 / 0.8), 0 0 0 0 rgb(255 119 94 / 0);
-  }
-}
-
-@keyframes selected-marker-pulse {
-  0% {
-    opacity: 0.78;
-    transform: scale(0.82);
-  }
-
-  70% {
-    opacity: 0.08;
-    transform: scale(1.16);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scale(1.26);
+    box-shadow: 0 0 0 2px var(--uxp02-canvas), 0 0 0 0 color-mix(in srgb, var(--rc-danger-bright) 0%, transparent);
   }
 }
 
@@ -237,10 +229,6 @@
   }
 
   .markerPulse {
-    animation: none;
-  }
-
-  .markerSelected::before {
     animation: none;
   }
 
@@ -333,20 +321,20 @@
 }
 
 .legendIncidentMarker {
-  background: #ee4f43;
-  box-shadow: 0 0 0 0.16rem rgb(238 79 67 / 0.2);
+  background: var(--rc-danger);
+  box-shadow: 0 0 0 0.16rem color-mix(in srgb, var(--rc-danger) 24%, transparent);
 }
 
 .legendIncomingMarker {
-  background: #f1a844;
+  background: var(--rc-warning);
 }
 
 .legendMedicalMarker {
-  background: #48a9eb;
+  background: var(--rc-success);
 }
 
 .legendFacilityMarker {
-  background: #62d5ae;
+  background: var(--rc-accent-bright);
 }
 
 .mapStatus {
@@ -375,9 +363,7 @@
 /* Final cinematic map treatment.  The OpenFreeMap canvas remains the visible
    source of truth after readiness; these overlays only add operator chrome. */
 .mapSurface {
-  background:
-    radial-gradient(circle at 52% 49%, rgb(46 91 108 / 0.1), transparent 48%),
-    #09131d;
+  background: var(--uxp02-canvas);
   min-height: 0;
 }
 
@@ -386,7 +372,7 @@
 }
 
 .map :global(.maplibregl-canvas) {
-  filter: saturate(0.86) brightness(1.04) contrast(1.08);
+  filter: saturate(0.68) brightness(1.02) contrast(1.03);
 }
 
 .mapEnhanced {
@@ -402,9 +388,7 @@
 
 .mapLoadingSurface {
   align-items: center;
-  background:
-    radial-gradient(circle at 50% 43%, rgb(22 105 137 / 0.2), transparent 38%),
-    linear-gradient(135deg, #071c2b 0%, #04121e 54%, #020a12 100%);
+  background: linear-gradient(135deg, var(--uxp02-surface-1), var(--uxp02-canvas-elevated) 58%, var(--uxp02-canvas));
   display: flex;
   inset: 0;
   justify-content: center;
@@ -416,7 +400,7 @@
 }
 
 .mapLoadingSurface::before {
-  border: 1px solid rgb(92 177 198 / 0.18);
+  border: 1px solid color-mix(in srgb, var(--uxp02-border) 72%, transparent);
   content: "";
   inset: 1rem;
   pointer-events: none;
@@ -443,7 +427,7 @@
 }
 
 .mapLoadingSignal i {
-  background: #54c9dd;
+  background: var(--rc-accent-bright);
   border-radius: 50%;
   display: block;
   height: 0.36rem;
@@ -460,47 +444,37 @@
 }
 
 .mapLoadingContent strong {
-  color: #e6f5f6;
+  color: var(--rc-text);
   font-size: clamp(0.75rem, 1vw, 1.05rem);
   letter-spacing: 0.16em;
 }
 
 .mapLoadingContent p {
-  color: #86a8b2;
-  font-size: 0.62rem;
+  color: var(--rc-text-muted);
+  font-size: 12px;
   margin: 0;
 }
 
 .mapSurface::before {
-  background: linear-gradient(rgb(35 66 80 / 0.2), rgb(9 25 35 / 0.2));
+  background: linear-gradient(180deg, rgb(2 11 20 / 0.08), transparent 34%, rgb(2 11 20 / 0.12));
   background-size: 100% 100%;
   content: "";
   inset: 0;
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
   pointer-events: none;
   position: absolute;
   z-index: 3;
 }
 
-.mapSurface::after {
-  background: linear-gradient(145deg, rgb(26 56 70 / 0.18), rgb(6 18 27 / 0.08));
-  content: "";
-  inset: 0;
-  mix-blend-mode: screen;
-  pointer-events: none;
-  position: absolute;
-  z-index: 2;
-}
-
 .mapControls {
-  background: rgb(9 19 29 / 0.94);
-  border: 1px solid #344a58;
-  border-radius: 0.32rem;
-  box-shadow: 0 0.45rem 1rem rgb(0 0 0 / 0.3);
+  background: color-mix(in srgb, var(--uxp02-surface-2) 96%, transparent);
+  border: 1px solid var(--uxp02-border);
+  border-radius: var(--rc-radius-sm);
+  box-shadow: 0 0.35rem 0.8rem rgb(0 0 0 / 0.24);
   pointer-events: auto;
   right: 0.7rem;
   top: 0.7rem;
-  width: 2.15rem;
+  width: 3rem;
   z-index: 8;
 }
 
@@ -508,11 +482,13 @@
   align-items: center;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid #2a414d;
-  color: #c1ccd2;
+  border-bottom: 1px solid var(--uxp02-border);
+  color: var(--rc-text-muted);
   cursor: pointer;
   display: flex;
-  height: 1.9rem;
+  height: 3rem;
+  min-height: 3rem;
+  min-width: 3rem;
   justify-content: center;
   padding: 0;
   width: 100%;
@@ -520,14 +496,18 @@
 
 .mapControls button:hover,
 .mapControls button:focus-visible {
-  background: #1b3441;
-  color: #f2f5f6;
-  outline: none;
+  background: var(--uxp02-surface-3);
+  color: var(--rc-text);
+}
+
+.mapControls button:focus-visible {
+  outline: 2px solid var(--rc-accent-bright);
+  outline-offset: -2px;
 }
 
 .mapControls button:last-child {
   border-bottom: 0;
-  color: #5a92a1;
+  color: var(--rc-text-subtle);
 }
 
 .mapControls button:disabled {
@@ -540,57 +520,76 @@
 }
 
 .mapLegendPanel {
-  background: rgb(9 19 29 / 0.95);
-  border: 1px solid #344a58;
-  border-radius: 0.34rem;
+  background: color-mix(in srgb, var(--uxp02-canvas-elevated) 96%, transparent);
+  border: 1px solid var(--uxp02-border);
+  border-radius: var(--rc-radius-md);
   bottom: 0.7rem;
-  color: #9fc3cc;
-  font-size: 0.53rem;
-  gap: 0.29rem;
+  color: var(--rc-text-muted);
+  font-size: 12px;
+  gap: 0.36rem;
   left: 0.7rem;
-  padding: 0.48rem 0.58rem;
-  width: 9.35rem;
+  padding: 0.55rem 0.65rem;
+  width: min(13rem, calc(100% - 1.4rem));
   z-index: 8;
 }
 
 .mapLegendPanel strong {
-  color: #dceff2;
-  font-size: 0.57rem;
+  color: var(--rc-text);
+  font-size: 13px;
 }
 
 .mapLegendPanel i {
-  height: 0.42rem;
-  width: 0.42rem;
+  flex: 0 0 auto;
+  height: 0.55rem;
+  width: 0.55rem;
 }
 
 .mapStatus {
-  background: rgb(9 19 29 / 0.86);
-  border: 1px solid rgb(83 112 125 / 0.44);
-  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--uxp02-canvas-elevated) 96%, transparent);
+  border: 1px solid var(--uxp02-border);
+  border-radius: var(--rc-radius-sm);
   bottom: 0.7rem;
-  color: #b2d1d7;
-  font-size: 0.52rem;
+  color: var(--rc-text);
+  font-size: clamp(12px, 0.78rem, 14px);
+  max-width: calc(100% - 1.4rem);
   left: auto;
-  padding: 0.32rem 0.42rem;
+  padding: 0.42rem 0.55rem;
   right: 0.7rem;
   z-index: 8;
 }
 
 .mapStatusDetail {
-  color: #7499a6;
-  font-size: 0.47rem;
-  margin-top: 0.12rem;
+  color: var(--rc-text-muted);
+  font-size: 11px;
+  margin-top: 0.16rem;
 }
 
 .mapSurface :global(.maplibregl-ctrl-attrib) {
-  background: rgb(4 13 21 / 0.82);
-  color: #7898a3;
-  font-size: 0.46rem;
-  padding: 0.1rem 0.24rem;
+  background: var(--uxp02-canvas-elevated);
+  color: var(--rc-text-muted);
+  font-size: 11px;
+  padding: 0.15rem 0.3rem;
 }
 
 .mapSurface :global(.maplibregl-ctrl-attrib a) {
-  color: #8dc9d8;
+  color: var(--rc-accent-bright);
+}
+
+.mapSurfacePreview :global(.maplibregl-ctrl-bottom-right) {
+  bottom: 0.2rem;
+  left: auto;
+  max-width: calc(100% - 0.7rem);
+  right: 0.35rem;
+  width: max-content;
+}
+
+.mapSurfacePreview :global(.maplibregl-ctrl-attrib) {
+  box-sizing: border-box;
+  line-height: 1.2;
+  max-width: min(100%, 18rem);
+  padding: 0.1rem 0.25rem;
+  text-align: right;
+  white-space: normal;
 }
 
 .alertMarker,
@@ -605,6 +604,12 @@
   width: 1.55rem;
 }
 
+.markerFLOOD {
+  background: var(--uxp02-surface-3);
+  border: 1px solid var(--uxp02-border-strong);
+  color: var(--rc-accent-bright);
+}
+
 .overlayMarker {
   height: 1.2rem;
   min-height: 1.2rem;
@@ -614,33 +619,17 @@
 
 .markerSelected {
   box-shadow:
-    0 0 0 2px #06101a,
-    0 0 0 4px #ff8b67,
-    0 0 0 11px rgb(245 78 61 / 0.23),
-    0 0 0 19px rgb(245 78 61 / 0.1),
-    0 8px 20px rgb(0 0 0 / 0.46);
+    0 0 0 2px var(--uxp02-canvas),
+    0 0 0 3px var(--rc-accent-action),
+    0 4px 10px rgb(0 0 0 / 0.42);
   isolation: isolate;
-  transform: scale(1.1);
+  transform: scale(1.06);
   z-index: 2;
 }
 
-.markerSelected::before,
-.markerSelected::after {
-  border: 1px solid rgb(255 106 86 / 0.6);
-  border-radius: 50%;
-  content: "";
-  inset: -0.55rem;
-  pointer-events: none;
-  position: absolute;
-}
-
-.markerSelected::before {
-  animation: selected-marker-pulse 2.2s ease-out infinite;
-}
-
-.markerSelected::after {
-  border-color: rgb(255 135 103 / 0.3);
-  inset: -0.92rem;
+.mapSurfacePreview .markerSelected {
+  box-shadow: 0 0 0 2px var(--uxp02-canvas), 0 0 0 3px var(--uxp02-border-strong);
+  transform: none;
 }
 
 .markerGlyph {
@@ -676,13 +665,13 @@
   }
 
   .mapControls {
-    min-width: 44px;
-    width: 44px;
+    min-width: 48px;
+    width: 48px;
   }
 
   .mapControls button {
-    height: 44px;
-    min-height: 44px;
-    min-width: 44px;
+    height: 48px;
+    min-height: 48px;
+    min-width: 48px;
   }
 }

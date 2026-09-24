@@ -13,6 +13,7 @@ import {
   getSelectionTransition,
   getAlertMarkerPresentation,
   getHospitalMarkerLabel,
+  collapseCompactAttributionDisclosure,
   installMissingStyleImageResolver,
   MapLoadingSurface,
   default as MapView,
@@ -237,6 +238,19 @@ describe("map legend modes", () => {
 
     expect(markup).toContain("Active incident");
     expect(markup).toContain("Incoming report");
+    expect(markup).toContain('aria-label="Map controls"');
+    expect(markup).toContain("QUEZON CITY OPERATIONS");
+  });
+
+  it("removes full-map chrome from incident previews and keeps the preview named", () => {
+    const markup = renderToStaticMarkup(
+      createElement(MapView, { ...emptyMapProps, presentation: "preview" }),
+    );
+
+    expect(markup).toContain("Interactive incident location map preview");
+    expect(markup).not.toContain("Map controls");
+    expect(markup).not.toContain("Active incident");
+    expect(markup).not.toContain("QUEZON CITY OPERATIONS");
   });
 
   it("uses a facility-only legend when requested", () => {
@@ -249,6 +263,30 @@ describe("map legend modes", () => {
     expect(markup).toContain("QUEZON CITY FACILITIES");
     expect(markup).not.toContain("Active incident");
     expect(markup).not.toContain("Incoming report");
+  });
+});
+
+describe("compact attribution disclosure", () => {
+  it("closes MapLibre's initially expanded preview attribution", () => {
+    const classes = new Set([
+      "maplibregl-compact",
+      "maplibregl-compact-show",
+    ]);
+    const attributes = new Set(["open"]);
+
+    collapseCompactAttributionDisclosure({
+      classList: {
+        remove: (...tokens: string[]) => {
+          for (const token of tokens) classes.delete(token);
+        },
+      },
+      removeAttribute: (name: string) => {
+        attributes.delete(name);
+      },
+    });
+
+    expect(classes).toEqual(new Set(["maplibregl-compact"]));
+    expect(attributes.has("open")).toBe(false);
   });
 });
 

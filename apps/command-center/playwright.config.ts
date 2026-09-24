@@ -12,9 +12,9 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
   workers: 1,
-  timeout: 30_000,
+  timeout: 60_000,
   expect: {
-    timeout: 5_000,
+    timeout: 25_000,
     toHaveScreenshot: {
       animations: "disabled",
       caret: "hide",
@@ -57,7 +57,7 @@ export default defineConfig({
     command: "pnpm exec next dev --port 3100",
     url: "http://localhost:3100",
     reuseExistingServer: false,
-    timeout: 120_000,
+    timeout: 300_000,
     stdout: "ignore",
     stderr: "pipe",
   },

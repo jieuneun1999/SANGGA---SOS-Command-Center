@@ -74,6 +74,7 @@ export function IncidentMapPreview({
         newAlertIds={[]}
         layers={{ responders: false, evacuationCenters: false, hospitals: false }}
         markerSemantics={INCIDENT_MARKER_SEMANTICS}
+        presentation="preview"
       />
       <figcaption className={styles.incidentMapCaption}>
         Selected incident location · {incident.coordinates.latitude.toFixed(5)}, {incident.coordinates.longitude.toFixed(5)}

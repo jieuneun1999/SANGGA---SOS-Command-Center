@@ -1,26 +1,33 @@
 :root {
-  --rc-canvas: #030810;
+  --rc-canvas: #020b14;
+  --rc-canvas-elevated: #03101d;
 
-  --rc-surface-1: #07111b;
-  --rc-surface-2: #0b1722;
-  --rc-surface-3: #0f1d29;
+  --rc-surface-1: #061522;
+  --rc-surface-2: #091c2d;
+  --rc-surface-3: #0d2438;
+  --rc-surface-interactive: #0d2e4d;
 
-  --rc-border: #1b3041;
-  --rc-border-strong: #29465b;
+  --rc-border: #123a59;
+  --rc-border-strong: #216b9b;
 
-  --rc-text: #eef4f7;
-  --rc-text-muted: #a8bac5;
-  --rc-text-subtle: #7e95a3;
+  --rc-text: #f7fbff;
+  --rc-text-muted: #b2c3d4;
+  --rc-text-subtle: #7f98ad;
 
-  --rc-accent: #59b5e8;
+  --rc-accent-bright: #159bff;
+  --rc-accent-action: #0878d1;
 
-  --rc-danger: #f45b52;
-  --rc-warning: #e3a744;
-  --rc-success: #62c986;
+  --rc-danger: #d92d35;
+  --rc-danger-bright: #ff3b42;
+  --rc-danger-wash: #35151b;
+  --rc-warning: #f2ae3d;
+  --rc-success: #25c78b;
+  --rc-success-action: #16835e;
 
   --rc-radius-sm: 4px;
   --rc-radius-md: 8px;
 
+  --rc-accent: var(--rc-accent-bright);
   --background: var(--rc-canvas);
   --foreground: var(--rc-text);
   --navy-0: var(--rc-canvas);

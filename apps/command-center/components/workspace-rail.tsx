@@ -31,7 +31,7 @@ export function WorkspaceRail() {
                 }`}
                 href={workspace.href}
                 aria-current={active ? "page" : undefined}
-                aria-label={collapsed ? workspace.name : undefined}
+                aria-label={workspace.name}
                 title={collapsed ? `${workspace.name}: ${workspace.subtitle}` : undefined}
               >
                 <span className={styles.workspaceRailIcon} aria-hidden="true">

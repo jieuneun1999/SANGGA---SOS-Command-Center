@@ -400,7 +400,12 @@ export function IncidentsWorkspace() {
                       >
                         <span className={styles.incidentListTopline}>
                           <strong>{incident.incidentReference}</strong>
-                          <span>{humanizeIncidentCode(incident.priorityCode)}</span>
+                          <span
+                            className={styles.incidentPriorityBadge}
+                            data-priority={incident.priorityCode.trim().toUpperCase()}
+                          >
+                            {humanizeIncidentCode(incident.priorityCode)}
+                          </span>
                         </span>
                         <span className={styles.incidentListTitle}>{incident.title || "Incident details unavailable"}</span>
                         <span className={styles.incidentListMeta}>
@@ -426,8 +431,18 @@ export function IncidentsWorkspace() {
                     <h2 id="incident-detail-title">{selectedDetail?.title ?? (selectedIncident.title || "Incident details unavailable")}</h2>
                   </div>
                   <div className={styles.incidentDetailTags} aria-label="Incident status summary">
-                    <span className={styles.incidentTag}>{humanizeIncidentCode(selectedPriority)}</span>
-                    <span className={styles.incidentTag}>{statusLabel(selectedStatus)}</span>
+                    <span
+                      className={`${styles.incidentTag} ${styles.incidentPriorityBadge}`}
+                      data-priority={selectedPriority?.trim().toUpperCase() ?? "UNKNOWN"}
+                    >
+                      {humanizeIncidentCode(selectedPriority)}
+                    </span>
+                    <span
+                      className={`${styles.incidentTag} ${styles.incidentStatusBadge}`}
+                      data-status={selectedStatus?.trim().toUpperCase() ?? "UNKNOWN"}
+                    >
+                      {statusLabel(selectedStatus)}
+                    </span>
                   </div>
                 </header>
 
@@ -586,8 +601,24 @@ export function IncidentsWorkspace() {
             {selectedIncident ? (
               <>
                 <dl className={styles.incidentCurrentFacts}>
-                  <div><dt>Status</dt><dd>{statusLabel(selectedStatus)}</dd></div>
-                  <div><dt>Priority</dt><dd>{humanizeIncidentCode(selectedPriority)}</dd></div>
+                  <div>
+                    <dt>Status</dt>
+                    <dd
+                      className={styles.incidentStatusBadge}
+                      data-status={selectedStatus?.trim().toUpperCase() ?? "UNKNOWN"}
+                    >
+                      {statusLabel(selectedStatus)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Priority</dt>
+                    <dd
+                      className={styles.incidentPriorityBadge}
+                      data-priority={selectedPriority?.trim().toUpperCase() ?? "UNKNOWN"}
+                    >
+                      {humanizeIncidentCode(selectedPriority)}
+                    </dd>
+                  </div>
                   <div><dt>Active dispatches</dt><dd>{selectedIncident.activeDispatchCount}</dd></div>
                 </dl>
 

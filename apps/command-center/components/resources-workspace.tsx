@@ -136,9 +136,7 @@ function TeamTable({
         <thead>
           <tr>
             <th scope="col">Team</th>
-            <th scope="col">State</th>
-            <th scope="col">Ready responders</th>
-            <th scope="col">Active dispatches</th>
+            <th scope="col">State &amp; activity</th>
             <th scope="col">Base</th>
           </tr>
         </thead>
@@ -156,16 +154,28 @@ function TeamTable({
                   <small>{team.teamName}</small>
                 </button>
               </th>
-              <td>
-                <strong>{team.statusLabel}</strong>
-                <small>{team.ready ? "Ready for assignment" : "Not ready for assignment"}</small>
+              <td className={styles.resourcesTeamReadinessCell}>
+                <div className={styles.resourcesTeamReadiness}>
+                  <div className={styles.resourcesTeamState}>
+                    <strong>{team.statusLabel}</strong>
+                    <small>{team.ready ? "Ready for assignment" : "Not ready for assignment"}</small>
+                  </div>
+                  <dl className={styles.resourcesTeamMetrics}>
+                    <div>
+                      <dt>Ready responders</dt>
+                      <dd>{team.readyResponderCount}</dd>
+                    </div>
+                    <div>
+                      <dt>Active dispatches</dt>
+                      <dd>{team.activeDispatchCount}</dd>
+                    </div>
+                  </dl>
+                </div>
               </td>
-              <td>{team.readyResponderCount}</td>
-              <td>{team.activeDispatchCount}</td>
               <td>
                 <span className={styles.resourcesTableValueWithIcon}>
                   <MapPin size={13} weight="bold" aria-hidden="true" />
-                  {formatCoordinates(team.baseLocation)}
+                  <span>{formatCoordinates(team.baseLocation)}</span>
                 </span>
               </td>
             </tr>

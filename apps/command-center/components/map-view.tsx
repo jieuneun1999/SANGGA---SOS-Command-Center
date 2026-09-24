@@ -142,7 +142,27 @@ export type MapViewProps = {
   onSelectAlert?: (alertId: string) => void;
   markerSemantics?: AlertMarkerSemantics;
   legendMode?: MapLegendMode;
+  presentation?: "full" | "preview";
 };
+
+type AttributionDisclosureElement = Pick<HTMLElement, "removeAttribute"> & {
+  classList: Pick<DOMTokenList, "remove">;
+};
+
+export function collapseCompactAttributionDisclosure(
+  container: AttributionDisclosureElement,
+): void {
+  container.classList.remove("maplibregl-compact-show");
+  container.removeAttribute("open");
+}
+
+class PreviewAttributionControl extends AttributionControl {
+  override onAdd(map: MapLibreMap): HTMLElement {
+    const container = super.onAdd(map);
+    collapseCompactAttributionDisclosure(container);
+    return container;
+  }
+}
 
 export type AlertMarkerSemantics = {
   noun: "SOS" | "incident";
@@ -441,6 +461,7 @@ export default function MapView({
   onSelectAlert,
   markerSemantics = DEFAULT_ALERT_MARKER_SEMANTICS,
   legendMode = "operations",
+  presentation = "full",
 }: MapViewProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -453,6 +474,11 @@ export default function MapView({
   const operationalLinksRef = useRef<OperationalLinks>(operationalLinks);
   const [mapReady, setMapReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const mapSurfaceClassName = [
+    styles.mapSurface,
+    presentation === "preview" ? styles.mapSurfacePreview : "",
+    mapReady ? styles.mapSurfaceReady : styles.mapSurfaceLoading,
+  ].join(" ");
 
   useEffect(() => {
     const mapContainer = mapContainerRef.current;
@@ -495,11 +521,14 @@ export default function MapView({
     mapRef.current = map;
     const removeMissingStyleImageResolver = installMissingStyleImageResolver(map);
     map.addControl(new NavigationControl({ showCompass: true }), "top-right");
+    const attributionOptions = {
+      compact: true,
+      customAttribution: OPENFREEMAP_ATTRIBUTION,
+    };
     map.addControl(
-      new AttributionControl({
-        compact: true,
-        customAttribution: OPENFREEMAP_ATTRIBUTION,
-      }),
+      presentation === "preview"
+        ? new PreviewAttributionControl(attributionOptions)
+        : new AttributionControl(attributionOptions),
       "bottom-right",
     );
     const addQuezonCityBoundary = () => {
@@ -528,8 +557,8 @@ export default function MapView({
           "line-join": "round",
         },
         paint: {
-          "line-color": "#20728d",
-          "line-opacity": 0.72,
+          "line-color": "#216B9B",
+          "line-opacity": 0.5,
           "line-dasharray": [2, 1.5],
           "line-width": [
             "interpolate",
@@ -576,8 +605,8 @@ export default function MapView({
           "line-join": "round",
         },
         paint: {
-          "line-color": "#59B5E8",
-          "line-opacity": 0.86,
+          "line-color": "#216B9B",
+          "line-opacity": 0.68,
           "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.7, 16, 2.15],
         },
       });
@@ -632,7 +661,7 @@ export default function MapView({
       setMapReady(false);
       setReducedMotion(false);
     };
-  }, []);
+  }, [presentation]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -850,102 +879,127 @@ export default function MapView({
   }, [alerts, mapReady, selectedAlertId]);
 
   return (
-    <div className={`${styles.mapSurface} ${mapReady ? styles.mapSurfaceReady : styles.mapSurfaceLoading}`}>
+    <div className={mapSurfaceClassName}>
       <MapLoadingSurface mapReady={mapReady} />
       <div
         ref={mapContainerRef}
         className={`${styles.map} ${mapReady ? styles.mapEnhanced : ""}`}
         role="application"
-        aria-label="Interactive Quezon City operations map"
+        aria-label={
+          presentation === "preview"
+            ? "Interactive incident location map preview"
+            : "Interactive Quezon City operations map"
+        }
         aria-hidden={!mapReady}
       />
-      <div className={styles.mapControls} role="group" aria-label="Map controls" aria-hidden={!mapReady}>
-        <button
-          type="button"
-          aria-label="Zoom in"
-          title="Zoom in"
-          disabled={!mapReady}
-          onClick={() => mapRef.current?.zoomIn({ duration: reducedMotion ? 0 : 260 })}
+      {presentation === "full" && (
+        <div
+          className={styles.mapControls}
+          role="group"
+          aria-label="Map controls"
+          aria-hidden={!mapReady}
         >
-          <Plus size={16} weight="bold" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          aria-label="Zoom out"
-          title="Zoom out"
-          disabled={!mapReady}
-          onClick={() => mapRef.current?.zoomOut({ duration: reducedMotion ? 0 : 260 })}
-        >
-          <Minus size={16} weight="bold" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          aria-label="Recenter Quezon City map"
-          title="Recenter Quezon City map"
-          disabled={!mapReady}
-          onClick={() => {
-            const map = mapRef.current;
-            const config = configRef.current;
-            if (!map) return;
-            if (config) {
-              const camera = {
-                center: config.center,
-                zoom: responsiveQcZoom(map.getContainer().clientWidth, config.zoom),
-                bearing: 0,
-                pitch: 0,
-              };
-              if (config.camera.reducedMotion) {
-                map.jumpTo(camera);
-              } else {
-                map.flyTo({ ...camera, duration: 420, essential: true });
+          <button
+            type="button"
+            aria-label="Zoom in"
+            title="Zoom in"
+            disabled={!mapReady}
+            onClick={() => mapRef.current?.zoomIn({ duration: reducedMotion ? 0 : 260 })}
+          >
+            <Plus size={16} weight="bold" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Zoom out"
+            title="Zoom out"
+            disabled={!mapReady}
+            onClick={() => mapRef.current?.zoomOut({ duration: reducedMotion ? 0 : 260 })}
+          >
+            <Minus size={16} weight="bold" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Recenter Quezon City map"
+            title="Recenter Quezon City map"
+            disabled={!mapReady}
+            onClick={() => {
+              const map = mapRef.current;
+              const config = configRef.current;
+              if (!map) return;
+              if (config) {
+                const camera = {
+                  center: config.center,
+                  zoom: responsiveQcZoom(map.getContainer().clientWidth, config.zoom),
+                  bearing: 0,
+                  pitch: 0,
+                };
+                if (config.camera.reducedMotion) {
+                  map.jumpTo(camera);
+                } else {
+                  map.flyTo({ ...camera, duration: 420, essential: true });
+                }
+                return;
               }
-              return;
-            }
-            map.resetNorth({ duration: reducedMotion ? 0 : 260 });
-          }}
-        >
-          <NavigationArrow size={15} weight="bold" aria-hidden="true" />
-        </button>
-        <button type="button" aria-label="Layer filters are shown below" title="Layer filters are shown below" disabled>
-          <StackSimple size={15} weight="bold" aria-hidden="true" />
-        </button>
-      </div>
-      <div
-        className={styles.mapLegendPanel}
-        aria-label={legendMode === "facilities" ? "Facility map legend" : "Map legend"}
-        aria-hidden={!mapReady}
-      >
-        {legendMode === "facilities" ? (
-          <>
-            <strong>FACILITY LEGEND</strong>
-            <span><i className={styles.legendFacilityMarker} /> Facility location</span>
-          </>
-        ) : (
-          <>
-            <strong>MAP LEGEND</strong>
-            <span><i className={styles.legendIncidentMarker} /> Active incident</span>
-            <span><i className={styles.legendIncomingMarker} /> Incoming report</span>
-            <span><i className={styles.legendMedicalMarker} /> Medical emergency</span>
-            <span><i className={styles.legendFacilityMarker} /> Response facility</span>
-          </>
-        )}
-      </div>
-      <div className={styles.mapStatus} role="status" aria-live="polite" aria-hidden={!mapReady}>
-        <span>
-          {legendMode === "facilities"
-            ? "QUEZON CITY FACILITIES · PUBLIC COORDINATES"
-            : "QUEZON CITY OPERATIONS · EXACT REPORT COORDINATES"}
-        </span>
-        <span className={styles.mapStatusDetail}>
-          {mapReady
-            ? legendMode === "facilities"
-              ? "OpenStreetMap vector data · facility locations"
-              : "OpenStreetMap vector data · response overlays"
-            : legendMode === "facilities"
-              ? "Public facility records · city map context"
-              : "Response overlays · city map context"}
-        </span>
-      </div>
+              map.resetNorth({ duration: reducedMotion ? 0 : 260 });
+            }}
+          >
+            <NavigationArrow size={15} weight="bold" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Layer filters are shown below"
+            title="Layer filters are shown below"
+            disabled
+          >
+            <StackSimple size={15} weight="bold" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+      {presentation === "full" && (
+        <>
+          <div
+            className={styles.mapLegendPanel}
+            aria-label={legendMode === "facilities" ? "Facility map legend" : "Map legend"}
+            aria-hidden={!mapReady}
+          >
+            {legendMode === "facilities" ? (
+              <>
+                <strong>FACILITY LEGEND</strong>
+                <span><i className={styles.legendFacilityMarker} /> Facility location</span>
+              </>
+            ) : (
+              <>
+                <strong>MAP LEGEND</strong>
+                <span><i className={styles.legendIncidentMarker} /> Active incident</span>
+                <span><i className={styles.legendIncomingMarker} /> Incoming report</span>
+                <span><i className={styles.legendMedicalMarker} /> Medical emergency</span>
+                <span><i className={styles.legendFacilityMarker} /> Response facility</span>
+              </>
+            )}
+          </div>
+          <div
+            className={styles.mapStatus}
+            role="status"
+            aria-live="polite"
+            aria-hidden={!mapReady}
+          >
+            <span>
+              {legendMode === "facilities"
+                ? "QUEZON CITY FACILITIES · PUBLIC COORDINATES"
+                : "QUEZON CITY OPERATIONS · EXACT REPORT COORDINATES"}
+            </span>
+            <span className={styles.mapStatusDetail}>
+              {mapReady
+                ? legendMode === "facilities"
+                  ? "OpenStreetMap vector data · facility locations"
+                  : "OpenStreetMap vector data · response overlays"
+                : legendMode === "facilities"
+                  ? "Public facility records · city map context"
+                  : "Response overlays · city map context"}
+            </span>
+          </div>
+        </>
+      )}
     </div>
   );
 }

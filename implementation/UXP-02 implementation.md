@@ -1,0 +1,919 @@
+# ResQCity UXP-02 Visual System Unification — Deep Research and Codex Implementation Plan
+
+## Research verdict and current repository baseline
+
+The research supports a clear next step: **UXP-02 should be a dedicated cross-surface visual-system convergence pass on top of `codex/uxp1-progress`, not another redesign and not another product milestone.** Its purpose is to bring the **Citizen SOS app and Command Center into the same finalized ResQCity visual language shown in your supplied mobile reference**, while preserving the operational architecture and M6–M8 behavior already verified.
+
+The latest UI checkpoint confirms the concern you raised earlier: UXP-01 was intentionally limited to the Command Center and its test tooling; its evidence report explicitly states that **the Citizen mobile source was not changed**. UXP-01 established the seven Command Center routes—Live Operations, Overview, Incidents, Dispatches, Resources, Facilities, and History—and completed the map-first shell, operations drawer, responsive behavior, visual regression, accessibility checks, and real browser/API/Oracle acceptance. fileciteturn29file0L2-L2
+
+The current canonical project state remains `M6_M8_ACTIVE_WIP_VALIDATION`, with the auxiliary `UXP1_READY` marker. The repository records migrations 1–3, SQL contracts `005/006/007`, the real M8 harness at `10/10`, API e2e at `50/50`, Command Center unit tests at `104/104`, mobile at `21/21`, and the final local browser acknowledge/reconnect flow verified against real Oracle. CP8 final reconciliation/release remains separate, which makes this an appropriate point to perform a presentation-only convergence pass before freezing the UI for release. fileciteturn28file0L2-L2
+
+The existing UXP-01 plan also deliberately says that the Citizen mobile reference was a target for a **later dedicated polish pass**, while freezing its navigation framework, state management, SOS transport, SQLite queue, and networking during UXP-01. That is almost exactly the definition of the UXP-02 work now requested. fileciteturn15file0L2-L2
+
+The current mobile implementation is already functionally substantial. It is an Expo/React Native application using React Native 0.86, Expo 57, SQLite, location, NetInfo, Safe Area Context, and Expo vector icons. fileciteturn25file0L2-L2 Its current `App.tsx` already has the real flow needed for the mockup direction: home, emergency category selection, location/details, a review step, offline/transmission handling, sent/error states, report history, and status tracking. It already announces status changes accessibly and distinguishes `RECEIVED` and `VERIFIED` from future dispatch stages. fileciteturn18file0L2-L2 fileciteturn31file0L2-L2
+
+That means UXP-02 should **not rebuild the Citizen app from the mockup**. It should visually transform the working app into the mockup's design language.
+
+The Command Center is equally mature structurally. Its current stack includes Next.js 16, React 19, MapLibre GL JS, Socket.IO, Phosphor icons, Playwright, axe, and Vitest. fileciteturn27file0L2-L2 UXP-01 already centralized a first generation of `--rc-*` theme variables, but the older large page stylesheet still contains substantial raw hexadecimal styling, so there is genuine token/convergence debt rather than a need for another architecture. fileciteturn20file0L2-L2 fileciteturn21file0L2-L2
+
+The recommended placement is therefore:
+
+```text
+M6–M8 verified operational implementation
+                │
+                ▼
+          UXP-01 READY
+  Command Center professionalized
+                │
+                ▼
+             UXP-02
+   VISUAL SYSTEM UNIFICATION
+       Citizen + Command Center
+                │
+                ▼
+       Full regression + CP8
+                │
+                ▼
+      Owner-controlled release
+                │
+                ▼
+              M9+
+```
+
+**UXP-02 is not Milestone 9.** The frozen architecture remains authoritative: Oracle owns operational truth; n8n eventually coordinates orchestration; the LLM later interprets controlled context; and humans retain authority for consequential actions. fileciteturn16file0L2-L2 fileciteturn17file0L2-L2
+
+## What the supplied mockups should actually become
+
+The strongest conclusion from comparing all eight supplied references with the repository is that the screenshots should be treated as **visual specifications, not feature specifications**.
+
+The Citizen reference gives you an unusually coherent visual identity:
+
+```text
+DEEP NAVY / ALMOST BLACK
+          +
+ELECTRIC OPERATIONAL BLUE
+          +
+EMERGENCY RED
+          +
+COOL WHITE / BLUE-GRAY TYPE
+          +
+SUBTLE LUMINOUS EDGES
+          =
+RESQCITY VISUAL IDENTITY
+```
+
+The Command Center mockups are already broadly in that same family, but the current implementation's UXP-01 palette is more muted, gray-charcoal, and restrained. The correct UXP-02 adjustment is **not to make the Command Center neon**; it is to shift its structural surfaces and interactive language closer to the richer navy/electric-blue system used by the finalized Citizen screens.
+
+The two applications should feel related without becoming visually identical:
+
+| Surface | Desired character |
+|---|---|
+| Citizen SOS | guided, calm, touch-first, emotionally obvious, strong emergency focal point |
+| Command Center | dense, precise, map-first, scan-first, decision-oriented |
+| Shared identity | deep navy, electric-blue interaction language, emergency red, cool white type, crisp blue-edged structures |
+
+The mobile mockup should have the **highest visual authority** for palette and product identity. The Command Center mockups should have high authority for composition and density, but lower authority for data because several pictured elements do not exist in the current operational model.
+
+### Mockup concepts to preserve or reject
+
+| Mockup concept | UXP-02 treatment |
+|---|---|
+| Huge red Citizen SOS control | **Adopt strongly** |
+| Deep navy Citizen background | **Adopt strongly** |
+| Electric-blue outlines/location/transmission | **Adopt strongly** |
+| Two-column emergency-category rhythm | **Adopt if current categories fit** |
+| Blue concentric offline/transmission visualization | **Adopt**, tied to real queue state |
+| Vertical Citizen status timeline | **Adopt**, using real states |
+| Five-item Citizen nav shown in image | **Do not blindly reproduce** |
+| Citizen responder name/officer/ETA | **Do not fabricate** |
+| Citizen live unit tracking | **Do not fabricate** |
+| Overview needs-attention / active-response composition | **Keep** |
+| Overview fake weather | **Remove/defer** |
+| Overview fake ETA | **Remove/defer** |
+| Live Operations dominant map | **Keep** |
+| Dashed mockup “route” | **Keep only as non-routing relationship geometry** |
+| `Track Unit` | **Do not expose until live tracking exists** |
+| Incident status progression | **Keep** |
+| Full recent activity beside same progression | **Remove redundancy; use Timeline tab** |
+| Dispatch Unit Readiness panel | **Remove; Resources/Overview own readiness** |
+| Dispatch Recently Completed panel | **History owns completed records** |
+| Resource summary | **Keep** |
+| Duplicate resource donuts | **Remove** |
+| Vehicle fuel/photo/live telemetry | **Do not invent** |
+| Facility map + list + inspector | **Keep** |
+| Hospital live occupancy/travel time | **Do not invent** |
+| `Get Directions` | **Do not implement without routing** |
+| History event/audit records | **Keep** |
+| After-Action Reports / analytics | **Defer to M15** |
+
+This is consistent with the decisions UXP-01 already made. For example, its finalized Incident workspace explicitly rejects showing both status progression and another complete recent-activity history on the default view; Dispatches rejects a duplicated readiness dashboard, fake ETA, and a fake `Track Unit`; Resources rejects invented fuel/telemetry; Facilities rejects hospital occupancy and routing without authoritative sources. fileciteturn14file0L2-L2
+
+Likewise, UXP-01 already defines map relationship lines as **associations rather than travel routes**, implemented with MapLibre/GeoJSON and capped to avoid visual spaghetti. That rule should survive UXP-02 unchanged even though the new blue styling can make those relationships look more polished. fileciteturn13file0L2-L2
+
+The core principle should therefore be:
+
+> **Use the screenshots to decide how ResQCity looks, not to decide what ResQCity claims it can do.**
+
+That distinction is especially important in an emergency-response project, where an attractive fake ETA, false facility capacity, or fictional “unit en route” status would be a correctness defect rather than harmless decoration.
+
+## Research-backed mobile and command-center design rules
+
+The visual target is not just aesthetically defensible; several parts line up very well with current mobile accessibility and public-safety interface guidance.
+
+### Citizen controls should be unusually forgiving
+
+Android's current quality guidance specifies at least **48 dp touch targets** for interactive controls and recommends 4.5:1 contrast for smaller text and 3:1 for large text and graphics. Android's accessibility documentation similarly recommends at least 48×48 dp focusable/touch areas and larger controls where practical. citeturn10search0turn10search4
+
+That is particularly relevant to ResQCity because the app is explicitly meant to be operated during stressful situations. The SOS hero should therefore remain dramatically larger than the minimum, while compact controls such as back, notification, plus/minus, retry, and category controls should still expose at least a 48 dp interaction area.
+
+React Native's current `Pressable` API supports a `HitRect` through `hitSlop`, allowing a visually small icon to have a larger activation region without distorting the design. citeturn11search3
+
+Therefore UXP-02 should standardize:
+
+```text
+RC_TOUCH.min = 48
+```
+
+and audit all custom `Pressable` controls rather than merely checking the visible icon dimensions.
+
+### Offline state deserves first-class visual treatment
+
+The finalized mobile mockup's “Queued Offline” screen is one of the best ideas in the reference and should survive almost intact conceptually.
+
+Android's official offline-first architecture guidance describes local persistent storage as central to offline operation and explicitly distinguishes queued and local-first/lazy write strategies. The guidance emphasizes that critical user-created data can be stored locally first so it is not lost when the network is unavailable. citeturn10search1
+
+ResQCity already does exactly the important part: the Citizen queue is saved before the network attempt. So the UI should communicate this fact strongly:
+
+```text
+REPORT SAVED LOCALLY
+        ↓
+NETWORK UNAVAILABLE
+        ↓
+QUEUED FOR RETRY
+        ↓
+AUTO RETRY / RETRY NOW
+        ↓
+SENT
+```
+
+The mockup's blue concentric-rings design is appropriate as a **state communication motif**, but it should not be turned into a fake percentage-progress animation. There is no meaningful “52% transmitted” when the device is simply waiting for connectivity.
+
+The existing implementation currently contains a visual queue-progress treatment. UXP-02 should replace any presentation that could be interpreted as determinate transmission progress with factual discrete states unless there is actual measurable transfer progress. fileciteturn31file0L2-L2
+
+### Navigation must follow the real product, not the five icons in the mockup
+
+The Citizen mockup shows:
+
+```text
+SOS
+Incidents
+Map
+Alerts
+Profile
+```
+
+That is visually plausible, but it is not automatically the application architecture.
+
+Android's navigation guidance recommends three to five top-level destinations when a navigation bar is actually appropriate, with adaptive navigation patterns on larger layouts. citeturn11search5turn11search8
+
+The important word is **destinations**. UXP-02 must not invent `Profile`, `Alerts`, a citizen map, or a new incident browser simply to fill five slots.
+
+So the correct rule is:
+
+> Use the reference's **bottom-navigation styling**, but only populate it with top-level screens that actually exist and have real behavior.
+
+This is one place where architectural truth should visibly override pixel fidelity.
+
+### Safe areas and larger text need explicit acceptance
+
+Android exposes system window insets specifically so application UI is not obscured by status bars, navigation bars, display cutouts, or edge-to-edge system UI. citeturn11search2
+
+The current app already uses `react-native-safe-area-context`, which is the right foundation. fileciteturn25file0L2-L2 UXP-02 should preserve it and test the prominent SOS CTA, bottom controls, and transmission CTAs under realistic status/navigation/gesture-bar conditions.
+
+The same principle applies to text scaling: UXP-02 should allow cards to grow vertically rather than clipping emergency information merely to stay identical to the generated phone frame.
+
+### Color must reinforce meaning, not become the only meaning
+
+WCAG explicitly covers contrast, keyboard focus, non-text contrast, and the requirement not to use color as the sole mechanism for important information. citeturn10search6turn10search5
+
+For ResQCity:
+
+```text
+RED
+≠ the only evidence something is critical
+
+GREEN
+≠ the only evidence something is available
+
+BLUE
+≠ the only evidence something is selected
+```
+
+Instead:
+
+```text
+color
++ icon
++ text
++ shape / border / state label
+```
+
+For example:
+
+```text
+● HIGH PRIORITY
+triangle/warning icon
+red semantic treatment
+```
+
+or:
+
+```text
+✓ AVAILABLE
+green status
+explicit label
+```
+
+This is already consistent with UXP-01's accessibility philosophy and should remain a hard acceptance gate. fileciteturn29file0L2-L2
+
+For the web Command Center, WCAG 2.2's AA target-size criterion is 24 CSS pixels with defined exceptions; ResQCity should keep the stronger existing project convention of roughly 44–48 px for major operator actions because mission-critical controls benefit from more forgiving hit areas. citeturn10search7turn10search9
+
+### Motion should orient, not entertain
+
+React Native exposes reduced-motion state through `AccessibilityInfo`, including `isReduceMotionEnabled()` and change events. citeturn11search12
+
+MapLibre's `flyTo` already integrates operating-system reduced-motion preference: the animation is skipped and behaves effectively as `jumpTo` when reduced motion is active, unless the developer marks the animation `essential: true`. citeturn12search0
+
+Therefore:
+
+```text
+DO:
+selected-map fly-to
+short press/selection transitions
+one restrained new-critical pulse
+SOS press response
+subtle active-transmission rings
+
+DON'T:
+essential=true on ordinary map selection
+all markers constantly pulsing
+all cards glowing
+animated borders everywhere
+continuous “cyberpunk” background movement
+```
+
+The existing “map-first but quiet” operational philosophy should stay intact.
+
+### The Command Center should optimize the common operating picture
+
+FEMA's emergency-coordination material emphasizes operational coordination, situational assessment, resource coordination, and formation of a common operating picture to support decision-making. citeturn11search9turn12search16
+
+NIST's Public Safety Communications Research UX program similarly emphasizes technology designed around responders' actual context, tasks, and requirements and describes the desired outcome as reliable, intuitive, mission-focused technology. citeturn12search14 NIST-supported first-responder research also specifically investigates balancing useful information with cognitive load and providing an appropriate amount of information under dangerous conditions. citeturn12search7turn12search11
+
+That strongly supports the UXP-01 decisions that should remain in UXP-02:
+
+```text
+Live Operations
+= map + attention queue + selected incident
+
+Incidents
+= incident record management
+
+Dispatches
+= response assignments
+
+Resources
+= teams / vehicles / inventory
+
+Facilities
+= hospitals / evacuation centers
+
+History
+= what already happened
+```
+
+Rather than putting all of that information into one giant glowing command-wall dashboard.
+
+## Unified ResQCity design system
+
+The screenshots make the desired palette much clearer than the UXP-01 implementation did. UXP-01 currently uses a restrained charcoal/navy system with `#59b5e8` as its primary accent. fileciteturn20file0L2-L2 The Citizen app separately has a local palette built around `#030D15`, `#D9484A`, `#20C997`, and `#2AB9D1`. fileciteturn18file0L2-L2
+
+That duplication is exactly what UXP-02 should eliminate.
+
+### Final semantic palette
+
+The implementation plan defines this as the starting shared visual contract:
+
+| Semantic role | Proposed token | Value | Primary use |
+|---|---|---:|---|
+| Canvas | `canvas` | `#020B14` | page/app background |
+| Elevated canvas | `canvasElevated` | `#03101D` | top/bottom chrome |
+| Surface | `surface1` | `#061522` | primary panels |
+| Raised surface | `surface2` | `#091C2D` | cards/secondary panels |
+| Selected surface | `surface3` | `#0D2438` | important context |
+| Interactive surface | `surfaceInteractive` | `#0D2E4D` | selected rows/buttons |
+| Border | `border` | `#123A59` | ordinary structure |
+| Strong border | `borderStrong` | `#216B9B` | selected/active |
+| Primary text | `text` | `#F7FBFF` | high-value text |
+| Secondary text | `textMuted` | `#B2C3D4` | supporting text |
+| Metadata | `textSubtle` | `#7F98AD` | timestamps/metadata |
+| Electric blue | `accentBright` | `#159BFF` | focus/icons/map utility |
+| Filled blue CTA | `accentAction` | `#0878D1` | accessible ordinary CTA |
+| Emergency red | `danger` | `#D92D35` | filled emergency/critical CTA |
+| Bright red | `dangerBright` | `#FF3B42` | SOS rim/glow/highlight |
+| Danger wash | `dangerWash` | `#35151B` | critical selected surface |
+| Warning | `warning` | `#F2AE3D` | queued/pending/warning |
+| Success | `success` | `#25C78B` | healthy/available/completed |
+| Filled success | `successAction` | `#16835E` | accessible positive CTA |
+
+The distinction between `accentBright` and `accentAction` is intentional. The bright electric blue is excellent for outlines, focus rings, icons, maps, and luminous details, but a slightly deeper blue should be used when white text sits directly on a filled blue action. The same principle applies to bright red: `#FF3B42` is ideal for an SOS rim/glow, while the deeper red is a safer filled button surface. This follows WCAG's contrast requirements instead of forcing the exact brightest screenshot color behind text. citeturn10search0turn10search6
+
+### One semantic system, not one identical component library
+
+The implementation should share **meaning**, not literal React components.
+
+```text
+Citizen                  Command Center
+-------                  --------------
+RC_COLORS.canvas    ↔     --rc-canvas
+RC_COLORS.danger    ↔     --rc-danger
+RC_COLORS.accent    ↔     --rc-accent-bright
+RC_COLORS.success   ↔     --rc-success
+```
+
+But:
+
+```text
+Citizen radius = 12–14px-ish
+Command Center = 8–10px
+
+Citizen spacing = touch-oriented
+Command Center = scan-oriented
+
+Citizen elevation = moderate
+Command Center = mostly borders/dividers
+
+Citizen glow = permitted around SOS/transmission
+Command Center glow = rare
+```
+
+This keeps the applications visibly related without trying to build a risky cross-platform design-system package in the middle of M6–M8.
+
+### Glow and gradient budget
+
+The mockups use luminous edges effectively because the glow is concentrated around high-value elements.
+
+UXP-02 should permit glow for only:
+
+```text
+Citizen SOS hero
+current critical/new incident
+selected map marker
+small transmission/location core
+very restrained brand shield
+```
+
+Everything else should remain mostly flat.
+
+That means **no glowing metric cards, no glowing tables, no glowing navigation frame, and no neon cyan border around every panel**.
+
+Likewise, gradients should be limited to the SOS hero/rings, perhaps the shield, and subtle overlay scrims. The core surfaces stay solid navy.
+
+### Typography
+
+No new remote font dependency is necessary. The current Command Center already uses an Inter/system stack and the Citizen app can remain on native/system typography. fileciteturn20file0L2-L2
+
+The distinction should come from scale and hierarchy:
+
+```text
+CITIZEN
+SOS             38–44
+screen title    24–28
+section title   18–20
+body            15–17
+metadata        13–14
+
+COMMAND CENTER
+workspace title 28–34
+panel title     16–18
+row primary     13–15
+metadata        12–13
+```
+
+Operational counts/timestamps should continue using tabular numerals.
+
+## Exact screen-by-screen implementation direction
+
+### Citizen SOS
+
+The largest gap from the current repository is here because UXP-01 intentionally left the mobile code untouched. fileciteturn29file0L2-L2
+
+The implementation should begin by extracting the current local `COLORS` constant from `App.tsx` into:
+
+```text
+apps/mobile/src/theme/resqcity-theme.ts
+```
+
+with semantic exports for colors, spacing, radii, typography, and a 48 dp minimum target.
+
+The domain/offline implementation under:
+
+```text
+apps/mobile/src/sos/
+```
+
+should be considered **read-only during UXP-02**.
+
+#### SOS Home
+
+Target composition:
+
+```text
+┌─────────────────────────────┐
+│ ResQCity                🔔  │
+│                             │
+│ Emergency reporting ready  │  ← blue factual state
+│                             │
+│        ╭─────────╮          │
+│      ╭─│         │─╮        │
+│     │  │   SOS   │  │       │  ← dominant red
+│      ╰─│         │─╯        │
+│        ╰─────────╯          │
+│                             │
+│       Silent Mode           │
+│                             │
+│  GPS      NETWORK   QUEUE   │
+│                             │
+│ Current location            │
+│                             │
+│ real navigation only       │
+└─────────────────────────────┘
+```
+
+The mockup's battery card should **not** automatically be copied because the current repository does not have a battery data dependency. Likewise, phrases such as “Trusted Network,” “Privacy First,” or similar marketing claims should not appear unless backed by actual implementation.
+
+The red hero can use layered static rings plus a soft outer glow. It should not rapidly pulse indefinitely.
+
+#### Incident type
+
+Keep the two-column visual rhythm but populate it from the **existing category mapping**, not the mockup taxonomy.
+
+Selected state:
+
+```text
+surfaceInteractive
++ accentBright border
++ clear selection icon/state
+```
+
+Category-specific icon colors can remain lightly expressive, but category cards should not become red/orange/green/blue mosaics. Severity owns strong semantic color.
+
+#### Location and details
+
+The current app already captures a real/demo location snapshot, accuracy, people count, optional description, and unavailable media state. fileciteturn31file0L2-L2
+
+UXP-02 should visually recompose those existing controls.
+
+Importantly, the mockup contains a small map card, but **UXP-02 should not add an entire mobile mapping SDK solely for visual parity**. A strong styled location panel with electric-blue GPS iconography, coordinates/address context if available, and accuracy state is sufficient until mobile mapping is a real requirement.
+
+The existing media placeholder should stay explicitly unavailable rather than becoming a fake clickable upload box.
+
+#### Review
+
+The reference mockup visually collapses the workflow from details directly into transmission. The current app has a review screen, and deleting it would alter the existing flow.
+
+Therefore the review screen stays, but it becomes much lighter:
+
+```text
+Emergency       FIRE
+People          3
+Location        ...
+Network         OFFLINE
+
+[ SEND SOS ]
+[ Edit ]
+```
+
+No giant duplicate summary cards.
+
+#### Transmission / offline
+
+This screen should converge most aggressively toward the reference:
+
+```text
+        blue rings
+            ◎
+           ◎◎◎
+            ☁
+
+      QUEUED OFFLINE
+
+Report saved locally.
+It will send automatically
+when connectivity returns.
+
+✓ Report saved locally
+○ Waiting for connection
+✓ Auto-send enabled
+```
+
+The UI must be driven by the existing `PENDING`, `SENT`, and `ERROR` queue states rather than animation state. fileciteturn18file0L2-L2
+
+#### Status tracking
+
+The existing implementation already has a status timeline and maps observed operational state to `RECEIVED` and `VERIFIED`, while later dispatch states are currently future placeholders. fileciteturn31file0L2-L2
+
+The mockup's visual timeline can therefore be adopted almost directly, but its fictional information cannot.
+
+For today's API:
+
+```text
+✓ Report submitted
+✓ Received             ← when authoritative
+✓ Verified             ← when authoritative
+
+○ Dispatch             ← future / awaiting
+○ En Route             ← future / awaiting
+○ On Scene             ← future / awaiting
+○ Resolved             ← future / awaiting
+```
+
+Not:
+
+```text
+Police Unit 12A
+Officer J. Ramirez
+ETA 6 min
+2.1 km away
+```
+
+unless a later milestone genuinely exposes those facts to the Citizen client.
+
+### Live Operations
+
+The current UXP-01 geometry is already correct and should not be replaced. Its evidence records a 272 px queue, 1216 px map and 320 px inspector at 1920×1080, with approximately two-thirds of the operational width remaining map. fileciteturn29file0L2-L2
+
+UXP-02 changes **skin and visual hierarchy**, not geometry:
+
+```text
+before:
+muted charcoal / teal-blue
+
+after:
+deep navy / electric blue
+         +
+stronger selected incident red
+         +
+brighter map utility symbols
+         +
+cleaner blue queue selection
+```
+
+The map remains calm. Electric blue belongs to operational overlays and selected relationships, not every street.
+
+A new unacknowledged critical incident may receive one restrained red pulse. Verified/handled incidents should settle to steady markers.
+
+No route/tracking change is permitted.
+
+### Overview
+
+The existing Overview definition is conceptually right: it should answer **what needs attention, what is responding, and what capacity remains**, with no more than four compact metrics. fileciteturn14file0L2-L2
+
+The main UXP-02 improvement is sparse-data composition.
+
+Instead of leaving enormous blank areas when only two records exist:
+
+```text
+┌ Metrics ───────────────────────────┐
+
+┌ Needs Attention ─┐ ┌ Responses ──┐
+│ adaptive rows     │ │ adaptive     │
+│ meaningful empty │ │ content      │
+└───────────────────┘ └──────────────┘
+
+┌ Readiness / small map, if useful ─┐
+```
+
+The system should not insert fake events simply to make the page look busy.
+
+### Incidents
+
+Keep:
+
+```text
+filters/list | selected incident | quick actions
+```
+
+Strengthen:
+
+```text
+selected row
+incident identity
+severity/status hierarchy
+tabs
+small map preview
+```
+
+The electric-blue visual language should make tabs and selection far clearer than in the current implementation.
+
+But the mockup's duplication must still be removed:
+
+```text
+Overview tab:
+status progression
+
+Timeline tab:
+full detailed history
+```
+
+not both at once.
+
+### Dispatches
+
+Keep:
+
+```text
+Pending | Active Assignments | Selected Dispatch
+```
+
+Do not rebuild the mockup's Unit Readiness panel; Resources owns that concept.
+
+Dispatch approval is an especially important place where visual polish must not alter architecture. The button can become a strong accessible green/blue operational CTA, but the real backend remains the M8 idempotent, lock-protected Oracle transaction. The UI is presentation and request state only.
+
+A disabled or pending approval should clearly prevent an accidental second tap, but the database remains the real concurrency authority.
+
+### Resources
+
+This page should become a **clean operational inventory/asset workspace**, not a BI dashboard.
+
+Preferred composition:
+
+```text
+Personnel   Vehicles   Equipment   Medical kits
+        compact numerical summary
+
+Response Teams
+──────────────────────────────
+...
+
+Vehicles
+──────────────────────────────
+...
+
+Inventory
+──────────────────────────────
+...
+
+                 Selected Asset
+```
+
+The duplicate donut charts shown in the mockup should not survive.
+
+State wording deserves special attention. A team can legitimately be database-state `AVAILABLE` while being unsuitable for a particular assignment. The UI should distinguish:
+
+```text
+State: AVAILABLE
+
+Assignment eligibility:
+Not eligible for this incident
+Reason: ...
+```
+
+rather than presenting apparently contradictory labels.
+
+### Facilities
+
+The UXP-01 structure is already stronger than the visual mockup where data truth is concerned:
+
+```text
+Hospitals | Evacuation Centers
+
+list              map             inspector
+26–30%            44–50%          24–28%
+```
+
+fileciteturn14file0L2-L2
+
+UXP-02 should make the map and selected facility visually richer with electric-blue selection and clearer facility markers, but should continue hiding unavailable hospital occupancy/capacity.
+
+### History
+
+History should visually converge toward the mockup's dense record-management aesthetic, but remain within the current M6–M8 boundary:
+
+```text
+Event History
+Incident Archive
+Dispatch History
+Operator Audit
+```
+
+No After-Action Reports, analytics suite, PDF export, or reporting engine should be pulled forward from M15 just because those buttons look good in the mockup.
+
+## Codex/Luna execution architecture and acceptance
+
+The implementation artifact created from this research is:
+
+**[Download the UXP-02 Codex/Luna implementation plan](sandbox:/mnt/data/ResQCity_UXP02_Visual_System_Unification_Codex_Luna_Plan.md)**
+
+It is a roughly 47 KB execution plan intended to be dropped directly into the repository/Codex context. It includes authority precedence, architectural invariants, the finalized theme tokens, per-screen implementation rules, mockup exclusion rules, worker write scopes, sequencing, stop conditions, regression gates, visual evidence requirements, and final Definition of Done.
+
+### Recommended branch
+
+```text
+base:
+codex/uxp1-progress
+
+new work:
+codex/uxp02-visual-unification
+```
+
+`main` remains untouched until an explicit owner-controlled release.
+
+### Worker sequence
+
+The plan deliberately serializes files that would otherwise create Luna-worker conflicts:
+
+| Packet | Responsibility | Critical boundary |
+|---|---|---|
+| `UXP02-GATE` | baseline, Git state, tests, color inventory | read-only |
+| `UXP02-THEME` | shared semantic design contract | no layouts yet |
+| `UXP02-MOBILE` | Citizen convergence | no `src/sos/*` behavior changes |
+| `UXP02-WEB-CORE` | shell + Live Operations + map presentation | no data-model/API changes |
+| `UXP02-WEB-WORKSPACES` | Overview through History | starts after WEB-CORE |
+| `UXP02-QA` | a11y, visual regression, native evidence, live acceptance | no fake fixture inflation |
+
+A particularly important orchestration rule is:
+
+> **Only one worker owns `apps/command-center/app/page.module.css` at a time.**
+
+That means WEB-CORE must integrate before WEB-WORKSPACES. This removes one of the highest-probability merge-conflict sources.
+
+Theme work comes first. Mobile and WEB-CORE may only proceed after the semantic theme is integrated.
+
+### Explicit write boundaries
+
+UXP-02 should normally modify:
+
+```text
+apps/mobile/App.tsx
+apps/mobile/src/theme/*
+
+apps/command-center/app/*
+apps/command-center/components/*
+apps/command-center/e2e/*
+
+docs/design/*
+docs/evidence/uxp02/*
+docs/milestones/*
+```
+
+It should **not** modify:
+
+```text
+apps/api/
+database/
+n8n/
+docker/
+Oracle migrations
+PL/SQL
+auth/RBAC contracts
+realtime event contracts
+frozen milestone document
+```
+
+The existing architecture explicitly keeps the Citizen app responsible for capture/offline queue behavior rather than authoritative emergency state, while Oracle owns persistent operational truth. fileciteturn16file0L2-L2 fileciteturn17file0L2-L2
+
+### Stop instead of drifting
+
+Codex/Luna must stop and report back if visual fidelity would require any of the following:
+
+| Requested visual implication | Correct action |
+|---|---|
+| real Citizen responder/dispatch tracking | stop; needs new read contract |
+| ETA | stop; needs authoritative calculation/source |
+| road navigation route | stop; needs routing capability |
+| hospital occupancy | stop; needs trustworthy data |
+| Citizen map SDK | stop before adding dependency solely for mockup |
+| new Oracle field | stop; outside UXP-02 |
+| new API endpoint | stop; outside UXP-02 |
+| changed queue semantics | stop; architecture violation |
+| RBAC/auth change | stop; architecture violation |
+| new frontend framework | stop; unnecessary |
+| fake fixture rows to make page look full | reject |
+
+### Testing must be stronger than visual snapshots
+
+The Command Center already has Playwright visual, smoke, accessibility, and secondary-workspace suites. fileciteturn30file0L2-L2 UXP-02 should extend that harness rather than introducing another test stack.
+
+Mobile gates:
+
+```bash
+pnpm --filter @resqcity/mobile test
+pnpm --filter @resqcity/mobile typecheck
+pnpm --filter @resqcity/mobile lint
+pnpm --filter @resqcity/mobile export:android
+```
+
+Native acceptance additionally checks:
+
+```text
+online Home
+offline Home
+category selection
+people-counter boundaries
+message length boundary
+review online/offline
+save-before-send
+offline persistence
+retry after reconnect
+error path
+sent path
+RECEIVED readback
+VERIFIED readback
+TalkBack
+larger text
+touch targets
+reduced motion
+```
+
+Command Center gates:
+
+```bash
+pnpm --filter @resqcity/command-center test
+pnpm --filter @resqcity/command-center typecheck
+pnpm --filter @resqcity/command-center lint
+pnpm --filter @resqcity/command-center build
+pnpm --filter @resqcity/command-center test:e2e
+pnpm --filter @resqcity/command-center test:visual
+```
+
+The viewport matrix remains:
+
+```text
+1920 × 1080
+1680 × 945
+1366 × 768
+1024 × 768
+390 × 844
+```
+
+WCAG 2.2 requires visible keyboard focus, keyboard accessibility, contrast, non-text contrast, and minimum pointer-target considerations; these therefore remain actual acceptance criteria rather than visual niceties. citeturn10search6turn10search7
+
+The map should also retain nonessential `flyTo` behavior so MapLibre can automatically honor the user's operating-system reduced-motion preference. citeturn12search0
+
+Finally, after visual QA, run the entire repository regression:
+
+```bash
+pnpm test
+pnpm typecheck
+pnpm lint
+pnpm build
+```
+
+and then rerun the real project-specific evidence that already proved M6–M8:
+
+```text
+Oracle health
+Spatial/VECTOR health
+database contracts
+M8 live transaction/concurrency harness
+API e2e
+authenticated browser action
+realtime disconnect/reconnect
+authoritative REST reconciliation
+```
+
+That final rerun is important even though UXP-02 does not touch Oracle: the release candidate should prove that the newly themed clients still expose and reconcile the exact behavior that was previously accepted.
+
+The expected final state is:
+
+```text
+                 RESQCITY
+                     │
+          ONE VISUAL LANGUAGE
+                     │
+       ┌─────────────┴─────────────┐
+       │                           │
+       ▼                           ▼
+ CITIZEN SOS                 COMMAND CENTER
+ touch-first                 operations-first
+ guided                      information-dense
+ emotional clarity           decision clarity
+       │                           │
+       ├──── deep navy ────────────┤
+       ├──── electric blue ────────┤
+       ├──── emergency red ────────┤
+       ├──── semantic status ──────┤
+       └──── accessible type ──────┘
+                     │
+                     ▼
+               SAME NESTJS/API
+                     │
+                     ▼
+                  ORACLE
+           authoritative truth
+```
+
+The UXP-02 Definition of Done is therefore not “the screenshots were copied.” It is:
+
+> **The real, already-working ResQCity system visibly belongs to the finalized design shown in the mockups; Citizen and Command Center feel like one product; accessibility and public-safety usability improve; redundant mockup content disappears; all operational claims remain truthful; and the frozen Oracle/NestJS/PLSQL/realtime/offline architecture remains unchanged.**

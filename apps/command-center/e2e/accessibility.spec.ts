@@ -42,4 +42,27 @@ test.describe("command-center accessibility gate", () => {
       ).toEqual([]);
     });
   }
+
+  test("mobile workspace rail links keep their accessible names", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "live-operations-390");
+    await installResQCityFixture(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/incidents", { waitUntil: "domcontentloaded" });
+
+    const rail = page.getByRole("navigation", { name: "Operator workspaces" });
+    const workspaceNames = [
+      "Live Operations",
+      "Overview",
+      "Incidents",
+      "Dispatches",
+      "Resources",
+      "Facilities",
+      "History",
+    ];
+
+    await expect(rail.getByRole("link")).toHaveCount(workspaceNames.length);
+    for (const workspaceName of workspaceNames) {
+      await expect(rail.getByRole("link", { name: workspaceName, exact: true })).toBeVisible();
+    }
+  });
 });

@@ -3,7 +3,7 @@ export const sosScreenCopy = {
   homeTitle: 'Send an SOS when you need help.',
   homeSupport: 'Your report is saved on this device before any network request.',
   sosAction: 'SOS',
-  sosActionHint: 'TAP TO SEND',
+  sosActionHint: 'TAP TO REPORT',
   locationReady: 'Location ready',
   locationUnavailable: 'Location unavailable',
   locationAccuracyUnavailable: 'Location ready — accuracy unavailable',
