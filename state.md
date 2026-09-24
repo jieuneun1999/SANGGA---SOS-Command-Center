@@ -1,15 +1,15 @@
 # ResQCity canonical project state
 
-STATE_VERSION: 7
-STATE_MARKERS: 8/8
-UPDATED: 2026-09-22 (Asia/Manila)
+STATE_VERSION: 8
+STATE_MARKERS: 9/9
+UPDATED: 2026-09-24 (Asia/Manila)
 PROJECT: ResQCity
 ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 
 ## Lifecycle
 
 STATUS: M6_M8_ACTIVE_WIP_VALIDATION
-READINESS: CP1-CP7 are verified against the live local Oracle/API/browser evidence, including CP6 action/reconnect; auxiliary UI-pass marker `UXP1_READY` is recorded. Final reconciliation and release/merge remain separate owner actions. No release claim is made.
+READINESS: CP1-CP7 are verified against the live local Oracle/API/browser evidence, including CP6 action/reconnect. Auxiliary markers `UXP1_READY` and `UXP2_DEMO_READY_IN_SANDBOX` record UI-only checkpoints; neither changes canonical status or promotes this work to Milestone 9. Final reconciliation and release/merge remain separate owner actions. No release claim is made.
 SCOPE: Preserved M0–M5 foundation and first slice; M6–M8 is active/incomplete, not excluded.
 NEXT_ACTION: Finish final CP8 reconciliation/release review. Keep release/merge as separate explicit owner actions; do not push or release without explicit authorization.
 
@@ -22,13 +22,14 @@ M2_PLAN_SHA256: 6DB599A9565B3EF4C8BF187F7843B33F6F71F59CF46094B7F33D30FCACAAF52F
 ## State markers
 
 1. LIFECYCLE: `M3_M5_FIRST_SLICE_READY` (historical predecessor); current lifecycle: `M6_M8_ACTIVE_WIP_VALIDATION`.
-2. READINESS: `ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED` is historical M3–M5 evidence; current M6–M8 Oracle/API validation, the M8 `10/10` live harness, and CP6 action/reconnect are verified locally but remain unreleased. Auxiliary UI-pass marker: `UXP1_READY`.
+2. READINESS: `ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED` is historical M3–M5 evidence; current M6–M8 Oracle/API validation, the M8 `10/10` live harness, and CP6 action/reconnect are verified locally but remain unreleased. Auxiliary UI-pass markers: `UXP1_READY` and `UXP2_DEMO_READY_IN_SANDBOX`.
 3. RUNTIMES: Oracle was healthy, and the API and command-center were healthy during the final local acceptance; final Microsoft Edge headless action/reconnect at `1920x1080` against the real local API/Oracle passed for synthetic report `SIM-SOS-062`, with no horizontal overflow, preserved selection, observed reconnect snapshot, and empty console errors. The earlier authenticated 1920x1200 and 2560x1440 checks also had no viewport overflow. Expo/mobile regression remains green.
-4. VALIDATION: M8 live harness `10/10`, API e2e `50/50`, command-center unit `104/104`, command-center Playwright e2e `59` passed/`76` skipped, mobile `21/21`, root `pnpm test` `284` total, database contracts `005`/`006`/`007`, and workspace typecheck/lint/build checks are current evidence.
+4. VALIDATION: The 2026-09-22 M6–M8 checkpoint recorded M8 live harness `10/10`, API e2e `50/50`, command-center unit `104/104`, command-center Playwright e2e `59` passed/`76` skipped, mobile `21/21`, root `pnpm test` `284` total, database contracts `005`/`006`/`007`, and workspace typecheck/lint/build checks. UXP-02 UI counts are in the 2026-09-24 subsection below; that pass did not rerun the M8 harness or SQL contracts.
 5. BOUNDARIES: M3–M5 implementation snapshot `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f` is pushed to private `origin/main` and `git ls-remote origin refs/heads/main` matched it. The M2 snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8` remains its predecessor/history. This state/documentation successor intentionally does not self-record its own future hash. No database/ERD change occurred.
 6. NEXT_ACTION: Complete final CP8 reconciliation/release review. Keep temporary owner privileges absent except during an explicitly authorized migration attempt, and keep release/merge as separate owner actions.
 7. M6_M8_ACTIVE: This private Git snapshot is intentionally WIP; live Oracle contracts, the M8 harness, and CP6 action/reconnect pass, while final reconciliation/release remains open.
 8. UXP1_READY: Auxiliary UI-pass marker only; the UI/UX professionalization evidence is sandbox-verified and does not change canonical `STATUS` or promote this work to a canonical Milestone 9.
+9. UXP2_DEMO_READY_IN_SANDBOX: Auxiliary sandbox demo checkpoint only; see [UXP-02 validation](./docs/evidence/uxp02/validation.md). It does not change canonical `STATUS` or promote this work to Milestone 9.
 
 ## Milestone 2 boundary
 
@@ -87,12 +88,20 @@ claims where the live evidence now exists.
 - Preserved snapshots were previously byte-verified; their current availability must be reconfirmed when Docker returns. The migration source contract now passes `10/10` and contains no executable grant or revoke.
 - No M6–M8 completion or release claim is made, and no secret is recorded.
 
+## Auxiliary UXP-02 presentation checkpoint (2026-09-24)
+
+- The Command Center and mobile use near-black surfaces with faint-blue structure. The unmasked Command Center was reviewed at `1920x1080`; the mobile web preview was refreshed, and the native app was reviewed in Expo Go on an Android API 36 emulator.
+- Mobile's persistent Progress tab retains the truthful local queued/sent SOS status after navigation. The emulator check returned to Progress with a synthetic report still queued while the API and Oracle were stopped; the fixture was removed afterward.
+- Mobile tests passed `30`; Command Center tests passed `106`, visual checks passed `11` with `24` viewport-scoped skips, and E2E checks passed `60` with `80` viewport-scoped skips. API E2E passed `50`; serialized API unit tests passed `159`. Root typecheck, lint, build, Android export, and web export passed. The implementation run had two API timeouts before its serialized rerun. The 2026-09-24 pre-push recheck had one default-worker API timeout; the isolated API test and full API suite with two workers then passed `159/159`.
+- The final UXP-02 pass did not rerun the M8 live write harness or SQL contracts `005`/`006`/`007`. Physical-phone, TalkBack, large-text, and true device-offline acceptance are not claimed. Full results and screenshots are in [UXP-02 validation](./docs/evidence/uxp02/validation.md).
+
 ## Repository and Git boundary
 
-- Local WIP branch: `codex/m6-m8-wip`; the existing `main` branch remains the stable M3–M5 snapshot.
+- Local WIP branch: `codex/uxp02-visual-unification`; the existing `main` branch remains the stable M3–M5 snapshot.
 - GitHub origin: `https://github.com/jieuneun1999/ResQCity.git`.
 - GitHub visibility: `PRIVATE`; default branch: `main`.
-- Current M6–M8 implementation checkpoint `83f23e0f5da7ec0562c2c15262ad5895fa0ef56d` is pushed to private `origin/codex/m6-m8-wip`; this state-document successor intentionally does not self-record its own future hash. This remains an unreleased progress snapshot.
+- Current UXP-02 presentation implementation checkpoint `40c57d1a0b83cabf1561a38b862ac73b724c53e0` is pushed to private `origin/codex/uxp02-visual-unification`; this state-document successor intentionally does not self-record its own future hash. This remains an unreleased progress snapshot.
+- Earlier M6–M8 implementation checkpoint `83f23e0f5da7ec0562c2c15262ad5895fa0ef56d` is pushed to private `origin/codex/m6-m8-wip` and remains an unreleased progress snapshot.
 - The immutable M3–M5 first-slice implementation snapshot is commit `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f`.
 - That M3–M5 implementation commit is pushed to private `origin/main`, and `git ls-remote origin refs/heads/main` matched the exact hash.
 - The exact immutable M2 implementation snapshot is commit `3c0dbc4bae4613c62e441dcfa36798209b2979a8`.
