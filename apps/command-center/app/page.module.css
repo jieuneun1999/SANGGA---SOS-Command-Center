@@ -3750,6 +3750,7 @@
    quiet: the list, selected context, and supported controls have distinct
    responsibilities without decorative dashboard chrome. */
 .incidentsPage {
+  align-content: start;
   display: grid;
   gap: 0.75rem;
   min-height: calc(100dvh - 4.5rem);
@@ -4981,7 +4982,7 @@
   align-items: stretch;
   display: grid;
   gap: 0.65rem;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.2fr) minmax(15rem, 0.78fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.2fr);
   min-height: 0;
 }
 
@@ -5147,16 +5148,22 @@
 }
 
 .overviewReadinessPanel {
-  min-height: 100%;
+  grid-column: 1 / -1;
+  min-height: 0;
 }
 
 .overviewReadinessPanel > .overviewPanelHeader > svg {
-  color: var(--rc-success);
+  color: var(--rc-accent-bright);
+}
+
+.overviewReadinessList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .overviewReadinessList li {
   align-items: center;
-  border-top: 1px solid var(--uxp02-border);
+  border-left: 1px solid var(--uxp02-border);
   display: flex;
   gap: 0.7rem;
   justify-content: space-between;
@@ -5164,7 +5171,7 @@
 }
 
 .overviewReadinessList li:first-child {
-  border-top: 0;
+  border-left: 0;
 }
 
 .overviewReadinessList li > div {
@@ -5185,7 +5192,7 @@
 }
 
 .overviewReadinessList b {
-  color: var(--rc-success);
+  color: var(--rc-accent-bright);
   font-size: 1.25rem;
   font-variant-numeric: tabular-nums;
   font-weight: 650;
@@ -5265,6 +5272,19 @@
   .overviewReadinessPanel {
     grid-column: auto;
   }
+
+  .overviewReadinessList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .overviewReadinessList li {
+    border-left: 0;
+    border-top: 1px solid var(--uxp02-border);
+  }
+
+  .overviewReadinessList li:first-child {
+    border-top: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5339,8 +5359,8 @@
 .inspectorSummaryList dt {
   color: var(--rc-text-subtle);
   font-size: clamp(11px, 0.72rem, 12px);
-  font-weight: 800;
-  letter-spacing: 0.045em;
+  font-weight: 600;
+  letter-spacing: 0.025em;
 }
 
 .inspectorSummaryList dd {
@@ -5361,7 +5381,7 @@
   display: flex;
   font: inherit;
   font-size: clamp(13px, 0.82rem, 15px);
-  font-weight: 800;
+  font-weight: 650;
   gap: 0.3rem;
   justify-content: center;
   min-height: 2.75rem;
@@ -5399,7 +5419,7 @@
   display: none;
   font: inherit;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 650;
   gap: 0.35rem;
   justify-content: center;
   min-height: 2.75rem;
@@ -5874,13 +5894,13 @@
    narrow rail. Secondary workspaces can use the same shell with the compact
    expanded rail when their route pages arrive. */
 .appShell {
-  --uxp02-canvas: color-mix(in srgb, var(--rc-canvas) 42%, #090a0c);
-  --uxp02-canvas-elevated: color-mix(in srgb, var(--rc-canvas-elevated) 26%, #0a0b0d);
-  --uxp02-surface-1: color-mix(in srgb, var(--rc-surface-1) 24%, #0b0d0f);
-  --uxp02-surface-2: color-mix(in srgb, var(--rc-surface-2) 18%, #111315);
-  --uxp02-surface-3: color-mix(in srgb, var(--rc-surface-3) 15%, #151719);
-  --uxp02-border: color-mix(in srgb, var(--rc-border) 16%, #1a1b1d);
-  --uxp02-border-strong: color-mix(in srgb, var(--rc-border-strong) 10%, #212326);
+  --uxp02-canvas: var(--rc-canvas);
+  --uxp02-canvas-elevated: var(--rc-canvas-elevated);
+  --uxp02-surface-1: var(--rc-surface-1);
+  --uxp02-surface-2: var(--rc-surface-2);
+  --uxp02-surface-3: var(--rc-surface-3);
+  --uxp02-border: color-mix(in srgb, var(--rc-border) 72%, var(--rc-canvas) 28%);
+  --uxp02-border-strong: color-mix(in srgb, var(--rc-border-strong) 72%, var(--rc-canvas) 28%);
 
   background: var(--uxp02-canvas);
   color: var(--rc-text);
@@ -6030,7 +6050,7 @@
 .shellBrandName {
   color: var(--rc-text);
   font-size: 0.96rem;
-  font-weight: 700;
+  font-weight: 650;
   letter-spacing: 0.02em;
   line-height: 1.1;
 }
@@ -6090,6 +6110,7 @@
 .topStatusBarClock strong {
   color: var(--rc-text);
   font-size: 0.84rem;
+  font-weight: 650;
   line-height: 1;
 }
 
@@ -6113,6 +6134,7 @@
 .topStatusBarOperator strong {
   color: var(--rc-text);
   font-size: 0.8rem;
+  font-weight: 650;
   max-width: 10rem;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -6392,7 +6414,7 @@
    turning the map shell into a generic dashboard card stack. */
 .operatorIdentity {
   align-items: flex-end;
-  border-left: 1px solid #294052;
+  border-left: 1px solid var(--uxp02-border);
   display: flex;
   flex-direction: column;
   gap: 0.12rem;
@@ -6401,9 +6423,9 @@
 
 .operatorIdentity > span {
   color: #6fe1bd;
-  font-size: 0.47rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-size: 0.58rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
 }
 
 .operatorIdentity > strong {
@@ -6417,12 +6439,12 @@
 
 .operatorAccessButton {
   background: #0b2637;
-  border: 1px solid #28708a;
+  border: 1px solid var(--uxp02-border-strong);
   border-radius: 0.3rem;
   color: #a5e5e2;
-  font-size: 0.54rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-size: 0.65rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
   min-height: 2rem;
   padding: 0.35rem 0.55rem;
 }
@@ -6435,7 +6457,7 @@
 }
 
 .operationalWorkspace {
-  border-top: 1px solid #21485b;
+  border-top: 1px solid var(--uxp02-border);
   display: grid;
   gap: 0.55rem;
   margin-top: 0.65rem;
@@ -6458,24 +6480,25 @@
 .operationalHeader strong {
   color: #e4f1f2;
   font-size: 0.68rem;
+  font-weight: 650;
   letter-spacing: 0.02em;
 }
 
 .eyebrow {
   color: #65d8d0;
-  font-size: 0.46rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-size: 0.58rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
 }
 
 .controlState {
-  border: 1px solid #326b77;
+  border: 1px solid var(--uxp02-border-strong);
   border-radius: 0.18rem;
   color: #84d9ca;
   flex: 0 0 auto;
-  font-size: 0.46rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-size: 0.58rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
   padding: 0.25rem 0.32rem;
 }
 
@@ -6495,8 +6518,8 @@
   box-shadow: 0 0.25rem 0.75rem rgb(180 49 48 / 0.16);
   color: #fff8f5;
   display: inline-flex;
-  font-size: 0.52rem;
-  font-weight: 800;
+  font-size: 0.66rem;
+  font-weight: 650;
   gap: 0.25rem;
   justify-content: center;
   min-height: 2rem;
@@ -6519,7 +6542,7 @@
 }
 
 .controlSection {
-  border-top: 1px solid #173b4d;
+  border-top: 1px solid var(--uxp02-border);
   display: grid;
   gap: 0.42rem;
   padding-top: 0.55rem;
@@ -6534,15 +6557,15 @@
 
 .controlSectionTitle span {
   color: #80dbd5;
-  font-size: 0.5rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-size: 0.6rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
 }
 
 .controlSectionTitle small {
   color: #71909a;
-  font-size: 0.47rem;
-  letter-spacing: 0.05em;
+  font-size: 0.58rem;
+  letter-spacing: 0.025em;
 }
 
 .controlStack {
@@ -6561,11 +6584,11 @@
 .controlRow > input,
 .loginField input {
   background: #0b1d2a;
-  border: 1px solid #254a5d;
+  border: 1px solid var(--uxp02-border);
   border-radius: 0.25rem;
   color: #d7e9eb;
   font: inherit;
-  font-size: 0.54rem;
+  font-size: 0.62rem;
   min-height: 1.95rem;
   min-width: 0;
   padding: 0.32rem 0.38rem;
@@ -6602,19 +6625,19 @@
 
 .controlIdentity strong {
   color: #e0eef0;
-  font-size: 0.62rem;
+  font-size: 0.68rem;
 }
 
 .controlIdentity span,
 .controlMeta,
 .controlAvailability {
   color: #7f9ca6;
-  font-size: 0.51rem;
+  font-size: 0.58rem;
 }
 
 .controlAvailability {
   align-items: center;
-  border: 1px solid #285466;
+  border: 1px solid var(--uxp02-border);
   border-radius: 0.22rem;
   display: inline-flex;
   flex: 0 0 auto;
@@ -6632,7 +6655,7 @@
 
 .allocationRow span {
   color: #d7b394;
-  font-size: 0.51rem;
+  font-size: 0.58rem;
   line-height: 1.3;
 }
 
@@ -6640,9 +6663,9 @@
   background: transparent;
   border: 0;
   color: #8cc9d0;
-  font-size: 0.47rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   padding: 0.18rem 0;
 }
 
@@ -6656,7 +6679,7 @@
 .operationalError,
 .operationalSuccess {
   border-radius: 0.25rem;
-  font-size: 0.55rem;
+  font-size: 0.64rem;
   line-height: 1.35;
   margin: 0;
   padding: 0.38rem 0.45rem;
@@ -6684,7 +6707,7 @@
 .historyGrid > div,
 .spatialCard {
   background: rgb(8 25 36 / 0.78);
-  border: 1px solid #1d4557;
+  border: 1px solid var(--uxp02-border);
   border-radius: 0.26rem;
   display: grid;
   gap: 0.22rem;
@@ -6694,14 +6717,14 @@
 
 .spatialCard strong {
   color: #d7f0ef;
-  font-size: 0.56rem;
+  font-size: 0.66rem;
   line-height: 1.25;
 }
 
 .spatialCard small,
 .operationalList small {
   color: #7796a1;
-  font-size: 0.48rem;
+  font-size: 0.58rem;
   line-height: 1.35;
 }
 
@@ -6723,7 +6746,7 @@
 
 .operationalList strong {
   color: #d9eeee;
-  font-size: 0.52rem;
+  font-size: 0.62rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -6731,7 +6754,7 @@
 
 .operationalList span {
   color: #90c4c8;
-  font-size: 0.48rem;
+  font-size: 0.58rem;
 }
 
 .loginBackdrop {
@@ -6811,15 +6834,6 @@
   .controlRow > .secondaryAction {
     flex: 1 1 9rem;
     width: auto;
-  }
-}
-
-/* Large command walls need more than a stretched map. Scale the shared rem
-   grid so rails, HUD labels, controls, and type remain legible at native
-   2560px and 3840px CSS viewports while the 1680px reference stays compact. */
-@media (min-width: 1800px) {
-  :global(html) {
-    font-size: clamp(16px, 0.86vw, 22px);
   }
 }
 
@@ -7319,14 +7333,14 @@
 }
 
 .inspectorFacts {
-  border-bottom: 1px solid #193f53;
+  border-bottom: 1px solid var(--uxp02-border);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0.65rem 0 0;
 }
 
 .inspectorFacts div {
-  border-right: 1px solid #18384a;
+  border-right: 1px solid var(--uxp02-border);
   min-height: 3rem;
   padding: 0.45rem 0.35rem;
 }
@@ -7924,10 +7938,10 @@
 .panelTitle {
   color: var(--rc-text);
   font-size: clamp(16px, 1rem, 18px);
-  font-weight: 800;
-  letter-spacing: 0.085em;
+  font-weight: 650;
+  letter-spacing: 0.01em;
   line-height: 1.2;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .panelTitleRow > svg {
@@ -7953,7 +7967,7 @@
   color: var(--rc-text-muted);
   display: inline-flex;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 650;
   justify-content: center;
   min-width: 1.15rem;
   padding: 0.12rem 0.25rem;
@@ -7971,9 +7985,9 @@
   color: var(--rc-text-muted);
   display: inline-flex;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 650;
   gap: 0.22rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.035em;
   margin-left: auto;
   padding: 0.16rem 0.28rem;
 }
@@ -8021,7 +8035,7 @@
   color: var(--rc-text);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .filterButton:hover,
@@ -8158,7 +8172,8 @@
 .alertRowTopline strong {
   color: var(--rc-text);
   font-size: clamp(13px, 0.85rem, 15px);
-  letter-spacing: 0.035em;
+  font-weight: 650;
+  letter-spacing: 0.01em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -8177,8 +8192,8 @@
   border-radius: var(--rc-radius-sm);
   color: var(--rc-danger-bright);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-weight: 650;
+  letter-spacing: 0.035em;
   padding: 0.08rem 0.22rem;
 }
 
@@ -8187,8 +8202,8 @@
   border: 1px solid;
   border-radius: var(--rc-radius-sm);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-weight: 650;
+  letter-spacing: 0.025em;
   padding: 0.12rem 0.28rem;
   text-transform: uppercase;
   white-space: nowrap;
@@ -8328,7 +8343,7 @@
 .timelineStrip {
   align-items: stretch;
   background: linear-gradient(180deg, #061522, #05111c);
-  border-top: 1px solid #1b465a;
+  border-top: 1px solid var(--uxp02-border);
   display: flex;
   gap: 0.75rem;
   min-height: 5.4rem;
@@ -8337,22 +8352,22 @@
 }
 
 .timelineStripHeading {
-  border-right: 1px solid #205064;
+  border-right: 1px solid var(--uxp02-border);
   color: #a8d0d8;
   display: grid;
   flex: 0 0 6.3rem;
-  font-size: 0.52rem;
-  font-weight: 800;
+  font-size: clamp(11px, 0.64rem, 13px);
+  font-weight: 650;
   gap: 0.18rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
   line-height: 1.15;
   padding: 0.15rem 0.62rem 0 0.1rem;
 }
 
 .timelineStripHeading small {
   color: #5d8999;
-  font-size: 0.5rem;
-  font-weight: 600;
+  font-size: 0.58rem;
+  font-weight: 500;
   letter-spacing: 0;
 }
 
@@ -8369,7 +8384,12 @@
 }
 
 .timelineStripList::before {
-  background: linear-gradient(90deg, #1f6073, #327a8c 82%, transparent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--rc-accent-bright) 44%, transparent),
+    color-mix(in srgb, var(--rc-accent-bright) 36%, transparent) 82%,
+    transparent
+  );
   content: "";
   height: 1px;
   left: 0;
@@ -8461,9 +8481,9 @@
   color: var(--rc-text-muted);
   flex: 0 0 auto;
   font-size: clamp(12px, 0.76rem, 13px);
-  font-weight: 800;
+  font-weight: 600;
   gap: 0.25rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.035em;
   margin-right: 0.1rem;
   white-space: nowrap;
 }
@@ -8600,8 +8620,8 @@
 .inspectorHeading h3 {
   color: var(--rc-text);
   font-size: clamp(16px, 1rem, 18px);
-  font-weight: 800;
-  letter-spacing: 0.035em;
+  font-weight: 650;
+  letter-spacing: 0.015em;
   line-height: 1.15;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -8610,8 +8630,8 @@
 .inspectorType {
   color: var(--rc-danger-bright);
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
+  font-weight: 650;
+  letter-spacing: 0.04em;
   margin-bottom: 0.11rem;
 }
 
@@ -8649,22 +8669,22 @@
 }
 
 .inspectorFacts div:nth-child(n + 4) {
-  border-top: 1px solid #18384a;
+  border-top: 1px solid var(--uxp02-border);
 }
 
 .inspectorFacts span {
   color: #698796;
   display: block;
-  font-size: 0.42rem;
-  font-weight: 700;
-  letter-spacing: 0.075em;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   line-height: 1.2;
 }
 
 .inspectorFacts strong {
   color: #dfedef;
   display: block;
-  font-size: 0.54rem;
+  font-size: 0.62rem;
   line-height: 1.2;
   margin-top: 0.2rem;
   overflow-wrap: anywhere;
@@ -8679,7 +8699,7 @@
 }
 
 .inspectorTabs {
-  border-bottom: 1px solid #193f53;
+  border-bottom: 1px solid var(--uxp02-border);
   display: flex;
   gap: 0.1rem;
   margin-top: 0.05rem;
@@ -8694,9 +8714,9 @@
   color: #6c8a99;
   cursor: default;
   flex: 1 1 auto;
-  font-size: 0.48rem;
-  font-weight: 800;
-  letter-spacing: 0.055em;
+  font-size: 0.6rem;
+  font-weight: 650;
+  letter-spacing: 0.025em;
   padding: 0.48rem 0.15rem 0.38rem;
   white-space: nowrap;
 }
@@ -8735,10 +8755,11 @@
 .detailList dt,
 .detailLabel {
   color: #6e93a2;
-  font-size: 0.5rem;
+  font-size: 0.6rem;
+  font-weight: 600;
   gap: 0.23rem;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  text-transform: none;
 }
 
 .detailList dt svg {
@@ -8747,20 +8768,20 @@
 
 .detailList dd {
   color: #c9dce2;
-  font-size: 0.51rem;
+  font-size: 0.62rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .messageBlock,
 .timelineBlock {
-  border-top: 1px solid #193f53;
+  border-top: 1px solid var(--uxp02-border);
   padding: 0.52rem 0;
 }
 
 .messageBlock p {
   color: #c7dbe1;
-  font-size: 0.53rem;
+  font-size: 0.64rem;
   line-height: 1.4;
   margin-top: 0.23rem;
 }
@@ -8782,7 +8803,7 @@
 }
 
 .timeline::before {
-  background: #285c6a;
+  background: var(--uxp02-border-strong);
   bottom: 0.72rem;
   content: "";
   left: 0.54rem;
@@ -8806,12 +8827,12 @@
 
 .timeline strong {
   color: #deedf0;
-  font-size: 0.53rem;
+  font-size: 0.64rem;
 }
 
 .timeline small {
   color: #7595a2;
-  font-size: 0.46rem;
+  font-size: 0.56rem;
   line-height: 1.25;
 }
 
@@ -8895,11 +8916,12 @@
 .secondaryAction {
   align-items: center;
   background: #0a2030;
-  border: 1px solid #1c4a60;
+  border: 1px solid var(--uxp02-border);
   border-radius: 0.28rem;
   color: #8dafba;
   display: inline-flex;
-  font-size: 0.47rem;
+  font-size: 0.64rem;
+  font-weight: 600;
   gap: 0.2rem;
   justify-content: center;
   min-height: 1.85rem;
@@ -8914,7 +8936,7 @@
 
 .lifecycleNote {
   color: #5d8190;
-  font-size: 0.48rem;
+  font-size: 0.58rem;
   margin-top: 0.36rem;
   text-align: center;
 }

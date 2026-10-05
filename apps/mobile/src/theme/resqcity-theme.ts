@@ -1,40 +1,29 @@
-const ACCENT_BRIGHT = '#159BFF';
+const ACCENT_SYSTEM = '#159BFF';
+const ACCENT_BRIGHT = '#22B7FF';
 
 export const RC_COLORS = {
-  canvas: '#020B14',
-  canvasElevated: '#03101D',
-  surface1: '#061522',
-  surface2: '#091C2D',
-  surface3: '#0D2438',
-  surfaceInteractive: '#0D2E4D',
-  border: '#123A59',
-  borderStrong: '#216B9B',
+  canvas: '#020914',
+  canvasElevated: '#03111E',
+  surface1: '#06131F',
+  surface2: '#091A28',
+  surface3: '#0C2231',
+  surfaceInteractive: '#102B3F',
+  border: '#153448',
+  borderStrong: '#17679F',
   text: '#F7FBFF',
   textMuted: '#B2C3D4',
   textSubtle: '#7F98AD',
-  accent: ACCENT_BRIGHT,
+  accent: ACCENT_SYSTEM,
   accentBright: ACCENT_BRIGHT,
   accentAction: '#0878D1',
   danger: '#D92D35',
   dangerBright: '#FF3B42',
   dangerWash: '#35151B',
-  warning: '#F2AE3D',
-  success: '#25C78B',
-  successAction: '#16835E',
-} as const;
-
-/** Low-chroma mobile surfaces; semantic action and status colors stay in RC_COLORS. */
-export const RC_MOBILE_SURFACES = {
-  canvas: '#02070B',
-  canvasElevated: '#030A10',
-  surface1: '#040A10',
-  surface2: '#060E15',
-  surface3: '#09141D',
-  surfaceInteractive: '#0B1823',
-  border: '#0E1D29',
-  borderStrong: '#142B3A',
-  warningWash: '#171307',
-  successWash: '#07150F',
+  warning: '#D9A34A',
+  warningWash: '#2A200E',
+  success: '#55B896',
+  successAction: '#2A896F',
+  successWash: '#0D2B22',
 } as const;
 
 export const RC_TOUCH = {
@@ -72,7 +61,6 @@ export const RC_TYPOGRAPHY = {
 
 export const RESQCITY_THEME = {
   colors: RC_COLORS,
-  mobileSurfaces: RC_MOBILE_SURFACES,
   touch: RC_TOUCH,
   spacing: RC_SPACING,
   radii: RC_RADII,

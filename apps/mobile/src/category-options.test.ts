@@ -5,14 +5,14 @@ import { CATEGORY_OPTIONS, mapCategoryToApiType } from './category-options';
 describe('citizen SOS category presentation', () => {
   it('keeps the reference eight-tile emergency vocabulary visible', () => {
     expect(CATEGORY_OPTIONS.map((option) => option.label)).toEqual([
-      'Medical',
-      'Fire',
-      'Police',
-      'Traffic',
+      'Medical Emergency',
+      'Fire & Smoke',
+      'Police / Crime',
+      'Traffic Accident',
       'Natural Disaster',
-      'Hazard',
+      'Hazard / Utility',
       'Utility Outage',
-      'Other',
+      'Other Emergency',
     ]);
   });
 

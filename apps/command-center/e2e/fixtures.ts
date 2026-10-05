@@ -477,12 +477,40 @@ export const E2E_DISPATCH_DETAILS: Record<number, OperationalDispatchDetail> = {
 };
 
 export async function installResQCityFixture(page: Page): Promise<void> {
+  await page.clock.setFixedTime(new Date(ALERT_RECEIVED));
+
   await page.addInitScript((session: OperatorSession) => {
     window.sessionStorage.setItem(
       "resqcity.command-center.operator-session",
       JSON.stringify(session),
     );
   }, ADMIN_SESSION);
+
+  await page.routeWebSocket(
+    (url) =>
+      url.pathname === "/socket.io/" &&
+      url.searchParams.get("EIO") === "4" &&
+      url.searchParams.get("transport") === "websocket",
+    (webSocket) => {
+      webSocket.onMessage((message) => {
+        if (typeof message !== "string" || !message.startsWith("40")) return;
+        webSocket.send(
+          `44${JSON.stringify({
+            message: "Realtime is unavailable in the E2E fixture.",
+          })}`,
+        );
+      });
+      webSocket.send(
+        `0${JSON.stringify({
+          sid: "e2e-realtime",
+          upgrades: [],
+          pingInterval: 25_000,
+          pingTimeout: 20_000,
+          maxPayload: 1_000_000,
+        })}`,
+      );
+    },
+  );
 
   await page.route("**/api/**", async (route) => {
     const request = route.request();

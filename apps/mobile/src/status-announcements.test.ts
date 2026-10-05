@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import {
   formatOperationsCount,
+  getAppHeaderTitle,
   getTransmissionPresentation,
   normalizeObservedStatus,
   observedStatusAnnouncement,
@@ -14,6 +15,7 @@ import {
   shouldAnnounceObservedStatus,
 } from '../App';
 import type { QueueRecord, QueueStatus } from './sos/types';
+import type { OperationsReport } from './sos/operations';
 
 vi.mock('react-native', () => ({
   AccessibilityInfo: { announceForAccessibility: vi.fn() },
@@ -92,8 +94,8 @@ describe('mobile status display', () => {
 
   it('uses queue and connectivity state for retry guidance', () => {
     expect(getTransmissionPresentation('PENDING', false, false)).toMatchObject({
-      title: 'Emergency report saved',
-      stateLabel: 'QUEUED OFFLINE',
+      title: 'Report progress',
+      stateLabel: 'SOS REPORT PROGRESS',
       savedValue: 'Saved locally',
       retryValue: 'Automatic on reconnection',
     });
@@ -120,16 +122,24 @@ describe('mobile status display', () => {
 
   it('shows manual retry while online and automatic retry after reconnection while offline', () => {
     expect(getTransmissionPresentation('PENDING', true, false)).toMatchObject({
+      title: 'Report progress',
+      stateLabel: 'SOS REPORT PROGRESS',
       stateSupport: 'Report saved locally and queued. Tap Retry now to try sending again.',
+      savedValue: 'Saved locally',
       retryValue: 'Manual',
     });
     expect(getTransmissionPresentation('PENDING', false, false)).toMatchObject({
+      title: 'Report progress',
+      stateLabel: 'SOS REPORT PROGRESS',
       stateSupport: 'Report saved locally. It will retry when your connection returns.',
+      savedValue: 'Saved locally',
       retryValue: 'Automatic on reconnection',
     });
     expect(getTransmissionPresentation('PENDING', null, false)).toMatchObject({
-      stateLabel: 'QUEUED',
+      title: 'Report progress',
+      stateLabel: 'SOS REPORT PROGRESS',
       stateSupport: 'Report saved locally. Checking the connection before retry.',
+      savedValue: 'Saved locally',
       retryValue: 'Automatic on reconnection',
     });
   });
@@ -168,6 +178,202 @@ describe('mobile status display', () => {
       'Sent to operations. Waiting for a status reference before checking.',
     );
     expect(reportStatusSummary('VERIFIED', 'unavailable')).toBe('Verified by the command center.');
+  });
+});
+
+describe('mobile AppHeader titles', () => {
+  const sent = {
+    ...queueRecord('client-587', 'SENT', '2026-09-24T10:00:00.000Z'),
+    serverId: 587,
+    serverReference: 'RQC-587',
+  };
+  const matchingReceived: OperationsReport = {
+    id: '587',
+    reference: 'RQC-587',
+    status: 'RECEIVED',
+  };
+  const matchingVerified: OperationsReport = {
+    id: '587',
+    reference: 'RQC-587',
+    status: 'VERIFIED',
+  };
+  const foreignVerified: OperationsReport = {
+    id: '588',
+    reference: 'RQC-588',
+    status: 'VERIFIED',
+  };
+
+  type HeaderTitleCase = {
+    name: string;
+    screen: 'details' | 'progress' | 'result' | 'status';
+    record: QueueRecord | null;
+    isOnline: boolean | null;
+    isSubmitting: boolean;
+    observedReport: OperationsReport | null;
+    expected: string | undefined;
+  };
+
+  const cases: HeaderTitleCase[] = [
+    {
+      name: 'shows the sent title on Progress without readback',
+      screen: 'progress',
+      record: sent,
+      isOnline: false,
+      isSubmitting: false,
+      observedReport: null,
+      expected: 'Report sent',
+    },
+    {
+      name: 'shows a matching received readback title on Progress',
+      screen: 'progress',
+      record: sent,
+      isOnline: false,
+      isSubmitting: false,
+      observedReport: matchingReceived,
+      expected: 'Report received',
+    },
+    {
+      name: 'shows a matching verified readback title on Progress',
+      screen: 'progress',
+      record: sent,
+      isOnline: false,
+      isSubmitting: false,
+      observedReport: matchingVerified,
+      expected: 'Report verified',
+    },
+    {
+      name: 'does not use a foreign verified readback for the Progress title',
+      screen: 'progress',
+      record: sent,
+      isOnline: false,
+      isSubmitting: false,
+      observedReport: foreignVerified,
+      expected: 'Report sent',
+    },
+    {
+      name: 'uses the offline saved title for a pending Progress record',
+      screen: 'progress',
+      record: queueRecord('pending-offline', 'PENDING', '2026-09-24T10:00:00.000Z'),
+      isOnline: false,
+      isSubmitting: false,
+      observedReport: null,
+      expected: 'Report progress',
+    },
+    {
+      name: 'uses the neutral title for an online pending Progress record',
+      screen: 'progress',
+      record: queueRecord('pending-online', 'PENDING', '2026-09-24T10:00:00.000Z'),
+      isOnline: true,
+      isSubmitting: false,
+      observedReport: null,
+      expected: 'Report progress',
+    },
+    {
+      name: 'uses the neutral title while checking connectivity for a pending Progress record',
+      screen: 'progress',
+      record: queueRecord('pending-checking', 'PENDING', '2026-09-24T10:00:00.000Z'),
+      isOnline: null,
+      isSubmitting: false,
+      observedReport: null,
+      expected: 'Report progress',
+    },
+    {
+      name: 'shows the retry title for an error on Progress',
+      screen: 'progress',
+      record: queueRecord('failed', 'ERROR', '2026-09-24T10:00:00.000Z'),
+      isOnline: true,
+      isSubmitting: false,
+      observedReport: null,
+      expected: 'Retry available',
+    },
+    {
+      name: 'does not show a transmission title for empty Progress',
+      screen: 'progress',
+      record: null,
+      isOnline: null,
+      isSubmitting: false,
+      observedReport: null,
+      expected: undefined,
+    },
+    {
+      name: 'shows the SENT report identity on the Result surface',
+      screen: 'result',
+      record: sent,
+      isOnline: true,
+      isSubmitting: false,
+      observedReport: matchingVerified,
+      expected: 'SOS report #587',
+    },
+    {
+      name: 'shows the SENT report identity on the Status surface with server id preferred',
+      screen: 'status',
+      record: sent,
+      isOnline: true,
+      isSubmitting: false,
+      observedReport: matchingVerified,
+      expected: 'SOS report #587',
+    },
+    {
+      name: 'uses the record reference suffix when no server id is available',
+      screen: 'result',
+      record: { ...sent, serverId: undefined, serverReference: 'SOS-ABC-123456' },
+      isOnline: false,
+      isSubmitting: false,
+      observedReport: matchingVerified,
+      expected: 'SOS report #123456',
+    },
+    {
+      name: 'uses the observed reference fallback when the record has no reference',
+      screen: 'status',
+      record: { ...sent, serverId: undefined, serverReference: undefined },
+      isOnline: false,
+      isSubmitting: false,
+      observedReport: {
+        ...matchingVerified,
+        reference: 'SOS-REF-987654',
+      },
+      expected: 'SOS report #987654',
+    },
+    {
+      name: 'uses a neutral identity when no server reference is available on Result',
+      screen: 'result',
+      record: { ...sent, serverId: undefined, serverReference: undefined },
+      isOnline: false,
+      isSubmitting: false,
+      observedReport: null,
+      expected: 'SOS report status',
+    },
+    {
+      name: 'uses a neutral identity when no server reference is available on Status',
+      screen: 'status',
+      record: { ...sent, serverId: undefined, serverReference: undefined },
+      isOnline: false,
+      isSubmitting: false,
+      observedReport: null,
+      expected: 'SOS report status',
+    },
+    {
+      name: 'shows the saving title for an in-progress empty Result',
+      screen: 'result',
+      record: null,
+      isOnline: null,
+      isSubmitting: true,
+      observedReport: null,
+      expected: 'Saving your report',
+    },
+    {
+      name: 'shows the existing Details title',
+      screen: 'details',
+      record: null,
+      isOnline: null,
+      isSubmitting: false,
+      observedReport: null,
+      expected: 'Location & Details',
+    },
+  ];
+
+  it.each(cases)('$name', ({ screen, record, isOnline, isSubmitting, observedReport, expected }) => {
+    expect(getAppHeaderTitle(screen, record, isOnline, isSubmitting, observedReport)).toBe(expected);
   });
 });
 

@@ -21,7 +21,7 @@ coverage/
 .eslintcache
 tmp/
 temp/
-/.playwright-cli/
+.playwright-cli/
 /output/
 /command-center-corrected.png
 /mobile-home-corrected.png

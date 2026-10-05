@@ -16,7 +16,7 @@ test("Live Operations visual baseline", async ({ page }) => {
   await expect(page.getByTestId("live-operations-map")).toBeVisible();
   await expect(page.getByTestId("top-status-bar").getByRole("status")).toHaveAttribute(
     "aria-label",
-    /Attention|Disconnected|Operational/,
+    "Attention: Realtime issue",
   );
   await expect(page).toHaveScreenshot("live-operations.png", {
     animations: "disabled",

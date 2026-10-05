@@ -37,6 +37,10 @@ for (const route of ROUTES) {
         page.getByRole("figure", { name: "Incident map preview" }).locator(".maplibregl-map"),
       ).toBeVisible();
     }
+    await expect(page.getByTestId("top-status-bar").getByRole("status")).toHaveAttribute(
+      "aria-label",
+      "Attention: Realtime issue",
+    );
     await expect(page).toHaveScreenshot(`${route.name}.png`, {
       animations: "disabled",
       mask: visualMasks(page, route.name),
