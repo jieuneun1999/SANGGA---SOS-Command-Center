@@ -1,0 +1,1 @@
+Local presentation assets: wired-elements 2.0.5 (MIT); Patrick Hand via Google Fonts (OFL); react-doodle-icons SVG paths from agilek/react-doodle-icons, LocationIcon/HomeIcon/ClockIcon (MIT). Official source URLs are recorded in the source manifest.

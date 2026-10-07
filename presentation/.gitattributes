@@ -1,0 +1,14 @@
+*.md text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.svg text eol=lf
+*.sql text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.pptx binary
+*.woff2 binary
+# Preserve upstream vendor bytes and formatting without rewriting third-party code.
+wireframes/source/vendor/** -text -whitespace

@@ -1,0 +1,253 @@
+{
+  "date": "2026-10-08",
+  "repository": "jieuneun1999/ResQCity",
+  "branch": "codex/uxp02-visual-unification",
+  "baseCommit": "c3805dfe7c5ffce9030465df2172f9effe7e2652",
+  "scope": "Presentation archive only; application remains M6-M8 active WIP and unreleased.",
+  "canva": {
+    "designId": "DAHXWQJk3Ko",
+    "editUrl": "https://www.canva.com/d/KPMRRj8WRWIlgKH",
+    "pdfExport": "Direct Canva PDF Standard, Digital preset, all 21 pages, compression disabled.",
+    "editableTextElements": 302,
+    "imageElements": 22,
+    "presenterNotesPages": 21,
+    "mainPages": 15,
+    "appendixPages": 6
+  },
+  "film": {
+    "seconds": 98,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 2940,
+    "codecs": [
+      "h264",
+      "aac"
+    ],
+    "unchangedHashVerified": true,
+    "priorDecodeAndVisualReview": "pass"
+  },
+  "validation": {
+    "pdfs": [
+      {
+        "path": "presentation/final/ResQCity_Canva_Final.pdf",
+        "pages": 21,
+        "creator": "Canva",
+        "visualReview": "pass",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      {
+        "path": "presentation/wireframes/ResQCity_Mobile_Wireframe.pdf",
+        "pages": 1,
+        "creator": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36 Edg/154.0.0.0",
+        "visualReview": "pass",
+        "reviewedPages": [
+          1
+        ]
+      },
+      {
+        "path": "presentation/wireframes/ResQCity_CommandCenter_Wireframe.pdf",
+        "pages": 1,
+        "creator": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36 Edg/154.0.0.0",
+        "visualReview": "pass",
+        "reviewedPages": [
+          1
+        ]
+      }
+    ],
+    "wireframeCopiesMatch": true,
+    "wireframeSourceDependenciesPresent": [
+      "vendor/ClockIcon.svg",
+      "vendor/HomeIcon.svg",
+      "vendor/LocationIcon.svg",
+      "vendor/PatrickHand.woff2",
+      "vendor/wired-elements.js"
+    ],
+    "credentialAndSignedUrlFindings": [],
+    "frozenMasterUnchanged": true,
+    "appTests": "Not rerun; no application or database changes in this delivery operation."
+  },
+  "allowlist": "presentation/receipts/archive-allowlist.json",
+  "fileCount": 32,
+  "payloadBytesExcludingThisManifest": 54827214,
+  "files": [
+    {
+      "path": "presentation/.gitattributes",
+      "bytes": 319,
+      "sha256": "71ef47e1a289304c95311851ef63d56f52709bca7cefd60ecfc5ba60c3b8445c"
+    },
+    {
+      "path": "presentation/DELIVERY.md",
+      "bytes": 2210,
+      "sha256": "aae6d5ba99ee9baa5d7b7616bf1c61c1bfd2af50e5d5ed8c195ede030f37b742"
+    },
+    {
+      "path": "presentation/final/Oracle_SQL_Developer_Evidence/01-migrations.png",
+      "bytes": 126485,
+      "sha256": "fd4fac7eb5f8daeddd3a761ad227740ee2ce18b1f5b0f0664d704798fa8bb5f6"
+    },
+    {
+      "path": "presentation/final/Oracle_SQL_Developer_Evidence/02-sos-grid.png",
+      "bytes": 21045,
+      "sha256": "ceb0a26e3e5ebb0c3a8f83092adab1e58dd2b4db10b4eec5dc75fc01f589d690"
+    },
+    {
+      "path": "presentation/final/Oracle_SQL_Developer_Evidence/02-sos.png",
+      "bytes": 147465,
+      "sha256": "7ef471505287c9636bd19c6ed332b730cda9b194607d66845506c0a355f02cbd"
+    },
+    {
+      "path": "presentation/final/Oracle_SQL_Developer_Evidence/03-join-grid.png",
+      "bytes": 22972,
+      "sha256": "669f3550739110ff531d05fe9140206827d1b5712d2cdfc110ff5a412929a26a"
+    },
+    {
+      "path": "presentation/final/Oracle_SQL_Developer_Evidence/03-join.png",
+      "bytes": 159232,
+      "sha256": "758d518cf40fccab27834e99d970e1b1af3f2f1d0911cc1c5bd4c5b426e5e75f"
+    },
+    {
+      "path": "presentation/final/Oracle_SQL_Developer_Evidence/04-package.png",
+      "bytes": 161803,
+      "sha256": "1a5d301ec8289c92d33bfb87b89cc2c8229b42dc62528e37c90a8416aa8d4b0c"
+    },
+    {
+      "path": "presentation/final/Oracle_SQL_Developer_Evidence/05-dispatches.png",
+      "bytes": 152924,
+      "sha256": "cfd93c66c39c2a3f039adf21f0da5f0783a494916ffc7c66d6586ef70c944b06"
+    },
+    {
+      "path": "presentation/final/Oracle_SQL_Developer_Evidence/05-dispatches.sql",
+      "bytes": 221,
+      "sha256": "007e3b586160763292be363200879d043cb2dd974e3ce98df2ac03def14fe8b7"
+    },
+    {
+      "path": "presentation/final/Oracle_SQL_Developer_Evidence/README.md",
+      "bytes": 954,
+      "sha256": "f8a67fca0f1707418eb5e7d2789887d178a110b8739e1e33d5226323fba7ac1d"
+    },
+    {
+      "path": "presentation/final/Oracle_SQL_Developer_Evidence/read-only-evidence.sql",
+      "bytes": 1800,
+      "sha256": "32b742b82bfb490682ef0364c3530fab882e1de53655a018225c323af489bb98"
+    },
+    {
+      "path": "presentation/final/ResQCity_Advanced_Motion_Final_Polish.html",
+      "bytes": 803,
+      "sha256": "5171242c6576428b9ce0a97c7abb592773eecac56865b99d93e28ea52734b24a"
+    },
+    {
+      "path": "presentation/final/ResQCity_Advanced_Motion_Final_Polish.jpg",
+      "bytes": 231642,
+      "sha256": "aa84327abc04abc3f5c86cdb31d312be3d3033689d9b181bb54baf2d3f2a7ba0"
+    },
+    {
+      "path": "presentation/final/ResQCity_Advanced_Motion_Final_Polish.mp4",
+      "bytes": 41073463,
+      "sha256": "dfdce7033226c3c80281e7b66928ccd6a79b16d1c76fd1997bf0952e8d533f90"
+    },
+    {
+      "path": "presentation/final/ResQCity_Canva_Final.pdf",
+      "bytes": 7049626,
+      "sha256": "b7e87e6963b91ef83cefa900a0ba74d573e57eddd2956545574b5515276ee98e"
+    },
+    {
+      "path": "presentation/final/ResQCity_Canva_Final_Source.pptx",
+      "bytes": 4096902,
+      "sha256": "6480bcc14c314af7e30de561429b50b130e6ab7539d220b8dc12c43c8e3a6e8c"
+    },
+    {
+      "path": "presentation/receipts/archive-allowlist.json",
+      "bytes": 2305,
+      "sha256": "8c1c6dde228feeb097536283c6020a02d74d2d6557dbece5a71149cab283000e"
+    },
+    {
+      "path": "presentation/receipts/presentation-delivery-2026-10-08.md",
+      "bytes": 2980,
+      "sha256": "1adf51136a5c4db95c4de7e8f85b4259637ef975e1a709ef4eae9d4b4a18beab"
+    },
+    {
+      "path": "presentation/wireframes/ResQCity_CommandCenter_Wireframe.pdf",
+      "bytes": 104945,
+      "sha256": "064b261b6e41a560637d39bda2c9d3036016499f8b7397f30c545292e33352c0"
+    },
+    {
+      "path": "presentation/wireframes/ResQCity_CommandCenter_Wireframe.png",
+      "bytes": 501040,
+      "sha256": "0fa2e14645d70024d2a352b58b5c1b8288c3e4eb93518d6707306bed754b7c97"
+    },
+    {
+      "path": "presentation/wireframes/ResQCity_Mobile_Wireframe.pdf",
+      "bytes": 156382,
+      "sha256": "a621833f76fa184abd386a2fb5a40e12b97eb8430e63a8e616d8057db8651ba1"
+    },
+    {
+      "path": "presentation/wireframes/ResQCity_Mobile_Wireframe.png",
+      "bytes": 494999,
+      "sha256": "969a904ae2252f9f9a4bb61dddf065dfe739d1e7b1301bed639c4ccd9471e2a3"
+    },
+    {
+      "path": "presentation/wireframes/source/AGENTS.md",
+      "bytes": 529,
+      "sha256": "0e283a65b40001d9367432e334246edb4bf40738880511a1286e3cfc7160e201"
+    },
+    {
+      "path": "presentation/wireframes/source/ResQCity_Wireframes.html",
+      "bytes": 28559,
+      "sha256": "f7a9d5080fee47843e31f1760a0b8b2e2686fc7b6fc8bafc63cde4f6aa28f8f7"
+    },
+    {
+      "path": "presentation/wireframes/source/vendor/ClockIcon.svg",
+      "bytes": 2600,
+      "sha256": "bd5fcb9cf2db71ce2200181c4d1d633370014e2a1aeed3975269e5029c46bb40"
+    },
+    {
+      "path": "presentation/wireframes/source/vendor/HomeIcon.svg",
+      "bytes": 3612,
+      "sha256": "058ba1d24d9e28775bc76c51149c072a95a57f6a58632956f8120f7e62ebc0df"
+    },
+    {
+      "path": "presentation/wireframes/source/vendor/LocationIcon.svg",
+      "bytes": 4133,
+      "sha256": "c3ca03f5fc335ae8c6b079b64a528d422526d1bd2de3ecac2c77106558206501"
+    },
+    {
+      "path": "presentation/wireframes/source/vendor/PatrickHand.woff2",
+      "bytes": 152636,
+      "sha256": "8a384204c8ab3e9ed82954d46d8110a66fb5d7acf8f6b64c6f3980c1d0c01993"
+    },
+    {
+      "path": "presentation/wireframes/source/vendor/SOURCES.md",
+      "bytes": 249,
+      "sha256": "9b1e087c2dbed7dd136097440c7aeb1ce723dded3755d49eeea996a437fcfd3e"
+    },
+    {
+      "path": "presentation/wireframes/source/vendor/wired-elements.js",
+      "bytes": 122379,
+      "sha256": "66c97679d3d556bb2b94b787b6163bd7ddba0ae6be5abd06ed90efcce8a55aaf"
+    }
+  ],
+  "hashBoundary": "Hashes describe local file bytes. Text line endings normalize to LF in Git through the presentation-local attributes file. This manifest is not self-hashed."
+}
