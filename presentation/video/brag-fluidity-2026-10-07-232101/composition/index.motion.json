@@ -1,0 +1,118 @@
+{
+  "duration": 98,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#brand",
+      "bySec": 1
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#band0",
+      "bySec": 8.4
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#band2",
+      "bySec": 11
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#cc",
+      "bySec": 23.2
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#oracle",
+      "bySec": 52.2
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#native0",
+      "bySec": 65.3
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#sos-grid",
+      "bySec": 71.5
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#join-grid",
+      "bySec": 78
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#pkg-crop",
+      "bySec": 84
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#closing",
+      "bySec": 94
+    },
+    {
+      "kind": "before",
+      "a": "#band0",
+      "b": "#band2"
+    },
+    {
+      "kind": "before",
+      "a": "#oracle",
+      "b": "#native0"
+    },
+    {
+      "kind": "before",
+      "a": "#sos-grid",
+      "b": "#join-grid"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#home"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#hook"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#offline-copy"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#map-copy"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#decision-copy"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#cc"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#oracle"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#sos-grid"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#join-grid"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#pkg-crop"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#closing"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#closing-tag"
+    }
+  ]
+}

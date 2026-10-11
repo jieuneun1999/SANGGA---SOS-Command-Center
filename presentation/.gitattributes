@@ -2,13 +2,18 @@
 *.json text eol=lf
 *.html text eol=lf
 *.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
 *.svg text eol=lf
 *.sql text eol=lf
 *.pdf binary
 *.png binary
 *.jpg binary
+*.jpeg binary
 *.mp4 binary
+*.m4a binary
 *.pptx binary
 *.woff2 binary
 # Preserve upstream vendor bytes and formatting without rewriting third-party code.
 wireframes/source/vendor/** -text -whitespace
+video/brag-fluidity-2026-10-07-232101/composition/assets/gsap.min.js -text -whitespace

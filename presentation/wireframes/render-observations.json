@@ -1,0 +1,91 @@
+[
+  {
+    "board": "mobile",
+    "wired": true,
+    "font": true,
+    "height": 2497,
+    "phones": [
+      {
+        "id": "home",
+        "height": 755,
+        "content": 755
+      },
+      {
+        "id": "category",
+        "height": 772,
+        "content": 772
+      },
+      {
+        "id": "details",
+        "height": 772,
+        "content": 772
+      },
+      {
+        "id": "review",
+        "height": 772,
+        "content": 772
+      },
+      {
+        "id": "transmission",
+        "height": 755,
+        "content": 755
+      },
+      {
+        "id": "status",
+        "height": 755,
+        "content": 755
+      },
+      {
+        "id": "reports",
+        "height": 395,
+        "content": 395
+      }
+    ],
+    "texts": [
+      "Citizen SOS journey",
+      "SOS Home",
+      "Incident type",
+      "What's the emergency?",
+      "Location & details",
+      "Help operations understand",
+      "Review",
+      "Check before sending",
+      "Transmission",
+      "Report transmission",
+      "Queued offline",
+      "Progress / status",
+      "Stored report identity",
+      "Offline recovery",
+      "07 / Saved Reports",
+      "Reports on this device",
+      "Navigation & return paths"
+    ]
+  },
+  {
+    "board": "command",
+    "wired": true,
+    "font": true,
+    "height": 2482,
+    "phones": [],
+    "texts": [
+      "Command Center structure",
+      "Overview",
+      "Situation overview",
+      "Attention queue",
+      "Operational context",
+      "Live Operations",
+      "Live Operations",
+      "Quezon City map",
+      "Report inspector",
+      "Incidents",
+      "Incident register",
+      "Selected incident",
+      "Dispatches",
+      "Response assignments",
+      "Dispatch details",
+      "05 / Resources",
+      "06 / Facilities",
+      "07 / History"
+    ]
+  }
+]

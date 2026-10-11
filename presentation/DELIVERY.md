@@ -16,4 +16,4 @@ The suggested main speaking notes total 6:30. Adding the 1:38 film gives 8:08 of
 
 On a phone, sign in to the private GitHub repository, open the required file and use its Download action. The PDFs support zooming, including the detailed wireframe boards and technical appendix.
 
-Only this final package, source backups/dependencies, native evidence and delivery records are included in this checkpoint. Earlier videos/decks, raw QA captures, local runtime files and unrelated application changes remain local. This is a presentation checkpoint; the application remains M6-M8 active WIP and unreleased.
+The Oct 8 checkpoint included the final package, source backups/dependencies, native evidence and delivery records. The Oct 11 progress checkpoint also preserves the [latest authoring sources and supporting receipts](SOURCE.md), indexed mobile evidence and project continuity records. Earlier videos/decks, raw QA frames, caches, dependencies and runtime files remain local. The application remains M6-M8 active WIP and unreleased; [the current assessment guide](../docs/review/2026-10-11-progress/README.md) records the remaining gates.

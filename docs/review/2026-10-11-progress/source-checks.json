@@ -1,0 +1,27 @@
+[
+  {
+    "exitCode": 0,
+    "command": "pnpm --recursive --workspace-concurrency=1 --if-present run typecheck",
+    "name": "workspace-typecheck"
+  },
+  {
+    "exitCode": 0,
+    "command": "pnpm --filter @resqcity/api lint",
+    "name": "api-lint"
+  },
+  {
+    "exitCode": 0,
+    "command": "pnpm --filter @resqcity/command-center lint",
+    "name": "command-center-lint"
+  },
+  {
+    "exitCode": 0,
+    "command": "pnpm --filter @resqcity/mobile exec eslint . --ignore-pattern web-build/** --ignore-pattern dist/** --ignore-pattern .expo/**",
+    "name": "mobile-source-lint"
+  },
+  {
+    "exitCode": 0,
+    "command": "node docs/evidence/uxp02/check-mobile-action-contrast.cjs",
+    "name": "mobile-action-contrast"
+  }
+]

@@ -1,8 +1,8 @@
 # ResQCity canonical project state
 
-STATE_VERSION: 8
+STATE_VERSION: 9
 STATE_MARKERS: 9/9
-UPDATED: 2026-10-06 (Asia/Manila)
+UPDATED: 2026-10-11 (Asia/Manila)
 PROJECT: ResQCity
 ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 
@@ -11,7 +11,9 @@ ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 STATUS: M6_M8_ACTIVE_WIP_VALIDATION
 READINESS: CP1-CP7 are verified against the live local Oracle/API/browser evidence, including CP6 action/reconnect. Auxiliary markers `UXP1_READY` and `UXP2_DEMO_READY_IN_SANDBOX` record UI-only checkpoints; the UXP-02 marker is the historical 2026-09-24 sandbox demo, not current owner visual acceptance, which remains failed/open. Neither marker changes canonical status or promotes this work to Milestone 9. Final reconciliation and release/merge remain separate owner actions. No release claim is made.
 SCOPE: Preserved M0–M5 foundation and first slice; M6–M8 is active/incomplete, not excluded.
-NEXT_ACTION: External repository assessment; UXP-02 polish and presentation remain paused pending owner direction.
+NEXT_ACTION: Assess the latest source, presentation and evidence checkpoint using docs/review/2026-10-11-progress/README.md. Product polishing remains paused; the owner-authorized presentation work is complete.
+ACTIVE_PACKET: implementation/ResQCity_2026-10-11_Progress_Checkpoint_ExecPlan.md
+CHECKPOINT: docs/review/2026-10-11-progress/checkpoint.md
 
 The frozen implementation document remains the governing technical authority:
 [ResQCity_Project_Concept_Frozen_Implementation.md](./implementation/ResQCity_Project_Concept_Frozen_Implementation.md)
@@ -25,13 +27,21 @@ M2_PLAN_SHA256: 6DB599A9565B3EF4C8BF187F7843B33F6F71F59CF46094B7F33D30FCACAAF52F
 2. READINESS: `ORACLE_BACKED_SOS_REALTIME_MAP_ACK_VERIFIED` is historical M3–M5 evidence; current M6–M8 Oracle/API validation, the M8 `10/10` live harness, and CP6 action/reconnect are verified locally but remain unreleased. Auxiliary UI-pass markers: `UXP1_READY` and `UXP2_DEMO_READY_IN_SANDBOX`; the UXP-02 marker records only the historical 2026-09-24 sandbox demo, while current owner visual acceptance remains failed/open.
 3. RUNTIMES: Oracle was healthy, and the API and command-center were healthy during the final local acceptance; final Microsoft Edge headless action/reconnect at `1920x1080` against the real local API/Oracle passed for synthetic report `SIM-SOS-062`, with no horizontal overflow, preserved selection, observed reconnect snapshot, and empty console errors. The earlier authenticated 1920x1200 and 2560x1440 checks also had no viewport overflow. Expo/mobile regression remains green.
 4. VALIDATION: The 2026-09-22 M6–M8 checkpoint recorded M8 live harness `10/10`, API e2e `50/50`, command-center unit `104/104`, command-center Playwright e2e `59` passed/`76` skipped, mobile `21/21`, root `pnpm test` `284` total, database contracts `005`/`006`/`007`, and workspace typecheck/lint/build checks. UXP-02 UI counts are in the 2026-09-24 subsection below; that pass did not rerun the M8 harness or SQL contracts.
-5. BOUNDARIES: M3–M5 implementation snapshot `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f` is pushed to private `origin/main` and `git ls-remote origin refs/heads/main` matched it. The M2 snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8` remains its predecessor/history. This state/documentation successor intentionally does not self-record its own future hash. No database/ERD change occurred.
-6. NEXT_ACTION: UXP-02 remains paused after the strict Live Operations visual baseline failed. External repository/GPT assessment of the owner-authorized WIP is next; await owner direction before polish or presentation work. Owner visual acceptance remains open and unreached.
+5. BOUNDARIES: Historical M3–M5 implementation snapshot `90d4f1af84a3c9f3ed83ac4dba6504a2c83d393f` was pushed to private `origin/main` and remote readback matched it at that checkpoint. On Oct 11, read-only remote reconciliation found `main` at `e9ebd0c9df04e236c34489469a2a3af525324695`; this run does not change it. The M2 snapshot `3c0dbc4bae4613c62e441dcfa36798209b2979a8` remains historical. This state/documentation successor intentionally does not self-record its own future hash. No database/ERD change occurred.
+6. NEXT_ACTION: External repository/GPT assessment of the latest preserved progress is next. UXP-02 product polishing remains paused after the strict Live Operations visual baseline failed. The owner subsequently authorized and completed presentation production; that does not close application visual acceptance.
 7. M6_M8_ACTIVE: This private Git snapshot is intentionally WIP; live Oracle contracts, the M8 harness, and CP6 action/reconnect pass, while final reconciliation/release remains open.
 8. UXP1_READY: Auxiliary UI-pass marker only; the UI/UX professionalization evidence is sandbox-verified and does not change canonical `STATUS` or promote this work to a canonical Milestone 9.
 9. UXP2_DEMO_READY_IN_SANDBOX: Historical 2026-09-24 auxiliary sandbox demo checkpoint only; see [UXP-02 validation](./docs/evidence/uxp02/validation.md). It does not represent current owner visual acceptance, change canonical `STATUS`, or promote this work to Milestone 9.
 
-## Current UXP-02 checkpoint (2026-10-06)
+## Latest progress checkpoint (2026-10-11)
+
+The owner authorized saving and pushing all necessary latest project progress for assessment in ChatGPT. Starting HEAD is `2a828330ec39b2b885a3743e115443832eed9ce2` on `codex/uxp02-visual-unification`. The [assessment entrypoint](./docs/review/2026-10-11-progress/README.md), [checkpoint](./docs/review/2026-10-11-progress/checkpoint.md), and [execution packet](./implementation/ResQCity_2026-10-11_Progress_Checkpoint_ExecPlan.md) describe the exact scope and verification. Git history and remote readback identify the resulting commit; this state does not anticipate its own hash.
+
+The final 98-second MP4, directly exported 21-page Canva PDF, editable deck backup, both low-fidelity wireframe boards and native Oracle SQL Developer evidence were already preserved in the Oct 8 presentation commit. The latest checkpoint adds final video composition/assets and QA receipts, Canva builders/outline/asset mapping and presenter content, wireframe exporter, frozen-plan coverage, and indexed mobile evidence. [Presentation delivery](./presentation/DELIVERY.md) identifies the final files. Historical artifact receipts describe their original verification dates, not new product acceptance.
+
+The two remaining local application diffs are the unaccepted Q4 Android keyboard-avoidance expression and `maxDiffPixels: 30` visual-test tolerance. This checkpoint saves their exact unapplied patches for review while retaining the committed application and strict screenshot test. The live local files remain untouched. No keyboard fix, visual baseline repair, new SOS submission, database/schema change, M9 promotion, main merge or release is claimed. `M6_M8_ACTIVE_WIP_VALIDATION` and owner visual acceptance `FAILED_ACCEPTANCE`/open remain unchanged. Fresh checkpoint checks and any unverified boundaries are recorded separately in the current verification receipt.
+
+## Historical UXP-02 checkpoint (2026-10-06)
 
 UXP-02 remains paused; M6–M8 is active, incomplete, and unreleased. OWNER VISUAL ACCEPTANCE HAS NOT PASSED. The owner authorized a curated WIP commit and push on `codex/uxp02-visual-unification` from baseline `61ab5f59e37ad80db12fd4759ae4a3359b87d33b` solely for external repository/GPT review, despite the acknowledged Live Operations visual failure. This is a publication exception, not visual acceptance; Git history and remote readback identify the resulting commit. The 47-file checkpoint is approximately 3.3 MiB: 32 source/test/assets/baselines, 9 docs/config files, and six curated PNGs. Eleven existing baseline images are included unchanged as regression evidence only. The 448 historical evidence paths and unused `sos-home-fidelity-candidate.png` remain local; generated cache, build, dependency, environment, and runtime files are excluded. No new capture or submission, Oracle/backend change, or unmasked Command Center presentation capture occurred.
 

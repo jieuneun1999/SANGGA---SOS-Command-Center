@@ -1,0 +1,47 @@
+{
+  "ended": true,
+  "time": 98,
+  "duration": 98,
+  "frames": 2940,
+  "dropped": 0,
+  "muted": false,
+  "volume": 1,
+  "audioDecodedBytes": 2387258,
+  "played": [
+    [
+      0,
+      98
+    ]
+  ],
+  "errors": [],
+  "checkpoints": [
+    {
+      "time": 24.50342,
+      "frames": 739,
+      "dropped": 0,
+      "muted": false,
+      "volume": 1
+    },
+    {
+      "time": 49.006995,
+      "frames": 1474,
+      "dropped": 0,
+      "muted": false,
+      "volume": 1
+    },
+    {
+      "time": 73.504367,
+      "frames": 2209,
+      "dropped": 0,
+      "muted": false,
+      "volume": 1
+    },
+    {
+      "time": 97.703227,
+      "frames": 2935,
+      "dropped": 0,
+      "muted": false,
+      "volume": 1
+    }
+  ]
+}

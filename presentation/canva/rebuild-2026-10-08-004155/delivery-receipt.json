@@ -1,0 +1,185 @@
+{
+  "designId": "DAHXWQJk3Ko",
+  "title": "ResQCity — Final Presentation",
+  "editUrl": "https://www.canva.com/d/KPMRRj8WRWIlgKH",
+  "viewUrl": "https://www.canva.com/d/B2OJhK10sQ3b5pd",
+  "resultState": "DEMO_READY",
+  "scope": "Presentation only. Application remains M6–M8 active WIP, unreleased; owner visual acceptance is open.",
+  "slideCount": 21,
+  "mainSlides": 15,
+  "appendixSlides": 6,
+  "editableTextElements": 302,
+  "imageElements": 22,
+  "pagesEditable": true,
+  "presenterNotesPages": 21,
+  "nativeTextAndGeometryPreserved": true,
+  "nativeImageGeometryPreserved": true,
+  "nativePresenterNotesPreserved": true,
+  "allPages1920x1080": true,
+  "prohibitedCaptionMatches": [],
+  "mainSpeakingSeconds": 390,
+  "filmSeconds": 98,
+  "presentationPlusFilmSeconds": 488,
+  "targetIncludingDiscussionMinutes": [
+    10,
+    12
+  ],
+  "timing": [
+    {
+      "slide": 1,
+      "seconds": 20
+    },
+    {
+      "slide": 2,
+      "seconds": 20
+    },
+    {
+      "slide": 3,
+      "seconds": 30
+    },
+    {
+      "slide": 4,
+      "seconds": 30
+    },
+    {
+      "slide": 5,
+      "seconds": 25
+    },
+    {
+      "slide": 6,
+      "seconds": 25
+    },
+    {
+      "slide": 7,
+      "seconds": 20
+    },
+    {
+      "slide": 8,
+      "seconds": 20
+    },
+    {
+      "slide": 9,
+      "seconds": 25
+    },
+    {
+      "slide": 10,
+      "seconds": 25
+    },
+    {
+      "slide": 11,
+      "seconds": 40
+    },
+    {
+      "slide": 12,
+      "seconds": 45
+    },
+    {
+      "slide": 13,
+      "seconds": 25
+    },
+    {
+      "slide": 14,
+      "seconds": 30
+    },
+    {
+      "slide": 15,
+      "seconds": 10
+    }
+  ],
+  "sourceVisualReview": {
+    "slides": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "resolution": [
+      1280,
+      720
+    ],
+    "result": "pass",
+    "finalizedImportRenders": "20 identical; slide 8 differs on 13193 pixels by at most 2 channel levels and was separately reviewed at full size."
+  },
+  "nativeCanvaVisualReview": {
+    "slides": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "previewResolution": [
+      596,
+      335
+    ],
+    "result": "pass",
+    "limitation": "Native Canva thumbnails reviewed, plus editable object/content readback. Browser editor requires owner login; no full-resolution native editor screenshot claimed.",
+    "coverProof": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/canva/rebuild-2026-10-08-004155/validation/canva-final-cover-proof.jpg"
+  },
+  "repairs": [
+    "Corrected source connector arrow direction.",
+    "Removed recommendation title/text collision.",
+    "Replaced elbow connector objects with explicit editable orthogonal segments to preserve routes during Canva import."
+  ],
+  "validationReceipt": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/canva/rebuild-2026-10-08-004155/validation/finalizer-polished-receipt.json",
+  "preservationReceipt": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/canva/rebuild-2026-10-08-004155/validation/delivery-checks.json",
+  "nativeReadback": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/canva/rebuild-2026-10-08-004155/canva-final-native-readback.json",
+  "film": {
+    "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/ResQCity_Advanced_Motion_Final_Polish.mp4",
+    "delivery": "Separate verified MP4. Canva raw upload endpoint rejected MP4 as unsupported; closing slide uses the actual film poster."
+  },
+  "temporaryInspection": {
+    "transactionId": "5233701021436415831",
+    "status": "cancelled",
+    "editsMade": 0,
+    "savedDesignPreserved": true
+  },
+  "externalEffects": [
+    "Created final Canva presentation.",
+    "Uploaded owner-authorized project screenshots.",
+    "Retained initial Canva draft."
+  ],
+  "protectedEffects": {
+    "appWrites": 0,
+    "databaseWrites": 0,
+    "gitCommits": 0,
+    "gitPushes": 0,
+    "deployments": 0,
+    "publications": 0,
+    "credentialsRead": 0,
+    "globalInstalls": 0
+  }
+}

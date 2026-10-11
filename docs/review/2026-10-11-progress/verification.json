@@ -1,0 +1,145 @@
+{
+  "packet": "RQC-CHECKPOINT-20261011",
+  "verifiedAtUtc": "2026-10-11T10:52:35.298840+00:00",
+  "resultState": "DEMO_READY",
+  "scope": "Assessment archive readiness only; application remains M6_M8_ACTIVE_WIP_VALIDATION with visual acceptance open.",
+  "initialWorkspaceTests": {
+    "command": "pnpm test",
+    "exitCode": 1,
+    "observed": "Two API timeouts, mobile 61 passed, Command Center run interrupted. No timeout or source change was made."
+  },
+  "isolatedApiRerun": {
+    "command": "pnpm --filter @resqcity/api exec vitest run src/app.controller.spec.ts src/realtime/realtime.module.spec.ts --maxWorkers=1",
+    "exitCode": 0,
+    "testsPassed": 3
+  },
+  "serialWorkspaceTests": {
+    "command": "pnpm --recursive --workspace-concurrency=1 --if-present run test --maxWorkers=1",
+    "exitCode": 0,
+    "api": 159,
+    "commandCenter": 106,
+    "mobile": 61,
+    "total": 326,
+    "files": 60
+  },
+  "sourceChecks": [
+    {
+      "exitCode": 0,
+      "command": "pnpm --recursive --workspace-concurrency=1 --if-present run typecheck",
+      "name": "workspace-typecheck"
+    },
+    {
+      "exitCode": 0,
+      "command": "pnpm --filter @resqcity/api lint",
+      "name": "api-lint"
+    },
+    {
+      "exitCode": 0,
+      "command": "pnpm --filter @resqcity/command-center lint",
+      "name": "command-center-lint"
+    },
+    {
+      "exitCode": 0,
+      "command": "pnpm --filter @resqcity/mobile exec eslint . --ignore-pattern web-build/** --ignore-pattern dist/** --ignore-pattern .expo/**",
+      "name": "mobile-source-lint"
+    },
+    {
+      "exitCode": 0,
+      "command": "node docs/evidence/uxp02/check-mobile-action-contrast.cjs",
+      "name": "mobile-action-contrast"
+    }
+  ],
+  "syntaxChecks": [
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/build/build-deck.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/build/finalize-deck.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/build/render-final.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/build/verify-delivery.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "presentation/wireframes/source/render.cjs",
+      "exitCode": 0
+    }
+  ],
+  "movieSha256": "dfdce7033226c3c80281e7b66928ccd6a79b16d1c76fd1997bf0952e8d533f90",
+  "movieMetadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_frames": "2940"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "nb_frames": "4595"
+      }
+    ],
+    "format": {
+      "duration": "98.000000"
+    }
+  },
+  "pdfs": [
+    {
+      "path": "presentation/final/ResQCity_Canva_Final.pdf",
+      "pages": 21,
+      "sha256": "b7e87e6963b91ef83cefa900a0ba74d573e57eddd2956545574b5515276ee98e"
+    },
+    {
+      "path": "presentation/wireframes/ResQCity_Mobile_Wireframe.pdf",
+      "pages": 1,
+      "sha256": "a621833f76fa184abd386a2fb5a40e12b97eb8430e63a8e616d8057db8651ba1"
+    },
+    {
+      "path": "presentation/wireframes/ResQCity_CommandCenter_Wireframe.pdf",
+      "pages": 1,
+      "sha256": "064b261b6e41a560637d39bda2c9d3036016499f8b7397f30c545292e33352c0"
+    }
+  ],
+  "pptx": {
+    "slides": 21,
+    "presenterNotesPages": 21,
+    "xmlValid": true,
+    "sha256": "6480bcc14c314af7e30de561429b50b130e6ab7539d220b8dc12c43c8e3a6e8c"
+  },
+  "mappedCanvaAssetsVerified": 17,
+  "filmLocalReferencesPresent": 21,
+  "excludedLicensedFonts": [
+    "segoeui.ttf",
+    "segoeuib.ttf"
+  ],
+  "preservedLocalWorkAndFrozenMaster": true,
+  "candidateScan": {
+    "pathsReviewed": 380,
+    "findings": [],
+    "scope": "Exact candidate text and path scan, not a full-history secret audit."
+  },
+  "ordinaryRepairAttemptsUsed": 3,
+  "verificationRepairs": [
+    "Reran timed-out API tests in isolation and the complete suite serially without source or timeout changes",
+    "Required an actual URL in the signed-URL scanner to avoid matching its own regex definition",
+    "Explicitly emitted UTF-8/LF for new JSON receipts on Windows before staging"
+  ],
+  "unverified": [
+    "No new browser/emulator/Oracle/API E2E or visual acceptance run",
+    "No new per-frame/per-page review of unchanged final media",
+    "No app release or M9 implementation"
+  ],
+  "sourceBoundary": "Workspace checks include the preserved local Q4 expression. The Git checkpoint keeps the committed app unchanged and archives Q4 and visual tolerance as unapplied patches."
+}

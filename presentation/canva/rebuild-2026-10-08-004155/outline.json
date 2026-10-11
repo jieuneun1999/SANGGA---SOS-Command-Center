@@ -1,0 +1,228 @@
+{
+  "title": "ResQCity — Citizen SOS and Accountable Response",
+  "slides": [
+    {
+      "title": "ResQCity",
+      "text": "Real people. Faster help.\nCitizen emergency reporting and accountable response coordination in Quezon City.",
+      "visual": "Film poster MAHXWBhE8RM. Large type, actual mobile + Command Center hero, generous negative space.",
+      "source": "Owner-approved finished film"
+    },
+    {
+      "title": "Emergency information that operators can act on",
+      "text": "A citizen report needs a location, a stable identity and a clear path to an operator decision.\nResQCity connects the report to a shared operational record.",
+      "visual": "Simple editable citizen → SOS report → incident → response diagram. No invented performance metrics.",
+      "source": "Frozen §§2–3,20,24"
+    },
+    {
+      "title": "Citizen SOS wireframe",
+      "text": "Home → Emergency type → Location & details → Review → Transmission → Progress\nA saved report remains on the device when sending fails.",
+      "visual": "Use exact grayscale mobile wireframe MAHXWM4cd0g; focus on the six screen panels, preserve their labels. Keep diagram visually distinct from the approved product UI.",
+      "source": "Existing wireframe; frozen §39.1"
+    },
+    {
+      "title": "Command Center wireframe",
+      "text": "A map, incoming queue and selected-report inspector form the operational workspace.\nOverview · Live Operations · Incidents · Dispatches · Resources · Facilities · History",
+      "visual": "Exact grayscale Command Center wireframe MAHXWIzXT14, with Live Operations the largest diagram. Preserve all seven destinations.",
+      "source": "Existing wireframe; frozen §§25,39.2"
+    },
+    {
+      "title": "Citizen SOS",
+      "text": "A short reporting flow captures the emergency, location and people affected.\nReports save locally before transmission and resume sending when connectivity returns.",
+      "visual": "Use exact approved five-phone strip MAHXWA2gsoY. Fit all five phones without cropping device edges; do not redraw or restyle the UI. Caption 'Approved design'.",
+      "source": "Approved mobile UI; frozen §§4–5,39.1"
+    },
+    {
+      "title": "Live Operations",
+      "text": "Incoming reports appear at their stored coordinates.\nOperators select a report on the queue or map to open its details.",
+      "visual": "Only actual Command Center MAHXWEoNXys as dominant full-width image. Do not substitute a mockup. Preserve the distributed Quezon City demo markers. Small 'Local demonstration · Synthetic data' label.",
+      "source": "Actual runtime capture"
+    },
+    {
+      "title": "Incident workspace",
+      "text": "Operators filter the incident list, review the selected event and follow its operational state.",
+      "visual": "Exact approved incidents screenshot MAHXWDsrcSA. One large screenshot, one concise claim. Caption 'Approved design'.",
+      "source": "Approved incident UI; frozen §§20,25"
+    },
+    {
+      "title": "Incident details",
+      "text": "The incident record brings reports, location, media and operator notes into one review workspace.",
+      "visual": "Exact wide screenshot MAHXWEmifac as the main visual, with MAHXWBqpHFg used only as a clearly separated focus crop of the review area. Avoid overlapping duplicate windows. Caption 'Approved design'.",
+      "source": "Two owner-approved incident detail images"
+    },
+    {
+      "title": "Operator review",
+      "text": "The planned recommendation presents a proposed response and its rationale.\nThe operator can approve, modify, reject or investigate.",
+      "visual": "Exact recommendation screenshot MAHXWDnWYpo, unobscured. Label 'Planned recommendation workflow · M13–M14'. Preserve the human approval control.",
+      "source": "Approved recommendation UI; frozen §§14,24,40 M13–M14"
+    },
+    {
+      "title": "Dispatch coordination",
+      "text": "An operator reviews the pending assignment and follows the supported lifecycle.\nThe backend validates approval and records the transaction in Oracle.",
+      "visual": "Exact dispatch screenshot MAHXWAfNywo. Caption 'Approved design'. Do not invent vehicle telemetry, road ETA or automated dispatch.",
+      "source": "Approved dispatch UI; frozen §40 M6–M8"
+    },
+    {
+      "title": "Core system architecture",
+      "text": "Android app: React Native + Expo Development Build + TypeScript\nLocal persistence: SQLite SOS queue\nControlled API: NestJS REST + JWT/RBAC\nData access: node-oracledb → explicit SQL/PLSQL → Oracle AI Database 26ai Free\nAfter Oracle commit: Socket.IO → Next.js / React / MapLibre Command Center\nOracle owns operational truth. NestJS owns commit/rollback.",
+      "visual": "Native editable diagram. Connect Android/SQLite to NestJS then dominant Oracle node; branch after commit to Socket.IO and Command Center, plus a planned n8n branch. Blue solid core paths, restrained amber dashed planned path. Keep all clients behind the API.",
+      "source": "Frozen §§39.1–39.8,41"
+    },
+    {
+      "title": "Planned evidence and recommendation architecture",
+      "text": "M9: n8n Community fetches, normalizes and retries enrichment after SOS persistence.\nM10–M11: separate urgency, credibility and abuse risk; preserve evidence source, times, location and reliability.\nM12: Documents → chunks → NVIDIA embeddings → Oracle VECTOR → SOP retrieval.\nM13: SQL facts + Spatial context + evidence + scores + retrieved SOPs → external Luna / DeepSeek V4 Flash adapter.\nM14: Human review → controlled NestJS/Oracle operation → audit.\nA valid SOS reaches the operator before long-running enrichment completes.",
+      "visual": "Native editable two-lane diagram separating immediate core from planned enrichment. Do not call NVIDIA or runtime model integrations implemented. No local embedding model or local LLM. Optional Property Graph outside the main path.",
+      "source": "Frozen §§12–19,39.5,40 M9–M14,41"
+    },
+    {
+      "title": "Report identity and incident relationships",
+      "text": "SOS_REPORTS → INCIDENT_REPORT_LINKS → INCIDENTS\nSeveral reports can describe one incident while each report keeps its own identity.\nLink types include PRIMARY, RELATED and DUPLICATE.",
+      "visual": "Native relationship diagram above real SQL Developer crops MAHXWLQUW3E and MAHXWI40Siw; use full native screenshots MAHXWMc19W4 and MAHXWBM_0VE for context if space permits. Preserve rows exactly. Label 'Oracle SQL Developer · Synthetic demonstration data'.",
+      "source": "Native Oracle SOS and JOIN evidence; frozen §20"
+    },
+    {
+      "title": "Controlled dispatch transaction",
+      "text": "PKG_DISPATCH validates the actor, current state and selected assets.\nOracle locks the records and applies the approved changes together.\nNestJS commits the complete operation or rolls it back; audit records retain the context.",
+      "visual": "Exact native package screenshot MAHXWNsy8Io, with readable code region emphasis. An editable short approval → validate/lock → state changes + audit → commit chain. Screenshot shows stored source; do not describe this still as a fresh execution test.",
+      "source": "Native PKG_DISPATCH source evidence; frozen §40 M8"
+    },
+    {
+      "title": "ResQCity demonstration",
+      "text": "Citizen reporting and operator decisions share a traceable operational record.\nOracle operational truth. Human operational authority.",
+      "visual": "Finished film poster MAHXWBhE8RM with spacious closing layout. The final 98-second film is the visual basis. MP4 upload endpoint rejected 'Unsupported file format MP4'; do not fabricate an embedded video. Film can be inserted later through Canva's own upload UI if supported.",
+      "source": "Verified final film; no fabricated media ID"
+    },
+    {
+      "title": "Oracle schema and migration history",
+      "text": "The native SQL Developer workspace shows the Oracle schema and migration ledger.\nSQL, PL/SQL, constraints and history support the operational model.",
+      "visual": "Exact native Oracle migration screenshot MAHXWPQ2hhI large enough to read. Appendix. Small 'Oracle SQL Developer · Local demonstration' label.",
+      "source": "Native migration evidence"
+    },
+    {
+      "title": "Stored dispatch records",
+      "text": "Dispatch records retain their incident relationship and persisted status.\nThe demonstration rows include approved, en-route, arrived, recommended, completed and cancelled assignments.",
+      "visual": "Exact native dispatch screenshot MAHXWMUq3i4. Appendix. Label 'Synthetic demonstration data'. Preserve SQL and record values. Do not invent live dispatch activity.",
+      "source": "Native dispatch readback screenshot"
+    },
+    {
+      "title": "Oracle data and retrieval design",
+      "text": "Relational: reports, incidents, links, dispatches, teams, responders, vehicles, inventory, facilities, history and audit.\nSpatial: area containment, nearby reports, available resources and facilities.\nPlanned VECTOR: SOP/procedure context with NVIDIA embeddings.\nOptional Property Graph: advanced relationships after the core is stable.\nExact status, availability and capacity come from SQL/Spatial.",
+      "visual": "Native editable three-column architecture comparison. Give the optional Graph row a small separate location. No decorative charts or invented sample metrics.",
+      "source": "Frozen §§9–13,26,39.4"
+    },
+    {
+      "title": "Planned evidence sources",
+      "text": "Core plan: ResQCity SOS, Open-Meteo, USGS, GDACS, PHIVOLCS public information, QC public reference datasets and clearly marked simulated local sensors.\nOptional: QCDRRMO/iRISE-UP when access is granted; public PAGASA advisories and structured access where stable.\nLater: NASA FIRMS for appropriate large thermal events; approved GeoRiskPH/HazardHunterPH access.\nEvidence retains source class, observation/retrieval time, affected area and reliability. Weak corroboration alone does not suppress a potentially life-threatening report.",
+      "visual": "Native table: source / use / status. Planned capabilities clearly labelled. Restrained source-class labels OFFICIAL_PH, OFFICIAL_LOCAL_QC, INTERNATIONAL_AUTH, WEATHER_MODEL, LOCAL_SENSOR, CITIZEN_REPORT, PUBLIC_SUPPORTING.",
+      "source": "Frozen §§17–19,29 external API plan,41"
+    },
+    {
+      "title": "Frozen implementation roadmap",
+      "text": "M0 Feasibility\nM1 Oracle foundation\nM2 SQL/PLSQL, transactions and seed data\nM3 Citizen SOS\nM4 SOS → Oracle → realtime map\nM5 Map-first Command Center\nM6 Incident/resource/dispatch lifecycle\nM7 Spatial intelligence\nM8 Transaction and audit integrity\nM9 n8n orchestration\nM10 Deterministic verification/scoring\nM11 External evidence\nM12 VECTOR / RAG\nM13 Agent assessment\nM14 Human review/approval\nM15 History/readiness/after-action information\nM16 Reliability and demo hardening\nM17 Stretch features after core completion",
+      "visual": "Native editable milestone grid; group M0–M5 foundation, M6–M8 active WIP, M9–M14 planned enrichment, M15–M17 later/hardening/stretch. Keep all eighteen milestone labels and readable type; do not claim roadmap complete.",
+      "source": "Frozen §40"
+    },
+    {
+      "title": "Current checkpoint and later capabilities",
+      "text": "Current checkpoint: M6–M8 active WIP. The local operational foundation exists; final visual acceptance and release remain open.\nPlanned: n8n, deterministic evidence scoring, external corroboration, VECTOR/RAG and the external model recommendation flow.\nM15–M16: preparedness/history analysis, after-action review, reconnect/realtime/UX hardening.\nM17 stretch: Property Graph, clustering, SMS fallback, one-hop relay, optional official sensors, advanced optimization/routing, heatmaps and controlled MCP tools.\nFuture-only: multi-hop mesh, LoRa infrastructure, satellite links and production-scale deployment.\nHumans retain authority over consequential dispatch.",
+      "visual": "Native concise status table or staged diagram, not repeated decorative cards. Appendix. Use exact truthful current/planned/stretch/future distinctions.",
+      "source": "Canonical state and frozen §§40–41"
+    }
+  ],
+  "assumedDelivery": "10–12-minute live Week 9 presentation, 15 main slides and six technical appendix slides",
+  "visualSystem": {
+    "background": "#030b14",
+    "emergency": "#ed3540",
+    "azure": "#67b9ff",
+    "white": "#edf6ff",
+    "font": "Inter or a comparable clean sans-serif",
+    "format": "16:9"
+  },
+  "assetManifest": [
+    {
+      "name": "command-center",
+      "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/live-map.png",
+      "mediaId": "MAHXWEoNXys"
+    },
+    {
+      "name": "oracle-migrations",
+      "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/01-migrations.png",
+      "mediaId": "MAHXWPQ2hhI"
+    },
+    {
+      "name": "oracle-sos",
+      "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/02-sos.png",
+      "mediaId": "MAHXWMc19W4"
+    },
+    {
+      "name": "oracle-sos-grid",
+      "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/02-sos-grid.png",
+      "mediaId": "MAHXWLQUW3E"
+    },
+    {
+      "name": "oracle-join",
+      "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/03-join.png",
+      "mediaId": "MAHXWBM_0VE"
+    },
+    {
+      "name": "oracle-join-grid",
+      "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/03-join-grid.png",
+      "mediaId": "MAHXWI40Siw"
+    },
+    {
+      "name": "oracle-package",
+      "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/04-package.png",
+      "mediaId": "MAHXWNsy8Io"
+    },
+    {
+      "name": "approved-mobile",
+      "path": "C:/Users/Papa/Downloads/Messenger_creation_414BE7D2-21BB-4BE5-81A8-93BBB64EE2BE.jpeg",
+      "mediaId": "MAHXWA2gsoY"
+    },
+    {
+      "name": "approved-incidents",
+      "path": "C:/Users/Papa/Downloads/Messenger_creation_21A8B805-CA13-490E-A355-122A32C51C17.jpeg",
+      "mediaId": "MAHXWDsrcSA"
+    },
+    {
+      "name": "approved-detail",
+      "path": "C:/Users/Papa/Downloads/Messenger_creation_A5D847E3-4D81-4F4B-8B02-E6F278EEEDBF.png",
+      "mediaId": "MAHXWEmifac"
+    },
+    {
+      "name": "approved-detail-focus",
+      "path": "C:/Users/Papa/Downloads/Messenger_creation_B447B935-1018-4CE1-B31B-396E6FC7315C.jpeg",
+      "mediaId": "MAHXWBqpHFg"
+    },
+    {
+      "name": "approved-recommendation",
+      "path": "C:/Users/Papa/Downloads/Messenger_creation_76A340F0-E4D4-491A-9B15-246103AD59DE.jpeg",
+      "mediaId": "MAHXWDnWYpo"
+    },
+    {
+      "name": "approved-dispatch",
+      "path": "C:/Users/Papa/Downloads/Messenger_creation_1CAD876B-AC3C-4212-811B-DC438E0E3D3B.jpeg",
+      "mediaId": "MAHXWAfNywo"
+    },
+    {
+      "name": "oracle-dispatches",
+      "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/05-dispatches.png",
+      "mediaId": "MAHXWMUq3i4"
+    },
+    {
+      "name": "wireframe-mobile",
+      "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/wireframes/ResQCity_Mobile_Wireframe.png",
+      "mediaId": "MAHXWM4cd0g"
+    },
+    {
+      "name": "wireframe-command",
+      "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/wireframes/ResQCity_CommandCenter_Wireframe.png",
+      "mediaId": "MAHXWIzXT14"
+    },
+    {
+      "name": "film-poster",
+      "path": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/ResQCity_Advanced_Motion_Final_Polish.jpg",
+      "mediaId": "MAHXWBhE8RM"
+    }
+  ],
+  "filmUpload": "Canva raw upload endpoint returned HTTP 400: Unsupported file format MP4. Poster uploaded; no fabricated embed."
+}

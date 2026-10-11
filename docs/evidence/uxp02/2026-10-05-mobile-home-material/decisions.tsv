@@ -1,0 +1,32 @@
+capture	classification	decision	limitation	sha256
+initial-native.png	Android System UI ANR diagnostic	diagnostic only	First software-GPU cold boot stalled before usable app Home evidence	21EE9064326F7E72C38F29C6C06004C29B479AD4763F633DD2462FE5CA3FC4A6
+reopened-native.png	Splash diagnostic	diagnostic only	After one wait and reopen, the capture remains on splash	7F195B114CC4EF9D818DB3BA1D5285662CD1AEDB60D3A5D48ED3D43B922D5F3D
+loaded-native.png	First Phase I native Home, before final artwork repair	partial Home review	Supports spacing and typography review; final SOS material had not loaded	6EF8D12594A2E5E1AFEAEA719E625001A1F6DA598AD6583B4C2D7206057A703C
+home-final-native.png	Second AVD launcher diagnostic	diagnostic only	Foreground check found the launcher, not the app Home	EA87981F8F776C964874AC343B0DF16D1AB0197E628BB1D89650AAFA4C6CD019
+home-confirmed-native.png	Fresh-art launch splash diagnostic	diagnostic only	Launch remained on splash and did not produce a Home capture	798FD4A88DF09DF43F7AE7F7DB40025F9B45DCAAF126F55F6A8365AEBDC8BA32
+final-app-native.png	Fresh native final-art Home capture	bounded Home render confirmed	Confirms this Home state; overall mobile and owner reference acceptance remain open	82C5D7EECC598626C34F7DF4366F2CB88EE0FA71F6819928175DB9BB302E544A
+final-app-ui.xml	Successful native Home hierarchy dump and pull	supporting Home control evidence	Names actionable Home controls and sizes; does not establish other flows	216CEF4CCB6733F426370821FFE8FC428FB71630449D14B78E7BEEECE28B74BB
+category-native.png	Native Category screenshot	bounded screen confirmed	Parent viewed this screen in the Home to Category flow; no report was sent	4B653EE4C206DC54805ED9B068EF454925ABA1C7FABBA8E4FDF52DA349840228
+category-ui.xml	Native Category hierarchy	bounded flow readback	Supports Category state and Android Back to Home	4836424D0F9B56EF8DB64E753199EAACA528B39A82BFD901C98A6B1F45733B8B
+details-native.png	Native Medical Details screenshot	bounded screen confirmed	Parent viewed this screen in the Home to Category to Details flow	0BF0EEBEB1CC25C4E307796A20FC6AB3402D2FB497F2013D6CA7B102405630D0
+details-ui.xml	Native Medical Details hierarchy	bounded flow readback	Supports Details state and Android Back to Category	C8518DD94A799A45DB845338796BAA63045034DB44865C6E4B724B52E5AE649B
+review-native.png	Native Review screenshot	bounded screen confirmed	Parent viewed Review; no report was sent	EA2B4FEDF4B849AD7ED9B57868B5F780DA3D5E750AAB5C97913A30E1D859D1D6
+review-ui.xml	Native Review hierarchy	bounded flow readback	Confirms the Review state before return navigation	CC3B33FC9FE3C81153845DC39E2E0873DFFA685FF00A252B9B6F00C644482BD0
+back-details-ui.xml	Android Back to Details hierarchy	bounded navigation readback	Confirms Review returned to Details	C8518DD94A799A45DB845338796BAA63045034DB44865C6E4B724B52E5AE649B
+back-category-ui.xml	Android Back to Category hierarchy	bounded navigation readback	Confirms Details returned to Category	E367214E58DFBCAABDE3D4D99EE39C2D53E8C754A39E2BE98B2DD291CF68A812
+back-home-ui.xml	Android Back to Home hierarchy	bounded navigation readback	Confirms Category returned to Home	216CEF4CCB6733F426370821FFE8FC428FB71630449D14B78E7BEEECE28B74BB
+progress-native.png	Native Progress screenshot	bounded queue flow confirmed	Shows the existing offline PENDING queue state	9E0414870903E6FADC39BC12A19FB2F90744658ECF68A4D535F786BB4D37934C
+progress-ui.xml	Native Progress hierarchy	bounded queue flow readback	Supports the existing Progress state	808405C9F170635E9DED7CCCB4C6DF87E047AEAB7F62C3C250F1D7185932CA7B
+reports-native.png	Native Reports screenshot	bounded queue flow confirmed	Parent viewed Reports after Home to Progress; no retry occurred	A10FA85A7CCA01234DF581C3A89630779D59ACB80CD4EFB03919F8CA983312A9
+reports-ui.xml	Native Reports hierarchy	bounded queue flow readback	Supports Reports state before opening the existing row	91185BAFF69D3D31DF84A013D2766C51C1B7653B3F3DC03AFB84BD432062FDE8
+result-native.png	Existing PENDING cloud Result screenshot	bounded queue flow confirmed	Same Sep 28 row; no new send or retry	7F651A2880AC3A5AF74401448D1348F9E616A57708155D0438391520629896FA
+result-ui.xml	Existing PENDING cloud Result hierarchy	bounded queue flow readback	Supports the same existing Result state	C682CAC6A702C5CBE81E4B563C1BD74CD196EBBBB8D8B2F3A9EA68CFD73C9BD9
+return-home-ui.xml	Return Home hierarchy	bounded navigation readback	Confirms return from the existing Result to Home	216CEF4CCB6733F426370821FFE8FC428FB71630449D14B78E7BEEECE28B74BB
+reopened-progress-ui.xml	Reopened Progress hierarchy	bounded navigation readback	Confirms Home to Progress again reopened the existing queue view	D1FB0D44EEC6CAA30613D1ECE465B1F34AACB789DE3CD844A880D70340E79BBB
+left-home-ui.xml	Home after leaving Result hierarchy	bounded navigation readback	Records the Home state before Progress was reopened	216CEF4CCB6733F426370821FFE8FC428FB71630449D14B78E7BEEECE28B74BB
+progress-motion.mp4	Native Progress halo motion video	bounded motion capture	H264 1080x2424, 90 decoded frames, 5.091189 s actual duration; no whole-screen or performance claim	EC71A5682ECEA74D642E6745DE28C7941987315AD80EC032B446A86ED014CE6E
+progress-frame1.png	Full-resolution decoded Progress frame	bounded frame sample	Frame 1 extracted at 1 fps without resize, crop, or mask	758C04D0C39CD09A693FEAD7402DB839A3F2341B80ED294BCEE30352359F4AE4
+progress-frame2.png	Full-resolution decoded Progress frame	bounded frame sample	Frame 2 extracted at 1 fps without resize, crop, or mask	426DD38717EFD500AFE71BED575156050E15AA1152071CABF3B624310CD1CF80
+progress-frame3.png	Full-resolution decoded Progress frame	bounded frame sample	Frame 3 extracted at 1 fps without resize, crop, or mask	603AA677DC560278C34B15F2003B65F4215E9388E9F8201B1C7B5776DB46E37B
+progress-frame4.png	Full-resolution decoded Progress frame	bounded frame sample	Frame 4 extracted at 1 fps without resize, crop, or mask	C2F73E1689B1CECEB4D82663317EBD6B67A5758A233266423B7AAB99CEBAFBE7
+progress-frame5.png	Full-resolution decoded Progress frame	bounded frame sample	Frame 5 extracted at 1 fps without resize, crop, or mask	48E6F8446E5B2AD436030D5C3EC78B4958FD711078B8CC5015798EC345107E9D

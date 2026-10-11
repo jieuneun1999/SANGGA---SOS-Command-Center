@@ -1,0 +1,11 @@
+diff --git a/apps/command-center/e2e/visual.spec.ts b/apps/command-center/e2e/visual.spec.ts
+index b03e2d5..13aa311 100644
+--- a/apps/command-center/e2e/visual.spec.ts
++++ b/apps/command-center/e2e/visual.spec.ts
+@@ -21,5 +21,6 @@ test("Live Operations visual baseline", async ({ page }) => {
+   await expect(page).toHaveScreenshot("live-operations.png", {
+     animations: "disabled",
+     mask: visualMasks(page),
++    maxDiffPixels: 30,
+   });
+ });

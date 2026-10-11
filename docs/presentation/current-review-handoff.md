@@ -1,4 +1,14 @@
-# ResQCity Current Review Handoff
+# ResQCity current review handoff
+
+Updated 2026-10-11. Start with [the latest repository assessment guide](../review/2026-10-11-progress/README.md), [canonical state](../../state.md), and [current checkpoint](../review/2026-10-11-progress/checkpoint.md). They supersede the next-action and presentation-deferral statements in the historical Oct 6 handoff below.
+
+The current branch is `codex/uxp02-visual-unification`. The owner authorized a normal progress commit and push for external ChatGPT review. Application status remains `M6_M8_ACTIVE_WIP_VALIDATION`; product visual acceptance and final release reconciliation remain open. The existing app snapshot preserves the working M6-M8 source. Its two local unaccepted changes are archived as unapplied review patches.
+
+The owner subsequently authorized presentation production. The completed [final package](../../presentation/DELIVERY.md) includes the 98-second MP4, 21-page Canva PDF, editable source backup, mobile and Command Center wireframes, and genuine Oracle SQL Developer screenshots. The actual Command Center uses synthetic demonstration rows spread across stored Quezon City locations. Approved design imagery and the working prototype remain distinct evidence categories. Planned M9-M17 capabilities remain labelled and the full frozen architecture is included.
+
+The latest source archive and mobile evidence are indexed in [presentation sources](../../presentation/SOURCE.md) and the assessment guide. Artifact completion does not establish application reference parity, a current credentialed E2E pass, or release readiness.
+
+## Historical Oct 6 WIP handoff
 
 ## Current branch / checkpoint
 

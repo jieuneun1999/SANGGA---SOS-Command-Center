@@ -1,0 +1,231 @@
+{
+  "existingRowsUnchanged": true,
+  "previousCount": 23,
+  "total": 33,
+  "added": 10,
+  "distinctCoordinates": 10,
+  "idempotency": "same ID/no duplicate",
+  "readback": [
+    {
+      "id": 621,
+      "reference": "SOS-5D40C03385EE8699E063020013ACA258",
+      "clientReportId": "SIM-VIDEO-POLISH-001",
+      "emergencyType": "MEDICAL",
+      "peopleCount": 1,
+      "description": "SYNTHETIC DEMO ONLY — ResQCity video polish sample 01. Location is a fictional test scenario in the existing Quezon City seed area; no actual emergency.",
+      "status": "RECEIVED",
+      "reportedAt": "2026-10-07T13:01:53.555Z",
+      "receivedAt": "2026-10-07T13:04:02.592Z",
+      "gpsAccuracyMeters": 12,
+      "connectivityCode": "ONLINE",
+      "transportCode": "HTTPS",
+      "coordinates": {
+        "latitude": 14.7001,
+        "longitude": 121.0812
+      },
+      "barangayId": null,
+      "barangayDisplayName": null,
+      "districtNo": null,
+      "deviceId": 241
+    },
+    {
+      "id": 622,
+      "reference": "SOS-5D40C3D318EB8750E063020013AC8570",
+      "clientReportId": "SIM-VIDEO-POLISH-002",
+      "emergencyType": "FIRE",
+      "peopleCount": 2,
+      "description": "SYNTHETIC DEMO ONLY — ResQCity video polish sample 02. Location is a fictional test scenario in the existing Quezon City seed area; no actual emergency.",
+      "status": "RECEIVED",
+      "reportedAt": "2026-10-07T13:00:53.556Z",
+      "receivedAt": "2026-10-07T13:05:09.977Z",
+      "gpsAccuracyMeters": 12,
+      "connectivityCode": "ONLINE",
+      "transportCode": "HTTPS",
+      "coordinates": {
+        "latitude": 14.7045,
+        "longitude": 121.1011
+      },
+      "barangayId": null,
+      "barangayDisplayName": null,
+      "districtNo": null,
+      "deviceId": 241
+    },
+    {
+      "id": 623,
+      "reference": "SOS-5D40C3D318EC8750E063020013AC8570",
+      "clientReportId": "SIM-VIDEO-POLISH-003",
+      "emergencyType": "FLOOD",
+      "peopleCount": 3,
+      "description": "SYNTHETIC DEMO ONLY — ResQCity video polish sample 03. Location is a fictional test scenario in the existing Quezon City seed area; no actual emergency.",
+      "status": "RECEIVED",
+      "reportedAt": "2026-10-07T12:59:53.556Z",
+      "receivedAt": "2026-10-07T13:05:10.775Z",
+      "gpsAccuracyMeters": 12,
+      "connectivityCode": "ONLINE",
+      "transportCode": "HTTPS",
+      "coordinates": {
+        "latitude": 14.7197,
+        "longitude": 121.0959
+      },
+      "barangayId": null,
+      "barangayDisplayName": null,
+      "districtNo": null,
+      "deviceId": 241
+    },
+    {
+      "id": 624,
+      "reference": "SOS-5D40C3D318ED8750E063020013AC8570",
+      "clientReportId": "SIM-VIDEO-POLISH-004",
+      "emergencyType": "TRAPPED",
+      "peopleCount": 4,
+      "description": "SYNTHETIC DEMO ONLY — ResQCity video polish sample 04. Location is a fictional test scenario in the existing Quezon City seed area; no actual emergency.",
+      "status": "RECEIVED",
+      "reportedAt": "2026-10-07T12:58:53.556Z",
+      "receivedAt": "2026-10-07T13:05:10.895Z",
+      "gpsAccuracyMeters": 12,
+      "connectivityCode": "ONLINE",
+      "transportCode": "HTTPS",
+      "coordinates": {
+        "latitude": 14.6492,
+        "longitude": 121.0194
+      },
+      "barangayId": null,
+      "barangayDisplayName": null,
+      "districtNo": null,
+      "deviceId": 241
+    },
+    {
+      "id": 625,
+      "reference": "SOS-5D40C3D318EE8750E063020013AC8570",
+      "clientReportId": "SIM-VIDEO-POLISH-005",
+      "emergencyType": "SUPPLIES",
+      "peopleCount": 1,
+      "description": "SYNTHETIC DEMO ONLY — ResQCity video polish sample 05. Location is a fictional test scenario in the existing Quezon City seed area; no actual emergency.",
+      "status": "RECEIVED",
+      "reportedAt": "2026-10-07T12:57:53.556Z",
+      "receivedAt": "2026-10-07T13:05:11.084Z",
+      "gpsAccuracyMeters": 12,
+      "connectivityCode": "ONLINE",
+      "transportCode": "HTTPS",
+      "coordinates": {
+        "latitude": 14.7105,
+        "longitude": 121.0663
+      },
+      "barangayId": null,
+      "barangayDisplayName": null,
+      "districtNo": null,
+      "deviceId": 241
+    },
+    {
+      "id": 626,
+      "reference": "SOS-5D40C3D318EF8750E063020013AC8570",
+      "clientReportId": "SIM-VIDEO-POLISH-006",
+      "emergencyType": "OTHER",
+      "peopleCount": 2,
+      "description": "SYNTHETIC DEMO ONLY — ResQCity video polish sample 06. Location is a fictional test scenario in the existing Quezon City seed area; no actual emergency.",
+      "status": "RECEIVED",
+      "reportedAt": "2026-10-07T12:56:53.556Z",
+      "receivedAt": "2026-10-07T13:05:11.172Z",
+      "gpsAccuracyMeters": 12,
+      "connectivityCode": "ONLINE",
+      "transportCode": "HTTPS",
+      "coordinates": {
+        "latitude": 14.652255,
+        "longitude": 121.077868
+      },
+      "barangayId": null,
+      "barangayDisplayName": null,
+      "districtNo": null,
+      "deviceId": 241
+    },
+    {
+      "id": 627,
+      "reference": "SOS-5D40C3D318F08750E063020013AC8570",
+      "clientReportId": "SIM-VIDEO-POLISH-007",
+      "emergencyType": "MEDICAL",
+      "peopleCount": 3,
+      "description": "SYNTHETIC DEMO ONLY — ResQCity video polish sample 07. Location is a fictional test scenario in the existing Quezon City seed area; no actual emergency.",
+      "status": "RECEIVED",
+      "reportedAt": "2026-10-07T12:55:53.556Z",
+      "receivedAt": "2026-10-07T13:05:11.234Z",
+      "gpsAccuracyMeters": 12,
+      "connectivityCode": "ONLINE",
+      "transportCode": "HTTPS",
+      "coordinates": {
+        "latitude": 14.6527,
+        "longitude": 121.0245
+      },
+      "barangayId": null,
+      "barangayDisplayName": null,
+      "districtNo": null,
+      "deviceId": 241
+    },
+    {
+      "id": 628,
+      "reference": "SOS-5D40C3D318F18750E063020013AC8570",
+      "clientReportId": "SIM-VIDEO-POLISH-008",
+      "emergencyType": "FIRE",
+      "peopleCount": 4,
+      "description": "SYNTHETIC DEMO ONLY — ResQCity video polish sample 08. Location is a fictional test scenario in the existing Quezon City seed area; no actual emergency.",
+      "status": "RECEIVED",
+      "reportedAt": "2026-10-07T12:54:53.556Z",
+      "receivedAt": "2026-10-07T13:05:11.314Z",
+      "gpsAccuracyMeters": 12,
+      "connectivityCode": "ONLINE",
+      "transportCode": "HTTPS",
+      "coordinates": {
+        "latitude": 14.6874,
+        "longitude": 121.0502
+      },
+      "barangayId": null,
+      "barangayDisplayName": null,
+      "districtNo": null,
+      "deviceId": 241
+    },
+    {
+      "id": 629,
+      "reference": "SOS-5D40C3D318F28750E063020013AC8570",
+      "clientReportId": "SIM-VIDEO-POLISH-009",
+      "emergencyType": "FLOOD",
+      "peopleCount": 1,
+      "description": "SYNTHETIC DEMO ONLY — ResQCity video polish sample 09. Location is a fictional test scenario in the existing Quezon City seed area; no actual emergency.",
+      "status": "RECEIVED",
+      "reportedAt": "2026-10-07T12:53:53.556Z",
+      "receivedAt": "2026-10-07T13:05:11.483Z",
+      "gpsAccuracyMeters": 12,
+      "connectivityCode": "ONLINE",
+      "transportCode": "HTTPS",
+      "coordinates": {
+        "latitude": 14.665,
+        "longitude": 121.035
+      },
+      "barangayId": null,
+      "barangayDisplayName": null,
+      "districtNo": null,
+      "deviceId": 241
+    },
+    {
+      "id": 630,
+      "reference": "SOS-5D40C3D318F38750E063020013AC8570",
+      "clientReportId": "SIM-VIDEO-POLISH-010",
+      "emergencyType": "TRAPPED",
+      "peopleCount": 2,
+      "description": "SYNTHETIC DEMO ONLY — ResQCity video polish sample 10. Location is a fictional test scenario in the existing Quezon City seed area; no actual emergency.",
+      "status": "RECEIVED",
+      "reportedAt": "2026-10-07T12:52:53.556Z",
+      "receivedAt": "2026-10-07T13:05:11.616Z",
+      "gpsAccuracyMeters": 12,
+      "connectivityCode": "ONLINE",
+      "transportCode": "HTTPS",
+      "coordinates": {
+        "latitude": 14.632,
+        "longitude": 121.04
+      },
+      "barangayId": null,
+      "barangayDisplayName": null,
+      "districtNo": null,
+      "deviceId": 241
+    }
+  ],
+  "boundary": "Only additive local synthetic SOS intake; no credentials, acknowledgement, direct SQL or historical-row mutation."
+}

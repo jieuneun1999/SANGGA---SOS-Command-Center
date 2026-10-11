@@ -1,0 +1,13 @@
+diff --git a/apps/mobile/App.tsx b/apps/mobile/App.tsx
+index 845ffa4..ea76f99 100644
+--- a/apps/mobile/App.tsx
++++ b/apps/mobile/App.tsx
+@@ -1526,7 +1526,7 @@ function DetailsScreen({
+ }) {
+   const option = categoryOptionForKey(category);
+   return (
+-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
++    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : Platform.OS === 'android' ? 'height' : undefined}>
+       <ScrollView contentContainerStyle={styles.detailsContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+         <View style={[styles.screenIntro, styles.detailIntro]}>
+           <Text style={[styles.screenSupport, styles.detailScreenSupport]}>{sosScreenCopy.detailsSupport}</Text>

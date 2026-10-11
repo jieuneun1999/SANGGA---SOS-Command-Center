@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "movieSha256": "dfdce7033226c3c80281e7b66928ccd6a79b16d1c76fd1997bf0952e8d533f90",
+  "secondsReviewed": 99,
+  "secondsRange": "0 through 97 plus final frame 97.966667",
+  "boundarySequencesReviewed": 47,
+  "framesPerBoundary": 5,
+  "unexpectedPops": 0,
+  "cropFringes": 0,
+  "unexpectedDoubleLayers": 0,
+  "captionCollisions": 0,
+  "notes": [
+    "Reviewed all 17 encoded every-second contact sheets and all eight boundary groups for the final caption-repaired render.",
+    "Phone crops contain each intended device only; the SOS pulse follows the source button.",
+    "Dashboard masks retain the outgoing opaque image until covered, with matched inspector edges.",
+    "Architecture heading remains correct throughout the planned-stage segment after shared label ownership was moved to the master timeline.",
+    "Oracle query reframing keeps the same native source; focused result grids and PKG_DISPATCH remain legible.",
+    "Inspected the full-resolution 90-second dispatch record frame: title ink clears the native GUI, though spacing is tight.",
+    "Intro, route transformation, closing composition, and final frame are continuous. No unintended blank frame or isolated flash observed."
+  ]
+}

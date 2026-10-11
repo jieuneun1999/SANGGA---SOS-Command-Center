@@ -1,0 +1,2036 @@
+{
+  "decodedFrames": 2940,
+  "secondsReviewed": 99,
+  "extractedFrames": 357,
+  "seconds": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360,
+    390,
+    420,
+    450,
+    480,
+    510,
+    540,
+    570,
+    600,
+    630,
+    660,
+    690,
+    720,
+    750,
+    780,
+    810,
+    840,
+    870,
+    900,
+    930,
+    960,
+    990,
+    1020,
+    1050,
+    1080,
+    1110,
+    1140,
+    1170,
+    1200,
+    1230,
+    1260,
+    1290,
+    1320,
+    1350,
+    1380,
+    1410,
+    1440,
+    1470,
+    1500,
+    1530,
+    1560,
+    1590,
+    1620,
+    1650,
+    1680,
+    1710,
+    1740,
+    1770,
+    1800,
+    1830,
+    1860,
+    1890,
+    1920,
+    1950,
+    1980,
+    2010,
+    2040,
+    2070,
+    2100,
+    2130,
+    2160,
+    2190,
+    2220,
+    2250,
+    2280,
+    2310,
+    2340,
+    2370,
+    2400,
+    2430,
+    2460,
+    2490,
+    2520,
+    2550,
+    2580,
+    2610,
+    2640,
+    2670,
+    2700,
+    2730,
+    2760,
+    2790,
+    2820,
+    2850,
+    2880,
+    2910,
+    2939
+  ],
+  "sourceMapping": [
+    {
+      "frame": 0,
+      "time": 0,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0001.png"
+    },
+    {
+      "frame": 11,
+      "time": 0.36666666666666664,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0002.png"
+    },
+    {
+      "frame": 13,
+      "time": 0.43333333333333335,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0003.png"
+    },
+    {
+      "frame": 14,
+      "time": 0.4666666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0004.png"
+    },
+    {
+      "frame": 15,
+      "time": 0.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0005.png"
+    },
+    {
+      "frame": 16,
+      "time": 0.5333333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0006.png"
+    },
+    {
+      "frame": 17,
+      "time": 0.5666666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0007.png"
+    },
+    {
+      "frame": 30,
+      "time": 1,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0008.png"
+    },
+    {
+      "frame": 42,
+      "time": 1.4,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0009.png"
+    },
+    {
+      "frame": 43,
+      "time": 1.4333333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0010.png"
+    },
+    {
+      "frame": 44,
+      "time": 1.4666666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0011.png"
+    },
+    {
+      "frame": 45,
+      "time": 1.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0012.png"
+    },
+    {
+      "frame": 46,
+      "time": 1.5333333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0013.png"
+    },
+    {
+      "frame": 54,
+      "time": 1.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0014.png"
+    },
+    {
+      "frame": 60,
+      "time": 2,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0015.png"
+    },
+    {
+      "frame": 69,
+      "time": 2.3,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0016.png"
+    },
+    {
+      "frame": 70,
+      "time": 2.3333333333333335,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0017.png"
+    },
+    {
+      "frame": 71,
+      "time": 2.3666666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0018.png"
+    },
+    {
+      "frame": 72,
+      "time": 2.4,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0019.png"
+    },
+    {
+      "frame": 73,
+      "time": 2.433333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0020.png"
+    },
+    {
+      "frame": 90,
+      "time": 3,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0021.png"
+    },
+    {
+      "frame": 91,
+      "time": 3.033333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0022.png"
+    },
+    {
+      "frame": 92,
+      "time": 3.066666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0023.png"
+    },
+    {
+      "frame": 93,
+      "time": 3.1,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0024.png"
+    },
+    {
+      "frame": 94,
+      "time": 3.1333333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0025.png"
+    },
+    {
+      "frame": 95,
+      "time": 3.1666666666666665,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0026.png"
+    },
+    {
+      "frame": 105,
+      "time": 3.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0027.png"
+    },
+    {
+      "frame": 114,
+      "time": 3.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0028.png"
+    },
+    {
+      "frame": 115,
+      "time": 3.8333333333333335,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0029.png"
+    },
+    {
+      "frame": 116,
+      "time": 3.8666666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0030.png"
+    },
+    {
+      "frame": 117,
+      "time": 3.9,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0031.png"
+    },
+    {
+      "frame": 118,
+      "time": 3.933333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0032.png"
+    },
+    {
+      "frame": 120,
+      "time": 4,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0033.png"
+    },
+    {
+      "frame": 139,
+      "time": 4.633333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0034.png"
+    },
+    {
+      "frame": 140,
+      "time": 4.666666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0035.png"
+    },
+    {
+      "frame": 141,
+      "time": 4.7,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0036.png"
+    },
+    {
+      "frame": 142,
+      "time": 4.733333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0037.png"
+    },
+    {
+      "frame": 143,
+      "time": 4.766666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0038.png"
+    },
+    {
+      "frame": 150,
+      "time": 5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0039.png"
+    },
+    {
+      "frame": 180,
+      "time": 6,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0040.png"
+    },
+    {
+      "frame": 210,
+      "time": 7,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0041.png"
+    },
+    {
+      "frame": 217,
+      "time": 7.233333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0042.png"
+    },
+    {
+      "frame": 218,
+      "time": 7.266666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0043.png"
+    },
+    {
+      "frame": 219,
+      "time": 7.3,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0044.png"
+    },
+    {
+      "frame": 220,
+      "time": 7.333333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0045.png"
+    },
+    {
+      "frame": 221,
+      "time": 7.366666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0046.png"
+    },
+    {
+      "frame": 240,
+      "time": 8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0047.png"
+    },
+    {
+      "frame": 270,
+      "time": 9,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0048.png"
+    },
+    {
+      "frame": 300,
+      "time": 10,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0049.png"
+    },
+    {
+      "frame": 301,
+      "time": 10.033333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0050.png"
+    },
+    {
+      "frame": 302,
+      "time": 10.066666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0051.png"
+    },
+    {
+      "frame": 303,
+      "time": 10.1,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0052.png"
+    },
+    {
+      "frame": 304,
+      "time": 10.133333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0053.png"
+    },
+    {
+      "frame": 305,
+      "time": 10.166666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0054.png"
+    },
+    {
+      "frame": 320,
+      "time": 10.666666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0055.png"
+    },
+    {
+      "frame": 324,
+      "time": 10.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0056.png"
+    },
+    {
+      "frame": 330,
+      "time": 11,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0057.png"
+    },
+    {
+      "frame": 333,
+      "time": 11.1,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0058.png"
+    },
+    {
+      "frame": 336,
+      "time": 11.2,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0059.png"
+    },
+    {
+      "frame": 337,
+      "time": 11.233333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0060.png"
+    },
+    {
+      "frame": 338,
+      "time": 11.266666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0061.png"
+    },
+    {
+      "frame": 339,
+      "time": 11.3,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0062.png"
+    },
+    {
+      "frame": 340,
+      "time": 11.333333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0063.png"
+    },
+    {
+      "frame": 354,
+      "time": 11.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0064.png"
+    },
+    {
+      "frame": 360,
+      "time": 12,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0065.png"
+    },
+    {
+      "frame": 390,
+      "time": 13,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0066.png"
+    },
+    {
+      "frame": 420,
+      "time": 14,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0067.png"
+    },
+    {
+      "frame": 450,
+      "time": 15,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0068.png"
+    },
+    {
+      "frame": 480,
+      "time": 16,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0069.png"
+    },
+    {
+      "frame": 510,
+      "time": 17,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0070.png"
+    },
+    {
+      "frame": 540,
+      "time": 18,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0071.png"
+    },
+    {
+      "frame": 570,
+      "time": 19,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0072.png"
+    },
+    {
+      "frame": 594,
+      "time": 19.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0073.png"
+    },
+    {
+      "frame": 595,
+      "time": 19.833333333333332,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0074.png"
+    },
+    {
+      "frame": 596,
+      "time": 19.866666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0075.png"
+    },
+    {
+      "frame": 597,
+      "time": 19.9,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0076.png"
+    },
+    {
+      "frame": 598,
+      "time": 19.933333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0077.png"
+    },
+    {
+      "frame": 600,
+      "time": 20,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0078.png"
+    },
+    {
+      "frame": 607,
+      "time": 20.233333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0079.png"
+    },
+    {
+      "frame": 608,
+      "time": 20.266666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0080.png"
+    },
+    {
+      "frame": 609,
+      "time": 20.3,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0081.png"
+    },
+    {
+      "frame": 610,
+      "time": 20.333333333333332,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0082.png"
+    },
+    {
+      "frame": 611,
+      "time": 20.366666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0083.png"
+    },
+    {
+      "frame": 615,
+      "time": 20.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0084.png"
+    },
+    {
+      "frame": 630,
+      "time": 21,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0085.png"
+    },
+    {
+      "frame": 654,
+      "time": 21.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0086.png"
+    },
+    {
+      "frame": 658,
+      "time": 21.933333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0087.png"
+    },
+    {
+      "frame": 659,
+      "time": 21.966666666666665,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0088.png"
+    },
+    {
+      "frame": 660,
+      "time": 22,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0089.png"
+    },
+    {
+      "frame": 661,
+      "time": 22.033333333333335,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0090.png"
+    },
+    {
+      "frame": 662,
+      "time": 22.066666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0091.png"
+    },
+    {
+      "frame": 675,
+      "time": 22.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0092.png"
+    },
+    {
+      "frame": 690,
+      "time": 23,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0093.png"
+    },
+    {
+      "frame": 696,
+      "time": 23.2,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0094.png"
+    },
+    {
+      "frame": 697,
+      "time": 23.233333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0095.png"
+    },
+    {
+      "frame": 698,
+      "time": 23.266666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0096.png"
+    },
+    {
+      "frame": 699,
+      "time": 23.3,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0097.png"
+    },
+    {
+      "frame": 700,
+      "time": 23.333333333333332,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0098.png"
+    },
+    {
+      "frame": 701,
+      "time": 23.366666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0099.png"
+    },
+    {
+      "frame": 713,
+      "time": 23.766666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0100.png"
+    },
+    {
+      "frame": 718,
+      "time": 23.933333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0101.png"
+    },
+    {
+      "frame": 719,
+      "time": 23.966666666666665,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0102.png"
+    },
+    {
+      "frame": 720,
+      "time": 24,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0103.png"
+    },
+    {
+      "frame": 721,
+      "time": 24.033333333333335,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0104.png"
+    },
+    {
+      "frame": 722,
+      "time": 24.066666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0105.png"
+    },
+    {
+      "frame": 750,
+      "time": 25,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0106.png"
+    },
+    {
+      "frame": 780,
+      "time": 26,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0107.png"
+    },
+    {
+      "frame": 810,
+      "time": 27,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0108.png"
+    },
+    {
+      "frame": 840,
+      "time": 28,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0109.png"
+    },
+    {
+      "frame": 870,
+      "time": 29,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0110.png"
+    },
+    {
+      "frame": 900,
+      "time": 30,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0111.png"
+    },
+    {
+      "frame": 928,
+      "time": 30.933333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0112.png"
+    },
+    {
+      "frame": 929,
+      "time": 30.966666666666665,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0113.png"
+    },
+    {
+      "frame": 930,
+      "time": 31,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0114.png"
+    },
+    {
+      "frame": 931,
+      "time": 31.033333333333335,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0115.png"
+    },
+    {
+      "frame": 932,
+      "time": 31.066666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0116.png"
+    },
+    {
+      "frame": 933,
+      "time": 31.1,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0117.png"
+    },
+    {
+      "frame": 934,
+      "time": 31.133333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0118.png"
+    },
+    {
+      "frame": 954,
+      "time": 31.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0119.png"
+    },
+    {
+      "frame": 960,
+      "time": 32,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0120.png"
+    },
+    {
+      "frame": 961,
+      "time": 32.03333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0121.png"
+    },
+    {
+      "frame": 962,
+      "time": 32.06666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0122.png"
+    },
+    {
+      "frame": 963,
+      "time": 32.1,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0123.png"
+    },
+    {
+      "frame": 964,
+      "time": 32.13333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0124.png"
+    },
+    {
+      "frame": 965,
+      "time": 32.166666666666664,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0125.png"
+    },
+    {
+      "frame": 981,
+      "time": 32.7,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0126.png"
+    },
+    {
+      "frame": 990,
+      "time": 33,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0127.png"
+    },
+    {
+      "frame": 999,
+      "time": 33.3,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0128.png"
+    },
+    {
+      "frame": 1000,
+      "time": 33.333333333333336,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0129.png"
+    },
+    {
+      "frame": 1001,
+      "time": 33.36666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0130.png"
+    },
+    {
+      "frame": 1002,
+      "time": 33.4,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0131.png"
+    },
+    {
+      "frame": 1003,
+      "time": 33.43333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0132.png"
+    },
+    {
+      "frame": 1020,
+      "time": 34,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0133.png"
+    },
+    {
+      "frame": 1042,
+      "time": 34.733333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0134.png"
+    },
+    {
+      "frame": 1043,
+      "time": 34.766666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0135.png"
+    },
+    {
+      "frame": 1044,
+      "time": 34.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0136.png"
+    },
+    {
+      "frame": 1045,
+      "time": 34.833333333333336,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0137.png"
+    },
+    {
+      "frame": 1046,
+      "time": 34.86666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0138.png"
+    },
+    {
+      "frame": 1050,
+      "time": 35,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0139.png"
+    },
+    {
+      "frame": 1062,
+      "time": 35.4,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0140.png"
+    },
+    {
+      "frame": 1078,
+      "time": 35.93333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0141.png"
+    },
+    {
+      "frame": 1079,
+      "time": 35.96666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0142.png"
+    },
+    {
+      "frame": 1080,
+      "time": 36,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0143.png"
+    },
+    {
+      "frame": 1081,
+      "time": 36.03333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0144.png"
+    },
+    {
+      "frame": 1082,
+      "time": 36.06666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0145.png"
+    },
+    {
+      "frame": 1108,
+      "time": 36.93333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0146.png"
+    },
+    {
+      "frame": 1109,
+      "time": 36.96666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0147.png"
+    },
+    {
+      "frame": 1110,
+      "time": 37,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0148.png"
+    },
+    {
+      "frame": 1111,
+      "time": 37.03333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0149.png"
+    },
+    {
+      "frame": 1112,
+      "time": 37.06666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0150.png"
+    },
+    {
+      "frame": 1128,
+      "time": 37.6,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0151.png"
+    },
+    {
+      "frame": 1140,
+      "time": 38,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0152.png"
+    },
+    {
+      "frame": 1143,
+      "time": 38.1,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0153.png"
+    },
+    {
+      "frame": 1144,
+      "time": 38.13333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0154.png"
+    },
+    {
+      "frame": 1145,
+      "time": 38.166666666666664,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0155.png"
+    },
+    {
+      "frame": 1146,
+      "time": 38.2,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0156.png"
+    },
+    {
+      "frame": 1147,
+      "time": 38.233333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0157.png"
+    },
+    {
+      "frame": 1170,
+      "time": 39,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0158.png"
+    },
+    {
+      "frame": 1180,
+      "time": 39.333333333333336,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0159.png"
+    },
+    {
+      "frame": 1181,
+      "time": 39.36666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0160.png"
+    },
+    {
+      "frame": 1182,
+      "time": 39.4,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0161.png"
+    },
+    {
+      "frame": 1183,
+      "time": 39.43333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0162.png"
+    },
+    {
+      "frame": 1184,
+      "time": 39.46666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0163.png"
+    },
+    {
+      "frame": 1200,
+      "time": 40,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0164.png"
+    },
+    {
+      "frame": 1218,
+      "time": 40.6,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0165.png"
+    },
+    {
+      "frame": 1219,
+      "time": 40.63333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0166.png"
+    },
+    {
+      "frame": 1220,
+      "time": 40.666666666666664,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0167.png"
+    },
+    {
+      "frame": 1221,
+      "time": 40.7,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0168.png"
+    },
+    {
+      "frame": 1222,
+      "time": 40.733333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0169.png"
+    },
+    {
+      "frame": 1230,
+      "time": 41,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0170.png"
+    },
+    {
+      "frame": 1260,
+      "time": 42,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0171.png"
+    },
+    {
+      "frame": 1290,
+      "time": 43,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0172.png"
+    },
+    {
+      "frame": 1297,
+      "time": 43.233333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0173.png"
+    },
+    {
+      "frame": 1298,
+      "time": 43.266666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0174.png"
+    },
+    {
+      "frame": 1299,
+      "time": 43.3,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0175.png"
+    },
+    {
+      "frame": 1300,
+      "time": 43.333333333333336,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0176.png"
+    },
+    {
+      "frame": 1301,
+      "time": 43.36666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0177.png"
+    },
+    {
+      "frame": 1317,
+      "time": 43.9,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0178.png"
+    },
+    {
+      "frame": 1320,
+      "time": 44,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0179.png"
+    },
+    {
+      "frame": 1335,
+      "time": 44.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0180.png"
+    },
+    {
+      "frame": 1336,
+      "time": 44.53333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0181.png"
+    },
+    {
+      "frame": 1337,
+      "time": 44.56666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0182.png"
+    },
+    {
+      "frame": 1338,
+      "time": 44.6,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0183.png"
+    },
+    {
+      "frame": 1339,
+      "time": 44.63333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0184.png"
+    },
+    {
+      "frame": 1350,
+      "time": 45,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0185.png"
+    },
+    {
+      "frame": 1380,
+      "time": 46,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0186.png"
+    },
+    {
+      "frame": 1410,
+      "time": 47,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0187.png"
+    },
+    {
+      "frame": 1413,
+      "time": 47.1,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0188.png"
+    },
+    {
+      "frame": 1414,
+      "time": 47.13333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0189.png"
+    },
+    {
+      "frame": 1415,
+      "time": 47.166666666666664,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0190.png"
+    },
+    {
+      "frame": 1416,
+      "time": 47.2,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0191.png"
+    },
+    {
+      "frame": 1417,
+      "time": 47.233333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0192.png"
+    },
+    {
+      "frame": 1425,
+      "time": 47.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0193.png"
+    },
+    {
+      "frame": 1438,
+      "time": 47.93333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0194.png"
+    },
+    {
+      "frame": 1439,
+      "time": 47.96666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0195.png"
+    },
+    {
+      "frame": 1440,
+      "time": 48,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0196.png"
+    },
+    {
+      "frame": 1441,
+      "time": 48.03333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0197.png"
+    },
+    {
+      "frame": 1442,
+      "time": 48.06666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0198.png"
+    },
+    {
+      "frame": 1455,
+      "time": 48.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0199.png"
+    },
+    {
+      "frame": 1470,
+      "time": 49,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0200.png"
+    },
+    {
+      "frame": 1500,
+      "time": 50,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0201.png"
+    },
+    {
+      "frame": 1530,
+      "time": 51,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0202.png"
+    },
+    {
+      "frame": 1560,
+      "time": 52,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0203.png"
+    },
+    {
+      "frame": 1590,
+      "time": 53,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0204.png"
+    },
+    {
+      "frame": 1620,
+      "time": 54,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0205.png"
+    },
+    {
+      "frame": 1650,
+      "time": 55,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0206.png"
+    },
+    {
+      "frame": 1680,
+      "time": 56,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0207.png"
+    },
+    {
+      "frame": 1710,
+      "time": 57,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0208.png"
+    },
+    {
+      "frame": 1740,
+      "time": 58,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0209.png"
+    },
+    {
+      "frame": 1770,
+      "time": 59,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0210.png"
+    },
+    {
+      "frame": 1800,
+      "time": 60,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0211.png"
+    },
+    {
+      "frame": 1830,
+      "time": 61,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0212.png"
+    },
+    {
+      "frame": 1860,
+      "time": 62,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0213.png"
+    },
+    {
+      "frame": 1888,
+      "time": 62.93333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0214.png"
+    },
+    {
+      "frame": 1889,
+      "time": 62.96666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0215.png"
+    },
+    {
+      "frame": 1890,
+      "time": 63,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0216.png"
+    },
+    {
+      "frame": 1891,
+      "time": 63.03333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0217.png"
+    },
+    {
+      "frame": 1892,
+      "time": 63.06666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0218.png"
+    },
+    {
+      "frame": 1914,
+      "time": 63.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0219.png"
+    },
+    {
+      "frame": 1920,
+      "time": 64,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0220.png"
+    },
+    {
+      "frame": 1924,
+      "time": 64.13333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0221.png"
+    },
+    {
+      "frame": 1925,
+      "time": 64.16666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0222.png"
+    },
+    {
+      "frame": 1926,
+      "time": 64.2,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0223.png"
+    },
+    {
+      "frame": 1927,
+      "time": 64.23333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0224.png"
+    },
+    {
+      "frame": 1928,
+      "time": 64.26666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0225.png"
+    },
+    {
+      "frame": 1932,
+      "time": 64.4,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0226.png"
+    },
+    {
+      "frame": 1950,
+      "time": 65,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0227.png"
+    },
+    {
+      "frame": 1965,
+      "time": 65.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0228.png"
+    },
+    {
+      "frame": 1980,
+      "time": 66,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0229.png"
+    },
+    {
+      "frame": 1995,
+      "time": 66.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0230.png"
+    },
+    {
+      "frame": 2010,
+      "time": 67,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0231.png"
+    },
+    {
+      "frame": 2040,
+      "time": 68,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0232.png"
+    },
+    {
+      "frame": 2053,
+      "time": 68.43333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0233.png"
+    },
+    {
+      "frame": 2054,
+      "time": 68.46666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0234.png"
+    },
+    {
+      "frame": 2055,
+      "time": 68.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0235.png"
+    },
+    {
+      "frame": 2056,
+      "time": 68.53333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0236.png"
+    },
+    {
+      "frame": 2057,
+      "time": 68.56666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0237.png"
+    },
+    {
+      "frame": 2070,
+      "time": 69,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0238.png"
+    },
+    {
+      "frame": 2085,
+      "time": 69.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0239.png"
+    },
+    {
+      "frame": 2086,
+      "time": 69.53333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0240.png"
+    },
+    {
+      "frame": 2087,
+      "time": 69.56666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0241.png"
+    },
+    {
+      "frame": 2088,
+      "time": 69.6,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0242.png"
+    },
+    {
+      "frame": 2089,
+      "time": 69.63333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0243.png"
+    },
+    {
+      "frame": 2100,
+      "time": 70,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0244.png"
+    },
+    {
+      "frame": 2106,
+      "time": 70.2,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0245.png"
+    },
+    {
+      "frame": 2119,
+      "time": 70.63333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0246.png"
+    },
+    {
+      "frame": 2120,
+      "time": 70.66666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0247.png"
+    },
+    {
+      "frame": 2121,
+      "time": 70.7,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0248.png"
+    },
+    {
+      "frame": 2122,
+      "time": 70.73333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0249.png"
+    },
+    {
+      "frame": 2123,
+      "time": 70.76666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0250.png"
+    },
+    {
+      "frame": 2124,
+      "time": 70.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0251.png"
+    },
+    {
+      "frame": 2125,
+      "time": 70.83333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0252.png"
+    },
+    {
+      "frame": 2126,
+      "time": 70.86666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0253.png"
+    },
+    {
+      "frame": 2127,
+      "time": 70.9,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0254.png"
+    },
+    {
+      "frame": 2128,
+      "time": 70.93333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0255.png"
+    },
+    {
+      "frame": 2130,
+      "time": 71,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0256.png"
+    },
+    {
+      "frame": 2136,
+      "time": 71.2,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0257.png"
+    },
+    {
+      "frame": 2154,
+      "time": 71.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0258.png"
+    },
+    {
+      "frame": 2155,
+      "time": 71.83333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0259.png"
+    },
+    {
+      "frame": 2156,
+      "time": 71.86666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0260.png"
+    },
+    {
+      "frame": 2157,
+      "time": 71.9,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0261.png"
+    },
+    {
+      "frame": 2158,
+      "time": 71.93333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0262.png"
+    },
+    {
+      "frame": 2160,
+      "time": 72,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0263.png"
+    },
+    {
+      "frame": 2190,
+      "time": 73,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0264.png"
+    },
+    {
+      "frame": 2220,
+      "time": 74,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0265.png"
+    },
+    {
+      "frame": 2235,
+      "time": 74.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0266.png"
+    },
+    {
+      "frame": 2236,
+      "time": 74.53333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0267.png"
+    },
+    {
+      "frame": 2237,
+      "time": 74.56666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0268.png"
+    },
+    {
+      "frame": 2238,
+      "time": 74.6,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0269.png"
+    },
+    {
+      "frame": 2239,
+      "time": 74.63333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0270.png"
+    },
+    {
+      "frame": 2247,
+      "time": 74.9,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0271.png"
+    },
+    {
+      "frame": 2250,
+      "time": 75,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0272.png"
+    },
+    {
+      "frame": 2253,
+      "time": 75.1,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0273.png"
+    },
+    {
+      "frame": 2254,
+      "time": 75.13333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0274.png"
+    },
+    {
+      "frame": 2255,
+      "time": 75.16666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0275.png"
+    },
+    {
+      "frame": 2256,
+      "time": 75.2,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0276.png"
+    },
+    {
+      "frame": 2257,
+      "time": 75.23333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0277.png"
+    },
+    {
+      "frame": 2262,
+      "time": 75.4,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0278.png"
+    },
+    {
+      "frame": 2266,
+      "time": 75.53333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0279.png"
+    },
+    {
+      "frame": 2267,
+      "time": 75.56666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0280.png"
+    },
+    {
+      "frame": 2268,
+      "time": 75.6,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0281.png"
+    },
+    {
+      "frame": 2269,
+      "time": 75.63333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0282.png"
+    },
+    {
+      "frame": 2270,
+      "time": 75.66666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0283.png"
+    },
+    {
+      "frame": 2277,
+      "time": 75.9,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0284.png"
+    },
+    {
+      "frame": 2280,
+      "time": 76,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0285.png"
+    },
+    {
+      "frame": 2302,
+      "time": 76.73333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0286.png"
+    },
+    {
+      "frame": 2303,
+      "time": 76.76666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0287.png"
+    },
+    {
+      "frame": 2304,
+      "time": 76.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0288.png"
+    },
+    {
+      "frame": 2305,
+      "time": 76.83333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0289.png"
+    },
+    {
+      "frame": 2306,
+      "time": 76.86666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0290.png"
+    },
+    {
+      "frame": 2310,
+      "time": 77,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0291.png"
+    },
+    {
+      "frame": 2340,
+      "time": 78,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0292.png"
+    },
+    {
+      "frame": 2370,
+      "time": 79,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0293.png"
+    },
+    {
+      "frame": 2400,
+      "time": 80,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0294.png"
+    },
+    {
+      "frame": 2430,
+      "time": 81,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0295.png"
+    },
+    {
+      "frame": 2460,
+      "time": 82,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0296.png"
+    },
+    {
+      "frame": 2478,
+      "time": 82.6,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0297.png"
+    },
+    {
+      "frame": 2479,
+      "time": 82.63333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0298.png"
+    },
+    {
+      "frame": 2480,
+      "time": 82.66666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0299.png"
+    },
+    {
+      "frame": 2481,
+      "time": 82.7,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0300.png"
+    },
+    {
+      "frame": 2482,
+      "time": 82.73333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0301.png"
+    },
+    {
+      "frame": 2490,
+      "time": 83,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0302.png"
+    },
+    {
+      "frame": 2497,
+      "time": 83.23333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0303.png"
+    },
+    {
+      "frame": 2498,
+      "time": 83.26666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0304.png"
+    },
+    {
+      "frame": 2499,
+      "time": 83.3,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0305.png"
+    },
+    {
+      "frame": 2500,
+      "time": 83.33333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0306.png"
+    },
+    {
+      "frame": 2501,
+      "time": 83.36666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0307.png"
+    },
+    {
+      "frame": 2508,
+      "time": 83.6,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0308.png"
+    },
+    {
+      "frame": 2520,
+      "time": 84,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0309.png"
+    },
+    {
+      "frame": 2535,
+      "time": 84.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0310.png"
+    },
+    {
+      "frame": 2550,
+      "time": 85,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0311.png"
+    },
+    {
+      "frame": 2580,
+      "time": 86,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0312.png"
+    },
+    {
+      "frame": 2610,
+      "time": 87,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0313.png"
+    },
+    {
+      "frame": 2632,
+      "time": 87.73333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0314.png"
+    },
+    {
+      "frame": 2633,
+      "time": 87.76666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0315.png"
+    },
+    {
+      "frame": 2634,
+      "time": 87.8,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0316.png"
+    },
+    {
+      "frame": 2635,
+      "time": 87.83333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0317.png"
+    },
+    {
+      "frame": 2636,
+      "time": 87.86666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0318.png"
+    },
+    {
+      "frame": 2640,
+      "time": 88,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0319.png"
+    },
+    {
+      "frame": 2649,
+      "time": 88.3,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0320.png"
+    },
+    {
+      "frame": 2667,
+      "time": 88.9,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0321.png"
+    },
+    {
+      "frame": 2670,
+      "time": 89,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0322.png"
+    },
+    {
+      "frame": 2677,
+      "time": 89.23333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0323.png"
+    },
+    {
+      "frame": 2678,
+      "time": 89.26666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0324.png"
+    },
+    {
+      "frame": 2679,
+      "time": 89.3,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0325.png"
+    },
+    {
+      "frame": 2680,
+      "time": 89.33333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0326.png"
+    },
+    {
+      "frame": 2681,
+      "time": 89.36666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0327.png"
+    },
+    {
+      "frame": 2700,
+      "time": 90,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0328.png"
+    },
+    {
+      "frame": 2728,
+      "time": 90.93333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0329.png"
+    },
+    {
+      "frame": 2729,
+      "time": 90.96666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0330.png"
+    },
+    {
+      "frame": 2730,
+      "time": 91,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0331.png"
+    },
+    {
+      "frame": 2731,
+      "time": 91.03333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0332.png"
+    },
+    {
+      "frame": 2732,
+      "time": 91.06666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0333.png"
+    },
+    {
+      "frame": 2746,
+      "time": 91.53333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0334.png"
+    },
+    {
+      "frame": 2747,
+      "time": 91.56666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0335.png"
+    },
+    {
+      "frame": 2748,
+      "time": 91.6,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0336.png"
+    },
+    {
+      "frame": 2749,
+      "time": 91.63333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0337.png"
+    },
+    {
+      "frame": 2750,
+      "time": 91.66666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0338.png"
+    },
+    {
+      "frame": 2757,
+      "time": 91.9,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0339.png"
+    },
+    {
+      "frame": 2758,
+      "time": 91.93333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0340.png"
+    },
+    {
+      "frame": 2759,
+      "time": 91.96666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0341.png"
+    },
+    {
+      "frame": 2760,
+      "time": 92,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0342.png"
+    },
+    {
+      "frame": 2761,
+      "time": 92.03333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0343.png"
+    },
+    {
+      "frame": 2762,
+      "time": 92.06666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0344.png"
+    },
+    {
+      "frame": 2790,
+      "time": 93,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0345.png"
+    },
+    {
+      "frame": 2796,
+      "time": 93.2,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0346.png"
+    },
+    {
+      "frame": 2806,
+      "time": 93.53333333333333,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0347.png"
+    },
+    {
+      "frame": 2807,
+      "time": 93.56666666666666,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0348.png"
+    },
+    {
+      "frame": 2808,
+      "time": 93.6,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0349.png"
+    },
+    {
+      "frame": 2809,
+      "time": 93.63333333333334,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0350.png"
+    },
+    {
+      "frame": 2810,
+      "time": 93.66666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0351.png"
+    },
+    {
+      "frame": 2820,
+      "time": 94,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0352.png"
+    },
+    {
+      "frame": 2850,
+      "time": 95,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0353.png"
+    },
+    {
+      "frame": 2880,
+      "time": 96,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0354.png"
+    },
+    {
+      "frame": 2910,
+      "time": 97,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0355.png"
+    },
+    {
+      "frame": 2925,
+      "time": 97.5,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0356.png"
+    },
+    {
+      "frame": 2939,
+      "time": 97.96666666666667,
+      "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity\\presentation\\video\\brag-fluidity-2026-10-07-232101\\review\\encoded\\0357.png"
+    }
+  ],
+  "boundaries": [
+    0.5,
+    1.45,
+    2.35,
+    3.1,
+    3.85,
+    4.7,
+    7.3,
+    10.1,
+    11.25,
+    19.85,
+    20.3,
+    22,
+    23.3,
+    24,
+    31,
+    31.05,
+    32.1,
+    33.35,
+    34.8,
+    36,
+    37,
+    38.15,
+    39.4,
+    40.65,
+    43.3,
+    44.55,
+    47.15,
+    48,
+    63,
+    64.2,
+    68.5,
+    69.55,
+    70.7,
+    70.85,
+    71.85,
+    74.55,
+    75.15,
+    75.6,
+    76.8,
+    82.65,
+    83.3,
+    87.8,
+    89.3,
+    91,
+    91.6,
+    92,
+    93.6
+  ],
+  "candidates": [],
+  "highestAdjacentChanges": [
+    {
+      "frame": 1947,
+      "time": 64.9,
+      "mean": 25.378194444444443,
+      "maxTile": 204.09
+    },
+    {
+      "frame": 1948,
+      "time": 64.93333333333334,
+      "mean": 22.034375,
+      "maxTile": 195.3
+    },
+    {
+      "frame": 1946,
+      "time": 64.86666666666666,
+      "mean": 18.705208333333335,
+      "maxTile": 184.91
+    },
+    {
+      "frame": 1949,
+      "time": 64.96666666666667,
+      "mean": 16.31076388888889,
+      "maxTile": 230.84
+    },
+    {
+      "frame": 2104,
+      "time": 70.13333333333334,
+      "mean": 15.984166666666667,
+      "maxTile": 92.2
+    },
+    {
+      "frame": 2103,
+      "time": 70.1,
+      "mean": 15.070208333333333,
+      "maxTile": 118.67
+    },
+    {
+      "frame": 2754,
+      "time": 91.8,
+      "mean": 14.102361111111112,
+      "maxTile": 85.31
+    },
+    {
+      "frame": 2753,
+      "time": 91.76666666666667,
+      "mean": 13.675625,
+      "maxTile": 122.34
+    },
+    {
+      "frame": 2752,
+      "time": 91.73333333333333,
+      "mean": 13.649722222222222,
+      "maxTile": 81.93
+    },
+    {
+      "frame": 2105,
+      "time": 70.16666666666667,
+      "mean": 13.591875,
+      "maxTile": 126.34
+    },
+    {
+      "frame": 2751,
+      "time": 91.7,
+      "mean": 13.269097222222221,
+      "maxTile": 91.73
+    },
+    {
+      "frame": 2484,
+      "time": 82.8,
+      "mean": 13.235694444444444,
+      "maxTile": 32.75
+    },
+    {
+      "frame": 1945,
+      "time": 64.83333333333333,
+      "mean": 13.162847222222222,
+      "maxTile": 147.43
+    },
+    {
+      "frame": 2102,
+      "time": 70.06666666666666,
+      "mean": 13.088888888888889,
+      "maxTile": 63.11
+    },
+    {
+      "frame": 2750,
+      "time": 91.66666666666667,
+      "mean": 12.889930555555555,
+      "maxTile": 70.71
+    }
+  ],
+  "method": "All decoded frames scanned at 160x90 luminance for single-frame flashes globally and across 16x9 tiles. Review includes every integer second, final frame, dense authored poses and five-frame sequences at 47 boundaries. This scan detects isolated discontinuities; visual review is required for intentional motion and screenshot typography."
+}

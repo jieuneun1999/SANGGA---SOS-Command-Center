@@ -1,0 +1,104 @@
+[
+  {
+    "name": "command-center",
+    "archivedPath": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/live-map.png",
+    "originalPath": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/live-map.png",
+    "sha256": "a5821d1eec9351369da530a28b356b7ce8361689e31ae51cf9ae14ae5d1cd81d"
+  },
+  {
+    "name": "oracle-migrations",
+    "archivedPath": "presentation/final/Oracle_SQL_Developer_Evidence/01-migrations.png",
+    "originalPath": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/01-migrations.png",
+    "sha256": "fd4fac7eb5f8daeddd3a761ad227740ee2ce18b1f5b0f0664d704798fa8bb5f6"
+  },
+  {
+    "name": "oracle-sos",
+    "archivedPath": "presentation/final/Oracle_SQL_Developer_Evidence/02-sos.png",
+    "originalPath": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/02-sos.png",
+    "sha256": "7ef471505287c9636bd19c6ed332b730cda9b194607d66845506c0a355f02cbd"
+  },
+  {
+    "name": "oracle-sos-grid",
+    "archivedPath": "presentation/final/Oracle_SQL_Developer_Evidence/02-sos-grid.png",
+    "originalPath": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/02-sos-grid.png",
+    "sha256": "ceb0a26e3e5ebb0c3a8f83092adab1e58dd2b4db10b4eec5dc75fc01f589d690"
+  },
+  {
+    "name": "oracle-join",
+    "archivedPath": "presentation/final/Oracle_SQL_Developer_Evidence/03-join.png",
+    "originalPath": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/03-join.png",
+    "sha256": "758d518cf40fccab27834e99d970e1b1af3f2f1d0911cc1c5bd4c5b426e5e75f"
+  },
+  {
+    "name": "oracle-join-grid",
+    "archivedPath": "presentation/final/Oracle_SQL_Developer_Evidence/03-join-grid.png",
+    "originalPath": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/03-join-grid.png",
+    "sha256": "669f3550739110ff531d05fe9140206827d1b5712d2cdfc110ff5a412929a26a"
+  },
+  {
+    "name": "oracle-package",
+    "archivedPath": "presentation/final/Oracle_SQL_Developer_Evidence/04-package.png",
+    "originalPath": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/04-package.png",
+    "sha256": "1a5d301ec8289c92d33bfb87b89cc2c8229b42dc62528e37c90a8416aa8d4b0c"
+  },
+  {
+    "name": "approved-mobile",
+    "archivedPath": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/mobile.jpeg",
+    "originalPath": "C:/Users/Papa/Downloads/Messenger_creation_414BE7D2-21BB-4BE5-81A8-93BBB64EE2BE.jpeg",
+    "sha256": "6a58539e5e5f77955dba48c2bfaef05b41d6e12b10f6b4d68bdeda85320b3a07"
+  },
+  {
+    "name": "approved-incidents",
+    "archivedPath": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/incidents.jpeg",
+    "originalPath": "C:/Users/Papa/Downloads/Messenger_creation_21A8B805-CA13-490E-A355-122A32C51C17.jpeg",
+    "sha256": "81e435e2d72455f2cea40ef95be5fb606473b54173044720c9fac800159c1b5f"
+  },
+  {
+    "name": "approved-detail",
+    "archivedPath": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/incident-detail.png",
+    "originalPath": "C:/Users/Papa/Downloads/Messenger_creation_A5D847E3-4D81-4F4B-8B02-E6F278EEEDBF.png",
+    "sha256": "cf17f5fc3628ac547a2f5a6323bd1a5973b39197032fabf297046722deda58b7"
+  },
+  {
+    "name": "approved-detail-focus",
+    "archivedPath": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/incident-detail-crop.jpeg",
+    "originalPath": "C:/Users/Papa/Downloads/Messenger_creation_B447B935-1018-4CE1-B31B-396E6FC7315C.jpeg",
+    "sha256": "9e0191bca42b3b35201c8ea9d3d5d53cff10b0bdbbfd44804a3b5f3c8ad07102"
+  },
+  {
+    "name": "approved-recommendation",
+    "archivedPath": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/recommendation.jpeg",
+    "originalPath": "C:/Users/Papa/Downloads/Messenger_creation_76A340F0-E4D4-491A-9B15-246103AD59DE.jpeg",
+    "sha256": "cb77493732cc4f9e15fc1535f52963e3764e852a5a448eee915df913d7869b10"
+  },
+  {
+    "name": "approved-dispatch",
+    "archivedPath": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/dispatch.jpeg",
+    "originalPath": "C:/Users/Papa/Downloads/Messenger_creation_1CAD876B-AC3C-4212-811B-DC438E0E3D3B.jpeg",
+    "sha256": "037609a45918ac36ae26349f6564ab9804fa6e8ccd9534a143c52f2b989f855f"
+  },
+  {
+    "name": "oracle-dispatches",
+    "archivedPath": "presentation/final/Oracle_SQL_Developer_Evidence/05-dispatches.png",
+    "originalPath": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/Oracle_SQL_Developer_Evidence/05-dispatches.png",
+    "sha256": "cfd93c66c39c2a3f039adf21f0da5f0783a494916ffc7c66d6586ef70c944b06"
+  },
+  {
+    "name": "wireframe-mobile",
+    "archivedPath": "presentation/wireframes/ResQCity_Mobile_Wireframe.png",
+    "originalPath": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/wireframes/ResQCity_Mobile_Wireframe.png",
+    "sha256": "969a904ae2252f9f9a4bb61dddf065dfe739d1e7b1301bed639c4ccd9471e2a3"
+  },
+  {
+    "name": "wireframe-command",
+    "archivedPath": "presentation/wireframes/ResQCity_CommandCenter_Wireframe.png",
+    "originalPath": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/wireframes/ResQCity_CommandCenter_Wireframe.png",
+    "sha256": "0fa2e14645d70024d2a352b58b5c1b8288c3e4eb93518d6707306bed754b7c97"
+  },
+  {
+    "name": "film-poster",
+    "archivedPath": "presentation/final/ResQCity_Advanced_Motion_Final_Polish.jpg",
+    "originalPath": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity/presentation/final/ResQCity_Advanced_Motion_Final_Polish.jpg",
+    "sha256": "aa84327abc04abc3f5c86cdb31d312be3d3033689d9b181bb54baf2d3f2a7ba0"
+  }
+]

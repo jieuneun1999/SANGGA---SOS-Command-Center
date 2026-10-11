@@ -1,0 +1,8 @@
+{
+  "startingCommit": "2a828330ec39b2b885a3743e115443832eed9ce2",
+  "preservedLocalExperiments": {
+    "apps/mobile/App.tsx": "c6ca92f4ea5136b295455ad7d0d59fde0f2c83bc3e8da4a4f0d36e50a1953045",
+    "apps/command-center/e2e/visual.spec.ts": "8af30108996a70993fb8c07c1be35a264fba7fc91b505ce054acb41e1754a225"
+  },
+  "unusedArtworkSha256": "84faf11a6ca6f4d41133c8fe5038240765de92a1554dd63429fdfe221ea7db16"
+}

@@ -1,0 +1,121 @@
+{
+  "brandCentre": 960.0000610351562,
+  "inspectorEdgeError": 0.000030517578125,
+  "masks": [
+    {
+      "incoming": "design0",
+      "start": 32.1,
+      "end": 33.35,
+      "finalClosed": 0,
+      "maxStep": 4.1865999999999985
+    },
+    {
+      "incoming": "design1",
+      "start": 34.8,
+      "end": 36,
+      "finalClosed": 0,
+      "maxStep": 4.3577999999999975
+    },
+    {
+      "incoming": "detail-facet",
+      "start": 37,
+      "end": 38.15,
+      "finalClosed": 0,
+      "maxStep": 4.5503
+    },
+    {
+      "incoming": "design2",
+      "start": 39.4,
+      "end": 40.65,
+      "finalClosed": 0,
+      "maxStep": 4.1865999999999985
+    },
+    {
+      "incoming": "design3",
+      "start": 43.3,
+      "end": 44.55,
+      "finalClosed": 0,
+      "maxStep": 4.1865999999999985
+    },
+    {
+      "incoming": "native1",
+      "start": 68.5,
+      "end": 69.55,
+      "finalClosed": 0,
+      "maxStep": 4.982999999999997
+    },
+    {
+      "incoming": "native4",
+      "start": 87.8,
+      "end": 89.3,
+      "finalClosed": 0,
+      "maxStep": 3.489999999999995
+    }
+  ],
+  "focused": [
+    {
+      "time": 70.7,
+      "opacity": 1,
+      "query": 0,
+      "transform": "matrix(1.05, 0, 0, 1.05, -82, -88)",
+      "clip": "inset(156.19px 179.048px 547.381px 373.333px round 8px)"
+    },
+    {
+      "time": 70.7333333,
+      "opacity": 1,
+      "query": 0,
+      "transform": "matrix(1.05, 0, 0, 1.05, -82, -88)",
+      "clip": "inset(156.19px 179.048px 547.381px 373.333px round 8px)"
+    },
+    {
+      "time": 71,
+      "opacity": 1,
+      "query": 0,
+      "transform": "matrix(1.05, 0, 0, 1.05, -82, -88)",
+      "clip": "inset(156.19px 179.048px 547.381px 373.333px round 8px)"
+    },
+    {
+      "time": 71.1,
+      "opacity": 1,
+      "query": 0,
+      "transform": "matrix(1.05, 0, 0, 1.05, -82, -88)",
+      "clip": "inset(156.19px 179.048px 547.381px 373.333px round 8px)"
+    },
+    {
+      "time": 74.5,
+      "opacity": 1,
+      "query": 0,
+      "transform": "matrix(1.05, 0, 0, 1.05, -82, -88)",
+      "clip": "inset(156.19px 179.048px 547.381px 373.333px round 8px)"
+    }
+  ],
+  "nativeEdge": "inset(0px 8px 8px round 12px)",
+  "captions": [
+    "RESQCITY · QUEZON CITY",
+    "Reports that last. Operators in control.",
+    "ONE SIGNAL\nEvery SOS starts\nwith a person.\n\nGive operators the location and details\nthey need to coordinate help.",
+    "CITIZEN SOS",
+    "Saved on your phone. Sent when you're connected.",
+    "See where help is needed.",
+    "LIVE OPERATIONS · LOCAL DEMONSTRATION",
+    "HUMAN CONTROL\nA clear report.\nA human decision.\n\nReview the report.\nApprove the right response.",
+    "OPERATOR WORKFLOW",
+    "Incident review",
+    "Suggested response · operator approval",
+    "Dispatch coordination",
+    "SYSTEM ARCHITECTURE · CORE AND PLANNED STAGES",
+    "One database. A traceable response.\n\nSaved locally. Stored in Oracle. Approved by a human.",
+    "Oracle SQL Developer · synthetic demonstration data",
+    "ORACLE · SYNTHETIC DEMONSTRATION DATA",
+    "Every report keeps its identity.",
+    "SIM-SOS-001 · TRAPPED · LINKED · synthetic demo record",
+    "Distinct reports. Connected to an incident.\nSOS_REPORTS\nSIM-SOS-001 · report identity\nINCIDENT_REPORT_LINKS\nPRIMARY / RELATED / DUPLICATE\nINCIDENTS\nSIM-INC-001 · IN_PROGRESS",
+    "PKG_DISPATCH · STORED SOURCE\nApprove with\nconfidence.\n\nOracle checks and locks the records.\nNestJS commits the approved change.\n\nA complete transaction.\nA traceable dispatch.",
+    "Every dispatch leaves a record.",
+    "RESQCITY · QUEZON CITY\nConnect the report\nto the response.\n\nCitizen reports and operator decisions,\nconnected in one coordinated workflow.",
+    "Local demonstration · Synthetic data",
+    "Citizen SOS → Operator review → Auditable coordination"
+  ],
+  "framesChecked": 2940,
+  "failures": []
+}

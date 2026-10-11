@@ -1,0 +1,2360 @@
+{
+  "packet": "RQC-CHECKPOINT-20261011",
+  "baseline": "2a828330ec39b2b885a3743e115443832eed9ce2",
+  "paths": [
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/README.md",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/after-home-fresh-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/after-home-fresh.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/after-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/after-home.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-category-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-category.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-details-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-details.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-home.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-progress.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-reports-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-reports.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/decision-log.tsv",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-category-back-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-category-back.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-category-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-category.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-details-back-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-details-back.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-details-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-details.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-home-exit-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-home-exit.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-home-ready-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-home-ready.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-ime-back-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-ime-back.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-ime-settled-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-ime-settled.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress-back-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress-back.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress-reopened-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress-reopened.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-reports-back-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-reports-back.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-reports-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-reports.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-restored-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-restored-home.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-review-back-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-review-back.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-review-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-review.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-startup-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-startup.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/queued-result-back-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/queued-result-back.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/queued-result-open-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-back-polish/queued-result-open.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/README.md",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/decision-log.tsv",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-category-back-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-category-back.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-category-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-category.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-back-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-back.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-one-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-one.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-two-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-two.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-final-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-final-home.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-home-reopened-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-home-reopened.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-home.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-progress.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-queued-result-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-queued-result.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-reports-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-reports.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-review-back-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-review-back.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-review-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-review.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-startup-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-startup.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/README.md",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/decisions.tsv",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-final-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-final-home.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-home.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-progress-scrolled-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-progress-scrolled.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-progress.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-background-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-background.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-final-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-final-home.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame1.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame2.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame3.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame4.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame5.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame6.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-home-returned-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-home-returned.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-home.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-live.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-motion.mp4",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-native-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-native.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-reopened-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-reopened.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-resumed-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-resumed.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-reports-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-reports.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-saved-result-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-saved-result.png",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-startup-ui.xml",
+    "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-startup.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/README.md",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/sha256.tsv",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-before.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-connected-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-connected-progress.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-delivery-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-offline-baseline.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-offline-final-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-offline-final-reports-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-offline-reopened-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-offline-reopened-progress.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-online-frame01.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-online-frame02.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-online-frame03.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-online-frame04.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-online-frame05.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-progress.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-received-progress.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-received-pulse.mp4",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-reports-baseline-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-restored-home.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-restored-loaded-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-restored-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-sent-back-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-sent-reports-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-verified-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-verified-progress.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-verified-result-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-verified-result.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/README.md",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/back-category-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/back-details-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/back-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/category-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/category-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/decisions.tsv",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/details-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/details-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/final-app-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/final-app-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/home-confirmed-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/home-final-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/initial-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/left-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/loaded-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-frame1.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-frame2.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-frame3.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-frame4.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-frame5.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-motion.mp4",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/reopened-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/reopened-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/reports-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/reports-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/result-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/result-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/return-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/review-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-home-material/review-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/README.md",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/after-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/after-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/back-category-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/back-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/before-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/before-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/button-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/category-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/category-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/decisions.tsv",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/details-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/details-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/final-home-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/final-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-category-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-category-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-home-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-frame-01.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-frame-02.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-frame-03.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-frame-04.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-frame-05.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress.mp4",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-result-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-result-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/loaded-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/new-report-category-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/reopened-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/reports-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/reports-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/return-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/tools-refresh-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/tools-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-category-360.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-current-home-390.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-details-360.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-empty-progress-390.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-empty-reports-390.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-home-360.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-review-long-360.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-review-long-390.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/README.md",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/capture-hashes.tsv",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-back-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-back-home.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-progress.mp4",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-progress.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-reports-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-reports.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-return-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-status-lower-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-status-lower.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-status-settled-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-status-settled.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-o-final-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-o-final-home.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-back-from-status-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-back-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-back-home.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-progress.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-reports-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-reports.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-reopened-status-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/README.md",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/background-confirmed-diagnostic.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/background-diagnostic.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/decisions.tsv",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/expo-tools-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/final-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/final-progress-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/final-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/final-reports-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/final-reports-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-back-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-back-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-scroll-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-scroll-valid-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-scroll-valid-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/long-details-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/long-review-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/long-review-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/progress-resumed-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/progress-resumed-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/progress-resumed.mp4",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/reports-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/resume-frame-01.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/resume-frame-02.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/resume-frame-03.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/resume-frame-04.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/resume-frame-05.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/review-draft-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/review-draft-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-category-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-details-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-details-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-home-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-review-native.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-review-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/README.md",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/sha256.tsv",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-before-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-back-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-back-home.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-home-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-offline-status-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-offline-status.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-online-status-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-online-status.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-progress.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-reports-confirmed-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-reports-confirmed.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-saved-report-status-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-saved-report-status.png",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-offline-progress-ui.xml",
+    "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-offline-progress.png",
+    "docs/presentation/current-review-handoff.md",
+    "docs/review/2026-10-11-progress/README.md",
+    "docs/review/2026-10-11-progress/archive-manifest.json",
+    "docs/review/2026-10-11-progress/baseline.json",
+    "docs/review/2026-10-11-progress/canva-asset-map.json",
+    "docs/review/2026-10-11-progress/checkpoint.md",
+    "docs/review/2026-10-11-progress/prepare_checkpoint.py",
+    "docs/review/2026-10-11-progress/q4-keyboard-experiment.patch",
+    "docs/review/2026-10-11-progress/source-checks.json",
+    "docs/review/2026-10-11-progress/verification.json",
+    "docs/review/2026-10-11-progress/verify_checkpoint.py",
+    "docs/review/2026-10-11-progress/visual-tolerance-experiment.patch",
+    "implementation/ResQCity_2026-10-11_Progress_Checkpoint_ExecPlan.md",
+    "presentation/.gitattributes",
+    "presentation/DELIVERY.md",
+    "presentation/SOURCE.md",
+    "presentation/canva/rebuild-2026-10-08-004155/README.md",
+    "presentation/canva/rebuild-2026-10-08-004155/build/authoring-manifest.json",
+    "presentation/canva/rebuild-2026-10-08-004155/build/build-deck.mjs",
+    "presentation/canva/rebuild-2026-10-08-004155/build/finalize-deck.mjs",
+    "presentation/canva/rebuild-2026-10-08-004155/build/render-final.mjs",
+    "presentation/canva/rebuild-2026-10-08-004155/build/verify-delivery.mjs",
+    "presentation/canva/rebuild-2026-10-08-004155/delivery-receipt.json",
+    "presentation/canva/rebuild-2026-10-08-004155/outline.json",
+    "presentation/canva/rebuild-2026-10-08-004155/run-packet.md",
+    "presentation/canva/rebuild-2026-10-08-004155/validation/delivery-checks.json",
+    "presentation/canva/rebuild-2026-10-08-004155/validation/finalizer-polished-receipt.json",
+    "presentation/notes/completion-report.md",
+    "presentation/notes/frozen-plan-coverage.md",
+    "presentation/notes/qa.md",
+    "presentation/notes/run-packet.md",
+    "presentation/notes/source-manifest.md",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/dispatch.jpeg",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/gsap.min.js",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/incident-detail-crop.jpeg",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/incident-detail.png",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/incidents.jpeg",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/live-map.png",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/live-motion.mp4",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/live-selected.png",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/mobile.jpeg",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/music-98.m4a",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-01-migrations.png",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-02-sos-grid.png",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-02-sos.png",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-03-join-grid.png",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-03-join.png",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-04-package.png",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-05-dispatches.png",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/recommendation.jpeg",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/wireframe-home.png",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/hyperframes.json",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/index.html",
+    "presentation/video/brag-fluidity-2026-10-07-232101/composition/index.motion.json",
+    "presentation/video/brag-fluidity-2026-10-07-232101/continuity-readback.json",
+    "presentation/video/brag-fluidity-2026-10-07-232101/encoded-frame-audit.json",
+    "presentation/video/brag-fluidity-2026-10-07-232101/final-delivery-receipt.json",
+    "presentation/video/brag-fluidity-2026-10-07-232101/manual-review.json",
+    "presentation/video/brag-fluidity-2026-10-07-232101/motion-notes.md",
+    "presentation/video/brag-fluidity-2026-10-07-232101/playback-final.json",
+    "presentation/video/brag-fluidity-2026-10-07-232101/run-packet.md",
+    "presentation/video/brag-fluidity-2026-10-07-232101/synthetic-map-readback.json",
+    "presentation/video/brag-fluidity-2026-10-07-232101/visual-regression.json",
+    "presentation/wireframes/render-observations.json",
+    "presentation/wireframes/source/render.cjs",
+    "state.md"
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/README.md",
+      "bytes": 7495,
+      "sha256": "7f212599aaa1e65cb2ccccff54b19e1c9c699f768f20377f87a8ba6624c77339"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/after-home-fresh-ui.xml",
+      "bytes": 13203,
+      "sha256": "603a31687807302ab86b4036e3e4dbd54bc49e415a6d995b900e4d510da21484"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/after-home-fresh.png",
+      "bytes": 1399420,
+      "sha256": "826879640cff65597646b5387133e5da38d7eb5c08e058d641db76e6b99d29ef"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/after-home-ui.xml",
+      "bytes": 4463,
+      "sha256": "f760e53fca6ceacad584746dd386797c5fb79d83c445e4543fc8782864a6a059"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/after-home.png",
+      "bytes": 493610,
+      "sha256": "c33f4b190275377e11007bf1092a6567471b6e37b9ae232795b700ec9e3216b8"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-category-ui.xml",
+      "bytes": 21948,
+      "sha256": "d8169eaf1fca6dbbffe8bc371124ba088b0e5ba1cfc5c861156e1a71d1c4eec1"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-category.png",
+      "bytes": 170307,
+      "sha256": "3a0888b8647e97f0774e37aaf915ad6fa53400e4e30925ae2e854e3453f465ea"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-details-ui.xml",
+      "bytes": 23901,
+      "sha256": "09a0f35087f48ade675c1973bb8f4b84f5b1ff4562d4c0419a4358aa908e9f38"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-details.png",
+      "bytes": 185199,
+      "sha256": "aed34074a4854e0dc5a646eb14f871d4f1b27840b112a7420949e3b8103561da"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-home-ui.xml",
+      "bytes": 28728,
+      "sha256": "26698ebec6e98f5f6aece7d389914b3c032c751696d34ba7ce6593642afb1b8b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-home.png",
+      "bytes": 335935,
+      "sha256": "6e462466e7b5826c3d163aea523fba0c27595b5d7d1ba27170b65ec9acede45c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-progress-ui.xml",
+      "bytes": 25477,
+      "sha256": "d1a25ca3074eb67ad01a66ef40c629c30b62d8eddbf5d8c208b829377d6ddde5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-progress.png",
+      "bytes": 271231,
+      "sha256": "25f3ba9483aef8032522969b701129f2aa2f29bfc93d673bddaf2612858cde04"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-reports-ui.xml",
+      "bytes": 21201,
+      "sha256": "bc76427e6dd8e9cca2d6d6d90110bd669cd235a16ef26acbb4db1af720d45212"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/before-reports.png",
+      "bytes": 123333,
+      "sha256": "3d8d538e186c5b1f43f68beccf83c7ba515843cda3a0052760b66b250e4516f2"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/decision-log.tsv",
+      "bytes": 1931,
+      "sha256": "663d3071f868d0d38f715a6cb1dce52b2a398e5423647a5fc7c7126c67f6a6fc"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-category-back-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-category-back.png",
+      "bytes": 352079,
+      "sha256": "e1ff0951891b41be382a91982889b4d68cc41db043a62025659d3ee44cb8f121"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-category-ui.xml",
+      "bytes": 21948,
+      "sha256": "4836424d0f9b56ef8db64e753199eaaca528b39a82bfd901c98a6b1f45733b8b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-category.png",
+      "bytes": 172377,
+      "sha256": "b5da8e161b215b3a5b9c8746f365a868e5889d8776cab9debe5cadad90ef3833"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-details-back-ui.xml",
+      "bytes": 22304,
+      "sha256": "e367214e58dfbcaabde3d4d99ee39c2d53e8c754a39e2be98b2dd291cf68a812"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-details-back.png",
+      "bytes": 176909,
+      "sha256": "c21fc5ea18163bfe46ea0d6c06518758e7df41860680f27efde395924331e519"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-details-ui.xml",
+      "bytes": 23892,
+      "sha256": "e04d6c68b472834432ca5e917db7d20f17faeda4c2fcd8ec2ff2763a7cb3bd10"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-details.png",
+      "bytes": 183547,
+      "sha256": "9ce2f562381079ea2c24d6f2de8c46edf5e5abce962b2eaf3c545cf0ce92e2cd"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-home-exit-ui.xml",
+      "bytes": 13188,
+      "sha256": "ed728e410f28d8db9cdbc469389bb8b05b5ec5b47d4707ecb1d7509c1e928110"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-home-exit.png",
+      "bytes": 1386510,
+      "sha256": "88f7b2bb53c2d0c6ac3c2468918b455bf602923ec54cfdd1e8975ef22f319685"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-home-ready-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-home-ready.png",
+      "bytes": 351239,
+      "sha256": "fc675ae1419b6ad761cf2a56f2ef720a5370336d7b5f375245014c00054b235c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-ime-back-ui.xml",
+      "bytes": 23891,
+      "sha256": "7c7496530f3fadd8f2d635cd44684147766de652c5f39e6a64765cb2e3b14868"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-ime-back.png",
+      "bytes": 183926,
+      "sha256": "24fe3edac25703aae5dd90a09d56827b6b7747e96f07c570874798c39461b175"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-ime-settled-ui.xml",
+      "bytes": 23891,
+      "sha256": "7c7496530f3fadd8f2d635cd44684147766de652c5f39e6a64765cb2e3b14868"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-ime-settled.png",
+      "bytes": 205628,
+      "sha256": "4d755daa3b5daea5f6d9943f812d6dc512416f5be28ee5a6316f26135c264a3e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress-back-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress-back.png",
+      "bytes": 352149,
+      "sha256": "e9c2b5b1a8014f22c675725a3c29417fb1ad5105cde15232ad9721ea34e4f7c7"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress-reopened-ui.xml",
+      "bytes": 26160,
+      "sha256": "6d42383a9057e80265405fb33496d77344ccb9595d0318ac6a3f615eade712a0"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress-reopened.png",
+      "bytes": 306588,
+      "sha256": "c80d2bcab7b280f4f350ddd6f4f7b3476f46891dec5c869db28c02efe486d52f"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress-ui.xml",
+      "bytes": 26160,
+      "sha256": "6d42383a9057e80265405fb33496d77344ccb9595d0318ac6a3f615eade712a0"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-progress.png",
+      "bytes": 306002,
+      "sha256": "76a4bc6a12290d2661b7ac40abec2301927afcdebad640381d6c388db405a9da"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-reports-back-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-reports-back.png",
+      "bytes": 351799,
+      "sha256": "62c86685af81c5502f8fbffd8ca7c2be1e9d1d568c2a4439650d09eb6e35294e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-reports-ui.xml",
+      "bytes": 21200,
+      "sha256": "4e1b10091d407298d69afd9f45c1c0f8378b46383f2ef7afbdd77c40aad4e745"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-reports.png",
+      "bytes": 123061,
+      "sha256": "aacfb93f66ac87a565a3141540fc30663dfa9e8594fd1b6996fda63b00b6fb46"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-restored-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-restored-home.png",
+      "bytes": 351351,
+      "sha256": "ef96563b055dbf97b0dcd9ea2e54466f9578607fb81a38ab416dc5112c7c0b5b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-review-back-ui.xml",
+      "bytes": 23892,
+      "sha256": "e04d6c68b472834432ca5e917db7d20f17faeda4c2fcd8ec2ff2763a7cb3bd10"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-review-back.png",
+      "bytes": 183883,
+      "sha256": "5a0ffb49e83e53e55c9d628cdbf20c890f985a210ce69765e5aa9588837656fb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-review-ui.xml",
+      "bytes": 20056,
+      "sha256": "cc3b33fc9fe3c81153845dc39e2e0873dffa685ff00a252b9b6f00c644482bd0"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-review.png",
+      "bytes": 128292,
+      "sha256": "92120c953e5fd66eaabc6025ca336e5426b642be649a94a666df0a59db232129"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-startup-ui.xml",
+      "bytes": 4463,
+      "sha256": "f760e53fca6ceacad584746dd386797c5fb79d83c445e4543fc8782864a6a059"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/final-startup.png",
+      "bytes": 59276,
+      "sha256": "531f107d552db181e1518c5d12e20823c5b9dc0760aa80767a11c670849d59f7"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/queued-result-back-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/queued-result-back.png",
+      "bytes": 351630,
+      "sha256": "4e362da36c57fa20c2422783e9818930c06b1f4d7b91e26d2176ed4a72ef3ab5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/queued-result-open-ui.xml",
+      "bytes": 26160,
+      "sha256": "6d42383a9057e80265405fb33496d77344ccb9595d0318ac6a3f615eade712a0"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-back-polish/queued-result-open.png",
+      "bytes": 306050,
+      "sha256": "4d481f2e59aa0658efbf7e536018cf495a2cc4eb43450e027be0c178561c7216"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/README.md",
+      "bytes": 4009,
+      "sha256": "b6848492bc1ecb57d028a831a24546a0d921864fd92eafb71cf0e4b5b195b834"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/decision-log.tsv",
+      "bytes": 2044,
+      "sha256": "67badc7d7c32a3c695aa9c8f5eec9abf8d0d267d124f04eb52e75c023c033d5a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-category-back-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-category-back.png",
+      "bytes": 351291,
+      "sha256": "e7eb22b4ceb22f4348de69cfac0fdf2481d3e84491669c9563534eaa01961a42"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-category-ui.xml",
+      "bytes": 21948,
+      "sha256": "4836424d0f9b56ef8db64e753199eaaca528b39a82bfd901c98a6b1f45733b8b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-category.png",
+      "bytes": 172638,
+      "sha256": "a62a4fce0ce933a9bc367ffaeb68a3ef79558cb23d526fc66c8575bb0fde51bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-back-ui.xml",
+      "bytes": 22304,
+      "sha256": "e367214e58dfbcaabde3d4d99ee39c2d53e8c754a39e2be98b2dd291cf68a812"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-back.png",
+      "bytes": 175929,
+      "sha256": "af114dc68b12725fb725ffcdfaddb08748a56d50b8da0a53b9976196cf722252"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-one-ui.xml",
+      "bytes": 23892,
+      "sha256": "c8518dd94a799a45db845338796baa63045034db44865c6e4b724b52e5ae649b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-one.png",
+      "bytes": 183807,
+      "sha256": "a14cc298e82ee32f46786f6368b3801f3519b27c75e0b8fa447798bfa6822ef5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-two-ui.xml",
+      "bytes": 23891,
+      "sha256": "e40812c407b1f728d645bc0d43a594ab09b39a215cc370e5a89a9ffd50c9cb1e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-two.png",
+      "bytes": 183657,
+      "sha256": "8f5a9733b901026fa7dd32b60d43b6f49f5e0e5aa04d850c349e8cd199c49513"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details-ui.xml",
+      "bytes": 23892,
+      "sha256": "c8518dd94a799a45db845338796baa63045034db44865c6e4b724b52e5ae649b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-details.png",
+      "bytes": 183781,
+      "sha256": "181c708ecba20ecdb8d106bb7375889d94d609582fe6587431bfbe749c29d62a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-final-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-final-home.png",
+      "bytes": 351647,
+      "sha256": "104245d7ea65c0063ded17e1fd56390ccf7fe797e452ab20bed1e04d4adcc2d5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-home-reopened-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-home-reopened.png",
+      "bytes": 351604,
+      "sha256": "02123ab2f10370526e2f6f12f9b567336ec57f4bc58124bbd8663c045d9e1f81"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-home.png",
+      "bytes": 351211,
+      "sha256": "79e748a307a4ee5bcba0983b91b2d30daa596c545bdd7f34182d71993ce187aa"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-progress-ui.xml",
+      "bytes": 26160,
+      "sha256": "f1ab00be62cc3547beff829d1a46be69e41c061fe8cab31a99cdab8047937d07"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-progress.png",
+      "bytes": 303469,
+      "sha256": "d108089c3f35160543850ab01846f39d488c7678c735a6c62be5aaf86d24daf6"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-queued-result-ui.xml",
+      "bytes": 26160,
+      "sha256": "f1ab00be62cc3547beff829d1a46be69e41c061fe8cab31a99cdab8047937d07"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-queued-result.png",
+      "bytes": 303489,
+      "sha256": "2a8b8ac3bd9d494a80105fb7848edf1ba18f14621fe5928b4dbe98b26d70ec75"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-reports-ui.xml",
+      "bytes": 21200,
+      "sha256": "91185baff69d3d31df84a013d2766c51c1b7653b3f3dc03afb84bd432062fde8"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-reports.png",
+      "bytes": 123720,
+      "sha256": "68011bc299c8d4eced9a44424efce4474674baf38ff693894f8a79ea879692c2"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-review-back-ui.xml",
+      "bytes": 23892,
+      "sha256": "c8518dd94a799a45db845338796baa63045034db44865c6e4b724b52e5ae649b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-review-back.png",
+      "bytes": 183569,
+      "sha256": "e4129bced368fb7f964b9a2b45c4cd0c46cdeb14c39a7a869bc0e79e9694a2ab"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-review-ui.xml",
+      "bytes": 20056,
+      "sha256": "cc3b33fc9fe3c81153845dc39e2e0873dffa685ff00a252b9b6f00c644482bd0"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-review.png",
+      "bytes": 128559,
+      "sha256": "9761add9badd547c96601c32ebf747d2e64a28f5f6be8477a407b7974e0e6028"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-startup-ui.xml",
+      "bytes": 5092,
+      "sha256": "d8b462f1cf63b6bb9437714bff2f0c17578c161b5264d350715a3991c52cd5dd"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish/refined-startup.png",
+      "bytes": 23278,
+      "sha256": "7f195b114cc4ef9d818db3ba1d5285662cd1aedb60d3a5d48ed3d43b922d5f3d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/README.md",
+      "bytes": 9915,
+      "sha256": "720da07fee03d1246b8df4bb70ace88b8f06ad4d7ebccf24f4e3801b19792141"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/decisions.tsv",
+      "bytes": 3126,
+      "sha256": "60732ed924f6e5bb025a13302a76231e16cdd13ffbd225f10b893e5555b18245"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-final-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-final-home.png",
+      "bytes": 351438,
+      "sha256": "9c44624c239ff53d588a85c6f162b19a976b0ff4bb54a28dce7ac39fc3e323f9"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-home.png",
+      "bytes": 351397,
+      "sha256": "1f035bf36f0dc4459fe751fc7f0acbac17448fe34294f020ea9d7ff79b49fb62"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-progress-scrolled-ui.xml",
+      "bytes": 26159,
+      "sha256": "5e197d10494bdbb49af905c4f630068ee4fba049923a96ff74b986d132d917bf"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-progress-scrolled.png",
+      "bytes": 364796,
+      "sha256": "77a3cacd7a645664d1392df824e31216b1288501fb8aadb92fc888e7197c672e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-progress-ui.xml",
+      "bytes": 26160,
+      "sha256": "1464d52d7b6b1c45799851a67432e0f4eb0a30657324b4cfce6b9e540a697a1d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/geometry-progress.png",
+      "bytes": 368100,
+      "sha256": "32f79bd203e1ec903155e6e240915463c51e6de31cc5fb9fc4b7a926178a9a0c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-background-ui.xml",
+      "bytes": 13203,
+      "sha256": "02b4330e86f16a11367802707e5a273a169a8def170e82196890f9e422f914ad"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-background.png",
+      "bytes": 1385644,
+      "sha256": "f832233b16917518c7bb4714afea8c79f8dae8782e9c5ce390c10b4536db86bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-final-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-final-home.png",
+      "bytes": 351650,
+      "sha256": "a69a8a0496e7754f41d8a3cbf9009c3dba076f8b775984fb83eb327dab126676"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame1.png",
+      "bytes": 378304,
+      "sha256": "1b0ad43490e1d789f168cbbf6057a0498c122f46551d7249faf1cc551ae64d8f"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame2.png",
+      "bytes": 380803,
+      "sha256": "0d65294dfffe5c06dbd786973ac5eabe1a69651f7b55ef77a88f2ca71c6c7138"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame3.png",
+      "bytes": 374565,
+      "sha256": "f4276f22b98568be9df386576e08ee828ad41aa3151e16b3d314812b7588894d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame4.png",
+      "bytes": 373700,
+      "sha256": "3a542e646482bd73c21e55e9b53355df9f53a71f2120e04993050dce8e12838d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame5.png",
+      "bytes": 380959,
+      "sha256": "f3c36b61740f8faa3b1ada567624ca5b2ca2c1b6d4808988c002498e65a1a69c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-frame6.png",
+      "bytes": 378853,
+      "sha256": "ec81a4a84619ffd48eb90cf7578883aef28f883603876a560a9d7e47f0af337a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-home-returned-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-home-returned.png",
+      "bytes": 350963,
+      "sha256": "08fa6278be68f300994c20087ef09e3ef68661791f6d86721e4458e14c3713c3"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "35797e9fc54f3ee35c21fadbeb3134fb5c7ac9390df5f6ed768b47a7879094a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-home.png",
+      "bytes": 351351,
+      "sha256": "4560bb9212199086555689147a07670bcd300669a79882fc9ca21b0b03c8993a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-live.png",
+      "bytes": 382557,
+      "sha256": "6481756b48b3af457a480b992453a8e0b28e7c78688f7250bcea69282e209a11"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-motion.mp4",
+      "bytes": 263459,
+      "sha256": "929cce166ad474e30a7cb2bf77faf39431028051f780c1ddc5ba271aa39927bd"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-native-ui.xml",
+      "bytes": 26510,
+      "sha256": "a2c60dc9e3eb7ceb3f325103481d7e2fca28d08dfe954b5acab1c07e7ac28185"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-native.png",
+      "bytes": 382056,
+      "sha256": "747cf48426f7672099a4a786c5e94d6d42d99ab7e023dc4a197ad6cec8a98a81"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-reopened-ui.xml",
+      "bytes": 26510,
+      "sha256": "2fc65f13613627b7ec8c7b7e97369dead94c51b3522b6270975db603b3b0e18b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-reopened.png",
+      "bytes": 380311,
+      "sha256": "3eeb1ecd12ba996d6b7cc1308231be6fcc06752f0001080c8ad8ad7b61a66dc7"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-resumed-ui.xml",
+      "bytes": 26510,
+      "sha256": "1f027955bc508ef2207ccda29214e62c91ac7742c8cb15d4b3f3916600c551a9"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-progress-resumed.png",
+      "bytes": 377926,
+      "sha256": "864d863cb8c5a9739a9ebc49dc2911d1e8064a83c5ac67defb936d9e49b67fc1"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-reports-ui.xml",
+      "bytes": 21200,
+      "sha256": "91185baff69d3d31df84a013d2766c51c1b7653b3f3dc03afb84bd432062fde8"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-reports.png",
+      "bytes": 123437,
+      "sha256": "f4631d7bce9c61925fb019bcdc1d01b64676d77d7f02433fc2aef99d23fbba88"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-saved-result-ui.xml",
+      "bytes": 26511,
+      "sha256": "95e5d2938dced60dac6292714d290f30bce821392eb4ce2d511f028c34467c0b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-saved-result.png",
+      "bytes": 381233,
+      "sha256": "db044cc9984795ff1d52fe7f28c034cf6485c142c466788b531d781ed2f3c47d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-startup-ui.xml",
+      "bytes": 5092,
+      "sha256": "fc72218f21076c4f2458b3d6a22cd7aad09a16185a93463ac8b4f5a4541b65e2"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion/pulse-startup.png",
+      "bytes": 23278,
+      "sha256": "7f195b114cc4ef9d818db3ba1d5285662cd1aedb60d3a5d48ed3d43b922d5f3d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/README.md",
+      "bytes": 7744,
+      "sha256": "71a691dd2972152d5572ccb7112ecf75b68837baba0a27173d95ab3e4952edf1"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/sha256.tsv",
+      "bytes": 6865,
+      "sha256": "65ece98d9df05520ae5426ad424155ffa4eba57ae906517ed06673c5ec1f8f2f"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-before.png",
+      "bytes": 337066,
+      "sha256": "535d9f78580efa2a507b7cd1fdaf2a6c61c41ae09871934f90444dd522994d34"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-connected-progress-ui.xml",
+      "bytes": 26510,
+      "sha256": "98426a760d754c4e7387e2e64ef5e7528257535568dbc7ac331a7a0784b2174c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-connected-progress.png",
+      "bytes": 299925,
+      "sha256": "2b48bdf2d693bccab1600567681c6ea7fee61f3e696860f1c522fadad1cb585b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-delivery-progress-ui.xml",
+      "bytes": 26492,
+      "sha256": "4c44e5fd9a962793d63a7c9c745b9e581c698bf8e43aca73a261d95898b06810"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-offline-baseline.png",
+      "bytes": 305956,
+      "sha256": "c8ad083c96e4c93cdfdbb05f7ac5fc4a1365966c3f2c5de9ee1794c5f623730e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-offline-final-home-ui.xml",
+      "bytes": 28375,
+      "sha256": "c463e013af146de12e7c562ea2f13d72be3f22b1ce69764374576b214873e999"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-offline-final-reports-ui.xml",
+      "bytes": 21217,
+      "sha256": "a58e5e828d7d376bb4f3967b99c38bb68d72ea6236f28ac41697f85699a9889c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-offline-reopened-progress-ui.xml",
+      "bytes": 26490,
+      "sha256": "63ee134b621f86aa86155d2a202b052a219b1183149542e75010015b6eb5248d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-offline-reopened-progress.png",
+      "bytes": 299532,
+      "sha256": "030eca3d1e65ce526a3ff92b91cf6212b5675ca4ce2f0aff32a6b87a494e3f50"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-online-frame01.png",
+      "bytes": 468209,
+      "sha256": "bd07c571b234a52f9c7faab952e859d2bede1704b5606a2472c62007f3835926"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-online-frame02.png",
+      "bytes": 457647,
+      "sha256": "0edc84451f51a7e17923220b2bcc1a699a9181135e436513a7fca986c6e56916"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-online-frame03.png",
+      "bytes": 463447,
+      "sha256": "a6605d9a45e0f36bc3b13c7287c86384852f5eab2d1489b4b46ea2fcf0e823f5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-online-frame04.png",
+      "bytes": 464063,
+      "sha256": "e8f31fda7e37ad8ae2d2b8883e4da61c4a22e1dc6dbaf1b3883cc78b1f13779e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-online-frame05.png",
+      "bytes": 459637,
+      "sha256": "083baf684fdd0d401abc9837c2807f3ca6d4eae114ce203dfb8d62110c08c40a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-progress-ui.xml",
+      "bytes": 26510,
+      "sha256": "69ae791ba9d80c861b733b2a30a2c560b7481aa1cb6faf7ac63559f22859b765"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-progress.png",
+      "bytes": 311379,
+      "sha256": "0b8fedfab399b4b435503fab8bf623e0cd0d7f392db7ec3530b1fe179f9df623"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-received-progress.png",
+      "bytes": 299372,
+      "sha256": "b94f1f433ad7e3517d69af6f254c7577dd9298e6ca1c816b7dbdc6785c1e9b0c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-received-pulse.mp4",
+      "bytes": 1047400,
+      "sha256": "7dca781f8e1f95c6bab96851dfa501e4da71399c335cdd30ffc62d6f68be51d5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-reports-baseline-ui.xml",
+      "bytes": 21200,
+      "sha256": "91185baff69d3d31df84a013d2766c51c1b7653b3f3dc03afb84bd432062fde8"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-restored-home.png",
+      "bytes": 327640,
+      "sha256": "9a71e233532be42f7775e0a20bb0260c400674639365872d576425b062e7aee1"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-restored-loaded-ui.xml",
+      "bytes": 28374,
+      "sha256": "2736fbf31c89b4caed096ed794bf9fe243d45c38725edd00babf2d07da5d65d5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-restored-progress-ui.xml",
+      "bytes": 26510,
+      "sha256": "98426a760d754c4e7387e2e64ef5e7528257535568dbc7ac331a7a0784b2174c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-sent-back-home-ui.xml",
+      "bytes": 28370,
+      "sha256": "aa0cc503baa2dd359e7ab469edde5fac4ddbe57294de1b438c7bcade76269e88"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-sent-reports-ui.xml",
+      "bytes": 21217,
+      "sha256": "a58e5e828d7d376bb4f3967b99c38bb68d72ea6236f28ac41697f85699a9889c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-verified-progress-ui.xml",
+      "bytes": 26465,
+      "sha256": "b60405511429847769d1824aabdd3e449639dbefc2562865c0a881b5b77f6816"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-verified-progress.png",
+      "bytes": 290304,
+      "sha256": "263828fd63e35837b3a9f7297c095157aa639a89a03a027cc3757942450f1c67"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-verified-result-ui.xml",
+      "bytes": 35171,
+      "sha256": "91441881e11eebbf59607316a00640de38b7e0d34db4ab0295e356697e83266c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery/uxp02-phase-l-verified-result.png",
+      "bytes": 240093,
+      "sha256": "8ddb7188751b9b108b351c0196e5d8efcd51733ec510be88689d4a3dc05a6ea9"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/README.md",
+      "bytes": 7856,
+      "sha256": "087631cd6651da57368cfd5fca4c4e92b89bef2b93a4d5b0a122ec35089e6271"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/back-category-ui.xml",
+      "bytes": 22304,
+      "sha256": "e367214e58dfbcaabde3d4d99ee39c2d53e8c754a39e2be98b2dd291cf68a812"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/back-details-ui.xml",
+      "bytes": 23892,
+      "sha256": "c8518dd94a799a45db845338796baa63045034db44865c6e4b724b52e5ae649b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/back-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/category-native.png",
+      "bytes": 196801,
+      "sha256": "4b653ee4c206dc54805ed9b068ef454925aba1c7fabba8e4fdf52da349840228"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/category-ui.xml",
+      "bytes": 21948,
+      "sha256": "4836424d0f9b56ef8db64e753199eaaca528b39a82bfd901c98a6b1f45733b8b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/decisions.tsv",
+      "bytes": 6177,
+      "sha256": "b94a5af63b7318dc5d25f704c9cbe20978c11baac3229bc1266328176fd8ceb3"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/details-native.png",
+      "bytes": 186024,
+      "sha256": "0bf0eebeb1cc25c4e307796a20fc6ab3402d2fb497f2013d6ca7b102405630d0"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/details-ui.xml",
+      "bytes": 23892,
+      "sha256": "c8518dd94a799a45db845338796baa63045034db44865c6e4b724b52e5ae649b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/final-app-native.png",
+      "bytes": 336784,
+      "sha256": "82c5d7eecc598626c34f7df4366f2cb88ee0fa71f6819928175db9bb302e544a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/final-app-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/home-confirmed-native.png",
+      "bytes": 23259,
+      "sha256": "798fd4a88df09df43f7ae7f7db40025f9b45dcaaf126f55f6a8365aebdc8ba32"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/home-final-native.png",
+      "bytes": 1384889,
+      "sha256": "ea87981f8f776c964874ac343b0df16d1ab0197e628bb1d89650aafa4c6cd019"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/initial-native.png",
+      "bytes": 544242,
+      "sha256": "21ee9064326f7e72c38f29c6c06004c29b479ad4763f633dd2462fe5ca3fc4a6"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/left-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/loaded-native.png",
+      "bytes": 301948,
+      "sha256": "6ef8d12594a2e5e1afeaea719e625001a1f6da598ad6583b4c2d7206057a703c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-frame1.png",
+      "bytes": 573430,
+      "sha256": "758c04d0c39cd09a693fead7402db839a3f2341b80ed294bcee30352359f4ae4"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-frame2.png",
+      "bytes": 560314,
+      "sha256": "426dd38717efd500afe71bed575156050e15aa1152071cabf3b624310cd1cf80"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-frame3.png",
+      "bytes": 576112,
+      "sha256": "603aa677dc560278c34b15f2003b65f4215e9388e9f8201b1c7b5776db46e37b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-frame4.png",
+      "bytes": 551825,
+      "sha256": "c2f73e1689b1ceceb4d82663317ebd6b67a5758a233266423b7aab99cebafbe7"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-frame5.png",
+      "bytes": 556760,
+      "sha256": "48e6f8446e5b2ad436030d5c3ec78b4958fd711078b8cc5015798ec345107e9d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-motion.mp4",
+      "bytes": 1190046,
+      "sha256": "ec71a5682ecea74d642e6745de28c7941987315ad80ec032b446a86ed014ce6e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-native.png",
+      "bytes": 378669,
+      "sha256": "9e0414870903e6fadc39bc12a19fb2f90744658ecf68a4d535f786bb4d37934c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/progress-ui.xml",
+      "bytes": 26511,
+      "sha256": "808405c9f170635e9ded7cccb4c6df87e047aeab7f62c3c250f1d7185932ca7b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/reopened-native.png",
+      "bytes": 23278,
+      "sha256": "7f195b114cc4ef9d818db3ba1d5285662cd1aedb60d3a5d48ed3d43b922d5f3d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/reopened-progress-ui.xml",
+      "bytes": 26511,
+      "sha256": "d1fb0d44eec6caa30613d1ece465b1f34aacb789de3cd844a880d70340e79bbb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/reports-native.png",
+      "bytes": 125177,
+      "sha256": "a10fa85a7cca01234df581c3a89630779d59acb80cd4efb03919f8ca983312a9"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/reports-ui.xml",
+      "bytes": 21200,
+      "sha256": "91185baff69d3d31df84a013d2766c51c1b7653b3f3dc03afb84bd432062fde8"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/result-native.png",
+      "bytes": 373606,
+      "sha256": "7f651a2880ac3a5af74401448d1348f9e616a57708155d0438391520629896fa"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/result-ui.xml",
+      "bytes": 26511,
+      "sha256": "c682cac6a702c5cbe81e4b563c1bd74cd196ebbbb8d8b2f3a9ea68cfd73c9bd9"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/return-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/review-native.png",
+      "bytes": 129073,
+      "sha256": "ea2b4fedf4b849ad7ed9b57868b5f780da3d5e750aab5c97913a30e1d859d1d6"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-home-material/review-ui.xml",
+      "bytes": 20056,
+      "sha256": "cc3b33fc9fe3c81153845dc39e2e0873dffa685ff00a252b9b6f00c644482bd0"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/README.md",
+      "bytes": 10380,
+      "sha256": "88527dd3c9b0b8530ac8c5ee0ad79cf185c2e69119b5e586206e8e0de8daec38"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/after-native.png",
+      "bytes": 374478,
+      "sha256": "cc531dcc1ddc185a69cc765590b90d6686b3b27326f2af2f08ed066570cdb544"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/after-ui.xml",
+      "bytes": 26511,
+      "sha256": "d1fb0d44eec6caa30613d1ece465b1f34aacb789de3cd844a880d70340e79bbb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/back-category-ui.xml",
+      "bytes": 22304,
+      "sha256": "e367214e58dfbcaabde3d4d99ee39c2d53e8c754a39e2be98b2dd291cf68a812"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/back-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/before-native.png",
+      "bytes": 378696,
+      "sha256": "06a212e4ba96ae6da76a8f493b72e84ce395a758cd9593bf207fa85991db5702"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/before-ui.xml",
+      "bytes": 26510,
+      "sha256": "3397ea9d703d0bbc87d62c1739c33deea67bcd18ee0c2cddf9705605f3348c3f"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/button-progress-ui.xml",
+      "bytes": 26510,
+      "sha256": "4257a6ee6342eb715f6cd15f19b6f5ec116808f87a9cb79b408fd914c10727f0"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/category-native.png",
+      "bytes": 196789,
+      "sha256": "b272be396208d093784e56557b2c31c63f048734820adcb38cbeac4a5d79916b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/category-ui.xml",
+      "bytes": 21948,
+      "sha256": "4836424d0f9b56ef8db64e753199eaaca528b39a82bfd901c98a6b1f45733b8b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/decisions.tsv",
+      "bytes": 11393,
+      "sha256": "ced017d584a5489ecbd92480c1851df2d1a60b73491d1ef8244649cfdc1f848f"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/details-native.png",
+      "bytes": 176692,
+      "sha256": "152d53949c28218751a409b48ffca5ef22f345c148d3e0627cc486f09f91926c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/details-ui.xml",
+      "bytes": 23544,
+      "sha256": "a770d7504942d8218cecd5590281800ed7fa7b8984ccce17e7742b7a9fef618a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/final-home-native.png",
+      "bytes": 336468,
+      "sha256": "624043016ce072063ccd33c74d28b22d777244e26116434edce5fef2928b5bfc"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/final-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-category-native.png",
+      "bytes": 336231,
+      "sha256": "3a1c02efd3c5344204b208c3ac825b182ccc771429927e2ab808daaaf94e0777"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-category-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-home-native.png",
+      "bytes": 336560,
+      "sha256": "4034dcc4ead5bd37db8e311bda386692f54aec64410a4257da39a3212f537b86"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-frame-01.png",
+      "bytes": 479602,
+      "sha256": "8f0a46ad143ff742ec288fd9e07783f7baf4b460c49ba605c160c216164ac833"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-frame-02.png",
+      "bytes": 478519,
+      "sha256": "50d3fa19dd637733a109b2c68c671b46ac9de0f9d68008014544d0cdd54ba51b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-frame-03.png",
+      "bytes": 491549,
+      "sha256": "531b4aab77cb49cea96c341fed5b5e7a66439838ef0387bb2693c1f1b4fd2117"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-frame-04.png",
+      "bytes": 474191,
+      "sha256": "b8758cc90f5cb4e96e52d5a06aabe3e79bc47379ff82a3bd38e98b6fb82dfa7c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-frame-05.png",
+      "bytes": 474191,
+      "sha256": "592786a7cbd5d6b20a2ff2a11262beb41e8a5cc28b641bea412c3c717bd4b0bd"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-native.png",
+      "bytes": 309619,
+      "sha256": "905005225fa205d5a3fc9a82fb2f3e9506504608111f2f6f92f0c9b3ac4f9d0c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress-ui.xml",
+      "bytes": 26510,
+      "sha256": "d3c9de63f403858775332f582826eaf35600b5645fdcfaee3a20c700fa07363a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-progress.mp4",
+      "bytes": 959544,
+      "sha256": "8f6684746156e9bfcc7f595af57f68179391f64f859c855d262b77e135707f6b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-result-native.png",
+      "bytes": 306922,
+      "sha256": "dbb47bf4fbeaf465ee98271c7f966df32dc2c4276cf470a1a74620cfd0bb05b3"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/fresh-result-ui.xml",
+      "bytes": 26510,
+      "sha256": "631bb67132bc1924ee6cf13cb8a8d3987e3e02136562b515aefd1380e422bcd6"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/home-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/loaded-home-ui.xml",
+      "bytes": 4413,
+      "sha256": "6a9fa380e6defea8b8d78763d57c4d1ad2887452fd0725887b6b80e5600aa9e7"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/new-report-category-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/reopened-progress-ui.xml",
+      "bytes": 26510,
+      "sha256": "4257a6ee6342eb715f6cd15f19b6f5ec116808f87a9cb79b408fd914c10727f0"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/reports-native.png",
+      "bytes": 123702,
+      "sha256": "b844c5aca1a38dfeaa83885e572a2afbf27a2963bb65e87eaa022013114675c6"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/reports-ui.xml",
+      "bytes": 21200,
+      "sha256": "91185baff69d3d31df84a013d2766c51c1b7653b3f3dc03afb84bd432062fde8"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/return-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/tools-refresh-ui.xml",
+      "bytes": 22654,
+      "sha256": "9648d666aa2ac9c18eb76640aee9bb040867e4ecbab670c23d4710890d669fc8"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/tools-ui.xml",
+      "bytes": 22654,
+      "sha256": "9648d666aa2ac9c18eb76640aee9bb040867e4ecbab670c23d4710890d669fc8"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-category-360.png",
+      "bytes": 32127,
+      "sha256": "77d211208e10f05a28add1f78991dadb929207340681c6b125fa69f9ca0ae2c2"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-current-home-390.png",
+      "bytes": 35162,
+      "sha256": "02cdd48338170ceeb2684eb84d45cb4bc0faab0211873d7df6dd0f32de6e3ec6"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-details-360.png",
+      "bytes": 32827,
+      "sha256": "2e8255449234e5f089c848bfec19796ecb651a00e2c9f59aa047d39e7155795e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-empty-progress-390.png",
+      "bytes": 17537,
+      "sha256": "904859bd47df0ee5046717532c4bd5a3912f9e3fbe83cfe716b90c83f4bdb9e9"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-empty-reports-390.png",
+      "bytes": 16417,
+      "sha256": "b2b88c2debe57fd9d6da098edf1c22cb4f017dd48d461d35f457ceed3238829e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-home-360.png",
+      "bytes": 33865,
+      "sha256": "c24426592ca415c67ae4f86ccebcd0c1ccc29fcfd180d5d6f3074af4e69d5fd9"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-review-long-360.png",
+      "bytes": 38090,
+      "sha256": "6180ef2f3be3029c17be5eed820edee77378fc9cb8c93d0850cf408fdfb26ebf"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit/web-review-long-390.png",
+      "bytes": 38843,
+      "sha256": "fc518b3b9f682930169a0c5bac2f3e17f9008c06b4ddd3a84a5a8500a902cc83"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/README.md",
+      "bytes": 8308,
+      "sha256": "a575523226240980deae26e9912a840e5d7fa6277eeb13cba667fe738ae462a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/capture-hashes.tsv",
+      "bytes": 8212,
+      "sha256": "62b3d0783bb2c7a5c83e529f1018a33805d3ba5106dd817b38d81595e4492003"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-back-home-ui.xml",
+      "bytes": 28380,
+      "sha256": "4bc6bb5a0f2811da711f94c722dba64954ea7ef09228a7850cb47f9fd916d06b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-back-home.png",
+      "bytes": 337955,
+      "sha256": "776e42a8d039f27089c628ad6098c9ec55404bdc09e3d5a18ceb2b7626c1a406"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-progress-ui.xml",
+      "bytes": 26490,
+      "sha256": "3bfa7ec988b0522ca6f5632bf5ee19c6d5b632433737850abbe4a80fe0642c67"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-progress.mp4",
+      "bytes": 405176,
+      "sha256": "5fed3395b4ac5bfba502498d9c3f3ef07661915eb8ec6022fa50a3ad5882410e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-progress.png",
+      "bytes": 301853,
+      "sha256": "6b9fe338a97eb6330ddd92bbd03d751f967fa4de146b3ce8665f3d4ce6ac4f6a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-reports-ui.xml",
+      "bytes": 21559,
+      "sha256": "74643b5cab6b8c44e9829b8f070206043b6288d8f45fbcddfd37b2c4c840c2d7"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-reports.png",
+      "bytes": 132870,
+      "sha256": "89df41c74a8dac36040b72b91343bcef13f9ed9e51a2a9ba245bb0aafccb4b06"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-return-home-ui.xml",
+      "bytes": 28380,
+      "sha256": "4bc6bb5a0f2811da711f94c722dba64954ea7ef09228a7850cb47f9fd916d06b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-status-lower-ui.xml",
+      "bytes": 36610,
+      "sha256": "66b1cdb7721f1e2c6c844f27cad3a5d1ddaa4a469256d9a735b1ac815e1859f1"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-status-lower.png",
+      "bytes": 226909,
+      "sha256": "8ba5683bf28c7aaa1cb35418e1e56141361bb3ee84def801e9a58ed5887df868"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-status-settled-ui.xml",
+      "bytes": 36325,
+      "sha256": "4ea8ed37a61d0741740325a0dd1098ea227c5417e6cfaf0faa531ccd6d7c8568"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-n-final-status-settled.png",
+      "bytes": 252201,
+      "sha256": "254e3b0501a44d154b4705de730e07677d2fa8bfec6e15167e5a0a04fbfd19be"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-o-final-home-ui.xml",
+      "bytes": 28380,
+      "sha256": "4bc6bb5a0f2811da711f94c722dba64954ea7ef09228a7850cb47f9fd916d06b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-o-final-home.png",
+      "bytes": 338297,
+      "sha256": "5c3d0067967530dc192e36296751a209ee2c39613a33b52504f42b2672852776"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-back-from-status-ui.xml",
+      "bytes": 28380,
+      "sha256": "4bc6bb5a0f2811da711f94c722dba64954ea7ef09228a7850cb47f9fd916d06b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-back-home-ui.xml",
+      "bytes": 28380,
+      "sha256": "4bc6bb5a0f2811da711f94c722dba64954ea7ef09228a7850cb47f9fd916d06b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-back-home.png",
+      "bytes": 338264,
+      "sha256": "3038a068ed29bc54f22ea6571689d442bd4b9f62e6244bbb0df6db7103ba37a2"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-progress-ui.xml",
+      "bytes": 26490,
+      "sha256": "55c66ed8983695c3f20e9ae8d245b0ec5868f13e2805ccac1166579485b310b0"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-progress.png",
+      "bytes": 302426,
+      "sha256": "24181d09c4ddbbb744c5fdcc225ec12a010a9f1fd6e1c6e630958d11f7ab7f89"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-reports-ui.xml",
+      "bytes": 20473,
+      "sha256": "0aab028acaf10b788384748909ca1ca585e46bb0066052f7e7737ac8a319202d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-final-reports.png",
+      "bytes": 124195,
+      "sha256": "902d9fdf5941e296bffcf82a259892c12b32c556cbe1afa059796ae4f8aa671d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish/uxp02-phase-p-reopened-status-ui.xml",
+      "bytes": 37012,
+      "sha256": "a7f8dc0d184a83fabc2357e0ed5a9f560560d19369d7aac115316fb60278fb8f"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/README.md",
+      "bytes": 6765,
+      "sha256": "e098d58cb40de1aa16466525a0da7bab373428e516f2ab2fca1d63d9cfe59e50"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/background-confirmed-diagnostic.png",
+      "bytes": 1163683,
+      "sha256": "ddd380ad485f5d1cb4252915f2ce2704991da7a991f9f17692284e961eeb1556"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/background-diagnostic.png",
+      "bytes": 376786,
+      "sha256": "91161ec6e84a2c25eadc70aef6d3b4c7d6793c58927c953f7fbc05f8d778888c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/decisions.tsv",
+      "bytes": 9432,
+      "sha256": "63c9042513f5da2670d7696ffc2c594e001b3167afaf3828ff937b8590f065a5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/expo-tools-ui.xml",
+      "bytes": 22654,
+      "sha256": "9648d666aa2ac9c18eb76640aee9bb040867e4ecbab670c23d4710890d669fc8"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/final-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/final-progress-native.png",
+      "bytes": 376823,
+      "sha256": "6b9eadc0055f1a080d32d8db6fe36932b363cb5860e987bc614ae0591e82713e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/final-progress-ui.xml",
+      "bytes": 26511,
+      "sha256": "808405c9f170635e9ded7cccb4c6df87e047aeab7f62c3c250f1d7185932ca7b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/final-reports-native.png",
+      "bytes": 123320,
+      "sha256": "035b8337c7b70fe70e517fdccc9e49ef78e404ab476bd0ca678d67435bea6d63"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/final-reports-ui.xml",
+      "bytes": 21200,
+      "sha256": "91185baff69d3d31df84a013d2766c51c1b7653b3f3dc03afb84bd432062fde8"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-back-native.png",
+      "bytes": 183639,
+      "sha256": "7472d9d94a768762ed926ae31cdc197d6dcc065f53647aed493e037923884e4a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-back-ui.xml",
+      "bytes": 23867,
+      "sha256": "12387681f30df2b7e5ddf6a590c614f280d7dbb1ec7da5d52bd76aadf2698250"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-native.png",
+      "bytes": 200106,
+      "sha256": "414fb7b1d52eee16130d5dd33a253db34a223cd18215e328276a6804e1d3648f"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-scroll-native.png",
+      "bytes": 208118,
+      "sha256": "22096614d83f058707c28e64fc4804e2a19608b881fcb77224638e7f1f9c5ad5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-scroll-valid-native.png",
+      "bytes": 182974,
+      "sha256": "0756ee45b51131c9f038d024e461ec4759fb99e4a3e0fbb90c69f9444b204609"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-scroll-valid-ui.xml",
+      "bytes": 23868,
+      "sha256": "5f41363303ec88a20ca485d5d2d41d2908fa2b7854f41767f7418a191ca008be"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/keyboard-ui.xml",
+      "bytes": 23867,
+      "sha256": "12387681f30df2b7e5ddf6a590c614f280d7dbb1ec7da5d52bd76aadf2698250"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/long-details-ui.xml",
+      "bytes": 23743,
+      "sha256": "f73acf0446f2458f44e0ff7a5a049b6b2f50624e9e0010c167fb2ec662e5c570"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/long-review-native.png",
+      "bytes": 235392,
+      "sha256": "58d93545a06aae5026bd4e1d7174431e7658059a168895d27fa9fbb8ce3be1ee"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/long-review-ui.xml",
+      "bytes": 21747,
+      "sha256": "999ffd4256c93edbc214969cdaa75624a79ca9938004178eb9fedf649bf5369d"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/progress-resumed-native.png",
+      "bytes": 379678,
+      "sha256": "03340b8964f7e1921567703d1075d4afc50b8156d29e6be3a31ad98cda9515f6"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/progress-resumed-ui.xml",
+      "bytes": 26511,
+      "sha256": "808405c9f170635e9ded7cccb4c6df87e047aeab7f62c3c250f1d7185932ca7b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/progress-resumed.mp4",
+      "bytes": 1187762,
+      "sha256": "2b23116f9f6685ed5a29d704dd2e545ed00fa89436376e7b3263f163123b16f4"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/reports-native.png",
+      "bytes": 198820,
+      "sha256": "852c8aac7c2e291830273dd5c7d52d612dedc714da6ba5aadeb737875e9cd49a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/resume-frame-01.png",
+      "bytes": 576117,
+      "sha256": "88218e33fc955efba4563fe4083a58b25ffd92f11043e18d6a4acbe5cba8bbc1"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/resume-frame-02.png",
+      "bytes": 551749,
+      "sha256": "52abfd02a1caeeea289bcc8152ca057ff44842d142e2038765dbbf079fd679e1"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/resume-frame-03.png",
+      "bytes": 560106,
+      "sha256": "77d32dfe0e248800dd421b197ed1aca0581a605ab1fc1b762b5c57f39d3056f9"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/resume-frame-04.png",
+      "bytes": 578351,
+      "sha256": "db0630bdc4cf95a85607261d28f5837584653b9f89bb3d83f9e90a05169ad6b2"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/resume-frame-05.png",
+      "bytes": 552967,
+      "sha256": "fea5fa4a7e0288ce1ba6c36cf49e60a741e2759684fd994411a21c535c3358e5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/review-draft-native.png",
+      "bytes": 148419,
+      "sha256": "5b3eb0c4d121a0c7aff5729f7f732e2889e24235a4d33c6b03b45dce54069ee5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/review-draft-ui.xml",
+      "bytes": 21527,
+      "sha256": "197ddde121c9cb4a5c19c361d77b6955b49296a2ee4eee5f1dc8c488a8485e36"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-category-ui.xml",
+      "bytes": 21948,
+      "sha256": "4836424d0f9b56ef8db64e753199eaaca528b39a82bfd901c98a6b1f45733b8b"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-details-native.png",
+      "bytes": 175009,
+      "sha256": "a7cc8d33beaefeb0d903b7c34d2ab1994e8462cd7569fcfad13c8e329e606653"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-details-ui.xml",
+      "bytes": 23544,
+      "sha256": "a770d7504942d8218cecd5590281800ed7fa7b8984ccce17e7742b7a9fef618a"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-home-native.png",
+      "bytes": 336251,
+      "sha256": "f60d62a0d89531b01489952a95c63a4659dfe3dc3e6896b969e5fcc37cbfd405"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-home-ui.xml",
+      "bytes": 28756,
+      "sha256": "216cef4ccb6733f426370821ffe8fc428fb71630449d14b78e7beeece28b74bb"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-review-native.png",
+      "bytes": 126445,
+      "sha256": "72ace5c672741b6f829fb862bda3e7b6645400e9790d059765ba23b3615fbe4e"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-review-controls/updated-review-ui.xml",
+      "bytes": 20053,
+      "sha256": "d498114de8675a16407ca6099cd3b925a46abe6243ba22e8624d09a2d12d9284"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/README.md",
+      "bytes": 2206,
+      "sha256": "9224d85fd0302bae6d883e166a09ec3908e99bfa7c4e0dcb921e9fdfde2b25bf"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/sha256.tsv",
+      "bytes": 3634,
+      "sha256": "48cd87e62f18d9a1c3619c204894bf9bfea77543d718eb8350aef0d1c3b98853"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-before-home-ui.xml",
+      "bytes": 28375,
+      "sha256": "c463e013af146de12e7c562ea2f13d72be3f22b1ce69764374576b214873e999"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-back-home-ui.xml",
+      "bytes": 28379,
+      "sha256": "bbfa5b6ad307b0314a5a4e3620670e883f4c39619bea2a8226c029b531629eef"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-back-home.png",
+      "bytes": 327816,
+      "sha256": "5cf1e76642e547f9b3ba5acc119a1c6b2e6eefd41e4df744242539b7dfd50ee5"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-home-ui.xml",
+      "bytes": 28379,
+      "sha256": "bbfa5b6ad307b0314a5a4e3620670e883f4c39619bea2a8226c029b531629eef"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-offline-status-ui.xml",
+      "bytes": 34780,
+      "sha256": "ba6e1ffe54a60c44760915d948f64dbefe6b950db9f2c7f2b38263120595de82"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-offline-status.png",
+      "bytes": 238135,
+      "sha256": "b368edc998c077724b6d702570e3a2d44c0a7eef1e880dea848e4d37a2a1bae3"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-online-status-ui.xml",
+      "bytes": 35148,
+      "sha256": "9e5798202dd5ec9589b9f3b2610aea4f5b7ff8799cd7d2b90a04d8be924a1b44"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-online-status.png",
+      "bytes": 238813,
+      "sha256": "37558e089c3382e4c86bb7eff6616afccbf4787c2b1119e23236aa4a7495de51"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-progress-ui.xml",
+      "bytes": 26490,
+      "sha256": "ad8bab949f6c6fd2f632e2fe91b5aab5282a86f306ec36177c72f6a6ce86f384"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-progress.png",
+      "bytes": 300561,
+      "sha256": "6d39fe632a334e2a07fcf0ad69cce13c25573837ffdc2739b0ba6a62ae278b4c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-reports-confirmed-ui.xml",
+      "bytes": 21217,
+      "sha256": "a58e5e828d7d376bb4f3967b99c38bb68d72ea6236f28ac41697f85699a9889c"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-reports-confirmed.png",
+      "bytes": 130655,
+      "sha256": "39e15799c7b2b7789ee17a71191e50fe76473f99d4631ff006874cd0e2a68d52"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-saved-report-status-ui.xml",
+      "bytes": 34780,
+      "sha256": "ba6e1ffe54a60c44760915d948f64dbefe6b950db9f2c7f2b38263120595de82"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-final-saved-report-status.png",
+      "bytes": 238245,
+      "sha256": "b6b0f5962689088f8b2edcbbca9f8fb4157441e77538e172fd8d363e8bce9175"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-offline-progress-ui.xml",
+      "bytes": 26490,
+      "sha256": "284f8017cdd30f63e4fdb1aae3998d781a00cc4b37249a15bd43e05aeaafe4fe"
+    },
+    {
+      "path": "docs/evidence/uxp02/2026-10-05-mobile-status-identity/uxp02-phase-m-offline-progress.png",
+      "bytes": 302131,
+      "sha256": "24eb0702bd61b68f0d7efef90443b456e03ffb417e5c71d090ca7b508a09a6ee"
+    },
+    {
+      "path": "docs/presentation/current-review-handoff.md",
+      "bytes": 9290,
+      "sha256": "e38036c7e762219e41f1611c4241bb33922c2d95344e4d080941840d7a969215"
+    },
+    {
+      "path": "docs/review/2026-10-11-progress/README.md",
+      "bytes": 6329,
+      "sha256": "22bbeec447484cac59f61f6bb57106d5fc9120c34b0e8bdb0acc6fe9d94ba9ef"
+    },
+    {
+      "path": "docs/review/2026-10-11-progress/baseline.json",
+      "bytes": 406,
+      "sha256": "c332793b0b1d7e561e9310a7691ff72bcc77033c6c6aa0a84072b45a13f11ae6"
+    },
+    {
+      "path": "docs/review/2026-10-11-progress/canva-asset-map.json",
+      "bytes": 5902,
+      "sha256": "e72a6ce2f430d79c00705d975bbeddb7b45758797cb4ca616d47c4f8e693f1db"
+    },
+    {
+      "path": "docs/review/2026-10-11-progress/checkpoint.md",
+      "bytes": 4398,
+      "sha256": "6a86c058e732632b58ab426b51ef35c49bc208f77188b11f06ce6f9ad4f5c7a7"
+    },
+    {
+      "path": "docs/review/2026-10-11-progress/prepare_checkpoint.py",
+      "bytes": 7791,
+      "sha256": "915a7e610be6f6dcab74c8339b82f142c845bce7aac1c9f06459f5a77f75040c"
+    },
+    {
+      "path": "docs/review/2026-10-11-progress/q4-keyboard-experiment.patch",
+      "bytes": 819,
+      "sha256": "06274ecb342e5d54824ec3f16c4cd3477d74179c2ae7bf128a7d73d68a75f959"
+    },
+    {
+      "path": "docs/review/2026-10-11-progress/source-checks.json",
+      "bytes": 725,
+      "sha256": "f44e30434b11862792c1442e8d6f65a2439062f1199882e8f12ad398a51b6b4b"
+    },
+    {
+      "path": "docs/review/2026-10-11-progress/verification.json",
+      "bytes": 4689,
+      "sha256": "84eb144aeca27b550e2ff452a2f2af7d6fa2e0a47cfdd6c7d1ffd84e328c7710"
+    },
+    {
+      "path": "docs/review/2026-10-11-progress/verify_checkpoint.py",
+      "bytes": 11351,
+      "sha256": "281838160a908c5c93a82abbb2620db46f9359d76fa575a89e32b612beded9a2"
+    },
+    {
+      "path": "docs/review/2026-10-11-progress/visual-tolerance-experiment.patch",
+      "bytes": 452,
+      "sha256": "0457afc34685c47d612eca7929047583314c465507b187bec278bbb34099d643"
+    },
+    {
+      "path": "implementation/ResQCity_2026-10-11_Progress_Checkpoint_ExecPlan.md",
+      "bytes": 5013,
+      "sha256": "12f09e7ca237a7377257ca7f6965d8937ec39dece55f719dd41a55dd54aad325"
+    },
+    {
+      "path": "presentation/.gitattributes",
+      "bytes": 469,
+      "sha256": "c172d97bb3e4001ddaf182ba2a656887ff253a850e02b3f32679556bf335e995"
+    },
+    {
+      "path": "presentation/DELIVERY.md",
+      "bytes": 2425,
+      "sha256": "3add2e24ec33bb9a5b732e9d08b9130e9f80e252ac19fec80907d41216c66e29"
+    },
+    {
+      "path": "presentation/SOURCE.md",
+      "bytes": 4231,
+      "sha256": "e3bb2730e1e40c435ca0f26f74a8219d48aa13a9105a097cde2008727c7c3fca"
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/README.md",
+      "bytes": 2127,
+      "sha256": "2dc9a250ec0304d3ff3d685583618cbef1e8d926c5dc0008ef0c80d5b4d96ee7"
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/build/authoring-manifest.json",
+      "bytes": 10658,
+      "sha256": "06be85f8fb1540d19b732c54dd729ef0db52dbbee58fed4085205f9534f0e13a"
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/build/build-deck.mjs",
+      "bytes": 27307,
+      "sha256": "1ccfcce5ec85504f1fc4bfb0032029ba00f98da26d3c4a5dcde73bf35702d20f"
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/build/finalize-deck.mjs",
+      "bytes": 1436,
+      "sha256": "cb3c3fe4db4d07f6b5178956182b887b78c9a381fe5ee71302eaafd24779b0f5"
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/build/render-final.mjs",
+      "bytes": 706,
+      "sha256": "6822e7beb24bc5693ee022497df95a922476f4fe6cf967b58ca71a754062a6c1"
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/build/verify-delivery.mjs",
+      "bytes": 2773,
+      "sha256": "abc67cc1aaef7c8b425101a1162fa81e17e4dccba52975f849bc6cbfbab828bd"
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/delivery-receipt.json",
+      "bytes": 4323,
+      "sha256": "7d91f14f823f06795cdb33a72608af1054932edf86f3cf4550dd671de4066b07"
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/outline.json",
+      "bytes": 16215,
+      "sha256": "a7332ab6b31fe9f41cb9d27ae7ebd314808f4fc08af94fb06a80d58cabae342e"
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/run-packet.md",
+      "bytes": 2078,
+      "sha256": "5f2806f7ce983875537bc0ce237dff437d8f0bcb6aa4f5618e9c52c9d528ad75"
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/validation/delivery-checks.json",
+      "bytes": 11818,
+      "sha256": "0a33c11de8cfc92b36e10092ede8b24bce0fdc3f9cb2e80d7daece0fad66aaa0"
+    },
+    {
+      "path": "presentation/canva/rebuild-2026-10-08-004155/validation/finalizer-polished-receipt.json",
+      "bytes": 3837,
+      "sha256": "74eca163b19f386431b7ce6abaf485500f1868deef334daea341f8bd5cc3ccd8"
+    },
+    {
+      "path": "presentation/notes/completion-report.md",
+      "bytes": 2907,
+      "sha256": "5fe312db3e5417a6c94048af8e3d77ed9a67401da66c4adb0c2ecaf73e5bf4ba"
+    },
+    {
+      "path": "presentation/notes/frozen-plan-coverage.md",
+      "bytes": 4799,
+      "sha256": "401bf1fdbae28307772167fb711fb82f8d614f182e2ed8f9b2197f29b24b1900"
+    },
+    {
+      "path": "presentation/notes/qa.md",
+      "bytes": 4870,
+      "sha256": "57a50feb84530fe0d9b9c52e2393dac7e3a17ead6f761e6513c8f36f28f5a618"
+    },
+    {
+      "path": "presentation/notes/run-packet.md",
+      "bytes": 3214,
+      "sha256": "7e4852a96ad55d3f53fd26061a048fe1314500f97ef8ba0b4179ccbfd4060b32"
+    },
+    {
+      "path": "presentation/notes/source-manifest.md",
+      "bytes": 6109,
+      "sha256": "06815ea5001a8ec490afbfd9542ba4a662e633adc0c805c07547bf40c936198a"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/dispatch.jpeg",
+      "bytes": 160555,
+      "sha256": "037609a45918ac36ae26349f6564ab9804fa6e8ccd9534a143c52f2b989f855f"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/gsap.min.js",
+      "bytes": 72779,
+      "sha256": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/incident-detail-crop.jpeg",
+      "bytes": 145170,
+      "sha256": "9e0191bca42b3b35201c8ea9d3d5d53cff10b0bdbbfd44804a3b5f3c8ad07102"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/incident-detail.png",
+      "bytes": 170110,
+      "sha256": "cf17f5fc3628ac547a2f5a6323bd1a5973b39197032fabf297046722deda58b7"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/incidents.jpeg",
+      "bytes": 138501,
+      "sha256": "81e435e2d72455f2cea40ef95be5fb606473b54173044720c9fac800159c1b5f"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/live-map.png",
+      "bytes": 1067673,
+      "sha256": "a5821d1eec9351369da530a28b356b7ce8361689e31ae51cf9ae14ae5d1cd81d"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/live-motion.mp4",
+      "bytes": 3444910,
+      "sha256": "e5ff397546db4613724b2147f97edf690e73669aa8523def60e73abb363e2b4d"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/live-selected.png",
+      "bytes": 1204461,
+      "sha256": "24b73fce957d3ef1488766d10d199ad457a7a812d5532bd16e8e89e79e072fea"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/mobile.jpeg",
+      "bytes": 133967,
+      "sha256": "6a58539e5e5f77955dba48c2bfaef05b41d6e12b10f6b4d68bdeda85320b3a07"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/music-98.m4a",
+      "bytes": 2416375,
+      "sha256": "a6c28fbd45f5c8998807ff512dea3f832061f9946bddc4a851341b85a670b9aa"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-01-migrations.png",
+      "bytes": 126485,
+      "sha256": "fd4fac7eb5f8daeddd3a761ad227740ee2ce18b1f5b0f0664d704798fa8bb5f6"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-02-sos-grid.png",
+      "bytes": 21045,
+      "sha256": "ceb0a26e3e5ebb0c3a8f83092adab1e58dd2b4db10b4eec5dc75fc01f589d690"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-02-sos.png",
+      "bytes": 147465,
+      "sha256": "7ef471505287c9636bd19c6ed332b730cda9b194607d66845506c0a355f02cbd"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-03-join-grid.png",
+      "bytes": 22972,
+      "sha256": "669f3550739110ff531d05fe9140206827d1b5712d2cdfc110ff5a412929a26a"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-03-join.png",
+      "bytes": 159232,
+      "sha256": "758d518cf40fccab27834e99d970e1b1af3f2f1d0911cc1c5bd4c5b426e5e75f"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-04-package.png",
+      "bytes": 161803,
+      "sha256": "1a5d301ec8289c92d33bfb87b89cc2c8229b42dc62528e37c90a8416aa8d4b0c"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/oracle-05-dispatches.png",
+      "bytes": 152924,
+      "sha256": "cfd93c66c39c2a3f039adf21f0da5f0783a494916ffc7c66d6586ef70c944b06"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/recommendation.jpeg",
+      "bytes": 144095,
+      "sha256": "cb77493732cc4f9e15fc1535f52963e3764e852a5a448eee915df913d7869b10"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/assets/wireframe-home.png",
+      "bytes": 47983,
+      "sha256": "8cfff67d6b06a81d00014df09a2a678fba7d78e2c830c6d051250aeaffc2fd52"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/hyperframes.json",
+      "bytes": 93,
+      "sha256": "7f319bf719803946929a24745a7b1df57f985c3dee55de75d47015253bb63f24"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/index.html",
+      "bytes": 36149,
+      "sha256": "2805d589d0e5ea845a2d61de3468f11ab6fd5f9ccc9e27287d4242dc031ba8e8"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/composition/index.motion.json",
+      "bytes": 2038,
+      "sha256": "2ca3c5dd4c866098088e6e735770c375d1103df9565018bdd639275bd2507837"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/continuity-readback.json",
+      "bytes": 3857,
+      "sha256": "bbbe96c56b296de2be03e5803b345d0ce61134cc31221bc0938ae3a859a90808"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/encoded-frame-audit.json",
+      "bytes": 81005,
+      "sha256": "e175ef0946e68eecb9ef7671ded80def3d19f0408dbc73625c4fd28c9f6c4639"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/final-delivery-receipt.json",
+      "bytes": 1151,
+      "sha256": "db6dc2b619dd4900b9e5f65109418b86892f34abc0a1d149f0a04447627f3b61"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/manual-review.json",
+      "bytes": 1223,
+      "sha256": "6555067749483740409dfc47a0e59d2efead7e0a2f7ea5613b1cba6a741da664"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/motion-notes.md",
+      "bytes": 2514,
+      "sha256": "8c8ec0ee19bc58d772d0450f9c0fc191228cf489f5820eb0df7c941b956609a0"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/playback-final.json",
+      "bytes": 716,
+      "sha256": "a8d73dcf87cf6b8b8504095057372d00d1a33fe3c3f364d320e76e84038692b7"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/run-packet.md",
+      "bytes": 2647,
+      "sha256": "ef01ed8fa716cd38ebda2b3037f5416c203f06a9dcc397a6359bee8415f30b7e"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/synthetic-map-readback.json",
+      "bytes": 8267,
+      "sha256": "cf080881bddc115b91111600888e466aea9450c616eee041d6817f1f23b8d847"
+    },
+    {
+      "path": "presentation/video/brag-fluidity-2026-10-07-232101/visual-regression.json",
+      "bytes": 3015,
+      "sha256": "bea55d9de4c46d651b8dd87e292e29c4bde73f8c339f2b02e49bd50a7b4620f0"
+    },
+    {
+      "path": "presentation/wireframes/render-observations.json",
+      "bytes": 1799,
+      "sha256": "aab9bfadc8cf7b03d6dd21ba9c5486f1d7ea0177adb920556a2689a235568814"
+    },
+    {
+      "path": "presentation/wireframes/source/render.cjs",
+      "bytes": 3173,
+      "sha256": "811c920b77018d8777a40dfc54c8dda7a04453d5ea5fc8d36f60a9943ad98828"
+    },
+    {
+      "path": "state.md",
+      "bytes": 73326,
+      "sha256": "9f4bf0a0cb6a41ce9bc86872ed140812975b4bb71310f195722f4356a41f39c2"
+    }
+  ],
+  "evidencePackets": [
+    {
+      "folder": "docs/evidence/uxp02/2026-10-04-mobile-back-polish",
+      "files": 54,
+      "verifiedManifestRows": 0,
+      "verifiedReadmeHashEntries": 52,
+      "bytes": 9409419
+    },
+    {
+      "folder": "docs/evidence/uxp02/2026-10-04-mobile-metadata-polish",
+      "files": 32,
+      "verifiedManifestRows": 0,
+      "verifiedReadmeHashEntries": 30,
+      "bytes": 3731213
+    },
+    {
+      "folder": "docs/evidence/uxp02/2026-10-04-mobile-progress-motion",
+      "files": 38,
+      "verifiedManifestRows": 0,
+      "verifiedReadmeHashEntries": 36,
+      "bytes": 8811456
+    },
+    {
+      "folder": "docs/evidence/uxp02/2026-10-05-mobile-connected-delivery",
+      "files": 31,
+      "verifiedManifestRows": 29,
+      "verifiedReadmeHashEntries": 0,
+      "bytes": 6457936
+    },
+    {
+      "folder": "docs/evidence/uxp02/2026-10-05-mobile-home-material",
+      "files": 33,
+      "verifiedManifestRows": 31,
+      "verifiedReadmeHashEntries": 0,
+      "bytes": 8354119
+    },
+    {
+      "folder": "docs/evidence/uxp02/2026-10-05-mobile-progress-fit",
+      "files": 46,
+      "verifiedManifestRows": 44,
+      "verifiedReadmeHashEntries": 0,
+      "bytes": 6999464
+    },
+    {
+      "folder": "docs/evidence/uxp02/2026-10-05-mobile-report-and-home-polish",
+      "files": 24,
+      "verifiedManifestRows": 22,
+      "verifiedReadmeHashEntries": 0,
+      "bytes": 3123525
+    },
+    {
+      "folder": "docs/evidence/uxp02/2026-10-05-mobile-review-controls",
+      "files": 38,
+      "verifiedManifestRows": 36,
+      "verifiedReadmeHashEntries": 0,
+      "bytes": 8797264
+    },
+    {
+      "folder": "docs/evidence/uxp02/2026-10-05-mobile-status-identity",
+      "files": 18,
+      "verifiedManifestRows": 16,
+      "verifiedReadmeHashEntries": 0,
+      "bytes": 2046234
+    }
+  ],
+  "excludedCategories": [
+    "Unapplied application experiments are preserved as patches; application files remain local and unchanged",
+    "Early unindexed captures and unused candidate artwork",
+    "Superseded films/decks and duplicate final copies",
+    "Raw frame QA dumps, runtime logs and generated builds",
+    "Dependencies, caches, local environment/credential files and signed connector URLs",
+    "Windows proprietary Segoe UI font binaries"
+  ],
+  "fontInputsRequiredLocally": [
+    "segoeui.ttf",
+    "segoeuib.ttf"
+  ]
+}
