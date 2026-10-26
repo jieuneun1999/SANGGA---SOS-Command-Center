@@ -1,0 +1,16 @@
+{
+  "baselineHead": "6f03d25031c5ce7ce8384f3db9b274cacbe20e07",
+  "baselineDirtyAppSha256": "d27363e0ed5df328725b259fad72c529577e68521ade8e6b7c1a132a6cc982a2",
+  "functions": {
+    "HomeScreen": "62875479d163a79c25e23c616ec19afe9029d6da5c9f2b4d5b5ac09929ff30a4",
+    "HomeStatusPanel": "eda4296cdd63a8c3e6f7057d46a939cc7d3f2f3a3b4ca7ca8e128219e8bd027e",
+    "BrandShield": "76fdfda8718db27b31ae280f8224730dbf004e40be6ba443e9ebaf190ede7bbd",
+    "CategoryScreen": "e64b9404a44352079b8e009818275bda5dc1696884b913aceabaeb0d7688f730",
+    "DetailsScreen": "549c57f8385abab69544d2ca5e61189220edda9f3c3f3cc47b4f8fd7c942b1a9",
+    "ReviewScreen": "34aebd8cc7b6df869829bb93b69353702362ffefb67e31967b86e979cf0efba6",
+    "ReportStep": "403906217776a508b31975c344b399ba2ae8f956224a4218a48aab34772b1508",
+    "App": "4288ed0713e7f255f3baa442e9c877e3b28019c430e3fd6379955ec61e8c5a93"
+  },
+  "materialSha256": "08ef5aeb253e5d0a300b793ca342bdf911f50210116566e5f178372e28a8356f",
+  "atmosphereSha256": "8922a906636e641230967c8655aba344ab9ac99e5028a189d97bf36e3b39945e"
+}

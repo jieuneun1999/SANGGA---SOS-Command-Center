@@ -1,0 +1,284 @@
+[
+  {
+    "source": "native-first-open.png",
+    "sourceSha256": "0cc75d1870aa7585205f0dbd5a45fc6a77cb99243ffd904b2ef4f83e078aafe0",
+    "published": "m01-home-redacted.png",
+    "publishedSha256": "9111c80474a9cbac72a6f6d0966786ac127d1bfee1f7c42197ed80969853281c",
+    "originalDimensions": [
+      1080,
+      2408
+    ],
+    "opaqueMasks": [
+      [
+        78,
+        1870,
+        430,
+        48
+      ],
+      [
+        0,
+        0,
+        1080,
+        70
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  },
+  {
+    "source": "native-m02-categories.png",
+    "sourceSha256": "42cd351bed0e360cdf510f98729d46310f1a074cc309cc3e99c1b49f63f885e6",
+    "published": "m02-category-redacted.png",
+    "publishedSha256": "e20a7f71e9897b6284a53c449702c49697b959d9358a6910736ebaaa52a5a6d9",
+    "originalDimensions": [
+      1080,
+      2408
+    ],
+    "opaqueMasks": [
+      [
+        0,
+        0,
+        1080,
+        70
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  },
+  {
+    "source": "native-m03-250-keyboard.png",
+    "sourceSha256": "b9cd6ebcd7653959a97e01610b2b158d4db4f3d1e0c60da86ba78ae4f17f7bb2",
+    "published": "m03-keyboard-redacted.png",
+    "publishedSha256": "00398f6356b246e5cc94395bc647f4c2084423a91a7153bb22900e59f672dda0",
+    "originalDimensions": [
+      1080,
+      2408
+    ],
+    "opaqueMasks": [
+      [
+        140,
+        512,
+        875,
+        62
+      ],
+      [
+        0,
+        0,
+        1080,
+        70
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  },
+  {
+    "source": "native-m04-ready-for-approval.png",
+    "sourceSha256": "c97d0bcf79784acbf8dd740cd4df4693a8ec7403c2c5404a343a74bfb805b1d0",
+    "published": "m04-review-redacted.png",
+    "publishedSha256": "c4be6328332aae2fda89a566117e7f4b1378e683acaad3fb52196d296db0b947",
+    "originalDimensions": [
+      1080,
+      2408
+    ],
+    "opaqueMasks": [
+      [
+        130,
+        850,
+        905,
+        72
+      ],
+      [
+        0,
+        0,
+        1080,
+        70
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  },
+  {
+    "source": "native-m05-pending-restored.png",
+    "sourceSha256": "e51ffe6079af25289cb5b92e08d694902111cc8d910fb1fe7892ba82be4dad0d",
+    "published": "m05-queued-redacted.png",
+    "publishedSha256": "c9a3bc70df9f99c876acae5f1f74c644ac196c207ed8270217f3180a797cb393",
+    "originalDimensions": [
+      1080,
+      2408
+    ],
+    "opaqueMasks": [
+      [
+        0,
+        0,
+        1080,
+        70
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  },
+  {
+    "source": "native-m05-phone-offline.png",
+    "sourceSha256": "0f506fbfa1158679fc5439e06727ca8ae951e40fcaaafb35c4f7caa76ff3708c",
+    "published": "m05-offline-redacted.png",
+    "publishedSha256": "530cfb589a8a8770aa812c42011e661105f64531b6b1424fec00e7c00cbdd6bc",
+    "originalDimensions": [
+      1080,
+      2408
+    ],
+    "opaqueMasks": [
+      [
+        0,
+        0,
+        1080,
+        70
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  },
+  {
+    "source": "native-m05-sent.png",
+    "sourceSha256": "21691fdc7fd76da251bb1ef13b739f9ffce5d00bbb255c41f1bdb1d0b266513e",
+    "published": "m05-sent-redacted.png",
+    "publishedSha256": "65c6db3a5bef0b2b36993df50b48d230481f41e6679bb533337a93687e8e720a",
+    "originalDimensions": [
+      1080,
+      2408
+    ],
+    "opaqueMasks": [
+      [
+        0,
+        0,
+        1080,
+        70
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  },
+  {
+    "source": "native-m06-empty.png",
+    "sourceSha256": "febca8449706826129d6169cddf5cf4a25efe4f4d1287c99cb5a42a2f572e8a1",
+    "published": "m06-empty-redacted.png",
+    "publishedSha256": "b1765171175f66cfd6b7287744572f6dc992351832f62e07011550b865aaf291",
+    "originalDimensions": [
+      1080,
+      2408
+    ],
+    "opaqueMasks": [
+      [
+        0,
+        0,
+        1080,
+        70
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  },
+  {
+    "source": "native-m06-pending-offline.png",
+    "sourceSha256": "f8c5115b66cb28e42bb68577721357c1649c2a91f137c4a32b754cb045209ce5",
+    "published": "m06-pending-redacted.png",
+    "publishedSha256": "7e2fd75c44bfa434c7d4da8861700f459c169035e4258caad1c891cd2d512eb5",
+    "originalDimensions": [
+      1080,
+      2408
+    ],
+    "opaqueMasks": [
+      [
+        0,
+        0,
+        1080,
+        70
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  },
+  {
+    "source": "native-m06-persisted-sent.png",
+    "sourceSha256": "aa26c5f75492e4fb4eecc47a278f6348b9ee0bd6ca49b44e3686fe7a34df41d1",
+    "published": "m06-sent-redacted.png",
+    "publishedSha256": "92c0bfa8b8d6d91ddcedb77d23f5d73eb1c43740de1bdd78a5d2e065cf1ed6e0",
+    "originalDimensions": [
+      1080,
+      2408
+    ],
+    "opaqueMasks": [
+      [
+        0,
+        0,
+        1080,
+        70
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  },
+  {
+    "source": "native-final-status-confirmed.png",
+    "sourceSha256": "0047b1d1af244f7994a90c7050b5566bfea6fced94554a08ac645c865f5bd93a",
+    "published": "m07-verified-redacted.png",
+    "publishedSha256": "7343d8f68368de19067efb9ae67e752c99e1cf1d8a79a240deeb0ddebabbeb4a",
+    "originalDimensions": [
+      1080,
+      2408
+    ],
+    "opaqueMasks": [
+      [
+        350,
+        1872,
+        665,
+        62
+      ],
+      [
+        0,
+        0,
+        1080,
+        70
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  },
+  {
+    "source": "command-center-verified.jpg",
+    "sourceSha256": "f30361c63148482d36225c5668d1600914586d591962508bdef20d516e51df7a",
+    "published": "command-center-verified-redacted.png",
+    "publishedSha256": "4b2e29c65283363be4f8ea5469b3d9beb45ba18814b849304a54f9dbf34bb89c",
+    "originalDimensions": [
+      1440,
+      900
+    ],
+    "opaqueMasks": [
+      [
+        1148,
+        0,
+        292,
+        60
+      ],
+      [
+        317,
+        80,
+        830,
+        745
+      ],
+      [
+        100,
+        220,
+        150,
+        22
+      ],
+      [
+        1190,
+        224,
+        236,
+        27
+      ],
+      [
+        1265,
+        410,
+        163,
+        30
+      ],
+      [
+        65,
+        260,
+        245,
+        564
+      ]
+    ],
+    "transformation": "Original pixels copied at original scale; opaque masks plus appended 64px disclosure. Metadata not copied."
+  }
+]

@@ -33,3 +33,7 @@ Keep these labels in prompts, design reports, presentations, and implementation 
 The archived Citizen Mobile PNG is a byte-identical copy of the owner attachment, 1672 by 941 pixels. Only the first phone is the M01 visual anchor. No image regeneration was used. The remaining missing boards retain their missing status. A crop, when present, is a derived comparison aid and never substitutes for the exact full reference. Fictional content and press-and-hold are excluded by the product contract.
 
 The derived `citizen-mobile-blackened-m01-crop.png` is the exact first-phone rectangle `(12, 59, 343, 785)` from the full board. It is 331 by 726 pixels, with no regeneration or recoloring. The original full-board SHA-256 above remains the provenance authority.
+
+## M03 implementation map asset, 2026-10-26
+
+`apps/mobile/src/theme/assets/quezon-city-location-preview.png` is a deterministic geographic rendering of the public demo area from OpenFreeMap/OpenMapTiles/OpenStreetMap data. It is an implementation asset, not a competing approved reference or an application screenshot. The owner requested the master reference's map appearance while retaining truthful location state. Source tile URLs/hashes, attribution, rendering helpers and coverage limits are in [M03 map evidence](../evidence/uxp02-1/m03-map/README.md). No actual device location was sent to the tile provider. The master five-phone reference remains the visual authority.

@@ -1,0 +1,22 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "3E37A514E0295A5D04887D18416D58EC2848712E6E7CDB0F68EDDB13A15E5E48",
+    "Path": "apps/mobile/src/LocationMapPreview.tsx"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "DD2423A3BB806D723D62F44D681F82A2B62F4C3411E4843B21956BF63360FDF8",
+    "Path": "apps/mobile/src/location-map.ts"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "1203A88BFD43A70E046227A4A07F2C95C07A32CF213AF8814CBE3AA77DA95903",
+    "Path": "apps/mobile/src/location-map.test.ts"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "48C3E59F913A14C8BE207C2F52C1C59ED9B0D31304A0B358548DDD74050FC80B",
+    "Path": "apps/mobile/src/theme/assets/quezon-city-location-preview.png"
+  }
+]

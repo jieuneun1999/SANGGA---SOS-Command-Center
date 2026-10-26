@@ -2,6 +2,8 @@
 
 **Planning only; no implementation executed by this document.**
 
+**Checkpoint successor, 2026-10-26:** the historical sequence below has now produced owner-accepted M01–M07 Mobile and the observed physical E2E slice. Resume from `codex/uxp02-1-mobile-blackened-revamp`, preserving its current source. [Acceptance, fresh checks and limitations](../evidence/uxp02-1/checkpoint-2026-10-26/README.md) supersede historical pending-mobile gates only. The original Q4 experiment in the predecessor checkout remains preserved; keyboard Continue passed on the tested Vivo, with broader device/accessibility acceptance still open. UXP-02.2 Command Center convergence is planned separately; do not start it from this handoff automatically.
+
 ## Preflight
 
 1. Confirm active implementation branch `codex/uxp02-visual-unification`; check the latest remote SHA and **preserve local/uncommitted state**, especially the known unaccepted Android Q4 keyboard experiment.

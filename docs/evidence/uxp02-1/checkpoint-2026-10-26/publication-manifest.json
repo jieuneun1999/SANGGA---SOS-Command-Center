@@ -1,0 +1,469 @@
+{
+  "baselineHead": "6f03d25031c5ce7ce8384f3db9b274cacbe20e07",
+  "fileCount": 77,
+  "hashPolicy": "Exact file bytes except the two self-referential metadata files; Git binds every committed blob.",
+  "files": [
+    {
+      "path": "apps/mobile/App.tsx",
+      "group": "source",
+      "bytes": 115045,
+      "sha256": "125ae864925ea38cec27cd7ab2c967d81bc3bb5a543cd605dd59a2b3846a2d42"
+    },
+    {
+      "path": "apps/mobile/package.json",
+      "group": "source",
+      "bytes": 1196,
+      "sha256": "dad214accceb51c3bd8eff2364b177e5adcd97b5528055d4124af1b1351ec21c"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "group": "source",
+      "bytes": 406594,
+      "sha256": "81728756cc3feb35f1cedfa97fafda4691f1dc4395325d9888d64a644325acdb"
+    },
+    {
+      "path": "apps/mobile/scripts/check-contrast.cjs",
+      "group": "source",
+      "bytes": 3819,
+      "sha256": "653142ea1d579cbcc1ad9f89c750c94752806f12104d931cc349a5a9f6f1edca"
+    },
+    {
+      "path": "apps/mobile/src/ResQCityScreenBackground.tsx",
+      "group": "source",
+      "bytes": 748,
+      "sha256": "c020719832d287501dab1dc5258d064077dbcd7ca61bcd670cdea954eb8b911c"
+    },
+    {
+      "path": "apps/mobile/src/MobilePrimitives.tsx",
+      "group": "source",
+      "bytes": 3078,
+      "sha256": "fd8cb22e5d6f3a915fd69f56fc1d5fb94b17cf3b197732dd0f4f97cb234b6553"
+    },
+    {
+      "path": "apps/mobile/src/LocationMapPreview.tsx",
+      "group": "source",
+      "bytes": 3804,
+      "sha256": "3e37a514e0295a5d04887d18416d58ec2848712e6e7cdb0f68eddb13a15e5e48"
+    },
+    {
+      "path": "apps/mobile/src/location-map.ts",
+      "group": "source",
+      "bytes": 1186,
+      "sha256": "dd2423a3bb806d723d62f44d681f82a2b62f4c3411e4843b21956bf63360fdf8"
+    },
+    {
+      "path": "apps/mobile/src/location-map.test.ts",
+      "group": "source",
+      "bytes": 1136,
+      "sha256": "1203a88bfd43a70e046227a4a07f2c95c07a32cf213af8814cbe3aa77da95903"
+    },
+    {
+      "path": "apps/mobile/src/mobile-flow-presentation.test.tsx",
+      "group": "source",
+      "bytes": 8469,
+      "sha256": "370b6724bc0ba37c926d5e2957fa4ed5d1339fd34e6748de6bd8eb238e4b44df"
+    },
+    {
+      "path": "apps/mobile/src/react-dom-server.d.ts",
+      "group": "source",
+      "bytes": 294,
+      "sha256": "3ce0de2719e2509f9fee9fe2a3f9699187af525818964f3326012826161717bc"
+    },
+    {
+      "path": "apps/mobile/src/sos/transport.ts",
+      "group": "source",
+      "bytes": 2859,
+      "sha256": "6d595a36666896692e6361024d4fd4b12a25677a29263ce443cd4dc27c94fc5a"
+    },
+    {
+      "path": "apps/mobile/src/sos/transport.test.ts",
+      "group": "source",
+      "bytes": 2241,
+      "sha256": "be2ce571a19dc3d0168830d0755a5ea2408fc7da9205598d32aa691425b7baae"
+    },
+    {
+      "path": "apps/mobile/src/status-announcements.test.ts",
+      "group": "source",
+      "bytes": 14767,
+      "sha256": "f6fcd533e6df58991c389c82ae1bd57570d9648135eb23f9d0e73ae1f9f23278"
+    },
+    {
+      "path": "apps/mobile/src/theme/resqcity-theme.ts",
+      "group": "source",
+      "bytes": 2431,
+      "sha256": "e16b6c1a695c74e6955015ada1061524e1dde1e46f6fadb9a9d28bab1d6f4a71"
+    },
+    {
+      "path": "apps/mobile/src/theme/sos-home-theme.ts",
+      "group": "source",
+      "bytes": 105,
+      "sha256": "e1f2967a598088343ddbcfa08910007654f0611ed0967a4901dc2669a15accfb"
+    },
+    {
+      "path": "apps/mobile/src/theme/assets/quezon-city-location-preview.png",
+      "group": "source",
+      "bytes": 684409,
+      "sha256": "48c3e59f913a14c8be207c2f52c1c59ed9b0d31304a0b358548ddd74050fc80b"
+    },
+    {
+      "path": "docs/evidence/uxp02/check-mobile-action-contrast.cjs",
+      "group": "source",
+      "bytes": 155,
+      "sha256": "5219a32155a255836c076781dcd454be0020af4d8f6deee9408e11316d6acbdd"
+    },
+    {
+      "path": "state.md",
+      "group": "docs",
+      "bytes": 81139,
+      "sha256": "7e8dbffa770b5b7c272befb037a06a543e852928cbb9dd939395826028f3e61d"
+    },
+    {
+      "path": "implementation/UXP-02 implementation.md",
+      "group": "docs",
+      "bytes": 81938,
+      "sha256": "5c2bacc4ce09111bb32bb3407f6f3da513feee9a5916b4ca598d8acdb03109e6"
+    },
+    {
+      "path": "docs/design/README.md",
+      "group": "docs",
+      "bytes": 4957,
+      "sha256": "ce3d2a75c212ae9d44fb2e6927d44f44a3b245db1015b5728d6e62dccb252649"
+    },
+    {
+      "path": "docs/design/REFERENCE_ASSETS.md",
+      "group": "docs",
+      "bytes": 4416,
+      "sha256": "b5b5731fd6f3c7aa64bfc16dc675777a4968d10a9c587d625fb7ba7278c82dac"
+    },
+    {
+      "path": "docs/design/ResQCity_UXP02_1_Resume_Handoff.md",
+      "group": "docs",
+      "bytes": 3482,
+      "sha256": "7705b83bd8a0898f69043c3c204513a5f064dfa22b747d35693f749ad9bd37fe"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/README.md",
+      "group": "docs",
+      "bytes": 9871,
+      "sha256": "e912c63c9a19d8953d4d09817e28562c7ecbac420d4337983889c7d88ca4bd2e"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/consolidation/.gitignore",
+      "group": "docs",
+      "bytes": 131,
+      "sha256": "32b1b383fb7370a0a250a624259d54bfa0651d6f1eb011f1617a512481abe764"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/consolidation/README.md",
+      "group": "docs",
+      "bytes": 17883,
+      "sha256": "83dd11184b2eb147cad84b12adc3895260b88df5dccb545144d0244f2ec4dca5"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/consolidation/approved-baseline.json",
+      "group": "docs",
+      "bytes": 1056,
+      "sha256": "4617adfc88f6a0435fa0d1af95ad4d11d1866e23651418912961201c638e9a18"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/consolidation/check-preservation.cjs",
+      "group": "docs",
+      "bytes": 2910,
+      "sha256": "c299fe8f742dc9463acfdff6b7889f4c5a5400f78847e84efc80786b8dd65c19"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/consolidation/map-baseline-hashes.json",
+      "group": "docs",
+      "bytes": 693,
+      "sha256": "bf12996d9869855bc74669c75edf8ce26b4372d6120034db41772a3ec03769ad"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/consolidation/owner-before-m05-buttons.png",
+      "group": "docs",
+      "bytes": 62894,
+      "sha256": "5c48365708fbc97f91f08659705554abab278f383a2a4f4fc64ccafccd6035ec"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/consolidation/owner-before-m06-return.png",
+      "group": "docs",
+      "bytes": 43627,
+      "sha256": "d5c906c914f97e59beb9de3848b5b9eb17be7a7de756483ecfc35b9d7ccb1c12"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/consolidation/render-state-gallery.cjs",
+      "group": "docs",
+      "bytes": 8290,
+      "sha256": "b485c387b111f27162c318b32839001e21ced96c7fd39515fda027476afc5b0c"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/m03-map/.gitignore",
+      "group": "docs",
+      "bytes": 46,
+      "sha256": "9459342948e85e6fb6abee3ea345f55e693cb908e075346d477fa4cb0283414a"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/m03-map/README.md",
+      "group": "docs",
+      "bytes": 5647,
+      "sha256": "1fd8106adbdc9af158ab6201b2ae6681959fa9516851ada0b2a18b5819bb81a1"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/m03-map/check-scope.cjs",
+      "group": "docs",
+      "bytes": 2166,
+      "sha256": "73266a9a1dc976f7b76dd113cd276aa791311db9823f262a65ed1fecbac08cb2"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/m03-map/fetch-map.mjs",
+      "group": "docs",
+      "bytes": 2912,
+      "sha256": "1ee0b77f3c1b9cf1b9342a2aefda04df29abe03de9224a754bd1d490d32a0d2f"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/m03-map/render-map.py",
+      "group": "docs",
+      "bytes": 2862,
+      "sha256": "3285457efa2ddcad73e81bc9201a2f338ca9325d26b31a54a8e64c9a0f439874"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/m03-map/map-provenance.json",
+      "group": "docs",
+      "bytes": 2441,
+      "sha256": "ae99f7fd25cda2857c682d383b8acfb097562ef79808210da67b7f557ed95dff"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/.gitignore",
+      "group": "docs",
+      "bytes": 123,
+      "sha256": "b989d0361a86e5934b022a8b0801f01d64f008c9b9905be1458fd33a6cf3b03e"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/README.md",
+      "group": "docs",
+      "bytes": 6826,
+      "sha256": "b31a459ed0b1b793ae789083ef1bf696cebede88c12583a3389e3042f790b173"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/redact-captures.ps1",
+      "group": "docs",
+      "bytes": 3307,
+      "sha256": "9d90c73eadca59304d1109f6c18707fcc1ad4aa32f9e88d006ffbc1b8eef51d6"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/redaction-manifest.json",
+      "group": "docs",
+      "bytes": 7307,
+      "sha256": "4141040515109ce359bdcdd16f1096ce039b4c759e721b492fe909e3efc57802"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/historical-runtime.json",
+      "group": "docs",
+      "bytes": 2955,
+      "sha256": "08fab28c3bae5b7c09b23c72a88caf807fd8829f771ff9641b80364064c2a7b4"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/historical-acceptance-matrix.json",
+      "group": "docs",
+      "bytes": 4485,
+      "sha256": "c5e9d4b26a0cd60710c16a866cf773a8090f3a2e5cf08764b57dbc0c70f58c16"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/historical-validation.json",
+      "group": "docs",
+      "bytes": 707,
+      "sha256": "374eed749e2900971f6cf51c41ca3080f73584e30e64c2ab13cee50e072f4163"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/historical-browser-reconnect.json",
+      "group": "docs",
+      "bytes": 1039,
+      "sha256": "66b843861a5ba33b20e6ff41f4f8fbe5f2d18953f187ad3742db73020897c163"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/m01-home-redacted.png",
+      "group": "docs",
+      "bytes": 269713,
+      "sha256": "9111c80474a9cbac72a6f6d0966786ac127d1bfee1f7c42197ed80969853281c"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/m02-category-redacted.png",
+      "group": "docs",
+      "bytes": 205211,
+      "sha256": "e20a7f71e9897b6284a53c449702c49697b959d9358a6910736ebaaa52a5a6d9"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/m03-keyboard-redacted.png",
+      "group": "docs",
+      "bytes": 156969,
+      "sha256": "00398f6356b246e5cc94395bc647f4c2084423a91a7153bb22900e59f672dda0"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/m04-review-redacted.png",
+      "group": "docs",
+      "bytes": 245807,
+      "sha256": "c4be6328332aae2fda89a566117e7f4b1378e683acaad3fb52196d296db0b947"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/m05-queued-redacted.png",
+      "group": "docs",
+      "bytes": 241456,
+      "sha256": "c9a3bc70df9f99c876acae5f1f74c644ac196c207ed8270217f3180a797cb393"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/m05-offline-redacted.png",
+      "group": "docs",
+      "bytes": 250388,
+      "sha256": "530cfb589a8a8770aa812c42011e661105f64531b6b1424fec00e7c00cbdd6bc"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/m05-sent-redacted.png",
+      "group": "docs",
+      "bytes": 237529,
+      "sha256": "65c6db3a5bef0b2b36993df50b48d230481f41e6679bb533337a93687e8e720a"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/m06-empty-redacted.png",
+      "group": "docs",
+      "bytes": 207168,
+      "sha256": "b1765171175f66cfd6b7287744572f6dc992351832f62e07011550b865aaf291"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/m06-pending-redacted.png",
+      "group": "docs",
+      "bytes": 188428,
+      "sha256": "7e2fd75c44bfa434c7d4da8861700f459c169035e4258caad1c891cd2d512eb5"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/m06-sent-redacted.png",
+      "group": "docs",
+      "bytes": 180690,
+      "sha256": "92c0bfa8b8d6d91ddcedb77d23f5d73eb1c43740de1bdd78a5d2e065cf1ed6e0"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/m07-verified-redacted.png",
+      "group": "docs",
+      "bytes": 231008,
+      "sha256": "7343d8f68368de19067efb9ae67e752c99e1cf1d8a79a240deeb0ddebabbeb4a"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/physical-integration/published/command-center-verified-redacted.png",
+      "group": "docs",
+      "bytes": 336236,
+      "sha256": "4b2e29c65283363be4f8ea5469b3d9beb45ba18814b849304a54f9dbf34bb89c"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/README.md",
+      "group": "docs",
+      "bytes": 8402,
+      "sha256": "16843db123dc9bf487d17006507a80b08036bf254447160158ad0ecfc6a4977a"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/validate.cjs",
+      "group": "docs",
+      "bytes": 3542,
+      "sha256": "c9815c47106a449d1b481c32f23ff23efe6faa34f1913851a084de72b5facd6e"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/audit-source.cjs",
+      "group": "docs",
+      "bytes": 2876,
+      "sha256": "4ef2cc798546755465b79fd61b62b83b1e3507dd34de8769d4355a41606cb156"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/audit-publication.py",
+      "group": "docs",
+      "bytes": 8757,
+      "sha256": "ce2383fce755f2f9fcab02665b0a69183b1d90cdcea70539c002694ceeb5359d"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/curate-evidence.py",
+      "group": "docs",
+      "bytes": 3538,
+      "sha256": "ad9b24526eab56ce50589b3cf3f3c1d5a4cff03f183464c8ba51e60fd698ff76"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/approved-emitted-app.json",
+      "group": "docs",
+      "bytes": 343,
+      "sha256": "abafe6e42ac75688775ddb303414daa435006d021cdc7bd56c5896f03b979237"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/source-audit.json",
+      "group": "docs",
+      "bytes": 748,
+      "sha256": "287b2f32a9c7447bbb8f03ed8b275c384355d05aef86a1ec01c26977f0c290d1"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/validation-results.json",
+      "group": "docs",
+      "bytes": 3765,
+      "sha256": "5a929fe8c5b598322200db77d92105c4e3b1a15fa65866d2c5ad91156a2bd889"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/followup-results.json",
+      "group": "docs",
+      "bytes": 2614,
+      "sha256": "ab7d256624766b3a9fad580946cb1c316c9af618f9bc21ab7709c29e7063c968"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/typecheck.txt",
+      "group": "docs",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/lint.txt",
+      "group": "docs",
+      "bytes": 302,
+      "sha256": "7fbfa481577640a28ac382ec0d4ba777f6f336a4878b52a98b5dc79d48f2bdc0"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/tests.txt",
+      "group": "docs",
+      "bytes": 210,
+      "sha256": "e805c16c4445d3fe751a4fcda9ed6f08a722d7ecdba62501117d923bfc19fdde"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/contrast.txt",
+      "group": "docs",
+      "bytes": 1260,
+      "sha256": "76c26437676779ae36caf0ecbd0e426ae198259b03b136126402af9a66bd17a7"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/preservation.txt",
+      "group": "docs",
+      "bytes": 112,
+      "sha256": "f1d79ad9d1af9b8271143e8ffa933335202cbc60b5ba45287db1ae30527fda55"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/android-export.txt",
+      "group": "docs",
+      "bytes": 3957,
+      "sha256": "29ad98cb986a9081bdd851ae252e817d5f45b3321b38d8ee1c603653564e0679"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/web-export.txt",
+      "group": "docs",
+      "bytes": 4617,
+      "sha256": "0d7afd3577c94bb28a17ee0a40b0f4607028dda7e1f2bd58e85196df4e86f7ea"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/transport-test-lint.txt",
+      "group": "docs",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/publication-manifest.json",
+      "group": "docs",
+      "sha256": null,
+      "note": "Self-referential audit metadata; final identity is its Git blob."
+    },
+    {
+      "path": "docs/evidence/uxp02-1/checkpoint-2026-10-26/publication-audit.json",
+      "group": "docs",
+      "sha256": null,
+      "note": "Self-referential audit metadata; final identity is its Git blob."
+    }
+  ]
+}

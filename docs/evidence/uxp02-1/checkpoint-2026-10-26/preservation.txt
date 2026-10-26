@@ -1,0 +1,1 @@
+PASS: accepted M01–M04 functions, App behavior, exact material/atmosphere, and all four map hashes preserved.

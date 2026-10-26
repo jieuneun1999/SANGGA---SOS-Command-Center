@@ -1,0 +1,61 @@
+{
+  "observedAt": "2026-10-26T14:03:05.356Z",
+  "baselineHead": "6f03d25031c5ce7ce8384f3db9b274cacbe20e07",
+  "kind": "Fresh non-destructive checkpoint validation; no SOS or database writes",
+  "sourceHashes": {
+    "apps/mobile/App.tsx": "125ae864925ea38cec27cd7ab2c967d81bc3bb5a543cd605dd59a2b3846a2d42",
+    "apps/mobile/package.json": "dad214accceb51c3bd8eff2364b177e5adcd97b5528055d4124af1b1351ec21c",
+    "pnpm-lock.yaml": "81728756cc3feb35f1cedfa97fafda4691f1dc4395325d9888d64a644325acdb",
+    "apps/mobile/src/sos/transport.ts": "6d595a36666896692e6361024d4fd4b12a25677a29263ce443cd4dc27c94fc5a",
+    "apps/mobile/src/sos/transport.test.ts": "be2ce571a19dc3d0168830d0755a5ea2408fc7da9205598d32aa691425b7baae",
+    "apps/mobile/src/MobilePrimitives.tsx": "fd8cb22e5d6f3a915fd69f56fc1d5fb94b17cf3b197732dd0f4f97cb234b6553",
+    "apps/mobile/src/LocationMapPreview.tsx": "3e37a514e0295a5d04887d18416d58ec2848712e6e7cdb0f68eddb13a15e5e48",
+    "apps/mobile/src/location-map.ts": "dd2423a3bb806d723d62f44d681f82a2b62f4c3411e4843b21956bf63360fdf8",
+    "apps/mobile/src/location-map.test.ts": "1203a88bfd43a70e046227a4a07f2c95c07a32cf213af8814cbe3aa77da95903",
+    "apps/mobile/src/theme/assets/quezon-city-location-preview.png": "48c3e59f913a14c8be207c2f52c1c59ed9b0d31304a0b358548ddd74050fc80b",
+    "apps/mobile/src/theme/resqcity-theme.ts": "e16b6c1a695c74e6955015ada1061524e1dde1e46f6fadb9a9d28bab1d6f4a71",
+    "apps/mobile/src/theme/sos-home-theme.ts": "e1f2967a598088343ddbcfa08910007654f0611ed0967a4901dc2669a15accfb",
+    "apps/mobile/src/ResQCityScreenBackground.tsx": "c020719832d287501dab1dc5258d064077dbcd7ca61bcd670cdea954eb8b911c",
+    "apps/mobile/src/mobile-flow-presentation.test.tsx": "370b6724bc0ba37c926d5e2957fa4ed5d1339fd34e6748de6bd8eb238e4b44df"
+  },
+  "results": [
+    {
+      "name": "transport-test-lint",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "src/sos/transport.test.ts",
+        "--max-warnings",
+        "0"
+      ],
+      "cwd": "apps\\mobile",
+      "status": "PASS",
+      "exitCode": 0,
+      "elapsedMs": 45082
+    },
+    {
+      "name": "tests",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--maxWorkers=1"
+      ],
+      "cwd": "apps\\mobile",
+      "status": "PASS",
+      "exitCode": 0,
+      "elapsedMs": 8657
+    },
+    {
+      "name": "preservation",
+      "command": [
+        "node",
+        "docs/evidence/uxp02-1/consolidation/check-preservation.cjs"
+      ],
+      "cwd": ".",
+      "status": "PASS",
+      "exitCode": 0,
+      "elapsedMs": 598
+    }
+  ]
+}

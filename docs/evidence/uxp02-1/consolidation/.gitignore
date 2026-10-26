@@ -1,0 +1,3 @@
+# Historical raw receipts remain local; current public checks are indexed in README.
+/source-receipt.json
+/validation-results.json

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "candidateFiles": 77,
+  "priorLocalCommitFilesScanned": 66,
+  "findings": [],
+  "secretScanner": "Project-local pattern scan; no dedicated gitleaks executable installed",
+  "imageReview": "Actual raw and labeled redacted copies reviewed; personal map geography masked",
+  "limitations": "Pattern scanning and manual image review are not exhaustive security certification."
+}

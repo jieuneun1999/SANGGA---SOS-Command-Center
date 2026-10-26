@@ -1,0 +1,77 @@
+{
+  "kind": "Curated historical observations, not a new runtime test or untouched raw receipt",
+  "observedAt": "2026-10-26T13:16:41.295Z",
+  "baselineHead": "6f03d25031c5ce7ce8384f3db9b274cacbe20e07",
+  "versions": {
+    "expo": "58.0.19",
+    "react": "19.3.0",
+    "react-native": "0.88.0",
+    "expo-sqlite": "58.0.14",
+    "expo-location": "58.0.19",
+    "vitest": "4.1.11"
+  },
+  "sourceHashes": {
+    "apps/mobile/App.tsx": "125ae864925ea38cec27cd7ab2c967d81bc3bb5a543cd605dd59a2b3846a2d42",
+    "apps/mobile/package.json": "dad214accceb51c3bd8eff2364b177e5adcd97b5528055d4124af1b1351ec21c",
+    "pnpm-lock.yaml": "81728756cc3feb35f1cedfa97fafda4691f1dc4395325d9888d64a644325acdb",
+    "apps/mobile/src/sos/transport.ts": "6d595a36666896692e6361024d4fd4b12a25677a29263ce443cd4dc27c94fc5a",
+    "apps/mobile/src/sos/transport.test.ts": "4c73822f1f8aee7e2bea6fa8a89a038c23d11b21da4afbe8ccfd6f012cbc3212",
+    "apps/mobile/src/LocationMapPreview.tsx": "3e37a514e0295a5d04887d18416d58ec2848712e6e7cdb0f68eddb13a15e5e48",
+    "apps/mobile/src/location-map.ts": "dd2423a3bb806d723d62f44d681f82a2b62f4c3411e4843b21956bf63360fdf8",
+    "apps/mobile/src/theme/assets/quezon-city-location-preview.png": "48c3e59f913a14c8be207c2f52c1c59ed9b0d31304a0b358548ddd74050fc80b"
+  },
+  "device": {
+    "model": "Vivo V2109",
+    "expoGo": "58.0.5"
+  },
+  "controlledReport": {
+    "id": 644,
+    "status": "VERIFIED",
+    "clientIdentitySha256": "295137d64122320e7efe8035035250b6a1adef7b50f97d2ec83585c7cf85a731",
+    "peopleCount": 1,
+    "location": "REDACTED: genuine physical-device coordinates"
+  },
+  "oracle": {
+    "matchingClientRows": 1,
+    "createReportAudits": 1,
+    "markVerifiedAudits": 1,
+    "actor": "REDACTED: authenticated local test operator",
+    "incidentLinks": 0,
+    "dispatchCreated": false
+  },
+  "replay": {
+    "observedAt": "2026-10-26T13:04:25.812Z",
+    "calls": [
+      {
+        "http": 201,
+        "id": 644
+      },
+      {
+        "http": 201,
+        "id": 644
+      }
+    ],
+    "snapshotMatches": 1,
+    "totalReports": 35
+  },
+  "realtime": {
+    "createdNotificationsForSameIdentity": 2,
+    "displayedReportsAndMarkers": 1,
+    "exactlyOnceEmission": "NOT ESTABLISHED",
+    "independentUpdatedEventCapture": "NOT RUN"
+  },
+  "redactions": [
+    "Precise GPS",
+    "LAN and phone network identifiers",
+    "Raw client identity",
+    "Operator identity",
+    "Runtime process/session handles"
+  ],
+  "rawProvenance": {
+    "final-source-receipt.json": "339341086d5898b4d6cf2e0c291fa0999d877ebbc7fd759244bf214a94891388",
+    "idempotent-replay.json": "8c892dd7ddbaae3fb2eb8f7eec2731321f7d27303049adb5bec60432dd0510fe",
+    "oracle-final-readback.txt": "e19bf18bc2b15127c08f02e829c4378e7c605ae30944ee28a4031dc7bc5b0f1f",
+    "controlled-realtime.jsonl": "6c40fd6ad48ca8641c0be7ad9696781f32b6e6d8ac51c9ccbdf06d1d334c55cc",
+    "controlled-report.json": "256c12c00a30a737cc6dcede9b8a3f2766214b99ed2bae72780a599939ae1b63"
+  }
+}

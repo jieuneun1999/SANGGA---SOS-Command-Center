@@ -1,0 +1,8 @@
+
+ RUN  v4.1.11 <WORKTREE>/apps/mobile
+
+
+ Test Files  12 passed (12)
+      Tests  81 passed (81)
+   Start at  22:03:51
+   Duration  7.74s (transform 842ms, setup 0ms, import 1.52s, tests 408ms, environment 2ms)

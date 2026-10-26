@@ -9,11 +9,31 @@ ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 ## Lifecycle
 
 STATUS: M6_M8_ACTIVE_WIP_VALIDATION
-READINESS: CP1-CP7 are verified against the live local Oracle/API/browser evidence, including CP6 action/reconnect. Auxiliary markers `UXP1_READY` and `UXP2_DEMO_READY_IN_SANDBOX` record UI-only checkpoints; the UXP-02 marker is the historical 2026-09-24 sandbox demo, not current owner visual acceptance, which remains failed/open. Neither marker changes canonical status or promotes this work to Milestone 9. Final reconciliation and release/merge remain separate owner actions. No release claim is made.
+READINESS: CP1-CP7 have historical local Oracle/API/browser verification, including CP6 action/reconnect. Auxiliary `UXP1_READY` and `UXP2_DEMO_READY_IN_SANDBOX` remain historical UI checkpoints. The owner now accepts Mobile M01–M07 and the observed physical integration slice as recorded below; historical Command Center visual acceptance remains failed/open. Canonical status, final reconciliation and release/merge gates are unchanged. No Milestone 9 or release claim is made.
 SCOPE: Preserved M0–M5 foundation and first slice; M6–M8 is active/incomplete, not excluded.
-NEXT_ACTION: Owner reviews UXP-02.1 M02–M04 and the shared backdrop in Expo web. M01 is owner visually approved. NATIVE_ACCEPTANCE_PENDING through later Expo Go/device validation. Stop before M05–M07 content redesign; no release claim.
-ACTIVE_PACKET: implementation/UXP-02 implementation.md, section UXP-02.1 Phase 2 packet, 2026-10-26
-CHECKPOINT: docs/evidence/uxp02-1/phase2/README.md
+NEXT_ACTION: Stop after the owner-authorized mobile checkpoint publication and remote SHA readback. Await a separate owner instruction for planned UXP-02.2 Command Center convergence from the verified checkpoint. Broader accessibility/device acceptance, physical in-coverage map imagery and M6–M8 final reconciliation remain open.
+ACTIVE_PACKET: implementation/UXP-02 implementation.md, section Mobile Visual Acceptance + Physical E2E Integration Checkpoint, 2026-10-26
+CHECKPOINT: docs/evidence/uxp02-1/checkpoint-2026-10-26/README.md
+
+## 2026-10-26 — Mobile Visual Acceptance + Physical E2E Integration Checkpoint
+
+The owner explicitly approves current M01–M07 visuals and the shared mobile design system for this development checkpoint; M03's implementation and truthful coverage limits are accepted. The observed native offline/restart/reconnect delivery, Oracle uniqueness, Command Center acknowledgement and phone VERIFIED readback are accepted within their recorded test scope. This supersedes historical pending-mobile/owner-review statements only. Historical Command Center visual failures remain open. Canonical lifecycle stays `M6_M8_ACTIVE_WIP_VALIDATION`; CP8, M6–M8 final reconciliation, full dispatch tracking, accessibility certification and release are not complete.
+
+The owner authorizes exact-path commits and a normal push only to `codex/uxp02-1-mobile-blackened-revamp`. Source commit `39c84d686641fa52a234243b0b0b2e1c2957fd01` holds Mobile UI, map and SDK/native types atomically; curated evidence/state form a separate commit. Raw personal GPS captures and runtime credentials/session artifacts remain local; labeled redacted copies retain provenance hashes. Fresh non-destructive checks are separate from historical physical observations. No additional SOS or Oracle write was performed for publication. Main, API/Oracle/Command Center implementation, M9, tags, PRs, merges and deployments are outside this packet.
+
+Future Dispatched, En Route, On Scene and Resolved remain awaiting authoritative operational information. Two created notifications for one report identity were observed despite one stored/displayed record; exactly-once realtime emission remains an investigation item. TalkBack/large text, more devices/keyboards, physical in-coverage map, physical multi-report Retry All and fresh-session offline VERIFIED persistence remain open. Historical report 641's origin remains unproven. See the current checkpoint for evidence and next-phase proposal.
+
+## Physical local integration (2026-10-26)
+
+Owner-authorized SDK 58 alignment and physical phone operation are complete for the exercised scope. Vivo V2109 / Expo Go 58.0.5 opened through the real LAN QR. The controlled synthetic report 644 survived an API outage and cold native restart, delivered automatically after Wi-Fi reconnection, and remained one Oracle row after two identical replays. Actual Command Center UI acknowledgement and phone VERIFIED readback match; Oracle confirms one CREATE_REPORT and one MARK_VERIFIED by operator, with no incident link. Native keyboard/250-character Continue, eight categories, Review/Edit, empty/pending/sent history and navigation were exercised. The outage exposed an unbounded mobile HTTP wait; a 15-second retryable transport deadline fixes it, with failing-before/passing-after tests. All 81 mobile tests, typecheck, lint, Android/web exports, contrast, App emitted-JS/map preservation and whitespace pass. See the active evidence matrix for remaining NOT RUN checks and the unrelated earlier receipt 641. This is a local demonstration, not blanket native acceptance, milestone promotion or release. Current approved visuals remain intact; no Command Center/API/schema/M9 source changes or Git publication.
+
+## Mobile consolidation / M05–M07 (2026-10-26)
+
+The owner approved M01–M04's direction and authorized the remaining Citizen Mobile screens. The existing theme now owns the exact accepted material and atmospheric values. Shared buttons, surfaces, state tags and stable SOS/Progress/Reports navigation replace legacy variants. M05 has a native cloud illustration and truthful transmission/retry states; M06 has concise history with distinct read/empty/error states; M07 uses the selected server-backed record, with future stages awaiting. M01–M04 content/geometry and the four M03 map files are preserved by source/hash checks. Source-rendered synthetic references cover M05–M07 at 411 × 891 and 360 × 740; these are not browser screenshots or native evidence. See [current evidence and open acceptance checklist](./docs/evidence/uxp02-1/consolidation/README.md). Work remains uncommitted. Command Center, API/Oracle, queue/transport contracts and M9 are unchanged.
+
+## M03 map follow-up (2026-10-26, preserved baseline)
+
+Owner requested the master reference's dark map preview inside Location & Details. The uncommitted follow-up adds one offline geographic snapshot of the existing public demo area and coordinate-driven centering within that coverage, with truthful unavailable/demo states and no map-adjustment affordance. TypeScript, lint, 69 tests, scope, contrast, web and Android exports pass. Actual M03 screenshots, compact fit and native acceptance remain unverified because local browser use is disabled in the current tool session. The owner authorized enabling it, but no supported toggle is exposed; no global settings were changed. See [M03 map evidence](./docs/evidence/uxp02-1/m03-map/README.md). No new commit or external report was made.
 
 ## Latest scoped Phase 2 checkpoint (2026-10-26)
 

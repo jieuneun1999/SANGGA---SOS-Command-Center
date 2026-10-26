@@ -1,8 +1,10 @@
 # UXP-02.1 mobile review checkpoints
 
-Current: [Phase 2 — shared backdrop and M02–M04](phase2/README.md). M01 is owner visually approved and locally checkpointed as `3c5c186`. Phase 2 is ready for owner web review; native acceptance remains pending. Stop before M05–M07 content redesign.
+Latest: [2026-10-26 accepted mobile checkpoint](checkpoint-2026-10-26/README.md), with owner-approved M01–M07, SDK 58, fresh validation and a scoped development-branch publication. [Actual physical integration evidence](physical-integration/README.md) is curated/redacted and distinguished from historical source-rendered references. Future dispatch stages and broader acceptance remain open. The historical records below do not supersede this acceptance.
 
-The M01-only receipts below are historical and retain their original scope and dates. Use the Phase 2 scope checker for current source; the earlier M01-only checker intentionally does not permit M02–M04 changes.
+Preserved baseline: [M03 read-only map preview](m03-map/README.md), [consolidation history](consolidation/README.md) and [Phase 2](phase2/README.md). Phase 2 screenshots predate the map addition and M05–M07 work. M01 checkpoint `3c5c186` remains in history. Earlier pending-native statements below are historical, with only the specifically observed physical gates superseded.
+
+The earlier receipts and scope checks retain their historical scope and dates. Use the consolidation preservation checker for current source; older M01/Phase 2/map-only checkers intentionally exclude later authorized work.
 
 Current owner-directed image assessment and Citywide removal are recorded in [M01 image fidelity follow-up](m01-fidelity/README.md). Prior correction receipts below remain historical.
 

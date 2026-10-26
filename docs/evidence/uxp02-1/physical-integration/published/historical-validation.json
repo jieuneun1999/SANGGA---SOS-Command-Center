@@ -1,0 +1,36 @@
+{
+  "kind": "Historical physical-integration validation, not freshly rerun",
+  "rawSha256": "4ee6a0b0ccfc6ad4961be1cef62e612dd9edcc0efe8575207ab8b1b79b0d6e66",
+  "results": [
+    {
+      "name": "typecheck",
+      "status": "PASS",
+      "exit": 0,
+      "elapsedMs": 37735
+    },
+    {
+      "name": "lint",
+      "status": "PASS",
+      "exit": 0,
+      "elapsedMs": 216475
+    },
+    {
+      "name": "tests",
+      "status": "PASS",
+      "exit": 0,
+      "elapsedMs": 6342
+    },
+    {
+      "name": "android-export",
+      "status": "PASS",
+      "exit": 0,
+      "elapsedMs": 20219
+    },
+    {
+      "name": "web-export",
+      "status": "PASS",
+      "exit": 0,
+      "elapsedMs": 11437
+    }
+  ]
+}

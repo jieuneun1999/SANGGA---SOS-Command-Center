@@ -1,0 +1,5 @@
+# Private originals, runtime receipts, UI dumps and session artifacts stay local.
+/*
+!/.gitignore
+!/README.md
+!/published/

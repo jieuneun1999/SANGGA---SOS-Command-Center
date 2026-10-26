@@ -1,0 +1,106 @@
+{
+  "kind": "Selected historical matrix, unchanged check entries; not fresh checkpoint results",
+  "rawSha256": "5d5b445be473bd813663d906a0299f3d1bc692066014ffe32b12d418d017088b",
+  "checks": [
+    {
+      "check": "Expo Go physical connection",
+      "status": "PASS",
+      "evidence": "Owner QR confirmation; ExperienceActivity and actual native captures."
+    },
+    {
+      "check": "M01 native Home and real GPS",
+      "status": "PASS",
+      "evidence": "Location available, accuracy 100 m, online; queue 1 before send recovery and 0 after."
+    },
+    {
+      "check": "M02 eight-category transitions and Android Back",
+      "status": "PASS",
+      "evidence": "native-category-navigation.json"
+    },
+    {
+      "check": "M03 keyboard, 250 character limit, Review/Edit, counter minimum",
+      "status": "PASS",
+      "evidence": "Native keyboard remains open with Continue visible and usable; 250/250 clamp; 1/2 counter and disabled lower bound."
+    },
+    {
+      "check": "M03 read-only map available at physical coordinates",
+      "status": "NOT RUN",
+      "evidence": "Physical location lies outside the bundled demo map coverage; truthful unavailable state observed. In-coverage native imagery not asserted."
+    },
+    {
+      "check": "M04 payload fidelity",
+      "status": "PASS",
+      "evidence": "Actual OTHER, one person, 84 character synthetic message and real GPS match Oracle."
+    },
+    {
+      "check": "M05 API outage, timeout and native restart persistence",
+      "status": "PASS",
+      "evidence": "One saved report restored after cold Expo Go restart with API stopped; zero matching Oracle rows during outage; manual retry count 3 to 4."
+    },
+    {
+      "check": "M05 actual phone offline and reconnect",
+      "status": "PASS",
+      "evidence": "Wi-Fi disabled while mobile data already off; retry disabled. Restoring Wi-Fi automatically sent the same report. Both original settings restored."
+    },
+    {
+      "check": "M06 empty, pending/offline, sent and no invalid retry",
+      "status": "PASS",
+      "evidence": "Native captures; one sent report restored after final normal Expo reload."
+    },
+    {
+      "check": "M06 Retry All with multiple pending reports",
+      "status": "NOT RUN",
+      "evidence": "Exactly one synthetic report authorized for this controlled run; existing automated coverage remains separate."
+    },
+    {
+      "check": "M07 server RECEIVED and VERIFIED readback",
+      "status": "PASS",
+      "evidence": "Native captures for 644 and matching reference; future lifecycle stages remain awaiting."
+    },
+    {
+      "check": "Oracle uniqueness and audit",
+      "status": "PASS",
+      "evidence": "One client row, one CREATE_REPORT, one MARK_VERIFIED by operator; no incident link."
+    },
+    {
+      "check": "Idempotent replay",
+      "status": "PASS",
+      "evidence": "Two concurrent POST replays with the same stored client ID return 644; total reports remain 35."
+    },
+    {
+      "check": "Command Center rendered queue and map",
+      "status": "PASS",
+      "evidence": "Actual browser capture; matching selected coordinates, one marker and one queue row."
+    },
+    {
+      "check": "Command Center operator acknowledgement",
+      "status": "PASS",
+      "evidence": "Existing operator signs in through real UI and acknowledges only 644."
+    },
+    {
+      "check": "Realtime ingestion",
+      "status": "PASS",
+      "evidence": "sos.created observed for 644. Two notifications for the same identity; one stored/displayed report."
+    },
+    {
+      "check": "Realtime update event independent capture",
+      "status": "NOT RUN",
+      "evidence": "The finite socket observer ended before acknowledgement; browser confirmation and phone status readback are independently observed."
+    },
+    {
+      "check": "Browser disconnect/reconnect and REST reconciliation",
+      "status": "PASS",
+      "evidence": "Actual API restart; WebSocket close; snapshot GET 200; one marker; no page reload. Network emulation alone did not disconnect the existing socket and is not counted as proof."
+    },
+    {
+      "check": "Large text, TalkBack, broad native device matrix",
+      "status": "NOT RUN",
+      "evidence": "No global phone accessibility settings changed."
+    },
+    {
+      "check": "Automated checks",
+      "status": "PASS",
+      "evidence": "81 tests/12 files; typecheck, lint, Android and web exports, contrast, App emitted-JS/map preservation, whitespace."
+    }
+  ]
+}

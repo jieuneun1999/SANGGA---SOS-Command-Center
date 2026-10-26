@@ -1,0 +1,61 @@
+{
+  "capturedAt": "2026-10-26T09:43:41.555Z",
+  "center": {
+    "latitude": 14.676,
+    "longitude": 121.0437
+  },
+  "zoom": 14,
+  "size": 1024,
+  "worldPixels": 8388608,
+  "metadataUrl": "https://tiles.openfreemap.org/planet",
+  "tiles": [
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261018_080001_pt/14/13699/7515.pbf",
+      "bytes": 222246,
+      "sha256": "f92f4248ce2a85f9ccc3b34456a69f4c696d5b5b4ccf33a1d80e22c6a4865d69"
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261018_080001_pt/14/13699/7516.pbf",
+      "bytes": 335338,
+      "sha256": "e05b2807d7e5025c6911ef3d176cfe2b5becfa3d0941e6896ca3e64a4be84835"
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261018_080001_pt/14/13699/7517.pbf",
+      "bytes": 416531,
+      "sha256": "f3121f7824b75289cf30ed27035c29fcf015022d3fcd637e709938769fb95f28"
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261018_080001_pt/14/13700/7515.pbf",
+      "bytes": 386139,
+      "sha256": "1e5ca821d79f31986ecd9913c4ef78e26f76080431289808b83323d768529115"
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261018_080001_pt/14/13700/7516.pbf",
+      "bytes": 414881,
+      "sha256": "8e57d41457f6f9e1be114601cb7c963f9a2da8386afe1b07ac1e28627bbb762d"
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261018_080001_pt/14/13700/7517.pbf",
+      "bytes": 401737,
+      "sha256": "0517d1f0598e598091774bb775dfb90cb0f28f7ad55531f6c6950c313b25bf0d"
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261018_080001_pt/14/13701/7515.pbf",
+      "bytes": 424707,
+      "sha256": "675b7f0616d7b34399f12fa0a0aaaf491a691930a32a9640c66685034b198e99"
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261018_080001_pt/14/13701/7516.pbf",
+      "bytes": 382214,
+      "sha256": "6a5c37a7521794694576122ded2bc243cbe00702bbee5f54e8d018b924defd86"
+    },
+    {
+      "url": "https://tiles.openfreemap.org/planet/20261018_080001_pt/14/13701/7517.pbf",
+      "bytes": 375106,
+      "sha256": "a097fc0bc75b6e33a862956cd4c151d66999815b45c26e06cacff4ac7fdfd804"
+    }
+  ],
+  "attribution": "© OpenMapTiles · © OpenStreetMap contributors · OpenFreeMap",
+  "runtime": "Bundled geographic snapshot. No runtime tile requests or device-location disclosure.",
+  "rendering": "Deterministic Web Mercator rasterization of actual vector geometry; no fabricated streets or generated imagery."
+}

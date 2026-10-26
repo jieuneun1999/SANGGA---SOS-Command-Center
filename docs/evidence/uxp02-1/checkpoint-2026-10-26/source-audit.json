@@ -1,0 +1,24 @@
+{
+  "observedAt": "2026-10-26T14:13:26.368Z",
+  "baselineHead": "6f03d25031c5ce7ce8384f3db9b274cacbe20e07",
+  "status": "PASS",
+  "changedImporters": [
+    "apps/mobile"
+  ],
+  "nonMobileImportersPreserved": true,
+  "nonMobileImporterHashes": {
+    "apps/api": "61f98b42444cbe491b0f1b588e535f0dc9f2e47e50226f1df76e27e381ed84ec",
+    "apps/command-center": "c77509a93413f5eea6e1ec1d26ebd906b43c3d4625e12d0b5f8ce13e1a4c600c"
+  },
+  "installedVersions": {
+    "expo": "58.0.19",
+    "react-native": "0.88.0",
+    "react": "19.3.0",
+    "expo-location": "58.0.19",
+    "expo-sqlite": "58.0.14"
+  },
+  "emittedAppPreserved": true,
+  "mapHashGate": "consolidation/check-preservation.cjs",
+  "forbiddenProductChanges": false,
+  "diffWhitespace": "PASS"
+}
