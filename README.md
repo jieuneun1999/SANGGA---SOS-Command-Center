@@ -1,3 +1,7 @@
+> **Current UI/UX design authority (2026-10-26):** [Design index](docs/design/README.md) · [Frozen screens](docs/design/ResQCity_Frozen_Screen_Structure_v1.md) · [Blackened Navy direction](docs/design/ResQCity_Blackened_Navy_Visual_Direction_v1.md). These govern future visual work; they do not mean the new palette has shipped or M6–M8 is released.
+
+---
+
 # ResQCity
 
 ResQCity is an Oracle-powered disaster-response and citizen SOS information

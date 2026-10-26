@@ -1,3 +1,7 @@
+> **Historical implementation record — M3–M5 only (2026-10-26 documentation notice).** This file's design tokens, palettes, and component descriptions are evidence of that earlier verified first slice, **not** the current visual specification. For future UI/UX decisions start at [the design authority index](docs/design/README.md), [Blackened Navy direction](docs/design/ResQCity_Blackened_Navy_Visual_Direction_v1.md), and [frozen screen map](docs/design/ResQCity_Frozen_Screen_Structure_v1.md). Keep the historical implementation findings below unchanged.
+
+---
+
 # ResQCity implemented design
 
 **Status:** finish-reviewed implementation record for the bounded M3–M5 first

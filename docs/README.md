@@ -1,3 +1,7 @@
+> **Current UI/UX docs (updated 2026-10-26):** Start with the [design authority index](design/README.md), [frozen screen structure](design/ResQCity_Frozen_Screen_Structure_v1.md) / [CSV](design/ResQCity_Frozen_Screen_Map_v1.csv), and [Blackened Navy visual direction](design/ResQCity_Blackened_Navy_Visual_Direction_v1.md). Older milestone statements below are dated historical documentation, not a new acceptance or release claim.
+
+---
+
 # ResQCity documentation
 
 Milestone 2 remains the verified Oracle baseline. The bounded M3–M5 first
