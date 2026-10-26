@@ -1,3 +1,7 @@
+> **HISTORICAL UXP-02 fidelity audit — 2026-10-26 notice.** Its earlier mobile reference, candidate artwork, screenshots and routing advice are research/validation history. They are **not approval of the current Blackened Navy design**, nor evidence that the new direction is coded. For the next UI phase follow [current design index](./README.md), [Blackened Navy direction](./ResQCity_Blackened_Navy_Visual_Direction_v1.md), and [frozen screen structure](./ResQCity_Frozen_Screen_Structure_v1.md). Preserve this audit's historical findings unchanged.
+
+---
+
 # UXP-02 UI fidelity capability audit
 
 **Date:** 2026-10-04

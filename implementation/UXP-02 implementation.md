@@ -1,3 +1,7 @@
+> **HISTORICAL UXP-02 implementation/research plan — not the current visual palette authority (2026-10-26).** Preserve this document's analysis, contracts and retrospective statements. Its early deep-navy/electric-blue mockup emphasis has been superseded by [Blackened Navy v1](../docs/design/ResQCity_Blackened_Navy_Visual_Direction_v1.md). Screen/domain ownership is frozen in [Structure v1](../docs/design/ResQCity_Frozen_Screen_Structure_v1.md); when authorized, follow [UXP-02.1 resume handoff](../docs/design/ResQCity_UXP02_1_Resume_Handoff.md). No source revision, QA success, CP8 closure or M9 promotion follows from this notice.
+
+---
+
 # ResQCity UXP-02 Visual System Unification — Deep Research and Codex Implementation Plan
 
 ## Research verdict and current repository baseline

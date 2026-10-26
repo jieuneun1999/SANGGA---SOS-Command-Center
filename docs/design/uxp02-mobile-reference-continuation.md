@@ -1,3 +1,7 @@
+> **ARCHIVED UXP-02 execution/visual-reference packet — 2026-10-26 navigation notice.** This file preserves historical narrow edit instructions, hashes, experiments and evidence. **Do not execute its old task prompts, apply its old palette, or infer current owner visual acceptance from them.** The now-approved successor direction is [Blackened Navy v1](./ResQCity_Blackened_Navy_Visual_Direction_v1.md); navigation/content follow [Frozen Screens](./ResQCity_Frozen_Screen_Structure_v1.md) and [CSV](./ResQCity_Frozen_Screen_Map_v1.csv). New implementation planning is [UXP-02.1 handoff](./ResQCity_UXP02_1_Resume_Handoff.md). Existing M6–M8 state and known Q4 keyboard failure remain open.
+
+---
+
 ## Current checkpoint pause (2026-10-05)
 
 UXP-02 is paused for external WIP review. This notice supersedes the continuation and execution instructions preserved below; the older packets and receipts remain historical context, not current work authorization. The Q4 Android keyboard experiment failed because Continue remained partially obscured with the keyboard open after scrolling; its source change remains local and outside the checkpoint candidate. OWNER VISUAL ACCEPTANCE HAS NOT PASSED. No UXP-03, M9 promotion, main merge, or release is authorized. Current work is limited to completing the checkpoint review and incorporating Sol's fresh validation results.
