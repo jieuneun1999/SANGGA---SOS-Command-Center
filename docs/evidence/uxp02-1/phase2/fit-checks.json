@@ -1,0 +1,84 @@
+[
+  {
+    "screen": "M04 normal 360x740",
+    "actions": [
+      {
+        "bottom": 52,
+        "height": 48,
+        "label": "Go back",
+        "top": 4
+      },
+      {
+        "bottom": 662,
+        "height": 52,
+        "label": "Edit report",
+        "top": 610
+      },
+      {
+        "bottom": 724,
+        "height": 52,
+        "label": "Send SOS",
+        "top": 672
+      }
+    ],
+    "scrollAreas": [
+      {
+        "height": 544,
+        "overflow": false,
+        "scrollHeight": 544,
+        "scrollTop": 0
+      }
+    ],
+    "viewport": [
+      360,
+      740
+    ]
+  },
+  {
+    "screen": "M03 normal 360x740",
+    "actions": [
+      {
+        "bottom": 52,
+        "height": 48,
+        "label": "Go back",
+        "top": 4
+      },
+      {
+        "bottom": 285,
+        "height": 48,
+        "label": "Update location",
+        "top": 237
+      },
+      {
+        "bottom": 427,
+        "height": 48,
+        "label": "Decrease people count",
+        "top": 379
+      },
+      {
+        "bottom": 427,
+        "height": 48,
+        "label": "Increase people count",
+        "top": 379
+      },
+      {
+        "bottom": 724,
+        "height": 52,
+        "label": "Continue",
+        "top": 672
+      }
+    ],
+    "scrollAreas": [
+      {
+        "height": 604,
+        "overflow": false,
+        "scrollHeight": 604,
+        "scrollTop": 0
+      }
+    ],
+    "viewport": [
+      360,
+      740
+    ]
+  }
+]

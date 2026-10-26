@@ -1,0 +1,17 @@
+{
+  "clientReportId": "uxp02-1-ui-fixture",
+  "payload": {
+    "clientReportId": "uxp02-1-ui-fixture",
+    "emergencyType": "MEDICAL",
+    "peopleCount": 1,
+    "reportedAt": "2026-10-26T08:00:00.000Z",
+    "latitude": 14.676,
+    "longitude": 121.0437,
+    "description": "SYNTHETIC UI FIXTURE ONLY. No real SOS was sent."
+  },
+  "status": "SENT",
+  "retryCount": 0,
+  "createdAt": "2026-10-26T08:00:00.000Z",
+  "updatedAt": "2026-10-26T08:00:00.000Z",
+  "serverReference": "SYNTHETIC-UI-ONLY"
+}

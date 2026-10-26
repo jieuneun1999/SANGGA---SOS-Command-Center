@@ -1,0 +1,2413 @@
+{
+  "checks": [
+    {
+      "name": "M01 411 final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Saved reports",
+          "rect": {
+            "bottom": 56,
+            "height": 48,
+            "left": 343,
+            "right": 391,
+            "top": 8,
+            "width": 48,
+            "x": 343,
+            "y": 8
+          }
+        },
+        {
+          "disabled": null,
+          "label": "SOS. Start an emergency report",
+          "rect": {
+            "bottom": 518.796875,
+            "height": 243.59375,
+            "left": 83.703125,
+            "right": 327.296875,
+            "top": 275.203125,
+            "width": 243.59375,
+            "x": 83.703125,
+            "y": 275.203125
+          }
+        },
+        {
+          "disabled": null,
+          "label": "Queue: 0. No reports waiting",
+          "rect": {
+            "bottom": 817,
+            "height": 48,
+            "left": 20,
+            "right": 293.53125,
+            "top": 769,
+            "width": 273.53125,
+            "x": 20,
+            "y": 769
+          }
+        },
+        {
+          "disabled": null,
+          "label": "SOS",
+          "rect": {
+            "bottom": 882.5,
+            "height": 48,
+            "left": 4,
+            "right": 138.328125,
+            "top": 834.5,
+            "width": 134.328125,
+            "x": 4,
+            "y": 834.5
+          }
+        },
+        {
+          "disabled": null,
+          "label": "Progress",
+          "rect": {
+            "bottom": 882.5,
+            "height": 48,
+            "left": 138.328125,
+            "right": 272.671875,
+            "top": 834.5,
+            "width": 134.34375,
+            "x": 138.328125,
+            "y": 834.5
+          }
+        },
+        {
+          "disabled": null,
+          "label": "Reports",
+          "rect": {
+            "bottom": 882.5,
+            "height": 48,
+            "left": 272.671875,
+            "right": 407,
+            "top": 834.5,
+            "width": 134.328125,
+            "x": 272.671875,
+            "y": 834.5
+          }
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 891,
+            "height": 827,
+            "left": 0,
+            "right": 411,
+            "top": 64,
+            "width": 411,
+            "x": 0,
+            "y": 64
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        411,
+        891
+      ]
+    },
+    {
+      "name": "M02 411 final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Medical Emergency. Injury or urgent health concern",
+          "rect": {
+            "bottom": 324,
+            "height": 108,
+            "left": 20,
+            "right": 200.5,
+            "top": 216,
+            "width": 180.5,
+            "x": 20,
+            "y": 216
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Fire & Smoke. Smoke, flames, or a burning building",
+          "rect": {
+            "bottom": 324,
+            "height": 108,
+            "left": 210.5,
+            "right": 391,
+            "top": 216,
+            "width": 180.5,
+            "x": 210.5,
+            "y": 216
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Police / Crime. Safety threat or crime in progress",
+          "rect": {
+            "bottom": 442,
+            "height": 108,
+            "left": 20,
+            "right": 200.5,
+            "top": 334,
+            "width": 180.5,
+            "x": 20,
+            "y": 334
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Traffic Accident. Collision or dangerous road condition",
+          "rect": {
+            "bottom": 442,
+            "height": 108,
+            "left": 210.5,
+            "right": 391,
+            "top": 334,
+            "width": 180.5,
+            "x": 210.5,
+            "y": 334
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Natural Disaster. Flooding or severe weather event",
+          "rect": {
+            "bottom": 560,
+            "height": 108,
+            "left": 20,
+            "right": 200.5,
+            "top": 452,
+            "width": 180.5,
+            "x": 20,
+            "y": 452
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Hazard / Utility. Unsafe situation or person trapped",
+          "rect": {
+            "bottom": 560,
+            "height": 108,
+            "left": 210.5,
+            "right": 391,
+            "top": 452,
+            "width": 180.5,
+            "x": 210.5,
+            "y": 452
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Utility Outage. Power, water, or public utility disruption",
+          "rect": {
+            "bottom": 678,
+            "height": 108,
+            "left": 20,
+            "right": 200.5,
+            "top": 570,
+            "width": 180.5,
+            "x": 20,
+            "y": 570
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Other Emergency. Another emergency needing attention",
+          "rect": {
+            "bottom": 678,
+            "height": 108,
+            "left": 210.5,
+            "right": 391,
+            "top": 570,
+            "width": 180.5,
+            "x": 210.5,
+            "y": 570
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 891,
+            "height": 835,
+            "left": 0,
+            "right": 411,
+            "top": 56,
+            "width": 411,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        411,
+        891
+      ]
+    },
+    {
+      "name": "M03 411 final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Update location",
+          "rect": {
+            "bottom": 350,
+            "height": 48,
+            "left": 299.1875,
+            "right": 378,
+            "top": 302,
+            "width": 78.8125,
+            "x": 299.1875,
+            "y": 302
+          },
+          "selected": null
+        },
+        {
+          "disabled": "true",
+          "label": "Decrease people count",
+          "rect": {
+            "bottom": 510,
+            "height": 48,
+            "left": 264,
+            "right": 312,
+            "top": 462,
+            "width": 48,
+            "x": 264,
+            "y": 462
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Increase people count",
+          "rect": {
+            "bottom": 510,
+            "height": 48,
+            "left": 342,
+            "right": 390,
+            "top": 462,
+            "width": 48,
+            "x": 342,
+            "y": 462
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Continue",
+          "rect": {
+            "bottom": 875,
+            "height": 52,
+            "left": 20,
+            "right": 391,
+            "top": 823,
+            "width": 371,
+            "x": 20,
+            "y": 823
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 891,
+            "height": 835,
+            "left": 0,
+            "right": 411,
+            "top": 56,
+            "width": 411,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": "0px",
+      "textLength": 0,
+      "viewport": [
+        411,
+        891
+      ]
+    },
+    {
+      "name": "M03 pasted over limit final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Update location",
+          "rect": {
+            "bottom": 350,
+            "height": 48,
+            "left": 299.1875,
+            "right": 378,
+            "top": 302,
+            "width": 78.8125,
+            "x": 299.1875,
+            "y": 302
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Decrease people count",
+          "rect": {
+            "bottom": 510,
+            "height": 48,
+            "left": 264,
+            "right": 312,
+            "top": 462,
+            "width": 48,
+            "x": 264,
+            "y": 462
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Increase people count",
+          "rect": {
+            "bottom": 510,
+            "height": 48,
+            "left": 342,
+            "right": 390,
+            "top": 462,
+            "width": 48,
+            "x": 342,
+            "y": 462
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Continue",
+          "rect": {
+            "bottom": 875,
+            "height": 52,
+            "left": 20,
+            "right": 391,
+            "top": 823,
+            "width": 371,
+            "x": 20,
+            "y": 823
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 891,
+            "height": 835,
+            "left": 0,
+            "right": 411,
+            "top": 56,
+            "width": 411,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": "0px",
+      "textLength": 250,
+      "viewport": [
+        411,
+        891
+      ]
+    },
+    {
+      "name": "M03 upper people limit",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Update location",
+          "rect": {
+            "bottom": 307,
+            "height": 48,
+            "left": 248.1875,
+            "right": 327,
+            "top": 259,
+            "width": 78.8125,
+            "x": 248.1875,
+            "y": 259
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Decrease people count",
+          "rect": {
+            "bottom": 467,
+            "height": 48,
+            "left": 213,
+            "right": 261,
+            "top": 419,
+            "width": 48,
+            "x": 213,
+            "y": 419
+          },
+          "selected": null
+        },
+        {
+          "disabled": "true",
+          "label": "Increase people count",
+          "rect": {
+            "bottom": 467,
+            "height": 48,
+            "left": 291,
+            "right": 339,
+            "top": 419,
+            "width": 48,
+            "x": 291,
+            "y": 419
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Continue",
+          "rect": {
+            "bottom": 724,
+            "height": 52,
+            "left": 20,
+            "right": 340,
+            "top": 672,
+            "width": 320,
+            "x": 20,
+            "y": 672
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 740,
+            "height": 684,
+            "left": 0,
+            "right": 360,
+            "top": 56,
+            "width": 360,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": "0px",
+      "textLength": 250,
+      "viewport": [
+        360,
+        740
+      ]
+    },
+    {
+      "name": "M03 compact focused final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Update location",
+          "rect": {
+            "bottom": 307,
+            "height": 48,
+            "left": 248.1875,
+            "right": 327,
+            "top": 259,
+            "width": 78.8125,
+            "x": 248.1875,
+            "y": 259
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Decrease people count",
+          "rect": {
+            "bottom": 467,
+            "height": 48,
+            "left": 213,
+            "right": 261,
+            "top": 419,
+            "width": 48,
+            "x": 213,
+            "y": 419
+          },
+          "selected": null
+        },
+        {
+          "disabled": "true",
+          "label": "Increase people count",
+          "rect": {
+            "bottom": 467,
+            "height": 48,
+            "left": 291,
+            "right": 339,
+            "top": 419,
+            "width": 48,
+            "x": 291,
+            "y": 419
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Continue",
+          "rect": {
+            "bottom": 724,
+            "height": 52,
+            "left": 20,
+            "right": 340,
+            "top": 672,
+            "width": 320,
+            "x": 20,
+            "y": 672
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 740,
+            "height": 684,
+            "left": 0,
+            "right": 360,
+            "top": 56,
+            "width": 360,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": "0px",
+      "textLength": 250,
+      "viewport": [
+        360,
+        740
+      ]
+    },
+    {
+      "name": "M01 360 final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Saved reports",
+          "rect": {
+            "bottom": 56,
+            "height": 48,
+            "left": 292,
+            "right": 340,
+            "top": 8,
+            "width": 48,
+            "x": 292,
+            "y": 8
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "SOS. Start an emergency report",
+          "rect": {
+            "bottom": 370.796875,
+            "height": 229.59375,
+            "left": 65.203125,
+            "right": 294.796875,
+            "top": 141.203125,
+            "width": 229.59375,
+            "x": 65.203125,
+            "y": 141.203125
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Queue: 0. No reports waiting",
+          "rect": {
+            "bottom": 666,
+            "height": 48,
+            "left": 20,
+            "right": 242.53125,
+            "top": 618,
+            "width": 222.53125,
+            "x": 20,
+            "y": 618
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "SOS",
+          "rect": {
+            "bottom": 731.5,
+            "height": 48,
+            "left": 4,
+            "right": 121.328125,
+            "top": 683.5,
+            "width": 117.328125,
+            "x": 4,
+            "y": 683.5
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Progress",
+          "rect": {
+            "bottom": 731.5,
+            "height": 48,
+            "left": 121.328125,
+            "right": 238.671875,
+            "top": 683.5,
+            "width": 117.34375,
+            "x": 121.328125,
+            "y": 683.5
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Reports",
+          "rect": {
+            "bottom": 731.5,
+            "height": 48,
+            "left": 238.671875,
+            "right": 356,
+            "top": 683.5,
+            "width": 117.328125,
+            "x": 238.671875,
+            "y": 683.5
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 740,
+            "height": 676,
+            "left": 0,
+            "right": 360,
+            "top": 64,
+            "width": 360,
+            "x": 0,
+            "y": 64
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        360,
+        740
+      ]
+    },
+    {
+      "name": "M02 360 final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Medical Emergency. Injury or urgent health concern",
+          "rect": {
+            "bottom": 324,
+            "height": 108,
+            "left": 20,
+            "right": 175,
+            "top": 216,
+            "width": 155,
+            "x": 20,
+            "y": 216
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Fire & Smoke. Smoke, flames, or a burning building",
+          "rect": {
+            "bottom": 324,
+            "height": 108,
+            "left": 185,
+            "right": 340,
+            "top": 216,
+            "width": 155,
+            "x": 185,
+            "y": 216
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Police / Crime. Safety threat or crime in progress",
+          "rect": {
+            "bottom": 442,
+            "height": 108,
+            "left": 20,
+            "right": 175,
+            "top": 334,
+            "width": 155,
+            "x": 20,
+            "y": 334
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Traffic Accident. Collision or dangerous road condition",
+          "rect": {
+            "bottom": 442,
+            "height": 108,
+            "left": 185,
+            "right": 340,
+            "top": 334,
+            "width": 155,
+            "x": 185,
+            "y": 334
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Natural Disaster. Flooding or severe weather event",
+          "rect": {
+            "bottom": 560,
+            "height": 108,
+            "left": 20,
+            "right": 175,
+            "top": 452,
+            "width": 155,
+            "x": 20,
+            "y": 452
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Hazard / Utility. Unsafe situation or person trapped",
+          "rect": {
+            "bottom": 560,
+            "height": 108,
+            "left": 185,
+            "right": 340,
+            "top": 452,
+            "width": 155,
+            "x": 185,
+            "y": 452
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Utility Outage. Power, water, or public utility disruption",
+          "rect": {
+            "bottom": 678,
+            "height": 108,
+            "left": 20,
+            "right": 175,
+            "top": 570,
+            "width": 155,
+            "x": 20,
+            "y": 570
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Other Emergency. Another emergency needing attention",
+          "rect": {
+            "bottom": 678,
+            "height": 108,
+            "left": 185,
+            "right": 340,
+            "top": 570,
+            "width": 155,
+            "x": 185,
+            "y": 570
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 740,
+            "height": 684,
+            "left": 0,
+            "right": 360,
+            "top": 56,
+            "width": 360,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        360,
+        740
+      ]
+    },
+    {
+      "name": "M03 compact focus no white outline",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Update location",
+          "rect": {
+            "bottom": 307,
+            "height": 48,
+            "left": 248.1875,
+            "right": 327,
+            "top": 259,
+            "width": 78.8125,
+            "x": 248.1875,
+            "y": 259
+          },
+          "selected": null
+        },
+        {
+          "disabled": "true",
+          "label": "Decrease people count",
+          "rect": {
+            "bottom": 467,
+            "height": 48,
+            "left": 213,
+            "right": 261,
+            "top": 419,
+            "width": 48,
+            "x": 213,
+            "y": 419
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Increase people count",
+          "rect": {
+            "bottom": 467,
+            "height": 48,
+            "left": 291,
+            "right": 339,
+            "top": 419,
+            "width": 48,
+            "x": 291,
+            "y": 419
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Continue",
+          "rect": {
+            "bottom": 724,
+            "height": 52,
+            "left": 20,
+            "right": 340,
+            "top": 672,
+            "width": 320,
+            "x": 20,
+            "y": 672
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 740,
+            "height": 684,
+            "left": 0,
+            "right": 360,
+            "top": 56,
+            "width": 360,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": "0px",
+      "textLength": 250,
+      "viewport": [
+        360,
+        740
+      ]
+    },
+    {
+      "name": "M03 360 fitted final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Update location",
+          "rect": {
+            "bottom": 285,
+            "height": 48,
+            "left": 252.1875,
+            "right": 331,
+            "top": 237,
+            "width": 78.8125,
+            "x": 252.1875,
+            "y": 237
+          },
+          "selected": null
+        },
+        {
+          "disabled": "true",
+          "label": "Decrease people count",
+          "rect": {
+            "bottom": 427,
+            "height": 48,
+            "left": 215,
+            "right": 263,
+            "top": 379,
+            "width": 48,
+            "x": 215,
+            "y": 379
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Increase people count",
+          "rect": {
+            "bottom": 427,
+            "height": 48,
+            "left": 293,
+            "right": 341,
+            "top": 379,
+            "width": 48,
+            "x": 293,
+            "y": 379
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Continue",
+          "rect": {
+            "bottom": 724,
+            "height": 52,
+            "left": 20,
+            "right": 342,
+            "top": 672,
+            "width": 322,
+            "x": 20,
+            "y": 672
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 740,
+            "height": 684,
+            "left": 0,
+            "right": 362,
+            "top": 56,
+            "width": 362,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": "0px",
+      "textLength": 0,
+      "viewport": [
+        362,
+        740
+      ]
+    },
+    {
+      "name": "M04 360 fitted empty note",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Edit report",
+          "rect": {
+            "bottom": 662,
+            "height": 52,
+            "left": 20,
+            "right": 342,
+            "top": 610,
+            "width": 322,
+            "x": 20,
+            "y": 610
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Send SOS",
+          "rect": {
+            "bottom": 724,
+            "height": 52,
+            "left": 20,
+            "right": 342,
+            "top": 672,
+            "width": 322,
+            "x": 20,
+            "y": 672
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 740,
+            "height": 684,
+            "left": 0,
+            "right": 362,
+            "top": 56,
+            "width": 362,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        362,
+        740
+      ]
+    },
+    {
+      "name": "M03 360 fitted long final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Update location",
+          "rect": {
+            "bottom": 285,
+            "height": 48,
+            "left": 250.1875,
+            "right": 329,
+            "top": 237,
+            "width": 78.8125,
+            "x": 250.1875,
+            "y": 237
+          },
+          "selected": null
+        },
+        {
+          "disabled": "true",
+          "label": "Decrease people count",
+          "rect": {
+            "bottom": 427,
+            "height": 48,
+            "left": 213,
+            "right": 261,
+            "top": 379,
+            "width": 48,
+            "x": 213,
+            "y": 379
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Increase people count",
+          "rect": {
+            "bottom": 427,
+            "height": 48,
+            "left": 291,
+            "right": 339,
+            "top": 379,
+            "width": 48,
+            "x": 291,
+            "y": 379
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Continue",
+          "rect": {
+            "bottom": 724,
+            "height": 52,
+            "left": 20,
+            "right": 340,
+            "top": 672,
+            "width": 320,
+            "x": 20,
+            "y": 672
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 740,
+            "height": 684,
+            "left": 0,
+            "right": 360,
+            "top": 56,
+            "width": 360,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": "0px",
+      "textLength": 250,
+      "viewport": [
+        360,
+        740
+      ]
+    },
+    {
+      "name": "M03 360x440 web keyboard proxy only",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Update location",
+          "rect": {
+            "bottom": 39,
+            "height": 48,
+            "left": 250.1875,
+            "right": 329,
+            "top": -9,
+            "width": 78.8125,
+            "x": 250.1875,
+            "y": -9
+          },
+          "selected": null
+        },
+        {
+          "disabled": "true",
+          "label": "Decrease people count",
+          "rect": {
+            "bottom": 181,
+            "height": 48,
+            "left": 213,
+            "right": 261,
+            "top": 133,
+            "width": 48,
+            "x": 213,
+            "y": 133
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Increase people count",
+          "rect": {
+            "bottom": 181,
+            "height": 48,
+            "left": 291,
+            "right": 339,
+            "top": 133,
+            "width": 48,
+            "x": 291,
+            "y": 133
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Continue",
+          "rect": {
+            "bottom": 424,
+            "height": 52,
+            "left": 20,
+            "right": 340,
+            "top": 372,
+            "width": 320,
+            "x": 20,
+            "y": 372
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 440,
+            "height": 384,
+            "left": 0,
+            "right": 360,
+            "top": 56,
+            "width": 360,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": "0px",
+      "textLength": 250,
+      "viewport": [
+        360,
+        440
+      ]
+    },
+    {
+      "name": "M04 long note fixed footer",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Edit report",
+          "rect": {
+            "bottom": 662,
+            "height": 52,
+            "left": 20,
+            "right": 340,
+            "top": 610,
+            "width": 320,
+            "x": 20,
+            "y": 610
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Send SOS",
+          "rect": {
+            "bottom": 724,
+            "height": 52,
+            "left": 20,
+            "right": 340,
+            "top": 672,
+            "width": 320,
+            "x": 20,
+            "y": 672
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 740,
+            "height": 684,
+            "left": 0,
+            "right": 360,
+            "top": 56,
+            "width": 360,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        360,
+        740
+      ]
+    },
+    {
+      "name": "M04 360 no scroll final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Edit report",
+          "rect": {
+            "bottom": 662,
+            "height": 52,
+            "left": 20,
+            "right": 340,
+            "top": 610,
+            "width": 320,
+            "x": 20,
+            "y": 610
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Send SOS",
+          "rect": {
+            "bottom": 724,
+            "height": 52,
+            "left": 20,
+            "right": 340,
+            "top": 672,
+            "width": 320,
+            "x": 20,
+            "y": 672
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 740,
+            "height": 684,
+            "left": 0,
+            "right": 360,
+            "top": 56,
+            "width": 360,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        360,
+        740
+      ]
+    },
+    {
+      "name": "M04 411 fitted final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Edit report",
+          "rect": {
+            "bottom": 813,
+            "height": 52,
+            "left": 20,
+            "right": 391,
+            "top": 761,
+            "width": 371,
+            "x": 20,
+            "y": 761
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Send SOS",
+          "rect": {
+            "bottom": 875,
+            "height": 52,
+            "left": 20,
+            "right": 391,
+            "top": 823,
+            "width": 371,
+            "x": 20,
+            "y": 823
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 891,
+            "height": 835,
+            "left": 0,
+            "right": 411,
+            "top": 56,
+            "width": 411,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        411,
+        891
+      ]
+    },
+    {
+      "name": "M03 411 final after fit",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Update location",
+          "rect": {
+            "bottom": 350,
+            "height": 48,
+            "left": 299.1875,
+            "right": 378,
+            "top": 302,
+            "width": 78.8125,
+            "x": 299.1875,
+            "y": 302
+          },
+          "selected": null
+        },
+        {
+          "disabled": "true",
+          "label": "Decrease people count",
+          "rect": {
+            "bottom": 510,
+            "height": 48,
+            "left": 264,
+            "right": 312,
+            "top": 462,
+            "width": 48,
+            "x": 264,
+            "y": 462
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Increase people count",
+          "rect": {
+            "bottom": 510,
+            "height": 48,
+            "left": 342,
+            "right": 390,
+            "top": 462,
+            "width": 48,
+            "x": 342,
+            "y": 462
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Continue",
+          "rect": {
+            "bottom": 875,
+            "height": 52,
+            "left": 20,
+            "right": 391,
+            "top": 823,
+            "width": 371,
+            "x": 20,
+            "y": 823
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 891,
+            "height": 835,
+            "left": 0,
+            "right": 411,
+            "top": 56,
+            "width": 411,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": "0px",
+      "textLength": 0,
+      "viewport": [
+        411,
+        891
+      ]
+    },
+    {
+      "name": "M02 411 selected final",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Go back",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Medical Emergency. Injury or urgent health concern",
+          "rect": {
+            "bottom": 324,
+            "height": 108,
+            "left": 20,
+            "right": 200.5,
+            "top": 216,
+            "width": 180.5,
+            "x": 20,
+            "y": 216
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Fire & Smoke. Smoke, flames, or a burning building",
+          "rect": {
+            "bottom": 324,
+            "height": 108,
+            "left": 210.5,
+            "right": 391,
+            "top": 216,
+            "width": 180.5,
+            "x": 210.5,
+            "y": 216
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Police / Crime. Safety threat or crime in progress",
+          "rect": {
+            "bottom": 442,
+            "height": 108,
+            "left": 20,
+            "right": 200.5,
+            "top": 334,
+            "width": 180.5,
+            "x": 20,
+            "y": 334
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Traffic Accident. Collision or dangerous road condition",
+          "rect": {
+            "bottom": 442,
+            "height": 108,
+            "left": 210.5,
+            "right": 391,
+            "top": 334,
+            "width": 180.5,
+            "x": 210.5,
+            "y": 334
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Natural Disaster. Flooding or severe weather event",
+          "rect": {
+            "bottom": 560,
+            "height": 108,
+            "left": 20,
+            "right": 200.5,
+            "top": 452,
+            "width": 180.5,
+            "x": 20,
+            "y": 452
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Hazard / Utility. Unsafe situation or person trapped",
+          "rect": {
+            "bottom": 560,
+            "height": 108,
+            "left": 210.5,
+            "right": 391,
+            "top": 452,
+            "width": 180.5,
+            "x": 210.5,
+            "y": 452
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Utility Outage. Power, water, or public utility disruption",
+          "rect": {
+            "bottom": 678,
+            "height": 108,
+            "left": 20,
+            "right": 200.5,
+            "top": 570,
+            "width": 180.5,
+            "x": 20,
+            "y": 570
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Other Emergency. Another emergency needing attention",
+          "rect": {
+            "bottom": 678,
+            "height": 108,
+            "left": 210.5,
+            "right": 391,
+            "top": 570,
+            "width": 180.5,
+            "x": 210.5,
+            "y": 570
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 891,
+            "height": 835,
+            "left": 0,
+            "right": 411,
+            "top": 56,
+            "width": 411,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        411,
+        891
+      ]
+    },
+    {
+      "name": "M05 empty background only",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Home",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Start an SOS report",
+          "rect": {
+            "bottom": 560.5,
+            "height": 56,
+            "left": 109.484375,
+            "right": 301.5,
+            "top": 504.5,
+            "width": 192.015625,
+            "x": 109.484375,
+            "y": 504.5
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "SOS",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 4,
+            "right": 138.328125,
+            "top": 837.5,
+            "width": 134.328125,
+            "x": 4,
+            "y": 837.5
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Progress",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 138.328125,
+            "right": 272.671875,
+            "top": 837.5,
+            "width": 134.34375,
+            "x": 138.328125,
+            "y": 837.5
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Reports",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 272.671875,
+            "right": 407,
+            "top": 837.5,
+            "width": 134.328125,
+            "x": 272.671875,
+            "y": 837.5
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 891,
+            "height": 835,
+            "left": 0,
+            "right": 411,
+            "top": 56,
+            "width": 411,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        411,
+        891
+      ]
+    },
+    {
+      "name": "M06 empty background only",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Return home",
+          "rect": {
+            "bottom": 813,
+            "height": 52,
+            "left": 20,
+            "right": 391,
+            "top": 761,
+            "width": 371,
+            "x": 20,
+            "y": 761
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "SOS",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 4,
+            "right": 138.328125,
+            "top": 837.5,
+            "width": 134.328125,
+            "x": 4,
+            "y": 837.5
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Progress",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 138.328125,
+            "right": 272.671875,
+            "top": 837.5,
+            "width": 134.34375,
+            "x": 138.328125,
+            "y": 837.5
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Reports",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 272.671875,
+            "right": 407,
+            "top": 837.5,
+            "width": 134.328125,
+            "x": 272.671875,
+            "y": 837.5
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 891,
+            "height": 827,
+            "left": 0,
+            "right": 411,
+            "top": 64,
+            "width": 411,
+            "x": 0,
+            "y": 64
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        411,
+        891
+      ]
+    },
+    {
+      "name": "M07 synthetic SENT background only",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Home",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "New report",
+          "rect": {
+            "bottom": 977,
+            "height": 52,
+            "left": 16,
+            "right": 395,
+            "top": 925,
+            "width": 379,
+            "x": 16,
+            "y": 925
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Return home",
+          "rect": {
+            "bottom": 1041,
+            "height": 52,
+            "left": 16,
+            "right": 395,
+            "top": 989,
+            "width": 379,
+            "x": 16,
+            "y": 989
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "SOS",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 4,
+            "right": 138.328125,
+            "top": 837.5,
+            "width": 134.328125,
+            "x": 4,
+            "y": 837.5
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Progress",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 138.328125,
+            "right": 272.671875,
+            "top": 837.5,
+            "width": 134.34375,
+            "x": 138.328125,
+            "y": 837.5
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Reports",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 272.671875,
+            "right": 407,
+            "top": 837.5,
+            "width": 134.328125,
+            "x": 272.671875,
+            "y": 837.5
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 891,
+            "height": 835,
+            "left": 0,
+            "right": 411,
+            "top": 56,
+            "width": 411,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        411,
+        891
+      ]
+    },
+    {
+      "name": "M05 synthetic SENT background only",
+      "actions": [
+        {
+          "disabled": null,
+          "label": "Home",
+          "rect": {
+            "bottom": 52,
+            "height": 48,
+            "left": 16,
+            "right": 64,
+            "top": 4,
+            "width": 48,
+            "x": 16,
+            "y": 4
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "View report status",
+          "rect": {
+            "bottom": 620,
+            "height": 52,
+            "left": 16,
+            "right": 395,
+            "top": 568,
+            "width": 379,
+            "x": 16,
+            "y": 568
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "New report",
+          "rect": {
+            "bottom": 682,
+            "height": 52,
+            "left": 16,
+            "right": 201.5,
+            "top": 630,
+            "width": 185.5,
+            "x": 16,
+            "y": 630
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Return home",
+          "rect": {
+            "bottom": 682,
+            "height": 52,
+            "left": 209.5,
+            "right": 395,
+            "top": 630,
+            "width": 185.5,
+            "x": 209.5,
+            "y": 630
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "SOS",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 4,
+            "right": 138.328125,
+            "top": 837.5,
+            "width": 134.328125,
+            "x": 4,
+            "y": 837.5
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Progress",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 138.328125,
+            "right": 272.671875,
+            "top": 837.5,
+            "width": 134.34375,
+            "x": 138.328125,
+            "y": 837.5
+          },
+          "selected": null
+        },
+        {
+          "disabled": null,
+          "label": "Reports",
+          "rect": {
+            "bottom": 885.5,
+            "height": 48,
+            "left": 272.671875,
+            "right": 407,
+            "top": 837.5,
+            "width": 134.328125,
+            "x": 272.671875,
+            "y": 837.5
+          },
+          "selected": null
+        }
+      ],
+      "backdrops": [
+        {
+          "gradient": "radial-gradient(90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 28% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%)",
+          "pointerEvents": "none",
+          "rect": {
+            "bottom": 891,
+            "height": 835,
+            "left": 0,
+            "right": 411,
+            "top": 56,
+            "width": 411,
+            "x": 0,
+            "y": 56
+          }
+        }
+      ],
+      "horizontalOverflow": false,
+      "outline": null,
+      "viewport": [
+        411,
+        891
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "label": "Medical Emergency. Injury or urgent health concern",
+      "details": true
+    },
+    {
+      "label": "Fire & Smoke. Smoke, flames, or a burning building",
+      "details": true
+    },
+    {
+      "label": "Police / Crime. Safety threat or crime in progress",
+      "details": true
+    },
+    {
+      "label": "Traffic Accident. Collision or dangerous road condition",
+      "details": true
+    },
+    {
+      "label": "Natural Disaster. Flooding or severe weather event",
+      "details": true
+    },
+    {
+      "label": "Hazard / Utility. Unsafe situation or person trapped",
+      "details": true
+    },
+    {
+      "label": "Utility Outage. Power, water, or public utility disruption",
+      "details": true
+    },
+    {
+      "label": "Other Emergency. Another emergency needing attention",
+      "details": true
+    }
+  ],
+  "fixtureOriginal": null,
+  "fixtureRestored": null,
+  "network": {
+    "truncated": true,
+    "hasMore": false,
+    "events": 91,
+    "posts": []
+  }
+}

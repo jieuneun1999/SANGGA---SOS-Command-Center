@@ -11,11 +11,17 @@ ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 STATUS: M6_M8_ACTIVE_WIP_VALIDATION
 READINESS: CP1-CP7 are verified against the live local Oracle/API/browser evidence, including CP6 action/reconnect. Auxiliary markers `UXP1_READY` and `UXP2_DEMO_READY_IN_SANDBOX` record UI-only checkpoints; the UXP-02 marker is the historical 2026-09-24 sandbox demo, not current owner visual acceptance, which remains failed/open. Neither marker changes canonical status or promotes this work to Milestone 9. Final reconciliation and release/merge remain separate owner actions. No release claim is made.
 SCOPE: Preserved M0–M5 foundation and first slice; M6–M8 is active/incomplete, not excluded.
-NEXT_ACTION: Owner reviews UXP-02.1 M01 in the phone-sized Expo web preview. Expo Go Android validation is deferred by the owner. Stop before M02; no native acceptance or release claim.
-ACTIVE_PACKET: implementation/UXP-02 implementation.md, section UXP-02.1 M01 execution, 2026-10-26
-CHECKPOINT: docs/evidence/uxp02-1/README.md
+NEXT_ACTION: Owner reviews UXP-02.1 M02–M04 and the shared backdrop in Expo web. M01 is owner visually approved. NATIVE_ACCEPTANCE_PENDING through later Expo Go/device validation. Stop before M05–M07 content redesign; no release claim.
+ACTIVE_PACKET: implementation/UXP-02 implementation.md, section UXP-02.1 Phase 2 packet, 2026-10-26
+CHECKPOINT: docs/evidence/uxp02-1/phase2/README.md
 
-## Latest scoped M01 checkpoint (2026-10-26)
+## Latest scoped Phase 2 checkpoint (2026-10-26)
+
+On `codex/uxp02-1-mobile-blackened-revamp`, approved M01 corrections were checkpointed locally as `3c5c1865a8e4d0e1975ced9af1deb9af6ce865fd`. Its exact atmosphere is now shared by M01–M07. M02–M04 use restrained reporting controls, truthful location/accuracy, a 250-character field, preserved category mappings, and Review/Edit/Send ownership. M01 appearance and M05–M07 content are preserved. Navigation has a reduced-motion-aware 180 ms fade.
+
+The owner's in-flight fit correction is implemented: normal M03 and M04 need no scrolling at 360 × 740; Continue and Review's Edit/Send actions remain visible outside scrolling content. Long notes, larger text and keyboard-constrained layouts retain scroll access. Native keyboard behavior remains unaccepted. Typecheck, ESLint, 61 mobile tests, Android bundle export, contrast, source-scope and whitespace checks passed. Web captures and source receipts are in the current checkpoint above. No real SOS was submitted; the temporary synthetic browser status fixture was removed and the original absent queue key restored. No Command Center, API/Oracle, M9, push, merge, deploy or release changes.
+
+## Historical M01 implementation checkpoint (2026-10-26)
 
 The owner authorized only M01 SOS Home under the approved Blackened Navy direction, then requested code and a phone-sized Expo web review before later Expo Go Android validation. The dedicated branch is `codex/uxp02-1-mobile-blackened-revamp`, based on verified implementation head `0e84eddf3e633979b59c5c37e7196ad00b408044`, in one isolated worktree. The original checkout and its dirty Q4 keyboard experiment remain preserved.
 

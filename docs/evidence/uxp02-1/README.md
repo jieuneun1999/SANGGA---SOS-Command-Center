@@ -1,4 +1,8 @@
-# UXP-02.1 M01 web review checkpoint
+# UXP-02.1 mobile review checkpoints
+
+Current: [Phase 2 — shared backdrop and M02–M04](phase2/README.md). M01 is owner visually approved and locally checkpointed as `3c5c186`. Phase 2 is ready for owner web review; native acceptance remains pending. Stop before M05–M07 content redesign.
+
+The M01-only receipts below are historical and retain their original scope and dates. Use the Phase 2 scope checker for current source; the earlier M01-only checker intentionally does not permit M02–M04 changes.
 
 Current owner-directed image assessment and Citywide removal are recorded in [M01 image fidelity follow-up](m01-fidelity/README.md). Prior correction receipts below remain historical.
 

@@ -9,6 +9,7 @@ import {
   BackHandler,
   Easing,
   Image,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -24,7 +25,9 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sosScreenCopy } from './src/screen-copy';
-import { SOS_HOME_ATMOSPHERE, SOS_HOME_COLORS as HOME } from './src/theme/sos-home-theme';
+import { SOS_HOME_COLORS as HOME } from './src/theme/sos-home-theme';
+import { ResQCityScreenBackground } from './src/ResQCityScreenBackground';
+import { ScreenTransition } from './src/ScreenTransition';
 import { screenAfterBack, screenAfterDetailsContinue, type AppScreen as Screen } from './src/screen-transitions';
 import { shouldPulseTransmission } from './src/transmission-motion';
 import {
@@ -129,8 +132,10 @@ const COLORS = {
 
 const webMessageInputStyle: TextStyle & React.CSSProperties = {
   colorScheme: 'dark',
-  scrollbarColor: `${COLORS.line} ${COLORS.surface}`,
+  scrollbarColor: `${HOME.edge} ${HOME.surface}`,
   scrollbarWidth: 'thin',
+  outlineStyle: 'solid',
+  outlineWidth: 0,
 };
 
 const STATUS_COPY: Record<
@@ -743,7 +748,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={[styles.safeArea, screen === 'home' && styles.homeCanvas]}>
+      <SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={[styles.safeArea, styles.homeCanvas]}>
         <Text
           accessible
           accessibilityLiveRegion="polite"
@@ -754,163 +759,167 @@ export default function App() {
           {statusAnnouncement}
         </Text>
         <StatusBar style="light" />
-        <View style={[styles.appFrame, desktopSurface && styles.desktopFrame, screen === 'home' && styles.homeCanvas]}>
-          <View style={[styles.surface, desktopSurface && styles.desktopSurface, screen === 'home' && styles.homeCanvas]}>
+        <View style={[styles.appFrame, desktopSurface && styles.desktopFrame, styles.homeCanvas]}>
+          <View style={[styles.surface, desktopSurface && styles.desktopSurface, styles.homeCanvas]}>
             <AppHeader
               screen={screen}
               savedCount={savedCount}
-              title={headerTitle}
+              title={screen === 'category' || screen === 'details' ? 'Report Emergency' : screen === 'review' ? 'Review SOS' : headerTitle}
               onBack={handleBack}
               onReports={openReports}
             />
 
-            {screen === 'home' && (
-              <HomeScreen
-                location={location}
-                isOnline={isOnline}
-                queueRecords={queueRecords}
-                queueReadState={queueReadState}
-                storeError={storeError}
-                operationsLoading={operationsLoading}
-                operationsError={operationsError}
-                operationsSnapshot={operationsSnapshot}
-                silentMode={silentMode}
-                onSos={openCategory}
-                onProgress={openProgress}
-                onReports={openReports}
-                onHome={openHome}
-                onToggleSilent={() => {
-                  setSilentMode((previous) => {
-                    const next = !previous;
-                    setAnnouncement(next ? 'Quiet feedback is on.' : 'Quiet feedback is off.');
-                    return next;
-                  });
-                }}
-              />
-            )}
-            {screen === 'category' && (
-              <CategoryScreen
-                selectedCategory={selectedCategory}
-                onSelect={(category) => {
-                  setSelectedCategory(category);
-                  setScreen('details');
-                }}
-              />
-            )}
-            {screen === 'details' && selectedCategory && (
-              <DetailsScreen
-                category={selectedCategory}
-                peopleCount={peopleCount}
-                message={message}
-                location={location}
-                errors={formErrors}
-                announcement={announcement}
-                onPeopleChange={setPeopleCount}
-                onMessageChange={setMessage}
-                onUpdateLocation={() => void captureLocation().then(setLocation)}
-                onContinue={() => setScreen(screenAfterDetailsContinue())}
-              />
-            )}
-            {screen === 'review' && selectedCategory && (
-              <ReviewScreen
-                category={selectedCategory}
-                peopleCount={peopleCount}
-                message={message}
-                location={location}
-                isOnline={isOnline}
-                isSubmitting={isSubmitting}
-                onSend={() => void submitReport()}
-                onEdit={() => setScreen('details')}
-              />
-            )}
-            {screen === 'result' && (
-              <View style={styles.screenWithNav}>
-                <ResultScreen
-                  record={lastRecord}
-                  isOnline={isOnline}
-                  isSubmitting={isSubmitting}
-                  storeError={storeError}
-                  observedReport={observedReport}
-                  statusCheckedAt={statusCheckedAt}
-                  statusReadState={reportStatusReadState}
-                  onRetry={lastRecord ? () => void retryRecord(lastRecord) : openCategory}
-                  onNew={resetReport}
-                  onHome={openHome}
-                />
-                {!isSubmitting ? (
-                  <BottomNav active="progress" onHome={openHome} onProgress={openProgress} onReports={openReports} />
-                ) : null}
-              </View>
-            )}
-            {screen === 'progress' && (
-              <View style={styles.screenWithNav}>
-                <ProgressScreen
-                  record={queueReadState === 'ready' ? selectProgressRecord(queueRecords, lastRecord) : lastRecord}
-                  queueReadState={queueReadState}
-                  isOnline={isOnline}
-                  isSubmitting={isSubmitting}
-                  storeError={storeError}
-                  observedReport={observedReport}
-                  onRetry={(record) => void retryRecord(record)}
-                  onViewStatus={(record) => {
-                    clearReportReadback();
-                    setLastRecord(record);
-                    setScreen('status');
-                  }}
-                  onNew={resetReport}
-                  onHome={openHome}
-                  onRefresh={() => void refreshQueue()}
-                  onStart={openCategory}
-                />
-                <BottomNav active="progress" disabled={isSubmitting} onHome={openHome} onProgress={openProgress} onReports={openReports} />
-              </View>
-            )}
-            {screen === 'reports' && (
-              <View style={styles.screenWithNav}>
-                <ReportsScreen
-                  records={queueRecords}
-                  isSubmitting={isSubmitting}
-                  onRetryAll={() => void retryPending(true)}
-                  onRetry={(record) => void retryRecord(record)}
-                  onOpen={(record) => {
-                    clearReportReadback();
-                    setLastRecord(record);
-                    setScreen(record.status === 'SENT' ? 'status' : 'result');
-                  }}
-                  onHome={openHome}
-                />
-                <BottomNav
-                  active="reports"
-                  disabled={isSubmitting}
-                  onHome={openHome}
-                  onProgress={openProgress}
-                  onReports={openReports}
-                />
-              </View>
-            )}
-            {screen === 'status' && (
-              <View style={styles.screenWithNav}>
-                <ResultScreen
-                  record={lastRecord}
-                  isOnline={isOnline}
-                  isSubmitting={isSubmitting}
-                  storeError={storeError}
-                  observedReport={observedReport}
-                  statusCheckedAt={statusCheckedAt}
-                  statusReadState={reportStatusReadState}
-                  onRetry={lastRecord ? () => void retryRecord(lastRecord) : openCategory}
-                  onNew={resetReport}
-                  onHome={openHome}
-                />
-                <BottomNav
-                  active="progress"
-                  disabled={isSubmitting}
-                  onHome={openHome}
-                  onProgress={openProgress}
-                  onReports={openReports}
-                />
-              </View>
-            )}
+            <ResQCityScreenBackground>
+              <ScreenTransition screen={screen}>
+                {screen === 'home' && (
+                  <HomeScreen
+                    location={location}
+                    isOnline={isOnline}
+                    queueRecords={queueRecords}
+                    queueReadState={queueReadState}
+                    storeError={storeError}
+                    operationsLoading={operationsLoading}
+                    operationsError={operationsError}
+                    operationsSnapshot={operationsSnapshot}
+                    silentMode={silentMode}
+                    onSos={openCategory}
+                    onProgress={openProgress}
+                    onReports={openReports}
+                    onHome={openHome}
+                    onToggleSilent={() => {
+                      setSilentMode((previous) => {
+                        const next = !previous;
+                        setAnnouncement(next ? 'Quiet feedback is on.' : 'Quiet feedback is off.');
+                        return next;
+                      });
+                    }}
+                  />
+                )}
+                {screen === 'category' && (
+                  <CategoryScreen
+                    selectedCategory={selectedCategory}
+                    onSelect={(category) => {
+                      setSelectedCategory(category);
+                      setScreen('details');
+                    }}
+                  />
+                )}
+                {screen === 'details' && selectedCategory && (
+                  <DetailsScreen
+                    category={selectedCategory}
+                    peopleCount={peopleCount}
+                    message={message}
+                    location={location}
+                    errors={formErrors}
+                    announcement={announcement}
+                    onPeopleChange={setPeopleCount}
+                    onMessageChange={setMessage}
+                    onUpdateLocation={() => void captureLocation().then(setLocation)}
+                    onContinue={() => setScreen(screenAfterDetailsContinue())}
+                  />
+                )}
+                {screen === 'review' && selectedCategory && (
+                  <ReviewScreen
+                    category={selectedCategory}
+                    peopleCount={peopleCount}
+                    message={message}
+                    location={location}
+                    isOnline={isOnline}
+                    isSubmitting={isSubmitting}
+                    onSend={() => void submitReport()}
+                    onEdit={() => setScreen('details')}
+                  />
+                )}
+                {screen === 'result' && (
+                  <View style={styles.screenWithNav}>
+                    <ResultScreen
+                      record={lastRecord}
+                      isOnline={isOnline}
+                      isSubmitting={isSubmitting}
+                      storeError={storeError}
+                      observedReport={observedReport}
+                      statusCheckedAt={statusCheckedAt}
+                      statusReadState={reportStatusReadState}
+                      onRetry={lastRecord ? () => void retryRecord(lastRecord) : openCategory}
+                      onNew={resetReport}
+                      onHome={openHome}
+                    />
+                    {!isSubmitting ? (
+                      <BottomNav active="progress" onHome={openHome} onProgress={openProgress} onReports={openReports} />
+                    ) : null}
+                  </View>
+                )}
+                {screen === 'progress' && (
+                  <View style={styles.screenWithNav}>
+                    <ProgressScreen
+                      record={queueReadState === 'ready' ? selectProgressRecord(queueRecords, lastRecord) : lastRecord}
+                      queueReadState={queueReadState}
+                      isOnline={isOnline}
+                      isSubmitting={isSubmitting}
+                      storeError={storeError}
+                      observedReport={observedReport}
+                      onRetry={(record) => void retryRecord(record)}
+                      onViewStatus={(record) => {
+                        clearReportReadback();
+                        setLastRecord(record);
+                        setScreen('status');
+                      }}
+                      onNew={resetReport}
+                      onHome={openHome}
+                      onRefresh={() => void refreshQueue()}
+                      onStart={openCategory}
+                    />
+                    <BottomNav active="progress" disabled={isSubmitting} onHome={openHome} onProgress={openProgress} onReports={openReports} />
+                  </View>
+                )}
+                {screen === 'reports' && (
+                  <View style={styles.screenWithNav}>
+                    <ReportsScreen
+                      records={queueRecords}
+                      isSubmitting={isSubmitting}
+                      onRetryAll={() => void retryPending(true)}
+                      onRetry={(record) => void retryRecord(record)}
+                      onOpen={(record) => {
+                        clearReportReadback();
+                        setLastRecord(record);
+                        setScreen(record.status === 'SENT' ? 'status' : 'result');
+                      }}
+                      onHome={openHome}
+                    />
+                    <BottomNav
+                      active="reports"
+                      disabled={isSubmitting}
+                      onHome={openHome}
+                      onProgress={openProgress}
+                      onReports={openReports}
+                    />
+                  </View>
+                )}
+                {screen === 'status' && (
+                  <View style={styles.screenWithNav}>
+                    <ResultScreen
+                      record={lastRecord}
+                      isOnline={isOnline}
+                      isSubmitting={isSubmitting}
+                      storeError={storeError}
+                      observedReport={observedReport}
+                      statusCheckedAt={statusCheckedAt}
+                      statusReadState={reportStatusReadState}
+                      onRetry={lastRecord ? () => void retryRecord(lastRecord) : openCategory}
+                      onNew={resetReport}
+                      onHome={openHome}
+                    />
+                    <BottomNav
+                      active="progress"
+                      disabled={isSubmitting}
+                      onHome={openHome}
+                      onProgress={openProgress}
+                      onReports={openReports}
+                    />
+                  </View>
+                )}
+              </ScreenTransition>
+            </ResQCityScreenBackground>
           </View>
         </View>
       </SafeAreaView>
@@ -934,7 +943,7 @@ function AppHeader({
   const canGoBack = screen !== 'home' && screen !== 'progress' && screen !== 'reports' && screen !== 'result' && screen !== 'status';
   const showBrand = screen === 'home' || screen === 'reports';
   return (
-    <View style={[styles.header, screen === 'home' && styles.headerHome, !showBrand && styles.headerCompact]}>
+    <View style={[styles.header, styles.sharedHeaderCanvas, screen === 'home' && styles.headerHome, !showBrand && styles.headerCompact]}>
       <View style={[styles.headerSide, screen === 'home' && styles.headerSideHome]}>
         {canGoBack ? (
           <IconButton
@@ -1078,7 +1087,6 @@ function HomeScreen({
               : 'No reports waiting';
   return (
     <View style={styles.homeScreen}>
-      <View pointerEvents="none" accessible={false} style={styles.homeAtmosphere} />
       <ScrollView
         style={styles.flex}
         contentContainerStyle={styles.homeContent}
@@ -1230,7 +1238,7 @@ function BottomNav({
   const isProgress = active === 'progress';
   const isReports = active === 'reports';
   return (
-    <View style={[styles.bottomNav, isHome && styles.homeBottomNav]} accessibilityLabel="Primary navigation">
+    <View style={[styles.bottomNav, styles.sharedNavCanvas, isHome && styles.homeBottomNav]} accessibilityLabel="Primary navigation">
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="SOS"
@@ -1345,6 +1353,39 @@ function ProgressScreen({
   );
 }
 
+function ReportStep({ step }: { step: 1 | 2 | 3 }) {
+  return (
+    <View style={styles.reportStep} accessibilityLabel={`Report emergency. Step ${step} of 3`}>
+      <Text style={styles.reportStepLabel}>{step} of 3</Text>
+      <View style={styles.reportStepTrack} accessible={false}>
+        {([1, 2, 3] as const).map((item) => (
+          <View key={item} style={[styles.reportStepSegment, item <= step && styles.reportStepComplete]} />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+function ReportAction({ label, icon, onPress, tone = 'ordinary', loading = false }: {
+  label: string;
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
+  onPress: () => void;
+  tone?: 'ordinary' | 'emergency' | 'quiet';
+  loading?: boolean;
+}) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label}
+      accessibilityState={{ busy: loading, disabled: loading }} disabled={loading} onPress={onPress}
+      style={({ pressed }) => [styles.reportAction, tone === 'emergency' && styles.reportActionEmergency,
+        tone === 'quiet' && styles.reportActionQuiet, pressed && styles.reportActionPressed, loading && styles.disabled]}>
+      <View style={styles.reportActionSpacer} />
+      <Text style={styles.reportActionLabel}>{loading ? 'Working…' : label}</Text>
+      {loading ? <ActivityIndicator color={HOME.text} size="small" />
+        : <MaterialCommunityIcons name={icon} size={21} color={HOME.text} />}
+    </Pressable>
+  );
+}
+
 function CategoryScreen({
   selectedCategory,
   onSelect,
@@ -1353,7 +1394,8 @@ function CategoryScreen({
   onSelect: (category: CategoryKey) => void;
 }) {
   return (
-    <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+    <ScrollView contentContainerStyle={styles.reportContent} showsVerticalScrollIndicator={false}>
+      <ReportStep step={1} />
       <View style={[styles.screenIntro, styles.categoryIntro]}>
         <Text style={[styles.screenTitle, styles.categoryScreenTitle]}>{sosScreenCopy.categoryTitle}</Text>
         <Text style={[styles.screenSupport, styles.categoryScreenSupport]}>{sosScreenCopy.categorySupport}</Text>
@@ -1377,25 +1419,22 @@ function CategoryScreen({
               style={({ pressed }) => [styles.categoryCard, selected && styles.categoryCardSelected, pressed && styles.pressed]}
             >
               <View style={styles.categoryCardTop}>
-                <MaterialCommunityIcons name={option.icon} size={52} color={option.accent} />
+                <MaterialCommunityIcons name={option.icon} size={34} color={option.accent} />
                 {selected ? (
                   <MaterialCommunityIcons
                     name="check-circle"
                     size={21}
-                    color={option.accent}
+                    color={HOME.critical}
                     style={styles.categorySelectedIndicator}
                   />
                 ) : null}
               </View>
-              <Text style={[styles.categoryLabel, selected && { color: option.accent }]}>{displayLabel}</Text>
+              <Text style={styles.categoryLabel}>{displayLabel}</Text>
             </Pressable>
           );
         })}
       </View>
-      <View style={styles.categoryReassurance}>
-        <MaterialCommunityIcons name="database-check-outline" size={21} color={COLORS.accentBright} />
-        <Text style={styles.categoryReassuranceText}>{sosScreenCopy.homeSupport}</Text>
-      </View>
+      <Text style={styles.reportFootnote}>Tap a category to continue. You can review before sending.</Text>
     </ScrollView>
   );
 }
@@ -1424,141 +1463,175 @@ function DetailsScreen({
   onContinue: () => void;
 }) {
   const option = categoryOptionForKey(category);
+  const { height } = useWindowDimensions();
+  const compact = height < 800;
+  const scrollRef = React.useRef<ScrollView>(null);
+  const layoutRef = React.useRef<View>(null);
+  const keyboardTop = React.useRef<number | null>(null);
+  const [keyboardInset, setKeyboardInset] = React.useState(0);
+  const [messageFocused, setMessageFocused] = React.useState(false);
+  const updateKeyboardInset = React.useCallback(() => {
+    if (Platform.OS !== 'android' || keyboardTop.current === null) return;
+    const top = keyboardTop.current;
+    layoutRef.current?.measureInWindow((_x, y, _width, height) => {
+      setKeyboardInset(Math.max(0, y + height - top));
+    });
+  }, []);
+  React.useEffect(() => {
+    const shown = Keyboard.addListener('keyboardDidShow', (event) => {
+      keyboardTop.current = event.endCoordinates.screenY;
+      updateKeyboardInset();
+      scrollRef.current?.scrollToEnd({ animated: false });
+    });
+    const hidden = Keyboard.addListener('keyboardDidHide', () => {
+      keyboardTop.current = null;
+      setKeyboardInset(0);
+    });
+    return () => { shown.remove(); hidden.remove(); };
+  }, [updateKeyboardInset]);
   return (
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView contentContainerStyle={styles.detailsContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-        <View style={[styles.screenIntro, styles.detailIntro]}>
-          <Text style={[styles.screenSupport, styles.detailScreenSupport]}>{sosScreenCopy.detailsSupport}</Text>
-        </View>
+      <View ref={layoutRef} onLayout={updateKeyboardInset} style={[styles.flex, { paddingBottom: keyboardInset }]}>
+        <ScrollView ref={scrollRef} contentContainerStyle={[styles.detailsContent, compact && styles.compactDetailsContent]} keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
+          <ReportStep step={2} />
+          <View style={[styles.screenIntro, styles.detailIntro]}>
+            <Text accessibilityRole="header" style={[styles.detailScreenTitle, compact && styles.compactDetailsTitle]}>Confirm location{'\n'}and provide details.</Text>
+            {!compact ? <Text style={[styles.screenSupport, styles.detailScreenSupport]}>{sosScreenCopy.detailsSupport}</Text> : null}
+          </View>
 
-        <View style={styles.detailsFieldGroup}>
-          <View style={styles.locationCard}>
-            <View style={styles.locationSectionHeader}>
-              <View style={styles.locationSectionIcon}>
+          <View style={styles.selectedCategoryRow}>
+            <MaterialCommunityIcons name={option.icon} size={22} color={option.accent} />
+            <View style={styles.selectedCategoryText}>
+              {!compact ? <Text style={styles.selectedCategoryLabel}>{sosScreenCopy.reviewEmergency}</Text> : null}
+              <Text style={styles.selectedCategoryValue}>{option.label}</Text>
+            </View>
+            <MaterialCommunityIcons name="check-circle-outline" size={18} color={HOME.muted} />
+          </View>
+
+          <View style={styles.detailsFieldGroup}>
+            <View style={[styles.locationCard, compact && styles.compactLocationCard]}>
+              <View style={styles.locationSectionHeader}>
+                <View style={styles.locationSectionIcon}>
+                  <MaterialCommunityIcons
+                    name={location.isDemo ? 'map-marker-alert-outline' : 'crosshairs-gps'}
+                    size={18}
+                    color={isLocationNeedsReview(location) ? HOME.warning : HOME.blue}
+                  />
+                </View>
+                <View style={styles.locationHeading}>
+                  <Text style={styles.fieldLabel}>Your location</Text>
+                  <Text style={[styles.fieldHelp, location.isDemo && styles.locationDemoWarning]}>
+                    {location.isDemo ? 'Demo location · not live GPS' : 'Current device location'}
+                  </Text>
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Update location"
+                  accessibilityHint="Request the current device location again"
+                  onPress={onUpdateLocation}
+                  style={({ pressed }) => [styles.updateLocationButton, pressed && styles.pressed]}
+                >
+                  <MaterialCommunityIcons name="refresh" size={17} color={HOME.secondary} />
+                  <Text style={styles.updateLocationLabel}>Update</Text>
+                </Pressable>
+              </View>
+              <View style={[styles.locationCoordinatePanel, compact && styles.compactCoordinates]}>
                 <MaterialCommunityIcons
-                  name={location.isDemo ? 'map-marker-alert-outline' : 'crosshairs-gps'}
-                  size={18}
-                  color={isLocationNeedsReview(location) ? COLORS.warning : COLORS.accentBright}
+                  name={location.isDemo ? 'map-marker-outline' : 'crosshairs-gps'}
+                  size={19}
+                  color={isLocationNeedsReview(location) ? HOME.warning : HOME.blue}
                 />
+                <View style={styles.locationCoordinateText}>
+                  <Text style={styles.locationCoordinateLabel}>Coordinates</Text>
+                  <Text style={styles.locationCoordinates}>{formatCoordinatePair(location.latitude, location.longitude)}</Text>
+                </View>
               </View>
-              <View style={styles.locationHeading}>
-                <Text style={styles.fieldLabel}>Your location</Text>
-                <Text style={[styles.fieldHelp, location.isDemo && styles.locationDemoWarning]}>
-                  {location.isDemo ? 'Demo location · not live GPS' : 'Current device location'}
-                </Text>
-              </View>
+              <Text style={styles.locationFootnote}>
+                {location.accuracyMeters === null
+                  ? 'Accuracy unknown'
+                  : `${sosScreenCopy.reviewAccuracy}: ${Math.round(location.accuracyMeters)} m`}
+              </Text>
+            </View>
+            {errors.latitude || errors.longitude ? <FieldError error={errors.latitude ?? errors.longitude!} /> : null}
+            {errors.gpsAccuracyMeters ? <FieldError error={errors.gpsAccuracyMeters} /> : null}
+          </View>
+
+          <View style={styles.peopleField}>
+            <View style={styles.flex}>
+              <Text style={styles.fieldLabel}>{sosScreenCopy.peopleLabel}</Text>
+              <Text style={styles.fieldHelp}>Include yourself.</Text>
+            </View>
+            <View style={styles.counterRow}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Update location"
-                accessibilityHint="Request the current device location again"
-                onPress={onUpdateLocation}
-                style={({ pressed }) => [styles.updateLocationButton, pressed && styles.pressed]}
+                accessibilityLabel="Decrease people count"
+                accessibilityHint="Minimum is one person"
+                accessibilityState={{ disabled: peopleCount <= 1 }}
+                disabled={peopleCount <= 1}
+                onPress={() => onPeopleChange(Math.max(1, peopleCount - 1))}
+                style={({ pressed }) => [styles.detailsCounterButton, pressed && styles.pressed, peopleCount <= 1 && styles.disabled]}
               >
-                <MaterialCommunityIcons name="refresh" size={17} color={COLORS.accentBright} />
-                <Text style={styles.updateLocationLabel}>Update</Text>
+                <MaterialCommunityIcons name="minus" size={21} color={peopleCount <= 1 ? COLORS.subtle : COLORS.text} />
+              </Pressable>
+              <Text accessibilityRole="text" style={styles.counterValue}>{peopleCount}</Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Increase people count"
+                accessibilityHint="Add one person"
+                accessibilityState={{ disabled: peopleCount >= 99 }}
+                disabled={peopleCount >= 99}
+                onPress={() => onPeopleChange(Math.min(99, peopleCount + 1))}
+                style={({ pressed }) => [styles.detailsCounterButton, pressed && styles.pressed, peopleCount >= 99 && styles.disabled]}
+              >
+                <MaterialCommunityIcons name="plus" size={21} color={peopleCount >= 99 ? COLORS.subtle : COLORS.text} />
               </Pressable>
             </View>
-            <View style={styles.locationCoordinatePanel}>
-              <MaterialCommunityIcons
-                name={location.isDemo ? 'map-marker-outline' : 'crosshairs-gps'}
-                size={19}
-                color={isLocationNeedsReview(location) ? COLORS.warning : COLORS.accentBright}
+            {errors.peopleCount ? <FieldError error={errors.peopleCount} /> : null}
+          </View>
+
+          <View style={styles.detailsFieldGroup}>
+            <View style={styles.labelLine}>
+              <Text style={styles.fieldLabel}>{sosScreenCopy.messageLabel}</Text>
+            </View>
+            <View style={[styles.messageField, messageFocused && styles.messageFieldFocused]}>
+              <TextInput
+                accessibilityLabel={sosScreenCopy.messageLabel}
+                accessibilityHint="Optional context for the report"
+                value={message}
+                onChangeText={(value) => onMessageChange(value.slice(0, 250))}
+                onFocus={() => {
+                  setMessageFocused(true);
+                  scrollRef.current?.scrollToEnd({ animated: false });
+                }}
+                onBlur={() => setMessageFocused(false)}
+                placeholder={sosScreenCopy.messagePlaceholder}
+                placeholderTextColor={HOME.muted}
+                selectionColor={HOME.blue}
+                maxLength={250}
+                multiline
+                numberOfLines={4}
+                style={[styles.messageInput, compact && styles.compactMessageInput, Platform.OS === 'web' && webMessageInputStyle]}
+                textAlignVertical="top"
               />
-              <View style={styles.locationCoordinateText}>
-                <Text style={styles.locationCoordinateLabel}>Coordinates</Text>
-                <Text style={styles.locationCoordinates}>{formatCoordinatePair(location.latitude, location.longitude)}</Text>
+              <View pointerEvents="none" style={styles.messageCount}>
+                <Text style={styles.characterCount}>{message.length}/250</Text>
               </View>
             </View>
-            <Text style={styles.locationFootnote}>
-              {location.accuracyMeters === null
-                ? 'Accuracy unknown'
-                : `${sosScreenCopy.reviewAccuracy}: ${Math.round(location.accuracyMeters)} m`}
+            {errors.description ? <FieldError error={errors.description} /> : null}
+          </View>
+
+          {errors.emergencyType || errors.form ? <FieldError error={errors.emergencyType ?? errors.form!} /> : null}
+          {announcement ? (
+            <Text accessibilityLiveRegion="polite" accessibilityRole="alert" style={styles.announcement}>
+              {announcement}
             </Text>
-          </View>
-          {errors.latitude || errors.longitude ? <FieldError error={errors.latitude ?? errors.longitude!} /> : null}
-          {errors.gpsAccuracyMeters ? <FieldError error={errors.gpsAccuracyMeters} /> : null}
+          ) : null}
+        </ScrollView>
+        <View style={styles.reportFooter}>
+          <ReportAction label={sosScreenCopy.continue} icon="chevron-right" onPress={() => { Keyboard.dismiss(); onContinue(); }} />
         </View>
-
-        <View style={styles.detailsFieldGroup}>
-          <Text style={styles.fieldLabel}>{sosScreenCopy.peopleLabel}</Text>
-          <Text style={styles.fieldHelp}>Include yourself in the count.</Text>
-          <View style={styles.counterRow}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Decrease people count"
-              accessibilityHint="Minimum is one person"
-              accessibilityState={{ disabled: peopleCount <= 1 }}
-              disabled={peopleCount <= 1}
-              onPress={() => onPeopleChange(Math.max(1, peopleCount - 1))}
-              style={({ pressed }) => [styles.detailsCounterButton, pressed && styles.pressed, peopleCount <= 1 && styles.disabled]}
-            >
-              <MaterialCommunityIcons name="minus" size={21} color={peopleCount <= 1 ? COLORS.subtle : COLORS.text} />
-            </Pressable>
-            <Text accessibilityRole="text" style={styles.counterValue}>{peopleCount}</Text>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Increase people count"
-              accessibilityHint="Add one person"
-              accessibilityState={{ disabled: peopleCount >= 99 }}
-              disabled={peopleCount >= 99}
-              onPress={() => onPeopleChange(Math.min(99, peopleCount + 1))}
-              style={({ pressed }) => [styles.detailsCounterButton, pressed && styles.pressed, peopleCount >= 99 && styles.disabled]}
-            >
-              <MaterialCommunityIcons name="plus" size={21} color={peopleCount >= 99 ? COLORS.subtle : COLORS.text} />
-            </Pressable>
-          </View>
-          {errors.peopleCount ? <FieldError error={errors.peopleCount} /> : null}
-        </View>
-
-        <View style={styles.detailsFieldGroup}>
-          <View style={styles.labelLine}>
-            <Text style={styles.fieldLabel}>{sosScreenCopy.messageLabel}</Text>
-          </View>
-          <View style={styles.messageField}>
-            <TextInput
-              accessibilityLabel={sosScreenCopy.messageLabel}
-              accessibilityHint="Optional context for the report"
-              value={message}
-              onChangeText={onMessageChange}
-              placeholder={sosScreenCopy.messagePlaceholder}
-              placeholderTextColor={COLORS.subtle}
-              maxLength={250}
-              multiline
-              numberOfLines={4}
-              style={[styles.messageInput, Platform.OS === 'web' && webMessageInputStyle]}
-              textAlignVertical="top"
-            />
-            <View pointerEvents="none" style={styles.messageCount}>
-              <Text style={styles.characterCount}>{message.length}/250</Text>
-            </View>
-          </View>
-          {errors.description ? <FieldError error={errors.description} /> : null}
-        </View>
-
-        <View style={styles.selectedCategoryRow}>
-          <MaterialCommunityIcons name={option.icon} size={20} color={option.accent} />
-          <View style={styles.selectedCategoryText}>
-            <Text style={styles.selectedCategoryLabel}>{sosScreenCopy.reviewEmergency}</Text>
-            <Text style={styles.selectedCategoryValue}>{option.label}</Text>
-          </View>
-        </View>
-
-        <View style={styles.mediaPlaceholder} accessibilityRole="text">
-          <MaterialCommunityIcons name="camera-off-outline" size={21} color={COLORS.subtle} />
-          <View style={styles.mediaPlaceholderText}>
-            <Text style={styles.mediaPlaceholderTitle}>Photos and videos unavailable</Text>
-            <Text style={styles.mediaPlaceholderDetail}>Evidence cannot be added on this device.</Text>
-          </View>
-        </View>
-
-        {errors.emergencyType || errors.form ? <FieldError error={errors.emergencyType ?? errors.form!} /> : null}
-        {announcement ? (
-          <Text accessibilityLiveRegion="polite" accessibilityRole="alert" style={styles.announcement}>
-            {announcement}
-          </Text>
-        ) : null}
-        <PrimaryButton label={sosScreenCopy.continue} icon="chevron-right" iconPlacement="trailing" onPress={onContinue} />
-      </ScrollView>
+      </View>
     </KeyboardAvoidingView>
   );
 }
@@ -1585,8 +1658,10 @@ function ReviewScreen({
   const option = categoryOptionForKey(category);
   const online = statusIsOnline(isOnline);
   return (
-    <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-      <View style={styles.screenIntro}>
+    <View style={styles.flex}>
+    <ScrollView contentContainerStyle={styles.reviewContent} showsVerticalScrollIndicator={false}>
+      <ReportStep step={3} />
+      <View style={[styles.screenIntro, styles.detailIntro]}>
         <Text style={[styles.screenTitle, styles.reviewTitle]}>{sosScreenCopy.reviewLabel}</Text>
         <Text style={[styles.screenSupport, styles.reviewSupport]}>Check these details before the report is sent.</Text>
       </View>
@@ -1598,6 +1673,8 @@ function ReviewScreen({
           label={sosScreenCopy.reviewLocation}
           value={`${location.isDemo ? 'Demo coordinates' : 'Device location'} · ${formatCoordinatePair(location.latitude, location.longitude)}`}
         />
+        <ReviewRow icon="crosshairs-gps" label={sosScreenCopy.reviewAccuracy}
+          value={location.accuracyMeters === null ? 'Accuracy unavailable' : `${Math.round(location.accuracyMeters)} m`} />
         <ReviewRow
           icon={isOnline === null ? 'wifi' : online ? 'wifi' : 'wifi-off'}
           label="Network"
@@ -1605,9 +1682,13 @@ function ReviewScreen({
         />
         {message.trim().length > 0 ? <ReviewRow icon="message-text-outline" label={sosScreenCopy.messageLabel} value={message.trim()} /> : null}
       </View>
-      <PrimaryButton label={sosScreenCopy.send} icon="send-outline" onPress={onSend} loading={isSubmitting} />
-      <SecondaryButton label="Edit report" icon="pencil-outline" onPress={onEdit} disabled={isSubmitting} />
+      <Text style={styles.reportFootnote}>{sosScreenCopy.homeSupport}{location.isDemo ? ' Check the demo location before sending.' : ''}</Text>
     </ScrollView>
+      <View style={[styles.reportFooter, styles.reviewActions]}>
+        <ReportAction label="Edit report" icon="pencil-outline" onPress={onEdit} loading={isSubmitting} tone="quiet" />
+        <ReportAction label={sosScreenCopy.send} icon="send-outline" onPress={onSend} loading={isSubmitting} tone="emergency" />
+      </View>
+    </View>
   );
 }
 
@@ -2242,7 +2323,7 @@ function QueueRow({
 function ReviewRow({ icon, label, value }: { icon: keyof typeof MaterialCommunityIcons.glyphMap; label: string; value: string }) {
   return (
     <View style={styles.reviewRow}>
-      <MaterialCommunityIcons name={icon} size={18} color={COLORS.cyan} style={styles.reviewRowIcon} />
+      <MaterialCommunityIcons name={icon} size={20} color={HOME.secondary} style={styles.reviewRowIcon} />
       <View style={styles.reviewRowText}>
         <Text style={styles.reviewRowLabel}>{label}</Text>
         <Text style={styles.reviewRowValue}>{value}</Text>
@@ -2364,22 +2445,47 @@ function SecondaryButton({
 }
 
 const styles = StyleSheet.create({
+  sharedHeaderCanvas: { backgroundColor: HOME.canvas, borderBottomColor: HOME.edge },
+  sharedNavCanvas: { backgroundColor: HOME.canvas, borderColor: HOME.edge },
+  reportContent: {
+    flexGrow: 1,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 24,
+    gap: 22,
+  },
+  reportStep: { flexDirection: 'row', alignItems: 'center', gap: 18, minHeight: 24 },
+  reportStepLabel: { color: HOME.secondary, fontSize: 12, lineHeight: 18 },
+  reportStepTrack: { flex: 1, flexDirection: 'row', gap: 5 },
+  reportStepSegment: { flex: 1, height: 3, borderRadius: 2, backgroundColor: HOME.edge },
+  reportStepComplete: { backgroundColor: '#2872B8' },
+  reportFootnote: { color: HOME.secondary, fontSize: 12, lineHeight: 19 },
+  reportFooter: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, backgroundColor: HOME.canvas },
+  reportAction: {
+    minHeight: 52, paddingHorizontal: 18, borderRadius: 12,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12,
+    backgroundColor: '#123C72', borderWidth: 1, borderColor: '#255488',
+  },
+  reportActionLabel: { color: HOME.text, fontSize: 15, lineHeight: 22, fontWeight: '600', flex: 1, textAlign: 'center' },
+  reportActionSpacer: { width: 21 },
+  reportActionEmergency: { backgroundColor: HOME.sosSurface, borderColor: HOME.red },
+  reportActionQuiet: { backgroundColor: HOME.surface, borderColor: HOME.edge },
+  reportActionPressed: { opacity: 0.78 },
+  reviewActions: { gap: 10, paddingTop: 10 },
+  peopleField: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  messageFieldFocused: { borderColor: HOME.blue },
+  compactDetailsContent: { gap: 12, paddingTop: 8, paddingBottom: 8 },
+  compactDetailsTitle: { fontSize: 22, lineHeight: 27 },
+  compactLocationCard: { padding: 10, gap: 4 },
+  compactCoordinates: { minHeight: 32 },
+  compactMessageInput: { minHeight: 72 },
+  reviewContent: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 12, gap: 12 },
   homeCanvas: {
     backgroundColor: HOME.canvas,
     borderColor: HOME.edge,
   },
   homeBrandAccent: {
     color: HOME.text,
-  },
-  homeAtmosphere: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    ...(Platform.OS === 'web'
-      ? { backgroundImage: SOS_HOME_ATMOSPHERE }
-      : { experimental_backgroundImage: SOS_HOME_ATMOSPHERE }),
   },
   sosOuterRing: {
     position: 'absolute',
@@ -2631,7 +2737,6 @@ const styles = StyleSheet.create({
   },
   homeScreen: {
     flex: 1,
-    backgroundColor: HOME.canvas,
   },
   homeContent: {
     flexGrow: 1,
@@ -2648,10 +2753,10 @@ const styles = StyleSheet.create({
   },
   detailsContent: {
     flexGrow: 1,
-    paddingHorizontal: RC_SPACING.lg,
-    paddingTop: RC_SPACING.sm,
-    paddingBottom: RC_SPACING.lg,
-    gap: RC_SPACING.sm,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 16,
+    gap: 18,
   },
   reportsContent: {
     paddingTop: RC_SPACING.md,
@@ -2681,12 +2786,12 @@ const styles = StyleSheet.create({
     textAlign: 'left',
   },
   categoryIntro: {
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 8,
+    alignItems: 'flex-start',
+    gap: 8,
   },
   detailIntro: {
-    gap: 4,
+    alignItems: 'flex-start',
+    gap: 8,
   },
   screenTitle: {
     color: COLORS.text,
@@ -2703,36 +2808,48 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   reviewTitle: {
-    fontSize: 20,
-    lineHeight: 26,
-    fontWeight: '500',
+    color: HOME.text,
+    fontSize: 25,
+    lineHeight: 31,
+    fontWeight: '600',
+    textAlign: 'left',
   },
   reviewSupport: {
-    maxWidth: 260,
-    ...RC_TYPOGRAPHY.metadata,
-    textAlign: 'center',
+    color: HOME.secondary,
+    fontSize: 14,
+    lineHeight: 21,
+    maxWidth: 300,
+    textAlign: 'left',
   },
   categoryScreenTitle: {
-    fontSize: 22,
-    lineHeight: 28,
+    color: HOME.text,
+    fontSize: 24,
+    lineHeight: 30,
     fontWeight: '600',
+    textAlign: 'left',
     letterSpacing: -0.3,
   },
   categoryScreenSupport: {
-    maxWidth: 260,
-    ...RC_TYPOGRAPHY.metadata,
-    textAlign: 'center',
+    color: HOME.secondary,
+    fontSize: 14,
+    lineHeight: 21,
+    maxWidth: 300,
+    textAlign: 'left',
   },
   detailScreenTitle: {
-    fontSize: 22,
-    lineHeight: 28,
+    color: HOME.text,
+    fontSize: 24,
+    lineHeight: 29,
     fontWeight: '600',
-    textAlign: 'center',
+    textAlign: 'left',
+    letterSpacing: -0.3,
   },
   detailScreenSupport: {
-    maxWidth: 260,
-    ...RC_TYPOGRAPHY.metadata,
-    textAlign: 'center',
+    color: HOME.secondary,
+    maxWidth: 300,
+    fontSize: 14,
+    lineHeight: 21,
+    textAlign: 'left',
   },
   statusStack: {
     paddingVertical: 5,
@@ -2904,26 +3021,24 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   categoryCard: {
-    flexBasis: '48%',
+    flexBasis: '47%',
     flexGrow: 1,
-    minHeight: 136,
-    padding: RC_SPACING.sm,
+    minHeight: 108,
+    padding: 12,
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 6,
-    borderRadius: RC_RADII.medium,
+    gap: 8,
+    borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-    boxShadow: 'inset 0px 12px 22px rgba(12, 34, 49, 0.45)',
+    borderColor: HOME.edge,
+    backgroundColor: 'rgba(11, 14, 19, 0.88)',
   },
   categoryCardTop: {
     width: '100%',
     position: 'relative',
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 52,
+    minHeight: 36,
   },
   categorySelectedIndicator: {
     position: 'absolute',
@@ -2931,46 +3046,15 @@ const styles = StyleSheet.create({
     right: 0,
   },
   categoryCardSelected: {
-    borderColor: COLORS.accentBright,
-    backgroundColor: COLORS.surface,
+    borderColor: HOME.critical,
+    backgroundColor: '#161117',
   },
   categoryLabel: {
-    color: COLORS.text,
-    fontSize: 16,
-    lineHeight: 22,
-    fontWeight: '400',
+    color: HOME.text,
+    fontSize: 14,
+    lineHeight: 19,
+    fontWeight: '500',
     textAlign: 'center',
-  },
-  categoryReassurance: {
-    minHeight: 56,
-    marginTop: RC_SPACING.xs,
-    paddingHorizontal: RC_SPACING.sm,
-    paddingVertical: RC_SPACING.xs,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.medium,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
-  categoryReassuranceText: {
-    flex: 1,
-    color: COLORS.muted,
-    ...RC_TYPOGRAPHY.metadata,
-    fontWeight: '400',
-  },
-  categoryDescription: {
-    color: COLORS.subtle,
-    ...RC_TYPOGRAPHY.caption,
-  },
-  categoryDescriptionSelected: {
-    color: COLORS.muted,
-  },
-  categoryTaxonomyNote: {
-    color: COLORS.subtle,
-    textAlign: 'center',
-    ...RC_TYPOGRAPHY.caption,
   },
   selectedCategoryRow: {
     minHeight: RC_TOUCH.min,
@@ -2981,20 +3065,20 @@ const styles = StyleSheet.create({
     gap: RC_SPACING.xs,
     borderRadius: RC_RADII.small,
     borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
+    borderColor: HOME.edge,
+    backgroundColor: HOME.surface,
   },
   selectedCategoryText: {
     flex: 1,
     gap: 2,
   },
   selectedCategoryLabel: {
-    color: COLORS.muted,
+    color: HOME.secondary,
     ...RC_TYPOGRAPHY.caption,
     fontWeight: '400',
   },
   selectedCategoryValue: {
-    color: COLORS.text,
+    color: HOME.text,
     fontSize: 14,
     lineHeight: 20,
     fontWeight: '500',
@@ -3025,8 +3109,8 @@ const styles = StyleSheet.create({
     gap: RC_SPACING.xs,
     borderRadius: RC_RADII.small,
     borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
+    borderColor: HOME.edge,
+    backgroundColor: HOME.surface,
   },
   locationCoordinatePanel: {
     minHeight: RC_TOUCH.min,
@@ -3042,12 +3126,12 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   locationCoordinateLabel: {
-    color: COLORS.muted,
+    color: HOME.secondary,
     ...RC_TYPOGRAPHY.caption,
     fontWeight: '400',
   },
   locationFootnote: {
-    color: COLORS.muted,
+    color: HOME.secondary,
     ...RC_TYPOGRAPHY.caption,
     flexShrink: 1,
   },
@@ -3060,43 +3144,13 @@ const styles = StyleSheet.create({
     gap: RC_SPACING.xxs,
     borderRadius: RC_RADII.small,
     borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
+    borderColor: HOME.edge,
+    backgroundColor: HOME.surface,
   },
   updateLocationLabel: {
-    color: COLORS.accentBright,
+    color: HOME.secondary,
     ...RC_TYPOGRAPHY.caption,
     fontWeight: '500',
-  },
-  mediaPlaceholder: {
-    minHeight: RC_TOUCH.min,
-    paddingHorizontal: RC_SPACING.sm,
-    paddingVertical: RC_SPACING.xs,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.small,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-    opacity: 1,
-  },
-  mediaPlaceholderText: {
-    flex: 1,
-    minWidth: 0,
-    gap: 2,
-  },
-  mediaPlaceholderTitle: {
-    color: COLORS.text,
-    fontSize: 13,
-    lineHeight: 18,
-    fontWeight: '500',
-  },
-  mediaPlaceholderDetail: {
-    color: COLORS.muted,
-    fontSize: 13,
-    lineHeight: 18,
-    flexShrink: 1,
   },
   detailsFieldGroup: {
     gap: RC_SPACING.xs,
@@ -3105,46 +3159,39 @@ const styles = StyleSheet.create({
     gap: RC_SPACING.xs,
   },
   fieldLabel: {
-    color: COLORS.text,
+    color: HOME.text,
     ...RC_TYPOGRAPHY.bodySmall,
     fontWeight: '500',
   },
   fieldHelp: {
-    color: COLORS.subtle,
+    color: HOME.muted,
     ...RC_TYPOGRAPHY.metadata,
     flexShrink: 1,
   },
   counterRow: {
-    minHeight: RC_TOUCH.min,
-    alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
-    width: '50%',
-    minWidth: 160,
-    paddingHorizontal: RC_SPACING.xxs,
-    paddingVertical: RC_SPACING.xxs,
-    justifyContent: 'space-between',
-    gap: 0,
-    borderRadius: RC_RADII.small,
+    gap: 2,
+    borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
+    borderColor: HOME.edge,
+    backgroundColor: HOME.surface,
   },
   detailsCounterButton: {
-    width: RC_TOUCH.min,
-    height: RC_TOUCH.min,
+    width: 48,
+    height: 48,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: RC_RADII.small,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: 'transparent',
+    borderRadius: 11,
   },
   counterValue: {
-    color: COLORS.text,
-    fontSize: 18,
+    minWidth: 26,
+    textAlign: 'center',
+    color: HOME.text,
+    fontSize: 17,
     lineHeight: 24,
     fontWeight: '500',
+    fontVariant: ['tabular-nums'],
   },
   locationPanel: {
     minHeight: RC_TOUCH.min,
@@ -3167,7 +3214,7 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   locationCoordinates: {
-    color: COLORS.text,
+    color: HOME.text,
     fontSize: 14,
     lineHeight: 20,
     fontWeight: '500',
@@ -3182,15 +3229,15 @@ const styles = StyleSheet.create({
     gap: RC_SPACING.xs,
   },
   characterCount: {
-    color: COLORS.subtle,
+    color: HOME.muted,
     ...RC_TYPOGRAPHY.caption,
   },
   messageField: {
     position: 'relative',
     borderRadius: RC_RADII.small,
     borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
+    borderColor: HOME.edge,
+    backgroundColor: HOME.surface,
   },
   messageCount: {
     alignItems: 'flex-end',
@@ -3200,7 +3247,7 @@ const styles = StyleSheet.create({
   messageInput: {
     minHeight: 96,
     padding: RC_SPACING.sm,
-    color: COLORS.text,
+    color: HOME.text,
     fontSize: 14,
     lineHeight: 20,
     borderRadius: RC_RADII.small,
@@ -3218,22 +3265,15 @@ const styles = StyleSheet.create({
   },
   reviewList: {
     gap: 0,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    borderRadius: RC_RADII.small,
-    overflow: 'hidden',
-    backgroundColor: COLORS.surface,
   },
   reviewRow: {
-    minHeight: RC_TOUCH.min,
-    paddingHorizontal: RC_SPACING.sm,
-    paddingVertical: RC_SPACING.xs,
+    minHeight: 56,
+    paddingVertical: 10,
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: RC_SPACING.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.line,
-    backgroundColor: 'transparent',
+    alignItems: 'flex-start',
+    gap: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: HOME.edge,
   },
   reviewRowIcon: {
     flexShrink: 0,
@@ -3241,25 +3281,18 @@ const styles = StyleSheet.create({
   reviewRowText: {
     flex: 1,
     minWidth: 0,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'baseline',
-    gap: RC_SPACING.xs,
+    gap: 5,
   },
   reviewRowLabel: {
-    color: COLORS.subtle,
-    width: 96,
-    flexShrink: 0,
-    ...RC_TYPOGRAPHY.caption,
+    color: HOME.secondary,
+    fontSize: 12,
+    lineHeight: 17,
   },
   reviewRowValue: {
-    color: COLORS.text,
-    ...RC_TYPOGRAPHY.bodySmall,
+    color: HOME.text,
+    fontSize: 15,
+    lineHeight: 22,
     fontWeight: '500',
-    flexShrink: 1,
-    flexGrow: 1,
-    flexBasis: 160,
-    minWidth: 0,
   },
   primaryButton: {
     minHeight: RC_TOUCH.min + 8,

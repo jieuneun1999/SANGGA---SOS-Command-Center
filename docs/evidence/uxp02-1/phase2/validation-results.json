@@ -1,0 +1,92 @@
+{
+  "startedAt": "2026-10-26T09:13:57.860Z",
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "typecheck",
+        "cmd": "node node_modules/typescript/bin/tsc --noEmit",
+        "chunk_id": "c91cf1",
+        "wall_time_seconds": 6.0798765,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "eslint",
+        "cmd": "node node_modules/eslint/bin/eslint.js .",
+        "chunk_id": "fd5bd8",
+        "wall_time_seconds": 0.0000119,
+        "session_id": 62851,
+        "original_token_count": 0,
+        "output": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "vitest",
+        "cmd": "node node_modules/vitest/vitest.mjs run --maxWorkers=1",
+        "chunk_id": "a8c3d9",
+        "wall_time_seconds": 7.4620377,
+        "exit_code": 0,
+        "original_token_count": 65,
+        "output": "\n RUN  v4.1.11 C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/mobile\n\n\n Test Files  9 passed (9)\n      Tests  61 passed (61)\n   Start at  17:13:59\n   Duration  5.52s (transform 621ms, setup 0ms, import 1.08s, tests 174ms, environment 2ms)\n\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "androidExport",
+        "cmd": "$env:CI='1'; $env:EXPO_OFFLINE='1'; $env:NODE_OPTIONS='--max-old-space-size=768'; node node_modules/expo/bin/cli export --platform android --output-dir dist --max-workers 1",
+        "chunk_id": "bcd0fe",
+        "wall_time_seconds": 0.0000098,
+        "session_id": 87661,
+        "original_token_count": 1022,
+        "output": "Android Bundled 12448ms apps\\mobile\\index.ts (729 modules)\n\n› Assets (20):\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\AntDesign.ttf (130KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\Entypo.ttf (66KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\EvilIcons.ttf (13KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\Feather.ttf (56KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\FontAwesome.ttf (166KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\FontAwesome5_Brands.ttf (134KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\FontAwesome5_Regular.ttf (34KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\FontAwesome5_Solid.ttf (203KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\FontAwesome6_Brands.ttf (209KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\FontAwesome6_Regular.ttf (68KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\FontAwesome6_Solid.ttf (424KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\Fontisto.ttf (314KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\Foundation.ttf (57KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\Ionicons.ttf (390KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\MaterialCommunityIcons.ttf (1.3MB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\MaterialIcons.ttf (357KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\Octicons.ttf (69KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\SimpleLineIcons.ttf (54KB)\n..\\..\\..\\ResQCity\\node_modules\\.pnpm\\@expo+vector-icons@15.1.1_e_fd78414c308b047dd69d90030b2c5a46\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\Fonts\\Zocial.ttf (26KB)\nsrc\\theme\\assets\\transmission-rings.png (60KB)\n\n› android bundles (1):\n_expo/static/js/android/index-0149e5c152b56a051e22f6cce946fe16.hbc (2.1MB)\n\n› Files (1):\nmetadata.json (1.4KB)\n\nExported: dist\n",
+        "exit_code": 0
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "scope",
+        "cmd": "node docs/evidence/uxp02-1/phase2/check-scope.cjs",
+        "chunk_id": "e99130",
+        "wall_time_seconds": 1.3785409,
+        "exit_code": 0,
+        "original_token_count": 94,
+        "output": "{\n  \"baseline\": \"3c5c1865a8e4d0e1975ced9af1deb9af6ce865fd\",\n  \"unchangedFunctions\": 33,\n  \"unchangedStyles\": 210,\n  \"appLogicUnchanged\": true,\n  \"homePreservedExceptBackdropExtraction\": true,\n  \"headerNavBackgroundOnly\": true,\n  \"mappingsAndTransportUnchanged\": true,\n  \"contrasts\": {\n    \"text/ordinary\": 10.224,\n    \"text/emergency\": 5.168,\n    \"muted/surface\": 6.251\n  }\n}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "contrast",
+        "cmd": "node docs/evidence/uxp02/check-mobile-action-contrast.cjs",
+        "chunk_id": "ede154",
+        "wall_time_seconds": 1.558986,
+        "exit_code": 0,
+        "original_token_count": 29,
+        "output": "normal emergency primary: 4.614:1 (PASS; minimum 4.5:1)\npressed emergency primary: 4.614:1 (PASS; minimum 4.5:1)\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "whitespace",
+        "cmd": "git diff --check",
+        "chunk_id": "0709db",
+        "wall_time_seconds": 0.4413542,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  ],
+  "completedAt": "2026-10-26T09:15:54.970Z"
+}
