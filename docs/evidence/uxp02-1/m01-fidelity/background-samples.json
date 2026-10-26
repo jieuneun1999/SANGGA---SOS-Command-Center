@@ -1,0 +1,122 @@
+[
+  {
+    "height": 726,
+    "width": 331,
+    "path": "docs/design/references/citizen-mobile-blackened-m01-crop.png",
+    "samples": [
+      {
+        "position": [
+          0.22,
+          0.18
+        ],
+        "rgb": [
+          3,
+          15,
+          26
+        ]
+      },
+      {
+        "position": [
+          0.15,
+          0.28
+        ],
+        "rgb": [
+          7,
+          17,
+          31
+        ]
+      },
+      {
+        "position": [
+          0.17,
+          0.67
+        ],
+        "rgb": [
+          4,
+          16,
+          28
+        ]
+      }
+    ]
+  },
+  {
+    "height": 891,
+    "width": 411,
+    "path": "docs/evidence/uxp02-1/m01-fidelity/before-411x891.jpg",
+    "samples": [
+      {
+        "position": [
+          0.22,
+          0.18
+        ],
+        "rgb": [
+          7,
+          10,
+          15
+        ]
+      },
+      {
+        "position": [
+          0.15,
+          0.28
+        ],
+        "rgb": [
+          7,
+          10,
+          15
+        ]
+      },
+      {
+        "position": [
+          0.17,
+          0.67
+        ],
+        "rgb": [
+          10,
+          13,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "height": 891,
+    "width": 411,
+    "path": "docs/evidence/uxp02-1/m01-fidelity/after-411x891.jpg",
+    "samples": [
+      {
+        "position": [
+          0.22,
+          0.18
+        ],
+        "rgb": [
+          5,
+          17,
+          29
+        ]
+      },
+      {
+        "position": [
+          0.15,
+          0.28
+        ],
+        "rgb": [
+          5,
+          17,
+          29
+        ]
+      },
+      {
+        "position": [
+          0.17,
+          0.67
+        ],
+        "rgb": [
+          5,
+          17,
+          29
+        ]
+      }
+    ]
+  }
+]

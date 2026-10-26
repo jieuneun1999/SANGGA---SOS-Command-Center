@@ -1,5 +1,9 @@
 # UXP-02.1 M01 web review checkpoint
 
+Current owner-directed image assessment and Citywide removal are recorded in [M01 image fidelity follow-up](m01-fidelity/README.md). Prior correction receipts below remain historical.
+
+Latest owner-requested styling correction is recorded in [M01 correction](m01-correction/README.md). The original receipt below belongs to checkpoint `c60193e`; its screenshots and hashes are preserved.
+
 M01 SOS Home is ready for owner review in the Expo web preview. Android validation through the owner's Expo Go is pending, as requested after the emulator disk-space failure. This is a local web demonstration, not native acceptance or release readiness. Stop before M02.
 
 ## Source and reference

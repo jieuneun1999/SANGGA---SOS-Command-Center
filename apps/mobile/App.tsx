@@ -24,7 +24,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sosScreenCopy } from './src/screen-copy';
-import { SOS_HOME_COLORS as HOME } from './src/theme/sos-home-theme';
+import { SOS_HOME_ATMOSPHERE, SOS_HOME_COLORS as HOME } from './src/theme/sos-home-theme';
 import { screenAfterBack, screenAfterDetailsContinue, type AppScreen as Screen } from './src/screen-transitions';
 import { shouldPulseTransmission } from './src/transmission-motion';
 import {
@@ -47,7 +47,6 @@ import {
   sortQueueHistory,
 } from './src/sos/history';
 import {
-  countSnapshotRows,
   fetchOperationsSnapshot,
   findReportStatus,
   operationsApiBaseUrl,
@@ -195,18 +194,6 @@ function locationAccuracyLabel(location: LocationSnapshot): string {
 
 function isLocationNeedsReview(location: LocationSnapshot): boolean {
   return location.isDemo || location.accuracyMeters === null || location.accuracyMeters > 100;
-}
-
-function countResponderTypes(snapshot: OperationsSnapshot, terms: readonly string[]): number {
-  const rows = Array.isArray(snapshot.responders) ? snapshot.responders : [];
-  return rows.filter((row) => {
-    if (!row || typeof row !== 'object' || Array.isArray(row)) return false;
-    const text = Object.values(row as Record<string, unknown>)
-      .filter((value): value is string | number => typeof value === 'string' || typeof value === 'number')
-      .join(' ')
-      .toLowerCase();
-    return terms.some((term) => text.includes(term));
-  }).length;
 }
 
 function statusIsOnline(isOnline: boolean | null): boolean {
@@ -1023,9 +1010,6 @@ function HomeScreen({
   queueRecords,
   queueReadState,
   storeError,
-  operationsLoading,
-  operationsError,
-  operationsSnapshot,
   silentMode,
   onSos,
   onProgress,
@@ -1048,7 +1032,6 @@ function HomeScreen({
   onHome: () => void;
   onToggleSilent: () => void;
 }) {
-  const [citywideServicesExpanded, setCitywideServicesExpanded] = React.useState(false);
   const { width: windowWidth } = useWindowDimensions();
   const safeAreaInsets = useSafeAreaInsets();
   const sosArtworkSize = Math.max(
@@ -1060,12 +1043,6 @@ function HomeScreen({
   const pendingCount = queueRecords.filter((record) => record.status === 'PENDING').length;
   const retryCount = queueRecords.filter((record) => record.status === 'ERROR').length;
   const waitingCount = pendingCount + retryCount;
-  const evacuationSites = countSnapshotRows(operationsSnapshot, 'evacuationCenters');
-  const hospitals = countSnapshotRows(operationsSnapshot, 'hospitals');
-  const policeAssets = countResponderTypes(operationsSnapshot, ['police']);
-  const fireAssets = countResponderTypes(operationsSnapshot, ['fire']);
-  const operationsCountsAvailable = !operationsLoading && operationsError.length === 0;
-  const hasCitywideCounts = operationsCountsAvailable;
   const locationNeedsReview = isLocationNeedsReview(location);
   const locationSignalTitle = location.isDemo
     ? 'Location unavailable'
@@ -1101,6 +1078,7 @@ function HomeScreen({
               : 'No reports waiting';
   return (
     <View style={styles.homeScreen}>
+      <View pointerEvents="none" accessible={false} style={styles.homeAtmosphere} />
       <ScrollView
         style={styles.flex}
         contentContainerStyle={styles.homeContent}
@@ -1109,7 +1087,6 @@ function HomeScreen({
       >
         <View style={styles.sosActionWrap}>
           <View style={[styles.sosArtworkFrame, { width: sosArtworkSize, height: sosArtworkSize }]}>
-            <View pointerEvents="none" accessible={false} style={styles.homeAtmosphere} />
             <View pointerEvents="none" accessible={false} style={styles.sosOuterRing} />
             <View pointerEvents="none" accessible={false} style={styles.sosInnerRing} />
             <Pressable
@@ -1189,48 +1166,6 @@ function HomeScreen({
           </Pressable>
         </View>
 
-        <View style={styles.contextPanel}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Citywide services"
-            accessibilityHint={citywideServicesExpanded ? 'Hide Quezon City service counts' : 'Show Quezon City service counts'}
-            accessibilityState={{ expanded: citywideServicesExpanded }}
-            onPress={() => setCitywideServicesExpanded((expanded) => !expanded)}
-            style={({ pressed }) => [styles.contextDisclosure, pressed && styles.pressed]}
-          >
-            <MaterialCommunityIcons name="city-variant-outline" size={21} color={COLORS.accentBright} />
-            <Text style={styles.contextPanelTitle}>Citywide services</Text>
-            <MaterialCommunityIcons
-              name={citywideServicesExpanded ? 'chevron-up' : 'chevron-down'}
-              size={20}
-              color={COLORS.muted}
-            />
-          </Pressable>
-          {citywideServicesExpanded ? (
-            <View style={styles.contextExpanded}>
-              <Text style={styles.contextPanelSupport}>Quezon City counts</Text>
-              {hasCitywideCounts ? (
-                <View style={styles.contextMetricGrid}>
-                  <ContextMetric icon="hospital-building" color={COLORS.accentBright} label="Hospitals" value={formatOperationsCount(hospitals)} />
-                  <ContextMetric icon="police-badge-outline" color={COLORS.accentBright} label="Police" value={formatOperationsCount(policeAssets)} />
-                  <ContextMetric icon="fire-truck" color={COLORS.accentBright} label="Fire" value={formatOperationsCount(fireAssets)} />
-                  <ContextMetric icon="home-group" color={COLORS.accentBright} label="Shelters" value={formatOperationsCount(evacuationSites)} />
-                </View>
-              ) : (
-                <View style={styles.contextUnavailable}>
-                  <MaterialCommunityIcons name="database-alert-outline" size={19} color={COLORS.subtle} />
-                  <Text style={styles.contextUnavailableText}>
-                    {operationsLoading ? 'Citywide service counts are loading.' : operationsError || 'Citywide service counts are unavailable right now.'}
-                  </Text>
-                </View>
-              )}
-              {hasCitywideCounts ? (
-                <Text style={styles.contextPanelFootnote}>Counts are not filtered by your current location.</Text>
-              ) : null}
-            </View>
-          ) : null}
-        </View>
-
         {storeError ? <Text style={styles.inlineError}>{storeError}</Text> : null}
       </ScrollView>
       <BottomNav
@@ -1239,26 +1174,6 @@ function HomeScreen({
         onProgress={onProgress}
         onReports={onReports}
       />
-    </View>
-  );
-}
-
-function ContextMetric({
-  icon,
-  color = COLORS.cyan,
-  label,
-  value,
-}: {
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
-  color?: string;
-  label: string;
-  value: string;
-}) {
-  return (
-    <View style={styles.contextMetric}>
-      <MaterialCommunityIcons name={icon} size={19} color={color} />
-      <Text style={styles.contextMetricValue}>{value}</Text>
-      <Text style={styles.contextMetricLabel}>{label}</Text>
     </View>
   );
 }
@@ -2451,16 +2366,20 @@ function SecondaryButton({
 const styles = StyleSheet.create({
   homeCanvas: {
     backgroundColor: HOME.canvas,
+    borderColor: HOME.edge,
   },
   homeBrandAccent: {
     color: HOME.text,
   },
   homeAtmosphere: {
     position: 'absolute',
-    width: '106%',
-    height: '106%',
-    borderRadius: 999,
-    backgroundColor: HOME.atmosphere,
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    ...(Platform.OS === 'web'
+      ? { backgroundImage: SOS_HOME_ATMOSPHERE }
+      : { experimental_backgroundImage: SOS_HOME_ATMOSPHERE }),
   },
   sosOuterRing: {
     position: 'absolute',
@@ -2468,7 +2387,7 @@ const styles = StyleSheet.create({
     height: '98%',
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: 'rgba(226, 56, 66, 0.09)',
+    borderColor: 'rgba(226, 56, 66, 0.07)',
   },
   sosInnerRing: {
     position: 'absolute',
@@ -2476,7 +2395,7 @@ const styles = StyleSheet.create({
     height: '86%',
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: 'rgba(226, 56, 66, 0.42)',
+    borderColor: 'rgba(226, 56, 66, 0.34)',
   },
   homeReadiness: {
     flexDirection: 'row',
@@ -2546,7 +2465,7 @@ const styles = StyleSheet.create({
     borderColor: HOME.edge,
   },
   homeNavSelected: {
-    backgroundColor: 'rgba(226, 56, 66, 0.06)',
+    backgroundColor: 'transparent',
   },
   homeNavLabel: {
     color: HOME.critical,
@@ -2857,7 +2776,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
     paddingTop: RC_SPACING.xl,
-    paddingBottom: RC_SPACING.xl,
+    paddingBottom: 72,
   },
   sosArtworkFrame: {
     alignSelf: 'center',
@@ -2870,9 +2789,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 4,
     backgroundColor: HOME.sosSurface,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderColor: HOME.red,
-    boxShadow: 'inset 0px 3px 10px rgba(255, 150, 150, 0.22), inset 0px -12px 24px rgba(81, 6, 18, 0.4), 0px 8px 24px rgba(126, 18, 32, 0.16)',
+    boxShadow: 'inset 0px -6px 14px rgba(72, 4, 14, 0.34)',
   },
   sosActionPressed: {
     backgroundColor: '#AC1C2B',
@@ -2911,80 +2830,6 @@ const styles = StyleSheet.create({
     ...RC_TYPOGRAPHY.caption,
     fontWeight: '500',
   },
-  contextPanel: {
-    padding: 0,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderColor: HOME.edge,
-  },
-  contextDisclosure: {
-    minHeight: RC_TOUCH.min,
-    paddingHorizontal: RC_SPACING.sm,
-    paddingVertical: RC_SPACING.xs,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: RC_SPACING.xs,
-  },
-  contextExpanded: {
-    paddingHorizontal: RC_SPACING.sm,
-    paddingBottom: RC_SPACING.sm,
-    gap: RC_SPACING.xs,
-  },
-  contextPanelTitle: {
-    flex: 1,
-    color: HOME.text,
-    ...RC_TYPOGRAPHY.bodySmall,
-    fontWeight: '600',
-  },
-  contextPanelSupport: {
-    marginTop: 2,
-    color: HOME.secondary,
-    ...RC_TYPOGRAPHY.caption,
-  },
-  contextMetricGrid: {
-    flexDirection: 'row',
-    gap: 6,
-  },
-  contextUnavailable: {
-    minHeight: 44,
-    paddingHorizontal: RC_SPACING.xs,
-    paddingVertical: RC_SPACING.xs,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.small,
-    borderWidth: 1,
-    borderColor: HOME.edge,
-    backgroundColor: HOME.surface,
-  },
-  contextUnavailableText: {
-    flex: 1,
-    color: HOME.secondary,
-    ...RC_TYPOGRAPHY.caption,
-  },
-  contextMetric: {
-    flex: 1,
-    minHeight: 56,
-    padding: 7,
-    gap: 3,
-    borderRadius: RC_RADII.small,
-    borderWidth: 1,
-    borderColor: HOME.edge,
-    backgroundColor: HOME.surface,
-  },
-  contextMetricValue: {
-    color: HOME.text,
-    ...RC_TYPOGRAPHY.body,
-    fontWeight: '800',
-    fontVariant: ['tabular-nums'],
-  },
-  contextMetricLabel: {
-    color: HOME.secondary,
-    ...RC_TYPOGRAPHY.caption,
-  },
-  contextPanelFootnote: {
-    color: HOME.secondary,
-    ...RC_TYPOGRAPHY.caption,
-  },
   pendingLink: {
     minHeight: 68,
     paddingHorizontal: 15,
@@ -3009,12 +2854,6 @@ const styles = StyleSheet.create({
   pendingLinkDetail: {
     color: COLORS.muted,
     fontSize: 13,
-    lineHeight: 18,
-  },
-  contextNote: {
-    color: COLORS.subtle,
-    textAlign: 'center',
-    fontSize: 12,
     lineHeight: 18,
   },
   inlineError: {

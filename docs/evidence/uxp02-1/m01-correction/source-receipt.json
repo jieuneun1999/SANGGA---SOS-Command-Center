@@ -1,0 +1,62 @@
+{
+  "recordedAt": "2026-10-26T07:36:15.399332+00:00",
+  "branch": "codex/uxp02-1-mobile-blackened-revamp",
+  "baseline": "c60193e205aa0b01f1dfe6eaa9adaa3357f26c53",
+  "sourceSha256": {
+    "apps/mobile/App.tsx": "6b2e43aa7bd0b6d548e0926a35f0c405fd1b4bcb9f20ac3f6f97f46d649f1ce5",
+    "apps/mobile/src/theme/sos-home-theme.ts": "2332f685e1d083d6434bfecca8b2b55d6ffa5dac1f3e91a8abea0dc51408d7c9"
+  },
+  "screenshotSha256": {
+    "after-360x740.jpg": "a3b77ab02fdebaef160953c49545417266b25f490cdc5b79e6985c4c9f1cf8b5",
+    "after-411x891.jpg": "1ae2fe86734f9136005524669aa1e9db1801f92da07051c564d58bf34f94999d",
+    "after-offline-411x891.jpg": "0a89b83e4b5ff7ef7b53caa107be2c98d9d4c443de562846df81e4d326fb9a7d",
+    "before-411x891.jpg": "b1ae2ded3665ab4433f02f3104db5da7d830a151e3a64d374fa3016a1c64cc00"
+  },
+  "result": "M01_WEB_CORRECTION_REVIEW_READY",
+  "nativeStatus": "EXPO_GO_VALIDATION_DEFERRED_BY_OWNER",
+  "commitStatus": "Uncommitted correction; no push or merge",
+  "runtime": {
+    "kind": "Expo web",
+    "port": 8082,
+    "ownedSession": 1527,
+    "viewports": [
+      [
+        411,
+        891
+      ],
+      [
+        360,
+        740
+      ]
+    ]
+  },
+  "validation": {
+    "typecheck": 0,
+    "lint": 0,
+    "vitest": {
+      "exit": 0,
+      "tests": 61,
+      "files": 9,
+      "startAsiaManila": "2026-10-26 15:33:06"
+    },
+    "androidExport": {
+      "exit": 0,
+      "modules": 727,
+      "bundle": "index-386c9283cd8ef1d03ac1c013316fbf9d.hbc"
+    },
+    "sourceScope": {
+      "exit": 0,
+      "unaffectedFunctions": 38,
+      "unaffectedStyles": 223,
+      "appLogicUnchanged": true,
+      "sharedThemeUnchanged": true
+    },
+    "contrast": {
+      "existingEmergencyNormal": 4.614,
+      "existingEmergencyPressed": 4.614,
+      "homeSosText": 5.168,
+      "homeSecondarySurface": 10.611
+    },
+    "gitDiffCheck": 0
+  }
+}

@@ -22,7 +22,7 @@ const functions = source => new Map(source.statements
   .map(node => [node.name.text, node]));
 const beforeFunctions = functions(before);
 const afterFunctions = functions(after);
-const homeFunctions = new Set(['App', 'AppHeader', 'HomeScreen', 'HomeStatusCard', 'BottomNav']);
+const homeFunctions = new Set(['App', 'AppHeader', 'HomeScreen', 'HomeStatusCard', 'BottomNav', 'ContextMetric', 'countResponderTypes']);
 let unchangedFunctions = 0;
 for (const [name, node] of beforeFunctions) {
   if (homeFunctions.has(name)) continue;
@@ -56,6 +56,9 @@ const themePath = 'apps/mobile/src/theme/resqcity-theme.ts';
 assert.equal(fs.readFileSync(path.join(root, themePath), 'utf8').replace(/\r\n/g, '\n'),
   execFileSync('git', ['show', `${baseline}:${themePath}`], { cwd: root, encoding: 'utf8' }).replace(/\r\n/g, '\n'));
 assert(!afterFunctions.get('HomeScreen').getText(after).includes('<Image'), 'Home still uses raster artwork');
+assert(!afterFunctions.get('HomeScreen').getText(after).includes('Citywide services'), 'Removed optional Citywide view returned');
+assert(!afterFunctions.has('ContextMetric'), 'Unused Citywide metric component remains');
+assert(!afterFunctions.has('countResponderTypes'), 'Unused Citywide count helper remains');
 const homeTheme = fs.readFileSync(path.join(root, 'apps/mobile/src/theme/sos-home-theme.ts'), 'utf8');
 const colors = Object.fromEntries([...homeTheme.matchAll(/(\w+): '(#[\dA-F]{6})'/g)].map(match => [match[1], match[2]]));
 const luminance = hex => {

@@ -1,0 +1,65 @@
+{
+  "atmosphere": {
+    "height": 827,
+    "image": "radial-gradient(at 50% 40%, rgba(13, 30, 47, 0.35) 0%, rgba(9, 18, 29, 0.18) 38%, rgba(7, 9, 13, 0) 74%)",
+    "width": 411
+  },
+  "height": 891,
+  "horizontalOverflow": false,
+  "sos": {
+    "background": "rgb(203, 32, 48)",
+    "height": 243.59375,
+    "shadow": "rgba(72, 4, 14, 0.34) 0px -6px 14px 0px inset",
+    "width": 243.59375
+  },
+  "width": 411,
+  "category": "Browser tab: 2, Title: \"ResQCity\", URL: \"http://localhost:8082/\".\n1 AXWebArea ResQCity, URL: localhost:8082/\n\t2 container\n\t\t3 container\n\t\t\t4 button Go back\n\t\t\t\t5 text 󰁍\n\t\t\t6 container\n\t\t\t\t7 text What's the emergency?\n\t\t\t\t8 text Select the type of incident to get the right help faster.\n\t\t\t\t9 button Medical Emergency. Injury or urgent health concern\n\t\t\t\t\t10 text 󰗶\n\t\t\t\t\t11 text Medical\nEmergency\n\t\t\t\t12 button Fire & Smoke. Smoke, flames, or a burning building\n\t\t\t\t\t13 text 󰈸\n\t\t\t\t\t14 text Fire\n& Smoke\n\t\t\t\t15 button Police / Crime. Safety threat or crime in progress\n\t\t\t\t\t16 text 󱄻\n\t\t\t\t\t17 text Police / Crime\n\t\t\t\t18 button Traffic Accident. Collision or dangerous road condition\n\t\t\t\t\t19 text 󰄋\n\t\t\t\t\t20 text Traffic Accident\n\t\t\t\t21 button Natural Disaster. Flooding or severe weather event\n\t\t\t\t\t22 text 󱪁\n\t\t\t\t\t23 text Natural Disaster\n\t\t\t\t24 button Hazard / Utility. Unsafe situation or person trapped\n\t\t\t\t\t25 text 󰀦\n\t\t\t\t\t26 text Hazard / Utility\n\t\t\t\t27 button Utility Outage. Power, water, or public utility disruption\n\t\t\t\t\t28 text 󰉁\n\t\t\t\t\t29 text Utility Outage\n\t\t\t\t30 button Other Emergency. Another emergency needing attention\n\t\t\t\t\t31 text 󰇘\n\t\t\t\t\t32 text Other Emergency\n\t\t\t\t33 text 󱘩\n\t\t\t\t34 text Your report is saved on this device before any network request.\n\nThe focused UI element is 1 AXWebArea ResQCity, URL: localhost:8082/",
+  "offline": "Browser tab: 2, Title: \"ResQCity\", URL: \"http://localhost:8082/\".\n1 AXWebArea ResQCity, URL: localhost:8082/\n\t2 container\n\t\t3 container\n\t\t\t4 container\n\t\t\t\t5 text 󰒘 󰐕\n\t\t\t6 container\n\t\t\t\t7 text ResQ City\n\t\t\t8 button Saved reports\n\t\t\t\t9 text 󰂜\n\t\t\t10 container\n\t\t\t\t11 container\n\t\t\t\t\t12 button SOS. Start an emergency report\n\t\t\t\t\t\t13 text 󰏲\n\t\t\t\t\t\t14 text SOS\n\t\t\t\t\t\t15 text TAP TO REPORT\n\t\t\t\t16 container Location: Location unavailable. Demo coordinates. Check before sending.\n\t\t\t\t\t17 container\n\t\t\t\t\t\t18 text 󰼆 Location\n\t\t\t\t\t19 text Location unavailable\n\t\t\t\t\t20 text Demo coordinates. Check before sending.\n\t\t\t\t21 container Network: Offline. Auto-retry on reconnect\n\t\t\t\t\t22 container\n\t\t\t\t\t\t23 text 󰖪 Network\n\t\t\t\t\t24 text Offline\n\t\t\t\t\t25 text Auto-retry on reconnect\n\t\t\t\t26 button Queue: 0. No reports waiting\n\t\t\t\t\t27 text 󰭾\n\t\t\t\t\t28 text No reports waiting\n\t\t\t\t29 switch Description: Quiet feedback, Value: 0\n\t\t\t\t\t30 text 󰕾\n\t\t\t\t\t31 container\n\t\t\t\t\t\t32 text Quiet  off\n\t\t\t\t33 button Citywide services\n\t\t\t\t\t34 text 󰨷\n\t\t\t\t\t35 text Citywide services\n\t\t\t\t\t36 text 󰅀\n\t\t\t37 container Primary navigation\n\t\t\t\t38 button SOS\n\t\t\t\t\t39 text 󰋜\n\t\t\t\t\t40 text SOS\n\t\t\t\t41 button Progress\n\t\t\t\t\t42 text 󰅐\n\t\t\t\t\t43 text Progress\n\t\t\t\t44 button Reports\n\t\t\t\t\t45 text 󰧮\n\t\t\t\t\t46 text Reports\n\nThe focused UI element is 1 AXWebArea ResQCity, URL: localhost:8082/",
+  "compact": {
+    "height": 740,
+    "horizontalOverflow": false,
+    "targets": [
+      {
+        "height": 48,
+        "name": "Saved reports",
+        "width": 48
+      },
+      {
+        "height": 229.59375,
+        "name": "SOS. Start an emergency report",
+        "width": 229.59375
+      },
+      {
+        "height": 48,
+        "name": "Queue: 0. No reports waiting",
+        "width": 222.53125
+      },
+      {
+        "height": 48,
+        "name": "Quiet feedback",
+        "width": 89.46875
+      },
+      {
+        "height": 48,
+        "name": "Citywide services",
+        "width": 320
+      },
+      {
+        "height": 48,
+        "name": "SOS",
+        "width": 117.328125
+      },
+      {
+        "height": 48,
+        "name": "Progress",
+        "width": 117.34375
+      },
+      {
+        "height": 48,
+        "name": "Reports",
+        "width": 117.328125
+      }
+    ],
+    "width": 360
+  }
+}
