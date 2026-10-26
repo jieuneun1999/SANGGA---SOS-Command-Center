@@ -24,6 +24,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sosScreenCopy } from './src/screen-copy';
+import { SOS_HOME_COLORS as HOME } from './src/theme/sos-home-theme';
 import { screenAfterBack, screenAfterDetailsContinue, type AppScreen as Screen } from './src/screen-transitions';
 import { shouldPulseTransmission } from './src/transmission-motion';
 import {
@@ -755,7 +756,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={styles.safeArea}>
+      <SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={[styles.safeArea, screen === 'home' && styles.homeCanvas]}>
         <Text
           accessible
           accessibilityLiveRegion="polite"
@@ -766,8 +767,8 @@ export default function App() {
           {statusAnnouncement}
         </Text>
         <StatusBar style="light" />
-        <View style={[styles.appFrame, desktopSurface && styles.desktopFrame]}>
-          <View style={[styles.surface, desktopSurface && styles.desktopSurface]}>
+        <View style={[styles.appFrame, desktopSurface && styles.desktopFrame, screen === 'home' && styles.homeCanvas]}>
+          <View style={[styles.surface, desktopSurface && styles.desktopSurface, screen === 'home' && styles.homeCanvas]}>
             <AppHeader
               screen={screen}
               savedCount={savedCount}
@@ -959,7 +960,7 @@ function AppHeader({
         ) : screen === 'progress' || screen === 'result' || screen === 'status' ? (
           <IconButton icon="home-outline" label="Home" hint="Return to the SOS home screen" onPress={onBack} variant="quiet" />
         ) : showBrand ? (
-          screen === 'home' ? null : <BrandShield size={32} />
+          <BrandShield size={32} />
         ) : (
           <View style={styles.headerSpacer} />
         )}
@@ -971,7 +972,7 @@ function AppHeader({
       ) : showBrand ? (
         <View style={styles.headerTitleBlock}>
           <Text style={[styles.headerTitle, screen === 'home' && styles.homeHeaderTitle]}>
-            <Text>ResQ</Text><Text style={styles.headerTitleAccent}>City</Text>
+            <Text>ResQ</Text><Text style={screen === 'home' ? styles.homeBrandAccent : styles.headerTitleAccent}>City</Text>
           </Text>
         </View>
       ) : <View style={styles.headerTitleBlock} />}
@@ -1052,9 +1053,9 @@ function HomeScreen({
   const safeAreaInsets = useSafeAreaInsets();
   const sosArtworkSize = Math.max(
     0,
-    Math.min(292, windowWidth - safeAreaInsets.left - safeAreaInsets.right - RC_SPACING.md * 2),
+    Math.min(348, windowWidth - safeAreaInsets.left - safeAreaInsets.right - RC_SPACING.md * 2),
   );
-  const sosActionSize = sosArtworkSize * (220 / 292);
+  const sosActionSize = sosArtworkSize * 0.70;
   const online = statusIsOnline(isOnline);
   const pendingCount = queueRecords.filter((record) => record.status === 'PENDING').length;
   const retryCount = queueRecords.filter((record) => record.status === 'ERROR').length;
@@ -1079,7 +1080,7 @@ function HomeScreen({
       ? 'GPS accuracy is unknown. Check location before sending.'
       : location.accuracyMeters > 100
         ? `Accuracy ±${Math.round(location.accuracyMeters)} m. Check location before sending.`
-        : `Device GPS active · ${locationAccuracyLabel(location)} (±${Math.round(location.accuracyMeters)} m)`;
+        : `${locationAccuracyLabel(location)} · ±${Math.round(location.accuracyMeters)} m`;
   const queueValue =
     queueReadState === 'checking'
       ? '…'
@@ -1106,30 +1107,11 @@ function HomeScreen({
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.homeSignalLine}>
-          <View style={[styles.homeSignalIcon, locationNeedsReview && styles.homeSignalIconWarning]}>
-            <MaterialCommunityIcons
-              name={locationNeedsReview ? 'map-marker-alert-outline' : 'crosshairs-gps'}
-              size={20}
-              color={locationNeedsReview ? COLORS.warning : COLORS.accentBright}
-            />
-          </View>
-          <View style={styles.homeSignalCopy}>
-            <Text style={[styles.homeSignalText, locationNeedsReview && styles.homeSignalTextWarning]}>{locationSignalTitle}</Text>
-            <Text style={styles.homeSignalMeta}>{locationSignalDetail}</Text>
-          </View>
-        </View>
-
         <View style={styles.sosActionWrap}>
           <View style={[styles.sosArtworkFrame, { width: sosArtworkSize, height: sosArtworkSize }]}>
-            <View pointerEvents="none" accessible={false} style={styles.sosArtwork}>
-              <Image
-                source={require('./src/theme/assets/sos-home-hero.png')}
-                style={styles.sosArtworkImage}
-                resizeMode="contain"
-                accessible={false}
-              />
-            </View>
+            <View pointerEvents="none" accessible={false} style={styles.homeAtmosphere} />
+            <View pointerEvents="none" accessible={false} style={styles.sosOuterRing} />
+            <View pointerEvents="none" accessible={false} style={styles.sosInnerRing} />
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="SOS. Start an emergency report"
@@ -1141,74 +1123,70 @@ function HomeScreen({
                 pressed && styles.sosActionPressed,
               ]}
             >
+              <MaterialCommunityIcons name="phone" size={44} color={HOME.text} />
               <Text style={styles.sosActionText}>{sosScreenCopy.sosAction}</Text>
-              <Text style={styles.sosActionHint}>{sosScreenCopy.sosActionHint}{'\n'}AN EMERGENCY</Text>
+              <Text style={styles.sosActionHint}>{sosScreenCopy.sosActionHint}</Text>
             </Pressable>
           </View>
         </View>
 
-        <Pressable
-          accessibilityRole="switch"
-          accessibilityLabel="Quiet feedback"
-          accessibilityHint="Toggle haptic and audible feedback cues for this device"
-          accessibilityState={{ checked: silentMode }}
-          onPress={onToggleSilent}
-          style={({ pressed }) => [styles.silentToggle, silentMode && styles.silentToggleActive, pressed && styles.pressed]}
-        >
-          <MaterialCommunityIcons
-            name={silentMode ? 'volume-off' : 'volume-high'}
-            size={21}
-            color={silentMode ? COLORS.amber : COLORS.textMuted}
+        <View style={styles.homeReadiness}>
+          <HomeStatusPanel
+            icon={locationNeedsReview ? 'map-marker-alert-outline' : 'map-marker'}
+            accent={locationNeedsReview ? HOME.warning : HOME.blue}
+            label="Location"
+            value={locationSignalTitle}
+            detail={location.isDemo
+              ? 'Demo coordinates. Check before sending.'
+              : formatCoordinatePair(location.latitude, location.longitude)}
+            metadata={location.isDemo
+              ? undefined
+              : locationSignalDetail}
+            warning={locationNeedsReview}
           />
-          <Text style={styles.silentToggleTitle}>Silent mode</Text>
-        </Pressable>
-
-        <View style={styles.myStatusSection}>
-          <Text accessible accessibilityRole="header" style={styles.homeStatusAccessibleHeading}>Readiness</Text>
-          <View style={styles.statusCards}>
-            <HomeStatusCard
-              icon={location.isDemo ? 'map-marker-alert-outline' : 'map-marker-outline'}
-              accent={locationNeedsReview ? COLORS.warning : COLORS.accentBright}
-              valueColor={locationNeedsReview ? COLORS.warning : COLORS.textMuted}
-              label="GPS"
-              value={location.isDemo ? 'Unavailable' : location.accuracyMeters === null ? 'Unknown' : `${Math.round(location.accuracyMeters)} m`}
-              detail={location.isDemo ? 'Demo location' : location.accuracyMeters === null ? 'Accuracy unknown' : locationAccuracyLabel(location)}
-            />
-            <HomeStatusCard
-              icon={isOnline === null ? 'wifi' : online ? 'wifi' : 'wifi-off'}
-              accent={isOnline === null ? COLORS.accentBright : online ? COLORS.accentBright : COLORS.warning}
-              valueColor={isOnline === null ? COLORS.textMuted : online ? COLORS.success : COLORS.warning}
-              label="Network"
-              value={isOnline === null ? 'Checking' : online ? 'Online' : 'Offline'}
-              detail={isOnline === null ? 'Checking connection' : online ? 'Connection available' : 'Auto-retry on reconnect'}
-            />
-            <HomeStatusCard
-              icon="cloud-upload-outline"
-              accent={queueReadState !== 'ready' || waitingCount > 0 ? COLORS.warning : COLORS.accentBright}
-              valueColor={queueReadState !== 'ready' || waitingCount > 0 ? COLORS.warning : COLORS.textMuted}
-              label="Queue"
-              value={queueValue}
-              detail={queueDetail}
-            />
-          </View>
+          <HomeStatusPanel
+            icon={isOnline === null ? 'wifi' : online ? 'signal' : 'wifi-off'}
+            accent={isOnline === null ? HOME.blue : online ? HOME.success : HOME.warning}
+            label="Network"
+            value={isOnline === null ? 'Checking' : online ? 'Online' : 'Offline'}
+            detail={isOnline === null ? 'Checking connection' : online ? 'Connection available' : 'Auto-retry on reconnect'}
+            warning={isOnline === false}
+          />
         </View>
 
-        <View style={styles.homeLocationCard}>
-          <View style={[styles.homeLocationIcon, location.isDemo && styles.homeLocationIconWarning]}>
+        <View style={styles.homeUtilities}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Queue: ${queueValue}. ${queueDetail}`}
+            accessibilityHint="Open report progress"
+            onPress={onProgress}
+            style={({ pressed }) => [styles.homeQueueLink, pressed && styles.pressed]}
+          >
             <MaterialCommunityIcons
-              name={location.isDemo ? 'map-marker-alert-outline' : 'map-marker-outline'}
-              size={18}
-              color={location.isDemo ? COLORS.warning : COLORS.accentBright}
+              name="cloud-upload-outline"
+              size={19}
+              color={queueReadState !== 'ready' || waitingCount > 0 ? HOME.warning : HOME.muted}
             />
-          </View>
-          <View style={styles.homeLocationText}>
-            <Text style={styles.homeLocationTitle}>{location.isDemo ? 'Demo location' : 'Device location'}</Text>
-            <Text style={styles.homeLocationDetail}>
-              {location.isDemo
-                ? `Demo coordinates · ${formatCoordinatePair(location.latitude, location.longitude)}`
-                : `${formatCoordinatePair(location.latitude, location.longitude)} · ${location.accuracyMeters === null ? 'Accuracy unknown' : `±${Math.round(location.accuracyMeters)} m`}`}
+            <Text style={[styles.homeQueueText, (queueReadState !== 'ready' || waitingCount > 0) && styles.homeWarningText]}>
+              {queueDetail}
             </Text>
-          </View>
+          </Pressable>
+          <Pressable
+            accessibilityRole="switch"
+            accessibilityLabel="Quiet feedback"
+            accessibilityHint="Toggle haptic and audible feedback cues for this device"
+            accessibilityState={{ checked: silentMode }}
+            aria-checked={silentMode}
+            onPress={onToggleSilent}
+            style={({ pressed }) => [styles.silentToggle, silentMode && styles.silentToggleActive, pressed && styles.pressed]}
+          >
+            <MaterialCommunityIcons
+              name={silentMode ? 'volume-off' : 'volume-high'}
+              size={19}
+              color={silentMode ? HOME.warning : HOME.secondary}
+            />
+            <Text style={styles.silentToggleTitle}>Quiet {silentMode ? 'on' : 'off'}</Text>
+          </Pressable>
         </View>
 
         <View style={styles.contextPanel}>
@@ -1285,31 +1263,37 @@ function ContextMetric({
   );
 }
 
-function HomeStatusCard({
+function HomeStatusPanel({
   icon,
   accent,
-  valueColor,
   label,
   value,
   detail,
+  metadata,
+  warning = false,
 }: {
   icon: keyof typeof MaterialCommunityIcons.glyphMap;
   accent: string;
-  valueColor: string;
   label: string;
   value: string;
   detail: string;
+  metadata?: string;
+  warning?: boolean;
 }) {
   return (
     <View
       accessible
       accessibilityRole="text"
-      accessibilityLabel={`${label}: ${value}. ${detail}`}
-      style={styles.homeStatusCard}
+      accessibilityLabel={`${label}: ${value}. ${detail}${metadata ? `. ${metadata}` : ''}`}
+      style={styles.homeStatusPanel}
     >
-      <MaterialCommunityIcons name={icon} size={24} color={accent} />
-      <Text style={styles.homeStatusLabel}>{label}</Text>
-      <Text style={[styles.homeStatusValue, { color: valueColor }]}>{value}</Text>
+      <View style={styles.homePanelHeading}>
+        <MaterialCommunityIcons name={icon} size={22} color={accent} />
+        <Text style={styles.homePanelLabel}>{label}</Text>
+      </View>
+      <Text style={[styles.homePanelValue, warning && styles.homeWarningText, label === 'Network' && { color: accent }]}>{value}</Text>
+      <Text style={styles.homePanelDetail}>{detail}</Text>
+      {metadata ? <Text style={styles.homePanelMetadata}>{metadata}</Text> : null}
     </View>
   );
 }
@@ -1331,7 +1315,7 @@ function BottomNav({
   const isProgress = active === 'progress';
   const isReports = active === 'reports';
   return (
-    <View style={styles.bottomNav} accessibilityLabel="Primary navigation">
+    <View style={[styles.bottomNav, isHome && styles.homeBottomNav]} accessibilityLabel="Primary navigation">
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="SOS"
@@ -1339,10 +1323,10 @@ function BottomNav({
         accessibilityState={{ selected: isHome }}
         onPress={onHome}
         disabled={disabled}
-        style={({ pressed }) => [styles.bottomNavItem, isHome && styles.bottomNavItemActive, pressed && styles.pressed]}
+        style={({ pressed }) => [styles.bottomNavItem, isHome && styles.homeNavSelected, pressed && styles.pressed]}
       >
-        <MaterialCommunityIcons name="shield-alert-outline" size={21} color={isHome ? COLORS.red : COLORS.subtle} />
-        <Text style={[styles.bottomNavLabel, isHome && styles.bottomNavLabelHome]}>SOS</Text>
+        <MaterialCommunityIcons name={isHome ? "home" : "shield-alert-outline"} size={23} color={isHome ? HOME.critical : COLORS.subtle} />
+        <Text style={[styles.bottomNavLabel, isHome && styles.homeNavLabel]}>SOS</Text>
       </Pressable>
       <Pressable
         accessibilityRole="button"
@@ -1353,8 +1337,8 @@ function BottomNav({
         disabled={disabled}
         style={({ pressed }) => [styles.bottomNavItem, isProgress && styles.bottomNavItemActive, pressed && styles.pressed, disabled && styles.disabled]}
       >
-        <MaterialCommunityIcons name="cloud-upload-outline" size={21} color={isProgress ? COLORS.accentBright : COLORS.subtle} />
-        <Text style={[styles.bottomNavLabel, isProgress && styles.bottomNavLabelActive]}>Progress</Text>
+        <MaterialCommunityIcons name={isHome ? "clock-outline" : "cloud-upload-outline"} size={23} color={isHome ? HOME.secondary : isProgress ? COLORS.accentBright : COLORS.subtle} />
+        <Text style={[styles.bottomNavLabel, isHome && styles.homeNavInactiveLabel, isProgress && styles.bottomNavLabelActive]}>Progress</Text>
       </Pressable>
       <Pressable
         accessibilityRole="button"
@@ -1365,8 +1349,8 @@ function BottomNav({
         disabled={disabled}
         style={({ pressed }) => [styles.bottomNavItem, isReports && styles.bottomNavItemActive, pressed && styles.pressed]}
       >
-        <MaterialCommunityIcons name="format-list-bulleted" size={21} color={isReports ? COLORS.cyan : COLORS.subtle} />
-        <Text style={[styles.bottomNavLabel, isReports && styles.bottomNavLabelActive]}>Reports</Text>
+        <MaterialCommunityIcons name={isHome ? "file-document-outline" : "format-list-bulleted"} size={23} color={isHome ? HOME.secondary : isReports ? COLORS.cyan : COLORS.subtle} />
+        <Text style={[styles.bottomNavLabel, isHome && styles.homeNavInactiveLabel, isReports && styles.bottomNavLabelActive]}>Reports</Text>
       </Pressable>
     </View>
   );
@@ -2465,6 +2449,111 @@ function SecondaryButton({
 }
 
 const styles = StyleSheet.create({
+  homeCanvas: {
+    backgroundColor: HOME.canvas,
+  },
+  homeBrandAccent: {
+    color: HOME.text,
+  },
+  homeAtmosphere: {
+    position: 'absolute',
+    width: '106%',
+    height: '106%',
+    borderRadius: 999,
+    backgroundColor: HOME.atmosphere,
+  },
+  sosOuterRing: {
+    position: 'absolute',
+    width: '98%',
+    height: '98%',
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: 'rgba(226, 56, 66, 0.09)',
+  },
+  sosInnerRing: {
+    position: 'absolute',
+    width: '86%',
+    height: '86%',
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: 'rgba(226, 56, 66, 0.42)',
+  },
+  homeReadiness: {
+    flexDirection: 'row',
+    gap: RC_SPACING.xs,
+  },
+  homeStatusPanel: {
+    flex: 1,
+    minWidth: 0,
+    padding: RC_SPACING.sm,
+    gap: 4,
+    borderRadius: RC_RADII.medium,
+    borderWidth: 1,
+    borderColor: HOME.edge,
+    backgroundColor: HOME.surface,
+  },
+  homePanelHeading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    marginBottom: 4,
+  },
+  homePanelLabel: {
+    flexShrink: 1,
+    color: HOME.text,
+    ...RC_TYPOGRAPHY.bodySmall,
+    fontWeight: '500',
+  },
+  homePanelValue: {
+    color: HOME.text,
+    ...RC_TYPOGRAPHY.metadata,
+    fontWeight: '500',
+  },
+  homePanelDetail: {
+    color: HOME.secondary,
+    ...RC_TYPOGRAPHY.caption,
+    fontVariant: ['tabular-nums'],
+  },
+  homePanelMetadata: {
+    color: HOME.secondary,
+    ...RC_TYPOGRAPHY.caption,
+  },
+  homeWarningText: {
+    color: HOME.warning,
+  },
+  homeUtilities: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: RC_SPACING.xs,
+  },
+  homeQueueLink: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: RC_TOUCH.min,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+  },
+  homeQueueText: {
+    flexShrink: 1,
+    color: HOME.secondary,
+    ...RC_TYPOGRAPHY.caption,
+  },
+  homeBottomNav: {
+    marginTop: 0,
+    minHeight: 66,
+    backgroundColor: HOME.canvas,
+    borderColor: HOME.edge,
+  },
+  homeNavSelected: {
+    backgroundColor: 'rgba(226, 56, 66, 0.06)',
+  },
+  homeNavLabel: {
+    color: HOME.critical,
+  },
+  homeNavInactiveLabel: {
+    color: HOME.secondary,
+  },
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.canvas,
@@ -2520,6 +2609,8 @@ const styles = StyleSheet.create({
   },
   headerHome: {
     borderBottomWidth: 0,
+    paddingHorizontal: RC_SPACING.lg,
+    backgroundColor: HOME.canvas,
   },
   headerSide: {
     width: 52,
@@ -2527,7 +2618,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   headerSideHome: {
-    width: 0,
+    width: 40,
   },
   headerSideRight: {
     alignItems: 'flex-end',
@@ -2556,9 +2647,11 @@ const styles = StyleSheet.create({
     letterSpacing: -0.3,
   },
   homeHeaderTitle: {
-    fontSize: 38,
-    lineHeight: 46,
+    color: HOME.text,
+    fontSize: 27,
+    lineHeight: 34,
     letterSpacing: -0.5,
+    fontWeight: '600',
   },
   headerTitleAccent: {
     color: COLORS.red,
@@ -2619,13 +2712,13 @@ const styles = StyleSheet.create({
   },
   homeScreen: {
     flex: 1,
+    backgroundColor: HOME.canvas,
   },
   homeContent: {
     flexGrow: 1,
-    paddingHorizontal: RC_SPACING.md,
-    paddingTop: RC_SPACING.sm,
-    paddingBottom: RC_SPACING.xxs,
-    gap: 6,
+    paddingHorizontal: RC_SPACING.lg,
+    paddingBottom: RC_SPACING.xs,
+    gap: RC_SPACING.xs,
   },
   scrollContent: {
     flexGrow: 1,
@@ -2645,55 +2738,6 @@ const styles = StyleSheet.create({
     paddingTop: RC_SPACING.md,
     paddingBottom: RC_SPACING.md,
     gap: RC_SPACING.sm,
-  },
-  homeSignalLine: {
-    minHeight: RC_TOUCH.min,
-    paddingHorizontal: RC_SPACING.sm,
-    paddingVertical: RC_SPACING.xxs,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.medium,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.canvasElevated,
-  },
-  homeSignalIcon: {
-    width: 30,
-    height: 30,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 15,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
-  homeSignalIconWarning: {
-    borderColor: COLORS.warning,
-    backgroundColor: COLORS.surface,
-  },
-  homeSignalCopy: {
-    flex: 1,
-    minWidth: 0,
-    gap: 1,
-  },
-  homeSignalText: {
-    color: COLORS.text,
-    ...RC_TYPOGRAPHY.bodySmall,
-    fontWeight: '600',
-    letterSpacing: 0,
-  },
-  homeSignalTextWarning: {
-    color: COLORS.warning,
-  },
-  homeSignalMeta: {
-    color: COLORS.muted,
-    ...RC_TYPOGRAPHY.caption,
-    flexShrink: 1,
-  },
-  homeIntro: {
-    gap: 10,
-    paddingTop: 4,
   },
   screenIntro: {
     alignItems: 'center',
@@ -2782,86 +2826,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: COLORS.line,
   },
-  myStatusSection: {
-    gap: 4,
-    marginTop: RC_SPACING.md,
-    paddingTop: 2,
-  },
-  homeStatusAccessibleHeading: {
-    position: 'absolute',
-    width: 1,
-    height: 1,
-    opacity: 0.01,
-  },
-  statusCards: {
-    flexDirection: 'row',
-    gap: 6,
-  },
-  homeStatusCard: {
-    flex: 1,
-    minHeight: 88,
-    minWidth: 0,
-    paddingHorizontal: 4,
-    paddingVertical: 8,
-    gap: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: RC_RADII.medium,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.canvasElevated,
-  },
-  homeStatusLabel: {
-    color: COLORS.muted,
-    ...RC_TYPOGRAPHY.caption,
-    fontWeight: '400',
-    textAlign: 'center',
-  },
-  homeStatusValue: {
-    ...RC_TYPOGRAPHY.bodySmall,
-    fontWeight: '500',
-    fontVariant: ['tabular-nums'],
-    textAlign: 'center',
-  },
-  homeLocationCard: {
-    minHeight: RC_TOUCH.min,
-    paddingHorizontal: RC_SPACING.sm,
-    paddingVertical: RC_SPACING.xxs,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.medium,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
-  homeLocationIcon: {
-    width: 30,
-    height: 30,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 15,
-  },
-  homeLocationIconWarning: {
-    borderWidth: 1,
-    borderColor: COLORS.warning,
-    backgroundColor: COLORS.surface,
-  },
-  homeLocationText: {
-    flex: 1,
-    minWidth: 0,
-    gap: 2,
-  },
-  homeLocationTitle: {
-    color: COLORS.text,
-    ...RC_TYPOGRAPHY.bodySmall,
-    fontWeight: '500',
-  },
-  homeLocationDetail: {
-    color: COLORS.muted,
-    ...RC_TYPOGRAPHY.metadata,
-    flexShrink: 1,
-  },
   infoRow: {
     flex: 1,
     minHeight: 52,
@@ -2888,10 +2852,12 @@ const styles = StyleSheet.create({
     lineHeight: 14,
   },
   sosActionWrap: {
+    flexGrow: 1,
+    minHeight: 390,
     alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: RC_SPACING.xxs,
-    gap: RC_SPACING.xs,
+    justifyContent: 'flex-end',
+    paddingTop: RC_SPACING.xl,
+    paddingBottom: RC_SPACING.xl,
   },
   sosArtworkFrame: {
     alignSelf: 'center',
@@ -2899,72 +2865,56 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     position: 'relative',
   },
-  sosArtwork: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-  },
-  sosArtworkImage: {
-    width: '100%',
-    height: '100%',
-  },
   sosAction: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'transparent',
-    boxShadow: 'inset 0px -8px 16px rgba(255,59,66,0.3)',
+    gap: 4,
+    backgroundColor: HOME.sosSurface,
+    borderWidth: 1.5,
+    borderColor: HOME.red,
+    boxShadow: 'inset 0px 3px 10px rgba(255, 150, 150, 0.22), inset 0px -12px 24px rgba(81, 6, 18, 0.4), 0px 8px 24px rgba(126, 18, 32, 0.16)',
   },
   sosActionPressed: {
-    opacity: 0.88,
+    backgroundColor: '#AC1C2B',
     transform: [{ scale: 0.98 }],
   },
   sosActionText: {
-    color: COLORS.text,
-    fontSize: 68,
-    lineHeight: 74,
+    color: HOME.text,
+    fontSize: 48,
+    lineHeight: 58,
     fontWeight: '600',
-    letterSpacing: 1,
+    letterSpacing: 0.5,
     textAlign: 'center',
   },
   sosActionHint: {
-    color: COLORS.text,
+    color: HOME.text,
     fontSize: 12,
-    lineHeight: 16,
-    fontWeight: '600',
-    letterSpacing: 0.4,
+    lineHeight: 18,
+    fontWeight: '500',
+    letterSpacing: 0.5,
     textAlign: 'center',
   },
   silentToggle: {
-    alignSelf: 'center',
-    minWidth: 122,
     minHeight: RC_TOUCH.min,
-    paddingHorizontal: RC_SPACING.md,
+    paddingHorizontal: RC_SPACING.xs,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.pill,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
+    gap: 6,
+    borderRadius: RC_RADII.small,
   },
   silentToggleActive: {
-    borderColor: COLORS.warning,
-    backgroundColor: COLORS.amberWash,
+    backgroundColor: HOME.raised,
   },
   silentToggleTitle: {
-    color: COLORS.text,
+    color: HOME.secondary,
     ...RC_TYPOGRAPHY.caption,
-    fontWeight: '600',
+    fontWeight: '500',
   },
   contextPanel: {
     padding: 0,
-    borderRadius: RC_RADII.medium,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderColor: HOME.edge,
   },
   contextDisclosure: {
     minHeight: RC_TOUCH.min,
@@ -2980,13 +2930,14 @@ const styles = StyleSheet.create({
     gap: RC_SPACING.xs,
   },
   contextPanelTitle: {
-    color: COLORS.text,
+    flex: 1,
+    color: HOME.text,
     ...RC_TYPOGRAPHY.bodySmall,
     fontWeight: '600',
   },
   contextPanelSupport: {
     marginTop: 2,
-    color: COLORS.subtle,
+    color: HOME.secondary,
     ...RC_TYPOGRAPHY.caption,
   },
   contextMetricGrid: {
@@ -3002,12 +2953,12 @@ const styles = StyleSheet.create({
     gap: RC_SPACING.xs,
     borderRadius: RC_RADII.small,
     borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
+    borderColor: HOME.edge,
+    backgroundColor: HOME.surface,
   },
   contextUnavailableText: {
     flex: 1,
-    color: COLORS.textMuted,
+    color: HOME.secondary,
     ...RC_TYPOGRAPHY.caption,
   },
   contextMetric: {
@@ -3017,25 +2968,22 @@ const styles = StyleSheet.create({
     gap: 3,
     borderRadius: RC_RADII.small,
     borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
+    borderColor: HOME.edge,
+    backgroundColor: HOME.surface,
   },
   contextMetricValue: {
-    color: COLORS.text,
+    color: HOME.text,
     ...RC_TYPOGRAPHY.body,
     fontWeight: '800',
     fontVariant: ['tabular-nums'],
   },
   contextMetricLabel: {
-    color: COLORS.subtle,
+    color: HOME.secondary,
     ...RC_TYPOGRAPHY.caption,
   },
   contextPanelFootnote: {
-    color: COLORS.subtle,
+    color: HOME.secondary,
     ...RC_TYPOGRAPHY.caption,
-  },
-  homeFooter: {
-    gap: 14,
   },
   pendingLink: {
     minHeight: 68,

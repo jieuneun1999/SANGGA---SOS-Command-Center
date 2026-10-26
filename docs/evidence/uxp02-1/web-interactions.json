@@ -1,0 +1,192 @@
+{
+  "category": "Browser tab: 2, Title: \"ResQCity\", URL: \"http://localhost:8082/\".\n1 AXWebArea ResQCity, URL: localhost:8082/\n\t2 container\n\t\t3 container\n\t\t\t4 button Go back\n\t\t\t\t5 text 󰁍\n\t\t\t6 container\n\t\t\t\t7 text What's the emergency?\n\t\t\t\t8 text Select the type of incident to get the right help faster.\n\t\t\t\t9 button Medical Emergency. Injury or urgent health concern\n\t\t\t\t\t10 text 󰗶\n\t\t\t\t\t11 text Medical\nEmergency\n\t\t\t\t12 button Fire & Smoke. Smoke, flames, or a burning building\n\t\t\t\t\t13 text 󰈸\n\t\t\t\t\t14 text Fire\n& Smoke\n\t\t\t\t15 button Police / Crime. Safety threat or crime in progress\n\t\t\t\t\t16 text 󱄻\n\t\t\t\t\t17 text Police / Crime\n\t\t\t\t18 button Traffic Accident. Collision or dangerous road condition\n\t\t\t\t\t19 text 󰄋\n\t\t\t\t\t20 text Traffic Accident\n\t\t\t\t21 button Natural Disaster. Flooding or severe weather event\n\t\t\t\t\t22 text 󱪁\n\t\t\t\t\t23 text Natural Disaster\n\t\t\t\t24 button Hazard / Utility. Unsafe situation or person trapped\n\t\t\t\t\t25 text 󰀦\n\t\t\t\t\t26 text Hazard / Utility\n\t\t\t\t27 button Utility Outage. Power, water, or public utility disruption\n\t\t\t\t\t28 text 󰉁\n\t\t\t\t\t29 text Utility Outage\n\t\t\t\t30 button Other Emergency. Another emergency needing attention\n\t\t\t\t\t31 text 󰇘\n\t\t\t\t\t32 text Other Emergency\n\t\t\t\t33 text 󱘩\n\t\t\t\t34 text Your report is saved on this device before any network request.\n\nThe focused UI element is 1 AXWebArea ResQCity, URL: localhost:8082/",
+  "progress": "Browser tab: 2, Title: \"ResQCity\", URL: \"http://localhost:8082/\".\n1 AXWebArea ResQCity, URL: localhost:8082/\n\t2 container\n\t\t3 container\n\t\t\t4 button Home\n\t\t\t\t5 text 󰚡\n\t\t\t6 container\n\t\t\t\t7 text 󱣺\n\t\t\t\t8 text No saved report yet Reports you submit will appear here with their send and confirmed status.\n\t\t\t\t9 button Start an SOS report\n\t\t\t\t\t10 text 󰻍\n\t\t\t\t\t11 text Start an SOS report\n\t\t\t12 container Primary navigation\n\t\t\t\t13 button SOS\n\t\t\t\t\t14 text 󰻍\n\t\t\t\t\t15 text SOS\n\t\t\t\t16 button Progress\n\t\t\t\t\t17 text 󰭾\n\t\t\t\t\t18 text Progress\n\t\t\t\t19 button Reports\n\t\t\t\t\t20 text 󰉹\n\t\t\t\t\t21 text Reports\n\nThe focused UI element is 1 AXWebArea ResQCity, URL: localhost:8082/",
+  "reports": "Browser tab: 2, Title: \"ResQCity\", URL: \"http://localhost:8082/\".\n1 AXWebArea ResQCity, URL: localhost:8082/\n\t2 container\n\t\t3 container\n\t\t\t4 container\n\t\t\t\t5 text 󰒘 󰐕\n\t\t\t6 container\n\t\t\t\t7 text ResQ City\n\t\t\t8 container\n\t\t\t\t9 text Saved reports\n\t\t\t\t10 text Reports saved on this device.\n\t\t\t\t11 text 󰧮\n\t\t\t\t12 text No saved reports\n\t\t\t\t13 text Reports will appear here after you start an SOS.\n\t\t\t\t14 button Return home\n\t\t\t\t\t15 text 󰚡\n\t\t\t\t\t16 text Return home\n\t\t\t17 container Primary navigation\n\t\t\t\t18 button SOS\n\t\t\t\t\t19 text 󰻍\n\t\t\t\t\t20 text SOS\n\t\t\t\t21 button Progress\n\t\t\t\t\t22 text 󰭾\n\t\t\t\t\t23 text Progress\n\t\t\t\t24 button Reports\n\t\t\t\t\t25 text 󰉹\n\t\t\t\t\t26 text Reports\n\nThe focused UI element is 1 AXWebArea ResQCity, URL: localhost:8082/",
+  "quiet": "Browser tab: 2, Title: \"ResQCity\", URL: \"http://localhost:8082/\".\nThe following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.\n~\t\t\t\t\t30 text 󰖁\n~\t\t\t\t\t\t32 text Quiet  on\nThe focused UI element is 29 switch Description: Quiet feedback, Value: 0",
+  "quietChecked": "true",
+  "services": "Browser tab: 2, Title: \"ResQCity\", URL: \"http://localhost:8082/\".\nThe following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.\n~\t\t\t\t\t36 text 󰅃\n+\t\t\t\t47 container\n+\t\t\t\t\t48 text Quezon City counts\n+\t\t\t\t\t49 text 󱘤\n+\t\t\t\t\t50 text Citywide service counts are unavailable right now.\nThe focused UI element is 33 button Citywide services",
+  "offline": "Browser tab: 2, Title: \"ResQCity\", URL: \"http://localhost:8082/\".\n1 AXWebArea ResQCity, URL: localhost:8082/\n\t2 container\n\t\t3 container\n\t\t\t4 container\n\t\t\t\t5 text 󰒘 󰐕\n\t\t\t6 container\n\t\t\t\t7 text ResQ City\n\t\t\t8 button Saved reports\n\t\t\t\t9 text 󰂜\n\t\t\t10 container\n\t\t\t\t11 container\n\t\t\t\t\t12 button SOS. Start an emergency report\n\t\t\t\t\t\t13 text 󰏲\n\t\t\t\t\t\t14 text SOS\n\t\t\t\t\t\t15 text TAP TO REPORT\n\t\t\t\t16 container Location: Location unavailable. Demo coordinates. Check before sending.\n\t\t\t\t\t17 container\n\t\t\t\t\t\t18 text 󰼆 Location\n\t\t\t\t\t19 text Location unavailable\n\t\t\t\t\t20 text Demo coordinates. Check before sending.\n\t\t\t\t21 container Network: Offline. Auto-retry on reconnect\n\t\t\t\t\t22 container\n\t\t\t\t\t\t23 text 󰖪 Network\n\t\t\t\t\t24 text Offline\n\t\t\t\t\t25 text Auto-retry on reconnect\n\t\t\t\t26 button Queue: 0. No reports waiting\n\t\t\t\t\t27 text 󰭾\n\t\t\t\t\t28 text No reports waiting\n\t\t\t\t29 switch Description: Quiet feedback, Value: 0\n\t\t\t\t\t30 text 󰕾\n\t\t\t\t\t31 container\n\t\t\t\t\t\t32 text Quiet  off\n\t\t\t\t33 button Citywide services\n\t\t\t\t\t34 text 󰨷\n\t\t\t\t\t35 text Citywide services\n\t\t\t\t\t36 text 󰅀\n\t\t\t37 container Primary navigation\n\t\t\t\t38 button SOS\n\t\t\t\t\t39 text 󰋜\n\t\t\t\t\t40 text SOS\n\t\t\t\t41 button Progress\n\t\t\t\t\t42 text 󰅐\n\t\t\t\t\t43 text Progress\n\t\t\t\t44 button Reports\n\t\t\t\t\t45 text 󰧮\n\t\t\t\t\t46 text Reports\n\nThe focused UI element is 29 switch Description: Quiet feedback, Value: 0",
+  "smallScreen": {
+    "buttons": [
+      {
+        "height": 48,
+        "name": "Saved reports",
+        "width": 48
+      },
+      {
+        "height": 229.59375,
+        "name": "SOS. Start an emergency report",
+        "width": 229.59375
+      },
+      {
+        "height": 48,
+        "name": "Queue: 0. No reports waiting",
+        "width": 222.53125
+      },
+      {
+        "height": 48,
+        "name": "Quiet feedback",
+        "width": 89.46875
+      },
+      {
+        "height": 48,
+        "name": "Citywide services",
+        "width": 320
+      },
+      {
+        "height": 48,
+        "name": "SOS",
+        "width": 117.328125
+      },
+      {
+        "height": 48,
+        "name": "Progress",
+        "width": 117.34375
+      },
+      {
+        "height": 48,
+        "name": "Reports",
+        "width": 117.328125
+      }
+    ],
+    "height": 740,
+    "overflow": false,
+    "width": 360
+  },
+  "headerReports": "Browser tab: 2, Title: \"ResQCity\", URL: \"http://localhost:8082/\".\n1 AXWebArea ResQCity, URL: localhost:8082/\n\t2 container\n\t\t3 container\n\t\t\t4 container\n\t\t\t\t5 text 󰒘 󰐕\n\t\t\t6 container\n\t\t\t\t7 text ResQ City\n\t\t\t8 container\n\t\t\t\t9 text Saved reports\n\t\t\t\t10 text Reports saved on this device.\n\t\t\t\t11 text 󰧮\n\t\t\t\t12 text No saved reports\n\t\t\t\t13 text Reports will appear here after you start an SOS.\n\t\t\t\t14 button Return home\n\t\t\t\t\t15 text 󰚡\n\t\t\t\t\t16 text Return home\n\t\t\t17 container Primary navigation\n\t\t\t\t18 button SOS\n\t\t\t\t\t19 text 󰻍\n\t\t\t\t\t20 text SOS\n\t\t\t\t21 button Progress\n\t\t\t\t\t22 text 󰭾\n\t\t\t\t\t23 text Progress\n\t\t\t\t24 button Reports\n\t\t\t\t\t25 text 󰉹\n\t\t\t\t\t26 text Reports\n\nThe focused UI element is 1 AXWebArea ResQCity, URL: localhost:8082/",
+  "requests": {
+    "cursor": 83,
+    "events": [
+      {
+        "sequence": 69,
+        "source": {
+          "tabId": 2
+        },
+        "method": "Network.requestWillBeSent",
+        "params": {
+          "documentURL": "http://localhost:8082/",
+          "frameId": "A1551191B562BD3BD023E71516A1118B",
+          "hasUserGesture": false,
+          "initiator": {
+            "stack": {
+              "callFrames": [
+                {
+                  "columnNumber": 32,
+                  "functionName": "",
+                  "lineNumber": 33599,
+                  "scriptId": "17",
+                  "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+                },
+                {
+                  "columnNumber": 63,
+                  "functionName": "",
+                  "lineNumber": 33591,
+                  "scriptId": "17",
+                  "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+                },
+                {
+                  "columnNumber": 15,
+                  "functionName": "",
+                  "lineNumber": 33651,
+                  "scriptId": "17",
+                  "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+                },
+                {
+                  "columnNumber": 35,
+                  "functionName": "",
+                  "lineNumber": 33424,
+                  "scriptId": "17",
+                  "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+                },
+                {
+                  "columnNumber": 32,
+                  "functionName": "emit",
+                  "lineNumber": 28322,
+                  "scriptId": "17",
+                  "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+                },
+                {
+                  "columnNumber": 36,
+                  "functionName": "emit",
+                  "lineNumber": 28192,
+                  "scriptId": "17",
+                  "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+                },
+                {
+                  "columnNumber": 23,
+                  "functionName": "",
+                  "lineNumber": 33022,
+                  "scriptId": "17",
+                  "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+                },
+                {
+                  "columnNumber": 14,
+                  "functionName": "nativeHandler",
+                  "lineNumber": 33219,
+                  "scriptId": "17",
+                  "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+                }
+              ]
+            },
+            "type": "script"
+          },
+          "loaderId": "6145FAC2EBE100F68E7C95AC6555192E",
+          "redirectHasExtraInfo": false,
+          "request": {
+            "headers": {
+              "Referer": "http://localhost:8082/",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+              "sec-ch-ua": "\"Google Chrome\";v=\"155\", \"Chromium\";v=\"155\", \"Not(A:Brand\";v=\"24\"",
+              "sec-ch-ua-mobile": "?0",
+              "sec-ch-ua-platform": "\"Windows\""
+            },
+            "initialPriority": "High",
+            "isSameSite": true,
+            "method": "HEAD",
+            "mixedContentType": "none",
+            "referrerPolicy": "strict-origin-when-cross-origin",
+            "url": "http://localhost:8082/"
+          },
+          "requestId": "25504.34",
+          "timestamp": 400117.200652,
+          "type": "Fetch",
+          "wallTime": 1792998534.67642
+        }
+      }
+    ],
+    "hasMore": false,
+    "truncated": false
+  },
+  "logs": [
+    {
+      "level": "warn",
+      "message": "\"shadow*\" style props are deprecated. Use \"boxShadow\".",
+      "timestamp": "2026-10-26T07:00:35.813Z",
+      "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+    },
+    {
+      "level": "warn",
+      "message": "props.pointerEvents is deprecated. Use style.pointerEvents",
+      "timestamp": "2026-10-26T07:00:35.917Z",
+      "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+    },
+    {
+      "level": "warn",
+      "message": "Disconnected from Metro (1006)\nTo reconnect:\n- Ensure that Metro is running and available on the same network\n- Reload this app (will trigger further help if Metro cannot be connected to)",
+      "timestamp": "2026-10-26T07:03:58.955Z",
+      "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+    },
+    {
+      "level": "warn",
+      "message": "\"shadow*\" style props are deprecated. Use \"boxShadow\".",
+      "timestamp": "2026-10-26T07:06:15.881Z",
+      "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+    },
+    {
+      "level": "warn",
+      "message": "props.pointerEvents is deprecated. Use style.pointerEvents",
+      "timestamp": "2026-10-26T07:06:15.970Z",
+      "url": "http://localhost:8082/apps/mobile/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable"
+    }
+  ]
+}

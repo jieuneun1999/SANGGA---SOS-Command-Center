@@ -1,0 +1,16 @@
+export const SOS_HOME_COLORS = {
+  canvas: '#07090D',
+  atmosphere: '#090D13',
+  surface: '#0B1017',
+  raised: '#0E151E',
+  edge: '#152334',
+  text: '#F5F7FB',
+  secondary: '#B6C1D0',
+  muted: '#8594A7',
+  blue: '#268CFF',
+  red: '#E23842',
+  critical: '#FF4650',
+  sosSurface: '#C92433',
+  warning: '#D9A34A',
+  success: '#55B896',
+} as const;

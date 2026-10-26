@@ -2,7 +2,7 @@
 
 STATE_VERSION: 9
 STATE_MARKERS: 9/9
-UPDATED: 2026-10-11 (Asia/Manila)
+UPDATED: 2026-10-26 (Asia/Manila)
 PROJECT: ResQCity
 ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 
@@ -11,9 +11,15 @@ ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
 STATUS: M6_M8_ACTIVE_WIP_VALIDATION
 READINESS: CP1-CP7 are verified against the live local Oracle/API/browser evidence, including CP6 action/reconnect. Auxiliary markers `UXP1_READY` and `UXP2_DEMO_READY_IN_SANDBOX` record UI-only checkpoints; the UXP-02 marker is the historical 2026-09-24 sandbox demo, not current owner visual acceptance, which remains failed/open. Neither marker changes canonical status or promotes this work to Milestone 9. Final reconciliation and release/merge remain separate owner actions. No release claim is made.
 SCOPE: Preserved M0–M5 foundation and first slice; M6–M8 is active/incomplete, not excluded.
-NEXT_ACTION: Assess the latest source, presentation and evidence checkpoint using docs/review/2026-10-11-progress/README.md. Product polishing remains paused; the owner-authorized presentation work is complete.
-ACTIVE_PACKET: implementation/ResQCity_2026-10-11_Progress_Checkpoint_ExecPlan.md
-CHECKPOINT: docs/review/2026-10-11-progress/checkpoint.md
+NEXT_ACTION: Owner reviews UXP-02.1 M01 in the phone-sized Expo web preview. Expo Go Android validation is deferred by the owner. Stop before M02; no native acceptance or release claim.
+ACTIVE_PACKET: implementation/UXP-02 implementation.md, section UXP-02.1 M01 execution, 2026-10-26
+CHECKPOINT: docs/evidence/uxp02-1/README.md
+
+## Latest scoped M01 checkpoint (2026-10-26)
+
+The owner authorized only M01 SOS Home under the approved Blackened Navy direction, then requested code and a phone-sized Expo web review before later Expo Go Android validation. The dedicated branch is `codex/uxp02-1-mobile-blackened-revamp`, based on verified implementation head `0e84eddf3e633979b59c5c37e7196ad00b408044`, in one isolated worktree. The original checkout and its dirty Q4 keyboard experiment remain preserved.
+
+The actual React Native Home now uses near-black surfaces, editable circular SOS geometry, compact location/network information and retained queue, quiet-feedback and citywide disclosure controls. Shared theme, App state/effects/requests/navigation logic, and M02-M07 functions are unchanged. The [M01 evidence](./docs/evidence/uxp02-1/README.md) separates fresh web captures, deterministic checks and pending device verification. All 61 mobile tests, typecheck, lint, contrast and Android bundle export passed. No emulator screenshot or native interaction is claimed. Exact visual acceptance remains with the owner. No M9, backend, Command Center, push, merge or release action is authorized by this checkpoint.
 
 The frozen implementation document remains the governing technical authority:
 [ResQCity_Project_Concept_Frozen_Implementation.md](./implementation/ResQCity_Project_Concept_Frozen_Implementation.md)

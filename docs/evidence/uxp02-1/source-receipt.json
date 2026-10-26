@@ -1,0 +1,49 @@
+{
+  "capturedAt": "2026-10-26T07:17:33.595526+00:00",
+  "baseline": "0e84eddf3e633979b59c5c37e7196ad00b408044",
+  "branch": "codex/uxp02-1-mobile-blackened-revamp",
+  "sourceSha256": {
+    "apps/mobile/App.tsx": "08f74f9bbe0551e653e89b72105c92d2452f25b1e3024a7ae951ce12f5704c09",
+    "apps/mobile/src/theme/sos-home-theme.ts": "8cb204e73ee13cfd499a7d22be8ced95d01126cd5572253a0d9fb4eed0309dba",
+    "apps/mobile/src/theme/resqcity-theme.ts": "2b43329b583168ed0f02bacaf814c6dcf86ee9c762a2fc2e84d0295ca673f117"
+  },
+  "referenceSha256": "23a993b34fb2f35eec10fe78cc0c54ada9869ce43c9ad980b8b9da6414cf736b",
+  "referenceSize": [
+    1672,
+    941
+  ],
+  "referenceCrop": {
+    "box": [
+      12,
+      59,
+      343,
+      785
+    ],
+    "purpose": "Exact first-phone crop for comparison only; not shipped UI"
+  },
+  "nativeValidation": "PENDING_OWNER_EXPO_GO_TEST",
+  "webViewports": [
+    [
+      411,
+      891
+    ],
+    [
+      360,
+      740
+    ]
+  ],
+  "screenshots": {
+    "m01-before-web-411x891.jpg": "408ce68f799e902a3c0c254e8bb2d3a204421349a2a5ecef91a1d1f7457d78c2",
+    "m01-web-360x740.jpg": "0eaf6942fb3eb1c1fabf8521d2c375b2342850dd983c421dea455aa910e1333a",
+    "m01-web-411x891.jpg": "05d80691a67633834360e0eb05c91d5bf840ee27188a60739649d267028c7001",
+    "m01-web-offline-411x891.jpg": "080e692bcabbe5d42fc836637d323da30554fb0dfb9674fc77e76a9587e94f78",
+    "m01-web-sos-opens-category.jpg": "dd1a5a7a24b8fabf2c380dcadd4cf96c3c32f5c62a4ac521a90679118dbe57fc"
+  },
+  "baselineCapture": {
+    "checkout": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity",
+    "head": "8452d834159d8dafbe93f82f8d2434fc4f9a6262",
+    "appSha256": "c6ca92f4ea5136b295455ad7d0d59fde0f2c83bc3e8da4a4f0d36e50a1953045",
+    "relevantDirtyChange": "Q4 Android KeyboardAvoidingView behavior only, outside Home; preserved",
+    "runtime": "Fresh separate Expo web instance at port 8083, stopped after capture"
+  }
+}
