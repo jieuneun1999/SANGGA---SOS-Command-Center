@@ -1,24 +1,47 @@
-const ACCENT_SYSTEM = '#159BFF';
-const ACCENT_BRIGHT = '#22B7FF';
+export const RC_MATERIAL = {
+  canvas: '#07090D',
+  surface: '#0B0E13',
+  raised: '#10141A',
+  edge: '#1A2028',
+  text: '#F5F7FB',
+  secondary: '#B6C1D0',
+  muted: '#8594A7',
+  blue: '#268CFF',
+  red: '#E23842',
+  critical: '#FF4650',
+  sosSurface: '#CB2030',
+  warning: '#D9A34A',
+  success: '#55B896',
+} as const;
+
+export const RC_ATMOSPHERE = [
+  'radial-gradient(ellipse 90% 34% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%)',
+  'radial-gradient(ellipse 85% 30% at 18% 68%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.30) 38%, rgba(7, 9, 13, 0) 80%)',
+  'radial-gradient(ellipse 70% 28% at 88% 86%, rgba(4, 22, 36, 0.40) 0%, rgba(7, 9, 13, 0) 78%)',
+].join(', ');
+
+const ACCENT_SYSTEM = RC_MATERIAL.blue;
+const ACCENT_BRIGHT = RC_MATERIAL.blue;
 
 export const RC_COLORS = {
-  canvas: '#020914',
-  canvasElevated: '#03111E',
-  surface1: '#06131F',
-  surface2: '#091A28',
-  surface3: '#0C2231',
-  surfaceInteractive: '#102B3F',
-  border: '#153448',
-  borderStrong: '#17679F',
-  text: '#F7FBFF',
-  textMuted: '#B2C3D4',
-  textSubtle: '#7F98AD',
+  canvas: RC_MATERIAL.canvas,
+  canvasElevated: '#090D13',
+  surface1: RC_MATERIAL.surface,
+  surface2: RC_MATERIAL.raised,
+  surface3: '#151B23',
+  surfaceInteractive: '#14202D',
+  border: RC_MATERIAL.edge,
+  borderStrong: '#2B3F55',
+  text: RC_MATERIAL.text,
+  textMuted: RC_MATERIAL.secondary,
+  textSubtle: RC_MATERIAL.muted,
   accent: ACCENT_SYSTEM,
   accentBright: ACCENT_BRIGHT,
-  accentAction: '#0878D1',
+  accentAction: '#123C72',
+  actionBorder: '#255488',
   danger: '#D92D35',
-  dangerBright: '#FF3B42',
-  dangerWash: '#35151B',
+  dangerBright: RC_MATERIAL.critical,
+  dangerWash: '#251219',
   warning: '#D9A34A',
   warningWash: '#2A200E',
   success: '#55B896',
@@ -50,6 +73,7 @@ export const RC_RADII = {
 } as const;
 
 export const RC_TYPOGRAPHY = {
+  action: { fontSize: 15, lineHeight: 22 },
   display: { fontSize: 42, lineHeight: 50 },
   screenTitle: { fontSize: 26, lineHeight: 32 },
   sectionTitle: { fontSize: 19, lineHeight: 26 },
@@ -60,6 +84,8 @@ export const RC_TYPOGRAPHY = {
 } as const;
 
 export const RESQCITY_THEME = {
+  material: RC_MATERIAL,
+  atmosphere: RC_ATMOSPHERE,
   colors: RC_COLORS,
   touch: RC_TOUCH,
   spacing: RC_SPACING,

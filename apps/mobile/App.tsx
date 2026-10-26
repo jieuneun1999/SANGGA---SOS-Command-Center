@@ -8,26 +8,28 @@ import {
   AppState,
   BackHandler,
   Easing,
-  Image,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
   Pressable,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   Text,
   TextInput,
   type TextStyle,
   useWindowDimensions,
   View,
+  type ViewInstance,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sosScreenCopy } from './src/screen-copy';
-import { SOS_HOME_COLORS as HOME } from './src/theme/sos-home-theme';
+import { MobileButton, MobileSurface, StatusTag } from './src/MobilePrimitives';
 import { ResQCityScreenBackground } from './src/ResQCityScreenBackground';
 import { ScreenTransition } from './src/ScreenTransition';
+import { LocationMapPreview } from './src/LocationMapPreview';
 import { screenAfterBack, screenAfterDetailsContinue, type AppScreen as Screen } from './src/screen-transitions';
 import { shouldPulseTransmission } from './src/transmission-motion';
 import {
@@ -63,6 +65,7 @@ import {
 } from './src/sos/types';
 import { validateSosForm, type SosFieldError } from './src/sos/validation';
 import {
+  RC_MATERIAL as HOME,
   RC_COLORS,
   RC_RADII,
   RC_SPACING,
@@ -163,7 +166,7 @@ const STATUS_COPY: Record<
     title: sosScreenCopy.errorTitle,
     support: sosScreenCopy.errorSupport,
     icon: 'close-circle-outline',
-    color: COLORS.red,
+    color: COLORS.dangerBright,
   },
 };
 
@@ -322,7 +325,8 @@ export function getAppHeaderTitle(
   if (screen === 'details') return sosScreenCopy.detailsTitle;
 
   if ((screen === 'result' || screen === 'status') && record?.status === 'SENT') {
-    const reportReference = record.serverReference ?? observedReport?.reference ?? 'Awaiting server reference';
+    const confirmedReference = observedStatusForRecord(record, observedReport) === null ? undefined : observedReport?.reference;
+    const reportReference = record.serverReference ?? confirmedReference ?? 'Awaiting server reference';
     return record.serverId !== undefined
       ? `SOS report #${record.serverId}`
       : reportReference === 'Awaiting server reference'
@@ -876,6 +880,10 @@ export default function App() {
                   <View style={styles.screenWithNav}>
                     <ReportsScreen
                       records={queueRecords}
+                      queueReadState={queueReadState}
+                      storeError={storeError}
+                      isOnline={isOnline}
+                      onRefresh={() => void refreshQueue()}
                       isSubmitting={isSubmitting}
                       onRetryAll={() => void retryPending(true)}
                       onRetry={(record) => void retryRecord(record)}
@@ -954,7 +962,7 @@ function AppHeader({
             variant="quiet"
           />
         ) : screen === 'progress' || screen === 'result' || screen === 'status' ? (
-          <IconButton icon="home-outline" label="Home" hint="Return to the SOS home screen" onPress={onBack} variant="quiet" />
+          <IconButton icon="arrow-left" label="Return home" hint="Return to the SOS home screen" onPress={onBack} variant="quiet" />
         ) : showBrand ? (
           <BrandShield size={32} />
         ) : (
@@ -1221,60 +1229,25 @@ function HomeStatusPanel({
   );
 }
 
-function BottomNav({
-  active,
-  disabled = false,
-  onHome,
-  onProgress,
-  onReports,
-}: {
-  active: RootTab;
-  disabled?: boolean;
-  onHome: () => void;
-  onProgress: () => void;
-  onReports: () => void;
+export function BottomNav({ active, disabled = false, onHome, onProgress, onReports }: {
+  active: RootTab; disabled?: boolean; onHome: () => void; onProgress: () => void; onReports: () => void;
 }) {
-  const isHome = active === 'sos';
-  const isProgress = active === 'progress';
-  const isReports = active === 'reports';
+  const items = [
+    { tab: 'sos', label: 'SOS', icon: 'home', onPress: onHome, hint: 'Return to the SOS home screen' },
+    { tab: 'progress', label: 'Progress', icon: 'clock-outline', onPress: onProgress, hint: 'Open the latest saved SOS report and its current status' },
+    { tab: 'reports', label: 'Reports', icon: 'file-document-outline', onPress: onReports, hint: 'Open your saved SOS reports' },
+  ] as const;
   return (
-    <View style={[styles.bottomNav, styles.sharedNavCanvas, isHome && styles.homeBottomNav]} accessibilityLabel="Primary navigation">
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="SOS"
-        accessibilityHint="Return to the SOS home screen"
-        accessibilityState={{ selected: isHome }}
-        onPress={onHome}
-        disabled={disabled}
-        style={({ pressed }) => [styles.bottomNavItem, isHome && styles.homeNavSelected, pressed && styles.pressed]}
-      >
-        <MaterialCommunityIcons name={isHome ? "home" : "shield-alert-outline"} size={23} color={isHome ? HOME.critical : COLORS.subtle} />
-        <Text style={[styles.bottomNavLabel, isHome && styles.homeNavLabel]}>SOS</Text>
-      </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Progress"
-        accessibilityHint="Open the latest saved SOS report and its current status"
-        accessibilityState={{ selected: isProgress }}
-        onPress={onProgress}
-        disabled={disabled}
-        style={({ pressed }) => [styles.bottomNavItem, isProgress && styles.bottomNavItemActive, pressed && styles.pressed, disabled && styles.disabled]}
-      >
-        <MaterialCommunityIcons name={isHome ? "clock-outline" : "cloud-upload-outline"} size={23} color={isHome ? HOME.secondary : isProgress ? COLORS.accentBright : COLORS.subtle} />
-        <Text style={[styles.bottomNavLabel, isHome && styles.homeNavInactiveLabel, isProgress && styles.bottomNavLabelActive]}>Progress</Text>
-      </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Reports"
-        accessibilityHint="Open your saved SOS reports"
-        accessibilityState={{ selected: isReports }}
-        onPress={onReports}
-        disabled={disabled}
-        style={({ pressed }) => [styles.bottomNavItem, isReports && styles.bottomNavItemActive, pressed && styles.pressed]}
-      >
-        <MaterialCommunityIcons name={isHome ? "file-document-outline" : "format-list-bulleted"} size={23} color={isHome ? HOME.secondary : isReports ? COLORS.cyan : COLORS.subtle} />
-        <Text style={[styles.bottomNavLabel, isHome && styles.homeNavInactiveLabel, isReports && styles.bottomNavLabelActive]}>Reports</Text>
-      </Pressable>
+    <View style={[styles.bottomNav, styles.sharedNavCanvas, styles.homeBottomNav]} accessibilityLabel="Primary navigation">
+      {items.map((item) => {
+        const selected = item.tab === active;
+        return <Pressable key={item.tab} accessibilityRole="button" accessibilityLabel={item.label}
+          accessibilityHint={item.hint} accessibilityState={{ selected, disabled }} onPress={item.onPress} disabled={disabled}
+          style={({ pressed }) => [styles.bottomNavItem, selected && styles.homeNavSelected, pressed && styles.pressed, disabled && styles.disabled]}>
+          <MaterialCommunityIcons name={item.icon} size={23} color={selected ? HOME.critical : HOME.secondary} />
+          <Text style={[styles.bottomNavLabel, styles.homeNavInactiveLabel, selected && styles.homeNavLabel]}>{item.label}</Text>
+        </Pressable>;
+      })}
     </View>
   );
 }
@@ -1323,18 +1296,18 @@ function ProgressScreen({
 
     return (
       <ScrollView contentContainerStyle={styles.progressEmptyContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-        <View style={styles.progressEmptyPanel}>
+        <MobileSurface style={styles.progressEmptyPanel}>
           <View style={styles.progressEmptyIcon}>
             <MaterialCommunityIcons name={icon} size={29} color={isUnavailable ? COLORS.warning : COLORS.accentBright} />
           </View>
           <Text style={styles.progressEmptyTitle}>{title}</Text>
           <Text style={styles.progressEmptySupport}>{support}</Text>
           {isUnavailable ? (
-            <PrimaryButton label="Check again" icon="refresh" onPress={onRefresh} variant="ordinary" />
+            <MobileButton label="Check again" icon="refresh" onPress={onRefresh} tone="ordinary" />
           ) : !isChecking ? (
-            <PrimaryButton label="Start an SOS report" icon="shield-alert-outline" onPress={onStart} />
+            <MobileButton tone="emergency" label="Start an SOS report" icon="shield-alert-outline" onPress={onStart} />
           ) : null}
-        </View>
+        </MobileSurface>
       </ScrollView>
     );
   }
@@ -1363,26 +1336,6 @@ function ReportStep({ step }: { step: 1 | 2 | 3 }) {
         ))}
       </View>
     </View>
-  );
-}
-
-function ReportAction({ label, icon, onPress, tone = 'ordinary', loading = false }: {
-  label: string;
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
-  onPress: () => void;
-  tone?: 'ordinary' | 'emergency' | 'quiet';
-  loading?: boolean;
-}) {
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label}
-      accessibilityState={{ busy: loading, disabled: loading }} disabled={loading} onPress={onPress}
-      style={({ pressed }) => [styles.reportAction, tone === 'emergency' && styles.reportActionEmergency,
-        tone === 'quiet' && styles.reportActionQuiet, pressed && styles.reportActionPressed, loading && styles.disabled]}>
-      <View style={styles.reportActionSpacer} />
-      <Text style={styles.reportActionLabel}>{loading ? 'Working…' : label}</Text>
-      {loading ? <ActivityIndicator color={HOME.text} size="small" />
-        : <MaterialCommunityIcons name={icon} size={21} color={HOME.text} />}
-    </Pressable>
   );
 }
 
@@ -1465,8 +1418,8 @@ function DetailsScreen({
   const option = categoryOptionForKey(category);
   const { height } = useWindowDimensions();
   const compact = height < 800;
-  const scrollRef = React.useRef<ScrollView>(null);
-  const layoutRef = React.useRef<View>(null);
+  const scrollRef = React.useRef<ScrollViewInstance>(null);
+  const layoutRef = React.useRef<ViewInstance>(null);
   const keyboardTop = React.useRef<number | null>(null);
   const [keyboardInset, setKeyboardInset] = React.useState(0);
   const [messageFocused, setMessageFocused] = React.useState(false);
@@ -1536,6 +1489,7 @@ function DetailsScreen({
                   <Text style={styles.updateLocationLabel}>Update</Text>
                 </Pressable>
               </View>
+              <LocationMapPreview location={location} compact={compact} />
               <View style={[styles.locationCoordinatePanel, compact && styles.compactCoordinates]}>
                 <MaterialCommunityIcons
                   name={location.isDemo ? 'map-marker-outline' : 'crosshairs-gps'}
@@ -1543,7 +1497,6 @@ function DetailsScreen({
                   color={isLocationNeedsReview(location) ? HOME.warning : HOME.blue}
                 />
                 <View style={styles.locationCoordinateText}>
-                  <Text style={styles.locationCoordinateLabel}>Coordinates</Text>
                   <Text style={styles.locationCoordinates}>{formatCoordinatePair(location.latitude, location.longitude)}</Text>
                 </View>
               </View>
@@ -1610,7 +1563,7 @@ function DetailsScreen({
                 selectionColor={HOME.blue}
                 maxLength={250}
                 multiline
-                numberOfLines={4}
+                numberOfLines={compact ? 3 : 4}
                 style={[styles.messageInput, compact && styles.compactMessageInput, Platform.OS === 'web' && webMessageInputStyle]}
                 textAlignVertical="top"
               />
@@ -1629,7 +1582,7 @@ function DetailsScreen({
           ) : null}
         </ScrollView>
         <View style={styles.reportFooter}>
-          <ReportAction label={sosScreenCopy.continue} icon="chevron-right" onPress={() => { Keyboard.dismiss(); onContinue(); }} />
+          <MobileButton label={sosScreenCopy.continue} icon="chevron-right" onPress={() => { Keyboard.dismiss(); onContinue(); }} />
         </View>
       </View>
     </KeyboardAvoidingView>
@@ -1685,14 +1638,14 @@ function ReviewScreen({
       <Text style={styles.reportFootnote}>{sosScreenCopy.homeSupport}{location.isDemo ? ' Check the demo location before sending.' : ''}</Text>
     </ScrollView>
       <View style={[styles.reportFooter, styles.reviewActions]}>
-        <ReportAction label="Edit report" icon="pencil-outline" onPress={onEdit} loading={isSubmitting} tone="quiet" />
-        <ReportAction label={sosScreenCopy.send} icon="send-outline" onPress={onSend} loading={isSubmitting} tone="emergency" />
+        <MobileButton label="Edit report" icon="pencil-outline" onPress={onEdit} loading={isSubmitting} tone="quiet" />
+        <MobileButton label={sosScreenCopy.send} icon="send-outline" onPress={onSend} loading={isSubmitting} tone="emergency" />
       </View>
     </View>
   );
 }
 
-function TransmissionScreen({
+export function TransmissionScreen({
   record,
   isOnline,
   isSubmitting,
@@ -1727,16 +1680,17 @@ function TransmissionScreen({
 
   return (
     <ScrollView contentContainerStyle={styles.transmissionContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-      <TransmissionRings label={presentation.stateLabel} />
+      <TransmissionRings label={presentation.stateLabel} active={isSubmitting} tone={isError ? 'danger' : record?.status === 'SENT' ? 'success' : isOnline === false ? 'warning' : 'accent'} />
       <View style={styles.transmissionStateBlock}>
-        <Text style={[styles.transmissionStateLabel, { color: stateColor }]}>{presentation.stateLabel}</Text>
+        <Text style={styles.transmissionStateLabel}>{isOfflineQueued ? 'Report saved offline' : presentation.title}</Text>
+        <StatusTag label={presentation.stateLabel} color={isOfflineQueued ? COLORS.warning : stateColor} />
         <Text style={styles.transmissionStateSupport}>{presentation.stateSupport}</Text>
       </View>
 
-      <View style={styles.transmissionPanel}>
+      <MobileSurface style={styles.transmissionPanel}>
         <TransmissionRow
           icon={record ? 'check-circle' : isSubmitting ? 'progress-clock' : 'cloud-upload-outline'}
-          label="Saved locally"
+          label="Report"
           value={presentation.savedValue}
           iconColor={record ? COLORS.accentBright : COLORS.textMuted}
           valueColor={record ? COLORS.text : COLORS.textMuted}
@@ -1758,15 +1712,15 @@ function TransmissionScreen({
         {record && record.retryCount > 0 ? (
           <Text style={styles.transmissionAttempts}>Previous retries: {record.retryCount}</Text>
         ) : null}
-      </View>
+      </MobileSurface>
 
       {isOfflineQueued ? (
-        <SecondaryButton label="Retry now" icon="refresh" onPress={onRetry} disabled={isSubmitting} />
+        <MobileButton tone="quiet" label="Retry now" icon="refresh" onPress={onRetry} disabled={isSubmitting || !online} />
       ) : isQueued || isError ? (
-        <PrimaryButton label={isError ? sosScreenCopy.tryAgain : 'Retry now'} icon="refresh" onPress={onRetry} loading={isSubmitting} variant="ordinary" />
+        <MobileButton label={isError ? sosScreenCopy.tryAgain : 'Retry now'} icon="refresh" onPress={onRetry} loading={isSubmitting} disabled={!online} tone="ordinary" />
       ) : null}
-      {record?.status === 'SENT' && onViewStatus ? (
-        <SecondaryButton
+      {record?.status === 'SENT' && (record.serverId !== undefined || record.serverReference) && onViewStatus ? (
+        <MobileButton tone="quiet"
           label="View report status"
           icon="timeline-clock-outline"
           onPress={onViewStatus}
@@ -1774,41 +1728,21 @@ function TransmissionScreen({
         />
       ) : null}
       <View style={styles.transmissionUtilityActions}>
-        <View style={styles.transmissionUtilityAction}>
-          <SecondaryButton label={sosScreenCopy.newReport} icon="plus" onPress={onNew} disabled={isSubmitting} />
-        </View>
-        <View style={styles.transmissionUtilityAction}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={sosScreenCopy.returnHome}
-            onPress={onHome}
-            style={({ pressed }) => [styles.outlinedReturnHomeButton, pressed && styles.pressed]}
-          >
-            <MaterialCommunityIcons name="home-outline" size={19} color={COLORS.cyan} />
-            <Text style={[styles.textButtonLabel, styles.transmissionUtilityActionLabel]}>{sosScreenCopy.returnHome}</Text>
-          </Pressable>
-        </View>
+        <MobileButton tone="quiet" label={sosScreenCopy.newReport} icon="plus" onPress={onNew} disabled={isSubmitting} />
+        <MobileButton tone="link" label={sosScreenCopy.returnHome} onPress={onHome} disabled={isSubmitting} />
       </View>
     </ScrollView>
   );
 }
 
-function TransmissionRings({ label }: { label: string }) {
-  const [artworkFailed, setArtworkFailed] = React.useState(false);
+function TransmissionRings({ label, tone, active }: { label: string; tone: 'accent' | 'warning' | 'danger' | 'success'; active: boolean }) {
   const [pulseValue] = React.useState(() => new Animated.Value(0));
   const [reduceMotion, setReduceMotion] = React.useState<boolean | null>(null);
   const [appIsActive, setAppIsActive] = React.useState(AppState.currentState === 'active');
-  const { width: windowWidth } = useWindowDimensions();
-  const safeAreaInsets = useSafeAreaInsets();
-  const ringsSize = Math.max(
-    0,
-    Math.min(
-      260,
-      windowWidth - safeAreaInsets.left - safeAreaInsets.right - RC_SPACING.md * 2,
-    ),
-  );
-  const fallbackRingScale = ringsSize / 260;
-  const pulseEnabled = shouldPulseTransmission(reduceMotion, appIsActive);
+  const { height } = useWindowDimensions();
+  const ringsSize = height < 800 ? 148 : 190;
+  const tint = tone === 'warning' ? COLORS.warning : tone === 'danger' ? COLORS.dangerBright : tone === 'success' ? COLORS.success : COLORS.accentBright;
+  const pulseEnabled = active && shouldPulseTransmission(reduceMotion, appIsActive);
 
   React.useEffect(() => {
     let isMounted = true;
@@ -1889,104 +1823,20 @@ function TransmissionRings({ label }: { label: string }) {
 
   const pulseOpacity = pulseValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [0.12, 0.45],
+    outputRange: [0.12, 0.24],
   });
   const pulseScale = pulseValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [1, 1.14],
+    outputRange: [1, 1.04],
   });
 
   return (
-    <View
-      style={[styles.transmissionRings, { width: ringsSize, height: ringsSize }]}
-      accessible
-      accessibilityRole="image"
-      accessibilityLabel={`Transmission status: ${label}`}
-    >
-      <View pointerEvents="none" accessible={false} style={styles.transmissionFallback}>
-        <View
-          style={[
-            styles.transmissionFallbackOuter,
-            {
-              width: 248 * fallbackRingScale,
-              height: 248 * fallbackRingScale,
-              borderRadius: 124 * fallbackRingScale,
-            },
-          ]}
-        >
-          <View
-            style={[
-              styles.transmissionFallbackMiddle,
-              {
-                width: 216 * fallbackRingScale,
-                height: 216 * fallbackRingScale,
-                borderRadius: 108 * fallbackRingScale,
-              },
-            ]}
-          >
-            <View
-              style={[
-                styles.transmissionFallbackInner,
-                {
-                  width: 178 * fallbackRingScale,
-                  height: 178 * fallbackRingScale,
-                  borderRadius: 89 * fallbackRingScale,
-                },
-              ]}
-            >
-              <View
-                style={[
-                  styles.transmissionFallbackNearRing,
-                  {
-                    width: 132 * fallbackRingScale,
-                    height: 132 * fallbackRingScale,
-                    borderRadius: 66 * fallbackRingScale,
-                  },
-                ]}
-              />
-            </View>
-          </View>
-        </View>
-      </View>
-      {!artworkFailed ? (
-        <Image
-          source={require('./src/theme/assets/transmission-rings.png')}
-          style={styles.transmissionArtwork}
-          resizeMode="contain"
-          accessible={false}
-          onError={() => setArtworkFailed(true)}
-        />
-      ) : null}
-      <Animated.View
-        pointerEvents="none"
-        accessible={false}
-        style={[
-          styles.transmissionPulseHalo,
-          {
-            width: 126 * fallbackRingScale,
-            height: 126 * fallbackRingScale,
-            borderRadius: 63 * fallbackRingScale,
-            left: (ringsSize - 126 * fallbackRingScale) / 2,
-            top: (ringsSize - 126 * fallbackRingScale) / 2,
-          },
-          {
-            opacity: pulseOpacity,
-            transform: [{ scale: pulseScale }],
-          },
-        ]}
-      />
-      <View
-        pointerEvents="none"
-        style={[
-          styles.transmissionCore,
-          {
-            width: 98 * fallbackRingScale,
-            height: 98 * fallbackRingScale,
-            borderRadius: 49 * fallbackRingScale,
-          },
-        ]}
-      >
-        <Feather name="upload-cloud" size={42 * fallbackRingScale} color={COLORS.text} />
+    <View style={[styles.transmissionRings, { width: ringsSize, height: ringsSize }]} accessible accessibilityRole="image" accessibilityLabel={`Transmission status: ${label}`}>
+      {[1, 0.77, 0.54].map((scale) => <View key={scale} pointerEvents="none" style={[styles.cloudOrbit, { width: ringsSize * scale, height: ringsSize * scale, borderRadius: ringsSize, opacity: scale === 1 ? 0.35 : 0.65 }]} />)}
+      <Animated.View pointerEvents="none" style={[styles.cloudPulse, { borderColor: tint, opacity: pulseOpacity, transform: [{ scale: pulseScale }] }]} />
+      <Feather name="cloud" size={62} color={HOME.secondary} />
+      <View style={[styles.cloudBadge, { backgroundColor: tint }]}>
+        <Feather name={tone === 'success' ? 'check' : tone === 'warning' || tone === 'danger' ? 'alert-circle' : 'arrow-up'} size={23} color={HOME.canvas} />
       </View>
     </View>
   );
@@ -2014,7 +1864,7 @@ function TransmissionRow({
   );
 }
 
-function ResultScreen({
+export function ResultScreen({
   record,
   isOnline,
   isSubmitting,
@@ -2047,7 +1897,7 @@ function ResultScreen({
         <MaterialCommunityIcons name="alert-circle-outline" size={54} color={COLORS.red} />
         <Text style={styles.resultTitle}>{sosScreenCopy.errorTitle}</Text>
         <Text style={styles.resultSupport}>{storeError || 'The report could not be saved. Please try again.'}</Text>
-        <PrimaryButton label={sosScreenCopy.tryAgain} icon="refresh" onPress={onRetry} variant="ordinary" />
+        <MobileButton label={sosScreenCopy.tryAgain} icon="refresh" onPress={onRetry} tone="ordinary" />
       </View>
     );
   }
@@ -2056,23 +1906,25 @@ function ResultScreen({
     return <TransmissionScreen record={record} isOnline={isOnline} isSubmitting={isSubmitting} onRetry={onRetry} onNew={onNew} onHome={onHome} />;
   }
 
-  const copy = STATUS_COPY[record.status];
   const option = categoryOptionForKey(categoryKeyForApiType(record.payload.emergencyType));
-  const progress = getReportProgress(record, observedReport?.status);
+  const confirmedReport = observedStatusForRecord(record, observedReport) === null ? null : observedReport;
+  const progress = getReportProgress(record, confirmedReport?.status);
   const isVerified = progress === 'VERIFIED';
-  const reportReference = record.serverReference ?? observedReport?.reference ?? 'Awaiting server reference';
-  const coordinateText = `${formatCoordinate(record.payload.latitude)}, ${formatCoordinate(record.payload.longitude)}${record.payload.gpsAccuracyMeters === undefined ? '' : ` · ±${Math.round(record.payload.gpsAccuracyMeters)} m`}`;
+  const reportReference = record.serverReference ?? confirmedReport?.reference ?? 'Awaiting server reference';
+  const coordinateText = `${formatCoordinate(record.payload.latitude)}, ${formatCoordinate(record.payload.longitude)} · ${record.payload.gpsAccuracyMeters === undefined ? 'Accuracy unavailable' : `±${Math.round(record.payload.gpsAccuracyMeters)} m`}`;
   return (
     <ScrollView contentContainerStyle={styles.resultContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-      <View style={styles.resultStatusBanner}>
-        <MaterialCommunityIcons name={copy.icon} size={24} color={copy.color} />
+      <MobileSurface style={styles.resultStatusBanner}>
+        <MaterialCommunityIcons name={option.icon} size={30} color={option.accent} />
         <View style={styles.resultStatusContent}>
-          <Text style={[styles.resultStatusValue, { color: copy.color }]}>{isVerified ? 'VERIFIED' : progress}</Text>
+          <Text style={styles.reportIdentityTitle}>{option.label}</Text>
+          <Text selectable style={styles.referenceValue}>{reportReference}</Text>
+          <StatusTag label={isVerified ? 'VERIFIED' : progress} color={isVerified ? COLORS.success : COLORS.accentBright} />
           <Text style={styles.resultStatusSummary}>
             {reportStatusSummary(progress, statusReadState, record.serverId !== undefined || Boolean(record.serverReference))}
           </Text>
         </View>
-      </View>
+      </MobileSurface>
       <View style={styles.statusTimelinePanel}>
         <View style={styles.statusTimeline}>
           <StatusStep
@@ -2082,9 +1934,11 @@ function ResultScreen({
             icon={progress === 'RECEIVED' || isVerified ? 'check-circle-outline' : 'radio-tower'}
             label="Received"
             detail={
-              observedReport?.receivedAt || observedReport?.reportedAt
-                ? formatTimestamp(observedReport.receivedAt || observedReport.reportedAt || '')
-                : 'Awaiting operations readback'
+              confirmedReport?.receivedAt
+                ? formatTimestamp(confirmedReport.receivedAt)
+                : progress === 'RECEIVED' || isVerified
+                  ? 'Received by operations · time unavailable'
+                  : 'Awaiting operations readback'
             }
           />
           <StatusStep
@@ -2101,23 +1955,10 @@ function ResultScreen({
           <StatusStep future last icon="check-circle-outline" label="Resolved" detail="Awaiting incident closure" />
         </View>
       </View>
-      {record.status === 'SENT' ? (
-        <View style={styles.referencePanel}>
-          <Text style={styles.referenceLabel}>{sosScreenCopy.referenceLabel}</Text>
-          <Text selectable style={styles.referenceValue}>{reportReference}</Text>
-          {statusCheckedAt ? <Text style={styles.referenceMeta}>Last successful check {formatTimestamp(statusCheckedAt)}</Text> : null}
-        </View>
-      ) : null}
-      {record.status !== 'SENT' ? (
-        <View style={styles.savedPanel}>
-          <MaterialCommunityIcons name="database-check-outline" size={20} color={COLORS.cyan} />
-          <Text style={styles.savedPanelText}>Saved on this device at {formatTimestamp(record.createdAt)}. {record.status === 'PENDING' ? 'It will retry when connectivity returns.' : 'It remains here until you retry.'}</Text>
-        </View>
-      ) : null}
-      <View style={styles.resultSummary}>
+      {confirmedReport && statusCheckedAt ? <Text style={styles.referenceMeta}>Last successful check {formatTimestamp(statusCheckedAt)}</Text> : null}
+      <MobileSurface style={styles.resultSummary}>
         <View style={styles.resultSummaryHeader}>
           <Text style={styles.detailLabel}>Report details</Text>
-          <Text style={styles.resultSummaryMeta}>{option.label}</Text>
         </View>
         <View style={styles.resultSummaryGrid}>
           <ResultDetail icon={option.icon} label="Emergency" value={option.label} />
@@ -2131,21 +1972,13 @@ function ResultScreen({
             <Text style={styles.resultMessageValue}>{record.payload.description}</Text>
           </View>
         ) : null}
-      </View>
+      </MobileSurface>
       <View style={styles.dispatchNote}>
         <MaterialCommunityIcons name="information-outline" size={18} color={COLORS.cyan} />
         <Text style={styles.dispatchNoteText}>Only confirmed command center updates appear here. Dispatch stages remain awaiting.</Text>
       </View>
-      <SecondaryButton label={sosScreenCopy.newReport} icon="plus" onPress={onNew} disabled={isSubmitting} />
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={sosScreenCopy.returnHome}
-        onPress={onHome}
-        style={({ pressed }) => [styles.textButton, styles.outlinedReturnHomeButton, pressed && styles.pressed]}
-      >
-        <MaterialCommunityIcons name="home-outline" size={19} color={COLORS.cyan} />
-        <Text style={styles.textButtonLabel}>{sosScreenCopy.returnHome}</Text>
-      </Pressable>
+      <MobileButton tone="quiet" label={sosScreenCopy.newReport} icon="plus" onPress={onNew} disabled={isSubmitting} />
+      <MobileButton tone="link" label={sosScreenCopy.returnHome} onPress={onHome} disabled={isSubmitting} />
     </ScrollView>
   );
 }
@@ -2206,8 +2039,12 @@ function ResultDetail({
   );
 }
 
-function ReportsScreen({
+export function ReportsScreen({
   records,
+  queueReadState,
+  storeError,
+  isOnline,
+  onRefresh,
   isSubmitting,
   onRetryAll,
   onRetry,
@@ -2215,6 +2052,10 @@ function ReportsScreen({
   onHome,
 }: {
   records: QueueRecord[];
+  queueReadState: QueueReadState;
+  storeError: string;
+  isOnline: boolean | null;
+  onRefresh: () => void;
   isSubmitting: boolean;
   onRetryAll: () => void;
   onRetry: (record: QueueRecord) => void;
@@ -2229,7 +2070,16 @@ function ReportsScreen({
         <Text style={styles.reportsTitle}>Saved reports</Text>
         <Text style={styles.reportsSupport}>Reports saved on this device.</Text>
       </View>
-      {records.length === 0 ? (
+      {isOnline !== true ? <Text style={styles.reportFootnote} accessibilityLiveRegion="polite">
+        {isOnline === false ? 'Offline. Pending reports retry on reconnection. Manual retry is available once online.' : 'Checking connection. Retry is available once online.'}
+      </Text> : null}
+      {queueReadState !== 'ready' ? <MobileSurface style={styles.reportsNotice} accessibilityLiveRegion="polite">
+        {queueReadState === 'checking' ? <ActivityIndicator color={HOME.blue} /> : <MaterialCommunityIcons name="database-alert-outline" size={28} color={HOME.warning} />}
+        <Text style={styles.emptyTitle}>{queueReadState === 'checking' ? 'Checking saved reports' : 'Saved reports unavailable'}</Text>
+        <Text style={styles.emptySupport}>{queueReadState === 'checking' ? 'Reading reports stored on this device.' : storeError || 'Could not read the local report history. Your existing reports have not been removed.'}</Text>
+        {queueReadState === 'unavailable' ? <MobileButton label="Check again" icon="refresh" onPress={onRefresh} disabled={isSubmitting} /> : null}
+      </MobileSurface> : null}
+      {records.length === 0 && queueReadState === 'ready' ? (
         <View style={styles.emptyState}>
           <MaterialCommunityIcons name="file-document-outline" size={40} color={COLORS.accentBright} />
           <Text style={styles.emptyTitle}>No saved reports</Text>
@@ -2245,15 +2095,18 @@ function ReportsScreen({
                 onOpen={() => onOpen(record)}
                 onRetry={() => onRetry(record)}
                 disabled={isSubmitting}
+                retryDisabled={isSubmitting || isOnline !== true}
               />
             ))}
           </View>
           {retryableCount <= 1 ? null : (
-            <PrimaryButton label={sosScreenCopy.retryAll} icon="refresh" onPress={onRetryAll} loading={isSubmitting} variant="ordinary" />
+            <MobileButton label={sosScreenCopy.retryAll} icon="refresh" onPress={onRetryAll} loading={isSubmitting} disabled={isOnline !== true} tone="ordinary" />
           )}
         </>
       )}
-      <SecondaryButton label={sosScreenCopy.returnHome} icon="home-outline" onPress={onHome} disabled={isSubmitting} />
+      <View style={styles.reportsHomeAction}>
+        <MobileButton tone="link" label={sosScreenCopy.returnHome} onPress={onHome} disabled={isSubmitting} />
+      </View>
     </ScrollView>
   );
 }
@@ -2263,33 +2116,35 @@ function QueueRow({
   onOpen,
   onRetry,
   disabled,
+  retryDisabled,
 }: {
   record: QueueRecord;
   onOpen: () => void;
   onRetry: () => void;
   disabled: boolean;
+  retryDisabled: boolean;
 }) {
   const copy = STATUS_COPY[record.status];
   const category = categoryOptionForKey(categoryKeyForApiType(record.payload.emergencyType));
   return (
-    <View style={styles.queueRow}>
+    <MobileSurface style={styles.queueRow}>
       <View style={styles.queueRowMain}>
         <MaterialCommunityIcons style={styles.queueRowIcon} name={category.icon} size={22} color={category.accent} />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${category.label}, status: ${copy.title}, ${formatTimestamp(record.updatedAt)}`}
+          accessibilityLabel={`${category.label}, status: ${copy.title}, ${formatTimestamp(record.createdAt)}`}
           accessibilityHint={record.status === 'SENT' ? 'Open incident status' : 'Open saved report details'}
+          disabled={disabled}
+          accessibilityState={{ disabled }}
           onPress={onOpen}
           style={({ pressed }) => [styles.queueRowBody, pressed && styles.pressed]}
         >
           <View style={styles.queueRowHeading}>
             <Text style={styles.queueRowTitle}>{category.label}</Text>
-            <View style={styles.queueRowStatus}>
-              <Text style={[styles.queueRowStatusText, { color: copy.color }]}>{copy.title}</Text>
-            </View>
+            <StatusTag label={record.status === 'PENDING' ? 'Waiting to send' : record.status === 'ERROR' ? 'Needs attention' : 'Sent'} color={copy.color} />
           </View>
           <Text style={styles.queueRowMeta}>
-            {formatTimestamp(record.updatedAt)}
+            {formatTimestamp(record.createdAt)}
           </Text>
           {record.status === 'SENT' && record.serverReference ? (
             <Text style={styles.queueRowReference}>{record.serverReference}</Text>
@@ -2307,16 +2162,16 @@ function QueueRow({
             accessibilityLabel={`${sosScreenCopy.tryAgain}: ${copy.title}`}
             accessibilityHint="Try sending this saved report again"
             onPress={onRetry}
-            disabled={disabled}
-            accessibilityState={{ disabled }}
-            style={({ pressed }) => [styles.smallRetry, pressed && styles.pressed, disabled && styles.disabled]}
+            disabled={retryDisabled}
+            accessibilityState={{ disabled: retryDisabled }}
+            style={({ pressed }) => [styles.smallRetry, pressed && styles.pressed, retryDisabled && styles.disabled]}
           >
-            <MaterialCommunityIcons name="refresh" size={18} color={disabled ? COLORS.subtle : COLORS.accentBright} />
-            <Text style={[styles.smallRetryLabel, disabled && styles.smallRetryLabelDisabled]}>Retry</Text>
+            <MaterialCommunityIcons name="refresh" size={18} color={retryDisabled ? COLORS.subtle : COLORS.accentBright} />
+            <Text style={[styles.smallRetryLabel, retryDisabled && styles.smallRetryLabelDisabled]}>Retry</Text>
           </Pressable>
         </View>
       ) : null}
-    </View>
+    </MobileSurface>
   );
 }
 
@@ -2370,81 +2225,12 @@ function IconButton({
   );
 }
 
-function PrimaryButton({
-  label,
-  icon,
-  iconPlacement = 'leading',
-  onPress,
-  loading = false,
-  variant = 'emergency',
-}: {
-  label: string;
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
-  iconPlacement?: 'leading' | 'trailing';
-  onPress: () => void;
-  loading?: boolean;
-  variant?: 'emergency' | 'ordinary';
-}) {
-  const buttonIcon = loading
-    ? <ActivityIndicator size="small" color={variant === 'ordinary' ? COLORS.accentBright : COLORS.text} />
-    : <MaterialCommunityIcons name={icon} size={21} color={variant === 'ordinary' ? COLORS.accentBright : COLORS.text} />;
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ busy: loading, disabled: loading }}
-      disabled={loading}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.primaryButton,
-        variant === 'ordinary' && styles.primaryActionButton,
-        pressed && (variant === 'ordinary' ? styles.primaryActionButtonPressed : styles.primaryButtonPressed),
-        loading && styles.disabled,
-      ]}
-    >
-      {iconPlacement === 'trailing' ? <View style={styles.primaryButtonIconSpacer} /> : buttonIcon}
-      <Text
-        style={[
-          styles.primaryButtonLabel,
-          variant === 'ordinary' && styles.primaryActionButtonLabel,
-          iconPlacement === 'trailing' && styles.primaryButtonLabelCentered,
-        ]}
-      >
-        {loading ? 'Working…' : label}
-      </Text>
-      {iconPlacement === 'trailing' ? buttonIcon : null}
-    </Pressable>
-  );
-}
-
-function SecondaryButton({
-  label,
-  icon,
-  onPress,
-  disabled = false,
-}: {
-  label: string;
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
-  onPress: () => void;
-  disabled?: boolean;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed, disabled && styles.disabled]}
-    >
-      <MaterialCommunityIcons name={icon} size={20} color={disabled ? COLORS.subtle : COLORS.cyan} />
-      <Text style={[styles.secondaryButtonLabel, disabled && styles.disabledText]}>{label}</Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
+  cloudOrbit: { position: 'absolute', borderWidth: 1, borderColor: '#24445E' },
+  cloudPulse: { position: 'absolute', width: 98, height: 98, borderRadius: 49, borderWidth: 1 },
+  cloudBadge: { position: 'absolute', left: '56%', top: '54%', width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: HOME.canvas },
+  reportIdentityTitle: { color: HOME.text, fontSize: 18, lineHeight: 24, fontWeight: '600' },
+  reportsNotice: { padding: 16, alignItems: 'center', gap: 12 },
   sharedHeaderCanvas: { backgroundColor: HOME.canvas, borderBottomColor: HOME.edge },
   sharedNavCanvas: { backgroundColor: HOME.canvas, borderColor: HOME.edge },
   reportContent: {
@@ -2461,20 +2247,11 @@ const styles = StyleSheet.create({
   reportStepComplete: { backgroundColor: '#2872B8' },
   reportFootnote: { color: HOME.secondary, fontSize: 12, lineHeight: 19 },
   reportFooter: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, backgroundColor: HOME.canvas },
-  reportAction: {
-    minHeight: 52, paddingHorizontal: 18, borderRadius: 12,
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12,
-    backgroundColor: '#123C72', borderWidth: 1, borderColor: '#255488',
-  },
-  reportActionLabel: { color: HOME.text, fontSize: 15, lineHeight: 22, fontWeight: '600', flex: 1, textAlign: 'center' },
-  reportActionSpacer: { width: 21 },
-  reportActionEmergency: { backgroundColor: HOME.sosSurface, borderColor: HOME.red },
-  reportActionQuiet: { backgroundColor: HOME.surface, borderColor: HOME.edge },
-  reportActionPressed: { opacity: 0.78 },
+
   reviewActions: { gap: 10, paddingTop: 10 },
   peopleField: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   messageFieldFocused: { borderColor: HOME.blue },
-  compactDetailsContent: { gap: 12, paddingTop: 8, paddingBottom: 8 },
+  compactDetailsContent: { gap: 10, paddingTop: 8, paddingBottom: 8 },
   compactDetailsTitle: { fontSize: 22, lineHeight: 27 },
   compactLocationCard: { padding: 10, gap: 4 },
   compactCoordinates: { minHeight: 32 },
@@ -2679,7 +2456,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   headerTitleAccent: {
-    color: COLORS.red,
+    color: HOME.text,
   },
   headerSubtitle: {
     color: COLORS.subtle,
@@ -2756,7 +2533,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 12,
     paddingBottom: 16,
-    gap: 18,
+    gap: 14,
   },
   reportsContent: {
     paddingTop: RC_SPACING.md,
@@ -3001,20 +2778,13 @@ const styles = StyleSheet.create({
     gap: 2,
     borderRadius: 10,
   },
-  bottomNavItemActive: {
-    backgroundColor: COLORS.surface,
-  },
+
   bottomNavLabel: {
     color: COLORS.subtle,
     ...RC_TYPOGRAPHY.caption,
     fontWeight: '500',
   },
-  bottomNavLabelActive: {
-    color: COLORS.accentBright,
-  },
-  bottomNavLabelHome: {
-    color: COLORS.dangerBright,
-  },
+
   categoryGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -3124,11 +2894,6 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
     gap: 2,
-  },
-  locationCoordinateLabel: {
-    color: HOME.secondary,
-    ...RC_TYPOGRAPHY.caption,
-    fontWeight: '400',
   },
   locationFootnote: {
     color: HOME.secondary,
@@ -3294,182 +3059,20 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     fontWeight: '500',
   },
-  primaryButton: {
-    minHeight: RC_TOUCH.min + 8,
-    paddingHorizontal: RC_SPACING.lg,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.small,
-    backgroundColor: COLORS.red,
-    boxShadow: '0px 4px 12px rgba(217, 45, 53, 0.2), inset 0px 1px 1px rgba(255, 255, 255, 0.18)',
-    elevation: 3,
-  },
-  primaryActionButton: {
-    backgroundColor: COLORS.surface,
-    borderWidth: 1,
-    borderColor: COLORS.borderStrong,
-    boxShadow: 'none',
-    elevation: 0,
-    shadowColor: 'transparent',
-    shadowOpacity: 0,
-    shadowRadius: 0,
-    shadowOffset: { width: 0, height: 0 },
-  },
-  primaryActionButtonLabel: {
-    color: COLORS.accentBright,
-  },
-  primaryButtonPressed: {
-    backgroundColor: COLORS.red,
-    boxShadow: '0px 2px 7px rgba(217, 45, 53, 0.2), inset 0px 1px 1px rgba(255, 255, 255, 0.18)',
-  },
-  primaryActionButtonPressed: {
-    backgroundColor: COLORS.canvasElevated,
-    boxShadow: 'none',
-    elevation: 0,
-  },
-  primaryButtonLabel: {
-    color: COLORS.text,
-    ...RC_TYPOGRAPHY.bodySmall,
-    fontWeight: '600',
-  },
-  primaryButtonLabelCentered: {
-    flex: 1,
-    minWidth: 0,
-    textAlign: 'center',
-    textTransform: 'uppercase',
-  },
-  primaryButtonIconSpacer: {
-    width: 21,
-  },
-  secondaryButton: {
-    minHeight: RC_TOUCH.min + 4,
-    paddingHorizontal: RC_SPACING.lg,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.small,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
-  secondaryButtonLabel: {
-    color: COLORS.text,
-    ...RC_TYPOGRAPHY.bodySmall,
-    fontWeight: '500',
-    flexShrink: 1,
-    textAlign: 'center',
-  },
-  transmissionContent: {
-    flexGrow: 1,
-    paddingHorizontal: RC_SPACING.md,
-    paddingTop: RC_SPACING.sm,
-    paddingBottom: RC_SPACING.xxl,
-    gap: 10,
-  },
-  transmissionIntro: {
-    alignItems: 'center',
-    gap: RC_SPACING.xxs,
-  },
-  transmissionTitle: {
-    color: COLORS.text,
-    textAlign: 'center',
-    fontSize: 20,
-    lineHeight: 26,
-    fontWeight: '600',
-  },
+
+  transmissionContent: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 20, gap: 12 },
+
   transmissionRings: {
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
   },
-  transmissionArtwork: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-  },
-  transmissionFallback: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  transmissionFallbackOuter: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(21, 155, 255, 0.46)',
-  },
-  transmissionFallbackMiddle: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(21, 155, 255, 0.32)',
-  },
-  transmissionFallbackInner: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(21, 155, 255, 0.24)',
-  },
-  transmissionFallbackNearRing: {
-    borderWidth: 1,
-    borderColor: 'rgba(21, 155, 255, 0.20)',
-  },
-  transmissionPulseHalo: {
-    position: 'absolute',
-    borderWidth: 1,
-    borderColor: COLORS.accentBright,
-    backgroundColor: 'transparent',
-  },
-  transmissionCore: {
-    width: 98,
-    height: 98,
-    borderRadius: 49,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(5, 31, 55, 0.72)',
-    borderWidth: 1,
-    borderColor: COLORS.accentBright,
-    boxShadow: 'inset 0px 0px 14px rgba(21, 155, 255, 0.16)',
-    elevation: 0,
-  },
-  transmissionStateBlock: {
-    alignItems: 'center',
-    gap: 2,
-  },
-  transmissionStateLabel: {
-    fontSize: 20,
-    lineHeight: 26,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  transmissionStateSupport: {
-    color: COLORS.textMuted,
-    textAlign: 'center',
-    width: '100%',
-    maxWidth: 260,
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  transmissionPanel: {
-    padding: RC_SPACING.sm,
-    gap: 0,
-    borderRadius: RC_RADII.medium,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
+
+  transmissionStateBlock: { alignItems: 'center', gap: 8 },
+  transmissionStateLabel: { color: HOME.text, fontSize: 24, lineHeight: 30, fontWeight: '600', textAlign: 'center' },
+  transmissionStateSupport: { color: HOME.secondary, textAlign: 'center', width: '100%', maxWidth: 300, fontSize: 14, lineHeight: 21 },
+  transmissionPanel: { padding: 12, gap: 0 },
   transmissionRow: {
     minHeight: 40,
     paddingVertical: 6,
@@ -3500,41 +3103,10 @@ const styles = StyleSheet.create({
     lineHeight: 16,
     textAlign: 'right',
   },
-  transmissionUtilityActions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: RC_SPACING.xs,
-  },
-  transmissionUtilityAction: {
-    flexGrow: 1,
-    flexBasis: 144,
-    minWidth: 128,
-    alignItems: 'stretch',
-  },
-  transmissionUtilityActionLabel: {
-    flexShrink: 1,
-    textAlign: 'center',
-  },
-  outlinedReturnHomeButton: {
-    minHeight: 52,
-    paddingHorizontal: RC_SPACING.lg,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.small,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
-  resultContent: {
-    flexGrow: 1,
-    paddingHorizontal: RC_SPACING.md,
-    paddingTop: RC_SPACING.md,
-    paddingBottom: RC_SPACING.xxl,
-    justifyContent: 'flex-start',
-    gap: RC_SPACING.sm,
-  },
+  transmissionUtilityActions: { gap: 2, paddingTop: 4 },
+  reportsHomeAction: { marginTop: 'auto', paddingTop: 12 },
+
+  resultContent: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 24, gap: 12 },
   resultLoading: {
     flex: 1,
     alignItems: 'center',
@@ -3548,17 +3120,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: RC_SPACING.md,
     paddingVertical: RC_SPACING.lg,
   },
-  progressEmptyPanel: {
-    width: '100%',
-    alignItems: 'center',
-    paddingHorizontal: RC_SPACING.md,
-    paddingVertical: RC_SPACING.xl,
-    gap: RC_SPACING.sm,
-    borderRadius: RC_RADII.large,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
+  progressEmptyPanel: { width: '100%', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 24, gap: 12 },
   progressEmptyIcon: {
     width: 60,
     height: 60,
@@ -3590,27 +3152,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  resultStatusBanner: {
-    paddingHorizontal: RC_SPACING.sm,
-    paddingVertical: RC_SPACING.xs,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: RC_SPACING.sm,
-    borderRadius: RC_RADII.small,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
-  resultStatusContent: {
-    flex: 1,
-    minWidth: 0,
-    gap: 2,
-  },
-  resultStatusValue: {
-    ...RC_TYPOGRAPHY.caption,
-    fontWeight: '800',
-    letterSpacing: 0.4,
-  },
+  resultStatusBanner: { padding: 14, flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  resultStatusContent: { flex: 1, minWidth: 0, gap: 6 },
+
   resultStatusSummary: {
     color: COLORS.muted,
     fontSize: 14,
@@ -3630,20 +3174,7 @@ const styles = StyleSheet.create({
     ...RC_TYPOGRAPHY.bodySmall,
     flexShrink: 1,
   },
-  referencePanel: {
-    padding: RC_SPACING.sm,
-    gap: RC_SPACING.xs,
-    alignItems: 'flex-start',
-    borderRadius: RC_RADII.small,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
-  referenceLabel: {
-    color: COLORS.textMuted,
-    ...RC_TYPOGRAPHY.caption,
-    textAlign: 'left',
-  },
+
   referenceValue: {
     color: COLORS.text,
     ...RC_TYPOGRAPHY.bodySmall,
@@ -3657,56 +3188,24 @@ const styles = StyleSheet.create({
     ...RC_TYPOGRAPHY.caption,
     textAlign: 'left',
   },
-  savedPanel: {
-    minHeight: RC_TOUCH.min,
-    padding: RC_SPACING.sm,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.medium,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
-  savedPanelText: {
-    flex: 1,
-    minWidth: 0,
-    color: COLORS.textMuted,
-    ...RC_TYPOGRAPHY.bodySmall,
-  },
+
   detailLabel: {
     color: COLORS.textSubtle,
     ...RC_TYPOGRAPHY.caption,
     fontWeight: '500',
   },
-  resultSummary: {
-    padding: RC_SPACING.sm,
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.small,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
+  resultSummary: { padding: 12, gap: 12 },
   resultSummaryHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: RC_SPACING.xs,
   },
-  resultSummaryMeta: {
-    color: COLORS.muted,
-    ...RC_TYPOGRAPHY.caption,
-    fontWeight: '500',
-  },
+
   resultSummaryGrid: {
     gap: RC_SPACING.xs,
   },
-  resultDetail: {
-    minHeight: 32,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: RC_SPACING.xs,
-  },
+  resultDetail: { minHeight: 32, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   resultDetailLabel: {
     width: 76,
     color: COLORS.textSubtle,
@@ -3746,46 +3245,14 @@ const styles = StyleSheet.create({
   statusTimeline: {
     gap: RC_SPACING.xxs,
   },
-  statusStep: {
-    minHeight: 44,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: RC_SPACING.xs,
-  },
-  statusStepRail: {
-    width: 28,
-    minHeight: 44,
-    alignItems: 'center',
-  },
-  statusStepConnector: {
-    width: 1,
-    height: 18,
-    borderLeftWidth: 1,
-    borderLeftColor: COLORS.border,
-    borderStyle: 'dotted',
-  },
-  statusStepConnectorDone: {
-    width: 2,
-    borderLeftWidth: 0,
-    backgroundColor: COLORS.accentBright,
-  },
-  statusStepConnectorFuture: {
-    borderLeftColor: COLORS.line,
-  },
-  statusStepMarker: {
-    width: 28,
-    height: 28,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: RC_RADII.pill,
-    backgroundColor: COLORS.surfaceInteractive,
-  },
-  statusStepMarkerDone: {
-    backgroundColor: COLORS.accentAction,
-  },
-  statusStepMarkerActive: {
-    backgroundColor: COLORS.surfaceInteractive,
-  },
+  statusStep: { minHeight: 54, flexDirection: 'row', alignItems: 'stretch', gap: 12 },
+  statusStepRail: { width: 28, alignItems: 'center' },
+  statusStepConnector: { width: 1, flex: 1, minHeight: 18, backgroundColor: HOME.edge },
+  statusStepConnectorDone: { backgroundColor: '#2872B8' },
+  statusStepConnectorFuture: { backgroundColor: HOME.edge },
+  statusStepMarker: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center', borderRadius: 999, backgroundColor: HOME.raised, borderWidth: 1, borderColor: HOME.edge },
+  statusStepMarkerDone: { backgroundColor: RC_COLORS.accentAction, borderColor: RC_COLORS.actionBorder },
+  statusStepMarkerActive: { backgroundColor: HOME.raised, borderColor: HOME.blue },
   statusStepMarkerFuture: {
     backgroundColor: 'transparent',
     borderWidth: 1,
@@ -3805,11 +3272,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     letterSpacing: 0.3,
   },
-  statusStepText: {
-    flex: 1,
-    minWidth: 0,
-    gap: 2,
-  },
+  statusStepText: { flex: 1, minWidth: 0, gap: 2, paddingBottom: 10 },
   statusStepLabel: {
     color: COLORS.text,
     ...RC_TYPOGRAPHY.bodySmall,
@@ -3826,17 +3289,7 @@ const styles = StyleSheet.create({
   statusStepDetailFuture: {
     color: COLORS.textSubtle,
   },
-  dispatchNote: {
-    minHeight: RC_TOUCH.min,
-    padding: RC_SPACING.sm,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: RC_SPACING.xs,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    borderRadius: RC_RADII.medium,
-    backgroundColor: COLORS.surface,
-  },
+  dispatchNote: { paddingVertical: 4, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   dispatchNoteText: {
     flex: 1,
     minWidth: 0,
@@ -3882,24 +3335,9 @@ const styles = StyleSheet.create({
   pendingList: {
     gap: RC_SPACING.xs,
   },
-  queueRow: {
-    padding: RC_SPACING.sm,
-    gap: RC_SPACING.xs,
-    borderRadius: RC_RADII.small,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-    backgroundColor: COLORS.surface,
-  },
-  queueRowMain: {
-    minWidth: 0,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: RC_SPACING.xs,
-  },
-  queueRowIcon: {
-    width: 28,
-    flexShrink: 0,
-  },
+  queueRow: { padding: 14, gap: 8 },
+  queueRowMain: { minWidth: 0, flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  queueRowIcon: { width: 28, flexShrink: 0, marginTop: 3 },
   queueRowBody: {
     flex: 1,
     minWidth: 0,
@@ -3907,37 +3345,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: RC_SPACING.xxs,
   },
-  queueRowHeading: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: RC_SPACING.xxs,
-  },
-  queueRowTitle: {
-    color: COLORS.text,
-    ...RC_TYPOGRAPHY.bodySmall,
-    fontWeight: '500',
-    flexShrink: 1,
-  },
-  queueRowStatus: {
-    alignSelf: 'flex-start',
-    maxWidth: '100%',
-    minHeight: 20,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: RC_RADII.small,
-    borderWidth: 1,
-    borderColor: COLORS.line,
-  },
-  queueRowStatusText: {
-    fontSize: 12,
-    lineHeight: 16,
-    fontWeight: '500',
-    flexShrink: 1,
-  },
+  queueRowHeading: { alignItems: 'flex-start', gap: 5 },
+  queueRowTitle: { color: HOME.text, fontSize: 15, lineHeight: 22, fontWeight: '600', flexShrink: 1 },
+
   queueRowMeta: {
     color: COLORS.subtle,
     ...RC_TYPOGRAPHY.caption,

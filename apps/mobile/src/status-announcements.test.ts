@@ -323,7 +323,7 @@ describe('mobile AppHeader titles', () => {
       expected: 'SOS report #123456',
     },
     {
-      name: 'uses the observed reference fallback when the record has no reference',
+      name: 'ignores an unassociated observed reference when the record has no server identity',
       screen: 'status',
       record: { ...sent, serverId: undefined, serverReference: undefined },
       isOnline: false,
@@ -332,7 +332,7 @@ describe('mobile AppHeader titles', () => {
         ...matchingVerified,
         reference: 'SOS-REF-987654',
       },
-      expected: 'SOS report #987654',
+      expected: 'SOS report status',
     },
     {
       name: 'uses a neutral identity when no server reference is available on Result',

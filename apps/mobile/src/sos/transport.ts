@@ -40,25 +40,32 @@ export function createHttpSosTransport(
 ): SosTransport {
   return {
     async submit(payload) {
+      const controller = new AbortController();
+      const deadline = setTimeout(() => controller.abort(), 15_000);
       let response: Response;
+      let body: Record<string, unknown> | undefined;
       try {
         response = await fetchImpl(`${baseUrl.replace(/\/$/, '')}/api/sos`, {
           method: 'POST',
+          signal: controller.signal,
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
           },
           body: JSON.stringify(payload),
         });
+        body = await readJson(response);
+        if (controller.signal.aborted) throw new Error('Request deadline reached');
       } catch {
         throw safeError(
           'The report is saved locally and will retry when the connection returns.',
           'NETWORK',
           true,
         );
+      } finally {
+        clearTimeout(deadline);
       }
 
-      const body = await readJson(response);
       if (!response.ok) {
         if (response.status >= 500) {
           throw safeError(
