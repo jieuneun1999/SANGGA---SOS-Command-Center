@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-10-28T15:58:00.442318+00:00",
+  "baseUrl": "http://127.0.0.1:3100",
+  "routes": [
+    {
+      "route": "/",
+      "httpStatus": 200,
+      "sanggaMetadata": true
+    },
+    {
+      "route": "/overview",
+      "httpStatus": 200,
+      "sanggaMetadata": true
+    },
+    {
+      "route": "/incidents",
+      "httpStatus": 200,
+      "sanggaMetadata": true
+    },
+    {
+      "route": "/dispatches",
+      "httpStatus": 200,
+      "sanggaMetadata": true
+    },
+    {
+      "route": "/resources",
+      "httpStatus": 200,
+      "sanggaMetadata": true
+    },
+    {
+      "route": "/facilities",
+      "httpStatus": 200,
+      "sanggaMetadata": true
+    },
+    {
+      "route": "/history",
+      "httpStatus": 200,
+      "sanggaMetadata": true
+    }
+  ],
+  "boundary": "SSR HTTP smoke only; fixture browser tests cover interactions"
+}

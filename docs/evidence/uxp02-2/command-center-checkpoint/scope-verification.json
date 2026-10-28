@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-10-28T15:58:00.442318+00:00",
+  "baselineHead": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "sourceFiles": 95,
+  "sourceBytes": 831683,
+  "frozenFiles": [
+    {
+      "path": "docs/design/ResQCity_Frozen_Screen_Structure_v1.md",
+      "sha256": "89d8f41ca11d77b9833aac4e4d9fcf582f6608b141f056d741b50a5b6e150322",
+      "unchangedFromHead": true
+    },
+    {
+      "path": "docs/design/ResQCity_Frozen_Screen_Map_v1.csv",
+      "sha256": "3d8760380bbf996f5aa564577e583d2b7549357dbd33590cdc062d74c61ac300",
+      "unchangedFromHead": true
+    },
+    {
+      "path": "docs/design/ResQCity_Blackened_Navy_Visual_Direction_v1.md",
+      "sha256": "ff07f1f71c4d4badfd7d8a32f437a981606649b1b27d5a9cf1cee134ca15344a",
+      "unchangedFromHead": true
+    },
+    {
+      "path": "implementation/ResQCity_Project_Concept_Frozen_Implementation.md",
+      "sha256": "889441469b917cd557e7f3fd5e4aedffa123d6061881c67778a45b397f08f476",
+      "unchangedFromHead": true
+    }
+  ],
+  "unmodifiedPaths": [
+    "apps/mobile",
+    "apps/api",
+    "database",
+    "pnpm-lock.yaml",
+    "apps/command-center/package.json"
+  ],
+  "remoteMainBefore": "336d6791476dcc67bb61956b4b9bccd2d1020dee",
+  "remoteBranchBefore": "ABSENT",
+  "coreFrozenDesignMatchesRemoteMain": true,
+  "additionalAcceptedMasterReferenceFiles": "Preserved on implementation branch; absent on older remote main; no merge/deletion."
+}

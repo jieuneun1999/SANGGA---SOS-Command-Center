@@ -1,0 +1,132 @@
+{
+  "capturedIn": "fresh 38-check Edge run",
+  "reviewedAt": "2026-10-28T15:58:00.442318+00:00",
+  "captures": [
+    {
+      "path": "renders/c01-live-operations.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c01/after-1920x1080.png",
+      "sha256": "c7c33f8df79df772600597260c923196755c6c5952473f28ad14a34b7896c7dc",
+      "bytes": 1812481,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c02-overview.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c02/overview-1920x1080.png",
+      "sha256": "7045497f991d1ae237310c172fe6a674ba5e9fbdaf1cf982bb89b6e1399eef93",
+      "bytes": 599196,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c03-incidents.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c03/c03-overview-1920x1080.png",
+      "sha256": "1f22e0cb58c1b2aa05fd39b04d3fad67e8876798f7335313736166864b662f40",
+      "bytes": 772771,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c04-dispatches.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c04/c04-approved-1920x1080.png",
+      "sha256": "64c77d6b46b9e7979c3a80be2868843c04f9abb450c78e9ab739936a9f2edff0",
+      "bytes": 545946,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c05-teams.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c05/c05-teams-1920x1080.png",
+      "sha256": "c9c021000e599d0805373fcd112b5912b05dceb7459fc07c2d5a6a6c015d1b26",
+      "bytes": 534023,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c05-vehicles.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c05/c05-vehicles-1920x1080.png",
+      "sha256": "793da142bbe356d920e38cfc4a37b5a4dfdaea0caa3f8f7d863c6523c15afc60",
+      "bytes": 495384,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c05-inventory.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c05/c05-inventory-1920x1080.png",
+      "sha256": "f241c24c87373d6b44fbb4610dc5df61db240767012a071555707c6b76154c20",
+      "bytes": 514711,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c06-hospitals.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c06/c06-hospitals-1920x1080.png",
+      "sha256": "7ca3d7259372bd9fe9bc8cea5aedb0578f666bb56dff5d6e20f69e601a297072",
+      "bytes": 1738384,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c06-evacuation-centers.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c06/c06-evacuation-centers-1920x1080.png",
+      "sha256": "656d266840f92825586302befdffebeb244b03c88a340e684ca7a8a265676d2e",
+      "bytes": 1704522,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c07-event-history.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c07/event-history-1920.png",
+      "sha256": "4e88f7cfba18119ee678650d7835823adb8c2beae6bf036d0195a9cc6d587ab9",
+      "bytes": 546485,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c07-incident-archive.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c07/incident-archive-1920.png",
+      "sha256": "4e82d2b96aa77fc56592cddfbe621ef13774d559c50490dfcebad185c9226db1",
+      "bytes": 615222,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c07-dispatch-history.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c07/dispatch-history-1920.png",
+      "sha256": "547c22fbbb603c7663fa554ed5e753bf31bb944131825111783a098d49683890",
+      "bytes": 588537,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/c07-operator-audit.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/c07/operator-audit-1920.png",
+      "sha256": "7ce3a382e7b2f52a7890713858c78b3881fb91937d3a5c3e49cb91d0f9971f89",
+      "bytes": 555702,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    },
+    {
+      "path": "renders/sangga-login.png",
+      "originLocalOnly": "tmp/uxp22/checkpoint-captures/login/settled-1920x1080.png",
+      "sha256": "4cb149d07039513f7db79290caa849dae84934785ba2671730d735c7ddf0c6d0",
+      "bytes": 702303,
+      "syntheticFixtures": true,
+      "unalteredByteCopy": true,
+      "privacyReview": "PASS; synthetic operator, record identities, coordinates, contacts and responders; no device/real citizen record"
+    }
+  ]
+}

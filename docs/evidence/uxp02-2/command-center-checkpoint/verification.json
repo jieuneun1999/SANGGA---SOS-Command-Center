@@ -1,0 +1,96 @@
+{
+  "recordedAt": "2026-10-28T15:58:00.442318+00:00",
+  "ownerVisualDirection": "APPROVED C01-C07 for development checkpoint",
+  "functionalAudit": "NOT STARTED",
+  "productionAcceptance": "NOT CLAIMED",
+  "canonicalLifecycle": "M6_M8_ACTIVE_WIP_VALIDATION",
+  "buildId": "QozQWJzrqMrT1e1QBEjy9",
+  "sourceManifest": "source-inventory.json",
+  "results": {
+    "unit": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 127,
+      "files": 21,
+      "receipt": "unit-fresh.txt",
+      "command": "node apps/command-center/node_modules/vitest/vitest.mjs run --root apps/command-center --exclude e2e/** --maxWorkers=1 --no-file-parallelism",
+      "cwd": "repository root"
+    },
+    "build": {
+      "status": "PASS",
+      "exit": 0,
+      "receipt": "build-fresh.txt",
+      "command": "node node_modules/next/dist/bin/next build --webpack",
+      "cwd": "apps/command-center"
+    },
+    "typecheck": {
+      "status": "PASS",
+      "exit": 0,
+      "receipt": "typecheck-fresh.txt",
+      "command": "node node_modules/typescript/bin/tsc --noEmit; after build",
+      "cwd": "apps/command-center"
+    },
+    "lint": {
+      "status": "PASS",
+      "exit": 0,
+      "receipt": "lint-fresh.txt",
+      "command": "node node_modules/eslint/bin/eslint.js .",
+      "cwd": "apps/command-center"
+    },
+    "browser": {
+      "status": "PASS",
+      "exit": 0,
+      "stats": {
+        "startTime": "2026-10-28T15:46:34.610Z",
+        "duration": 592490.644,
+        "expected": 38,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "receipt": "browser-fresh.json",
+      "command": "See sanitized config.argv in browser-fresh.json; existing fixture suites; one Edge worker; no golden updates."
+    },
+    "routes": {
+      "status": "PASS",
+      "count": 7,
+      "receipt": "route-smoke.json"
+    },
+    "whitespace": {
+      "status": "PASS",
+      "command": "git diff --check"
+    },
+    "sourceSecurity": {
+      "status": "PASS",
+      "exception": "Explicit synthetic-ui-only password assertion and e2e fixture session tokens; no real credentials."
+    }
+  },
+  "notRun": [
+    "Comprehensive C01-C07 live functional audit",
+    "Fresh physical Android/Oracle write/acknowledgement testing",
+    "API/backend tests because no backend change",
+    "Historical pixel-golden suite; known drift retained, no rebaseline",
+    "Historical baseline-only capture helpers and optional live facility-snapshot helper",
+    "Independent multi-model review; bounded single-owner self-review only"
+  ],
+  "environmentLimits": [
+    "Low Windows memory; one worker and sequential build/type generation.",
+    "Software WebGL and external tiles are not native GPU/FPS acceptance."
+  ],
+  "failuresThisValidationRun": [],
+  "sourceMetadataNormalization": {
+    "paths": [
+      "apps/command-center/public/icons/mobile-incidents/LICENSE",
+      "apps/command-center/public/icons/mobile-incidents/SOURCE.md"
+    ],
+    "change": "CRLF to LF only; original bytes preserved locally; no application, test or artwork geometry changed."
+  },
+  "publicationPreparationFindings": [
+    "Design index CRLF whitespace was corrected before staging.",
+    "Three historical unavailable/private capture or attachment links were converted to explicit local-history text; no evidence deleted.",
+    "Two documentation UTF-8/Windows-codepage roundtrips were repaired; no runtime source affected.",
+    "One large documentation command was rejected before execution; smaller explicit patches applied the updates.",
+    "Staged stdout whitespace was normalized only in disclosed public receipt derivatives; raw originals preserved."
+  ],
+  "sourceCommit": "bb2011e89566f8d6d059656639deaae4beed3737"
+}

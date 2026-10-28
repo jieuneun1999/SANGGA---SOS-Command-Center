@@ -1,0 +1,42 @@
+{
+  "disclosure": "Only machine-local paths normalized. Original receipts remain local. Test outcomes and counts are unchanged.",
+  "files": [
+    {
+      "path": "unit-fresh.txt",
+      "kind": "machine-local path redacted derivative",
+      "replacements": 1,
+      "rawLocalOnly": "tmp/uxp22/checkpoint-originals/unit-fresh.txt"
+    },
+    {
+      "path": "build-fresh.txt",
+      "kind": "machine-local path redacted derivative",
+      "replacements": 0,
+      "rawLocalOnly": "tmp/uxp22/checkpoint-originals/build-fresh.txt"
+    },
+    {
+      "path": "typecheck-fresh.txt",
+      "kind": "machine-local path redacted derivative",
+      "replacements": 0,
+      "rawLocalOnly": "tmp/uxp22/checkpoint-originals/typecheck-fresh.txt"
+    },
+    {
+      "path": "lint-fresh.txt",
+      "kind": "machine-local path redacted derivative",
+      "replacements": 0,
+      "rawLocalOnly": "tmp/uxp22/checkpoint-originals/lint-fresh.txt"
+    },
+    {
+      "path": "browser-fresh.json",
+      "kind": "machine-local path redacted derivative",
+      "replacements": 5,
+      "rawLocalOnly": "tmp/uxp22/checkpoint-browser-raw.json"
+    },
+    {
+      "path": "browser-fresh.txt",
+      "kind": "machine-local path redacted derivative",
+      "replacements": 0,
+      "rawLocalOnly": "tmp/uxp22/checkpoint-browser-raw.txt"
+    }
+  ],
+  "whitespaceNormalization": "Published text receipts also trim trailing whitespace and repeated final blank lines. Raw original stdout is preserved locally. Test values and outcomes are unchanged."
+}

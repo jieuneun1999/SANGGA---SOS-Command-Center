@@ -1,0 +1,8 @@
+
+ RUN  v4.1.11 [REPOSITORY]/apps/command-center
+
+
+ Test Files  21 passed (21)
+      Tests  127 passed (127)
+   Start at  23:39:35
+   Duration  103.28s (transform 4.45s, setup 0ms, import 94.25s, tests 348ms, environment 3ms)

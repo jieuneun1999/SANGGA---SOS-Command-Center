@@ -1,0 +1,489 @@
+{
+  "baselineHead": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "files": [
+    {
+      "path": "apps/command-center/app/loading.tsx",
+      "bytes": 313,
+      "sha256": "216913ecc12664ddd9e59b4affda2c67511e6694c697a64c391e32e92332ebb8"
+    },
+    {
+      "path": "apps/command-center/components/brand-atmosphere.module.css",
+      "bytes": 753,
+      "sha256": "201b8d38d2d40e9d3fc0a3bcdecf16cd204a243c36e1633e5b6e751f919c365d"
+    },
+    {
+      "path": "apps/command-center/components/command-shell.module.css",
+      "bytes": 7460,
+      "sha256": "8644d4c0e4c77dee69c93fdee4ed731db06e5032a3eefcaa8beb8092e560d838"
+    },
+    {
+      "path": "apps/command-center/components/dispatch-detail-sections.tsx",
+      "bytes": 7631,
+      "sha256": "34737bc47851de3c939e325b6357fa7ec0acbc0eb5068ad68c66af0eb0e69361"
+    },
+    {
+      "path": "apps/command-center/components/dispatches-workspace.module.css",
+      "bytes": 16238,
+      "sha256": "2016aca4098780e289e132602bb501aaadf12866d319481e80a30abb8be88e11"
+    },
+    {
+      "path": "apps/command-center/components/facilities-workspace.module.css",
+      "bytes": 8806,
+      "sha256": "72b208f1425c874c3cba08621aa5e01d3124acd87963f3e49f865c12935e38b3"
+    },
+    {
+      "path": "apps/command-center/components/facility-symbol.module.css",
+      "bytes": 173,
+      "sha256": "db5df612ceba4316545ef663acf7e2c2c5e677ca0a0c77ba62d1e4c2aa821b65"
+    },
+    {
+      "path": "apps/command-center/components/facility-symbol.tsx",
+      "bytes": 1595,
+      "sha256": "aef4e0fa461bf83c9f1780cc31f91e03223272e34bf32a879b168c81a189241b"
+    },
+    {
+      "path": "apps/command-center/components/history-record-inspector.tsx",
+      "bytes": 13187,
+      "sha256": "00e970233ba553673aaee2b830e797c9da1cbb1be9e47984ec1d947b1b30eb29"
+    },
+    {
+      "path": "apps/command-center/components/history-workspace.module.css",
+      "bytes": 14278,
+      "sha256": "e3a5eb48942fa1a5d3fd6c784d2268e109184363b64e9458091934d6813361a3"
+    },
+    {
+      "path": "apps/command-center/components/incident-detail-sections.tsx",
+      "bytes": 10694,
+      "sha256": "aee8235b5bf56c85cd9d513e7dfdbbe04481fa304b906d3c0f9e715367bebeb4"
+    },
+    {
+      "path": "apps/command-center/components/incidents-workspace.module.css",
+      "bytes": 21055,
+      "sha256": "9c801be906f4fc74e25fa195f265ac4c022c53247b735afb2cf2ebc7558837f1"
+    },
+    {
+      "path": "apps/command-center/components/live-operations.module.css",
+      "bytes": 13389,
+      "sha256": "239c6c4740b83e47590150d0b97084deaef1c32932ba1bbc4fa387f843df7d87"
+    },
+    {
+      "path": "apps/command-center/components/operator-login.module.css",
+      "bytes": 5840,
+      "sha256": "d5b10ca52c14410140f06b452d2af8d7d6606776b12ed5f4fa923c3f6d6d7882"
+    },
+    {
+      "path": "apps/command-center/components/operator-overview.module.css",
+      "bytes": 12282,
+      "sha256": "a4541d8d814db72c9068d8d657107f4c1636327f18bb16e2d2dd8a32e2edcc50"
+    },
+    {
+      "path": "apps/command-center/components/resource-inspector.tsx",
+      "bytes": 9092,
+      "sha256": "1e45655ddd984f0073f5ed237c642b764272c8867c555e8fd4e377bdaa4f19b0"
+    },
+    {
+      "path": "apps/command-center/components/resources-workspace.module.css",
+      "bytes": 14019,
+      "sha256": "774e9f497f2aa7658525ebbaaa8bacd3cbd91d89568a248a8a871f4fb8ce1e78"
+    },
+    {
+      "path": "apps/command-center/components/sangga-brand.module.css",
+      "bytes": 1098,
+      "sha256": "00ed81d3fe3733b67ada3526761e0c0c1cc14d55f45b9e081d15c2d6884f9d30"
+    },
+    {
+      "path": "apps/command-center/components/sangga-brand.tsx",
+      "bytes": 1158,
+      "sha256": "d0eb55dbebf396ad5e24de3c4aeed9874828519929be441e2691a9d97aa2b94f"
+    },
+    {
+      "path": "apps/command-center/components/session-introduction.tsx",
+      "bytes": 3697,
+      "sha256": "1854f723c5521f143b475b16c456b091c7a952880799dd470e405e422d89e1d1"
+    },
+    {
+      "path": "apps/command-center/components/workspace-motion.tsx",
+      "bytes": 3818,
+      "sha256": "cad6f45229fa63eb4318a46f1034fa0c20dc125be40fa93bb41aaa6949be8cf2"
+    },
+    {
+      "path": "apps/command-center/e2e/c01-convergence.spec.ts",
+      "bytes": 18005,
+      "sha256": "99fe9463f7f8d8ffb4886a0c814db3787803f759c1cf240dc3dce7270b396eb3"
+    },
+    {
+      "path": "apps/command-center/e2e/c02-convergence.spec.ts",
+      "bytes": 13367,
+      "sha256": "da072caa6dd59aa9f2c7a07584393bdbaf08c85bd7601f24b2e4a29ed7528245"
+    },
+    {
+      "path": "apps/command-center/e2e/c03-convergence.spec.ts",
+      "bytes": 17882,
+      "sha256": "1739aa0921cb147f835b8ea1850952b1ba8203a6380bfe77c808ec14549cc5c7"
+    },
+    {
+      "path": "apps/command-center/e2e/c03-fixture.ts",
+      "bytes": 5009,
+      "sha256": "d63535eb1dfc6ac77a314350fc1da22ab639f9585fd37e2bccea51c48387d1b5"
+    },
+    {
+      "path": "apps/command-center/e2e/c03-layout.spec.ts",
+      "bytes": 5830,
+      "sha256": "2beb603894f4480401160e0823b6be5a49e60faa7ec46bf490a171c0f3ac4e4e"
+    },
+    {
+      "path": "apps/command-center/e2e/c04-convergence.spec.ts",
+      "bytes": 15880,
+      "sha256": "09fb0ee3f1a321656636ee209f90e4991c71c7ec15b8e361ef703b95462b0e07"
+    },
+    {
+      "path": "apps/command-center/e2e/c04-fixture.ts",
+      "bytes": 3430,
+      "sha256": "4e9786e3fd8d3c559b64303ac8b87af8e66707eba659214aa74c783241b6c9c0"
+    },
+    {
+      "path": "apps/command-center/e2e/c05-convergence.spec.ts",
+      "bytes": 11148,
+      "sha256": "19795d6884d0321e38c75b3defef2a4d68d75e41466b9b093925a9d4ed093e7d"
+    },
+    {
+      "path": "apps/command-center/e2e/c05-fixture.ts",
+      "bytes": 4229,
+      "sha256": "994fa5f7b752591ac64493027f106cc0f09088a1c4d673798efc628b58390fe2"
+    },
+    {
+      "path": "apps/command-center/e2e/c06-convergence.spec.ts",
+      "bytes": 16480,
+      "sha256": "0108458af75587dcdc5034c3b3df8f582db5268e81bd6a7c6f34538eaf42ad46"
+    },
+    {
+      "path": "apps/command-center/e2e/c06-fixture.ts",
+      "bytes": 2911,
+      "sha256": "ef242e971788da81a316114f1805dc805fb586bd3fc3143ba8e7c22315d34cf6"
+    },
+    {
+      "path": "apps/command-center/e2e/c06-followup.spec.ts",
+      "bytes": 3593,
+      "sha256": "1c37d79f29e96b32864caf9ab267cb1e8fb143dccb69f03eee888b5526694f53"
+    },
+    {
+      "path": "apps/command-center/e2e/c07-convergence.spec.ts",
+      "bytes": 13371,
+      "sha256": "d61a0b6eca91ca95f5630f45448f38bc0697feadce3f1c71357598f182264762"
+    },
+    {
+      "path": "apps/command-center/e2e/c07-fixture.ts",
+      "bytes": 5962,
+      "sha256": "6b9105be3d009bb54cec9745f0f51b194bb4c7a5e7ee327cf9257aec05a47902"
+    },
+    {
+      "path": "apps/command-center/e2e/sangga-login.spec.ts",
+      "bytes": 20994,
+      "sha256": "114e4d923e2a5f4027d135a5ce385680ac0717318aea1dbcbe7533a9e0041cea"
+    },
+    {
+      "path": "apps/command-center/e2e/workspace-motion.spec.ts",
+      "bytes": 8247,
+      "sha256": "c9cb2d7c23f3adf1f1cd33f8dfb1e8a216b96b834a20770dde8bd6cf7778b4bf"
+    },
+    {
+      "path": "apps/command-center/lib/brand-introduction.ts",
+      "bytes": 3823,
+      "sha256": "547641dc6c6f6b0ca2e219d5c5ba053e1601107719fd05ec0424775ff0f10c84"
+    },
+    {
+      "path": "apps/command-center/lib/facility-symbols.test.ts",
+      "bytes": 1153,
+      "sha256": "cd8e19c4e7bf9da611c362c59b721c678b17bf731b1b05438b156ebacfe30647"
+    },
+    {
+      "path": "apps/command-center/lib/facility-symbols.ts",
+      "bytes": 1269,
+      "sha256": "59cdef632081d66681c35d9c15e06e547e6bc76b06ad7cdd798228d20029f2d7"
+    },
+    {
+      "path": "apps/command-center/lib/hospital-map-references.json",
+      "bytes": 4110,
+      "sha256": "d7c0dcdd37fc99b47654bc3f7f21a8082ac6af9ea2e9e6ca87b23de7468f9c97"
+    },
+    {
+      "path": "apps/command-center/lib/hospital-map-references.test.ts",
+      "bytes": 2290,
+      "sha256": "81df4809264ffe407c7d8acec107218547bb1bcc03a5b69ee14254624d21fd13"
+    },
+    {
+      "path": "apps/command-center/lib/hospital-map-references.ts",
+      "bytes": 1125,
+      "sha256": "435cd410ce214c74bf89387a7cef96c2c70b6c7656334e920a0bd28b0a2477a1"
+    },
+    {
+      "path": "apps/command-center/lib/mobile-incident-icons.test.ts",
+      "bytes": 1295,
+      "sha256": "2f06a685db6d95366e433751d25ad11136321f748ce0af489716637cc2eb807e"
+    },
+    {
+      "path": "apps/command-center/lib/mobile-incident-icons.ts",
+      "bytes": 1057,
+      "sha256": "74da5654bbb5bfa829ebcb4c1ff8f89a7855f1ada5781127269137bbbe5fde14"
+    },
+    {
+      "path": "apps/command-center/public/brand/SOURCE.md",
+      "bytes": 3961,
+      "sha256": "ee8880477b754101f4888cc225357757ecb67c33780e5cb6aab54824bd80579f"
+    },
+    {
+      "path": "apps/command-center/public/brand/sangga-command.svg",
+      "bytes": 2249,
+      "sha256": "d94db6463a44b4bd50acadad6f658c3b77102e2123146b24c90ff548b5bdca67"
+    },
+    {
+      "path": "apps/command-center/public/brand/sangga-mark.svg",
+      "bytes": 1237,
+      "sha256": "2f537cebe231f94f0bf95b457628dca2e837947c14074ca32cc01e24b47d7c7a"
+    },
+    {
+      "path": "apps/command-center/public/brand/sangga-wordmark.svg",
+      "bytes": 1491,
+      "sha256": "cd47f79882e6ad75951894ce5e99bf8a0d385c6b0d07153b47886eae7e1f3d17"
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/LICENSE",
+      "bytes": 992,
+      "sha256": "3bae6305bcaa6d10219b999f65c342034c2d40b1c0e8567fa08605e73ccba829",
+      "testedSha256": "f3bc8715bad84b26396bb42d2abd11f919cf58163be158eab79ecbaabf84cdf2"
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/SOURCE.md",
+      "bytes": 476,
+      "sha256": "6f00fcda343fb9f7e5458329cb79b92a9e0557aa2349a48471afcf75c55ebe93",
+      "testedSha256": "2f00ce4cf8b3862dbdb81bda472ddccc84cc1ecfafb19ff702c82d878ac2c88b"
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/alert.svg",
+      "bytes": 142,
+      "sha256": "c00bfa9286c688ee06d389d8fe6744130eafa329307195b9d4f7296b1d69f3a5"
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/car.svg",
+      "bytes": 461,
+      "sha256": "a8e2b96646c01881d31bcae0e405b877c985e9e5f8a639f40cf8cbc97977ef52"
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/dots-horizontal.svg",
+      "bytes": 310,
+      "sha256": "a5f8e32fe0bac6af82ca4934b320341839db27c7bdb90ec54eed477657f87a7b"
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/fire.svg",
+      "bytes": 960,
+      "sha256": "cd8b4696fe873c4124ed80ef926082ba89c2b8c653c56f2edaa37a64610ce9fd"
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/flash.svg",
+      "bytes": 124,
+      "sha256": "9eb651807f233feb874f8a26a828c0998349ec4a2f71229fb7a60747b8c5898b"
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/heart-pulse.svg",
+      "bytes": 566,
+      "sha256": "a67bf6a8b705e9254141accdff7efc943bbfbe9ba35f4153673b30d876ba7e67"
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/shield-star.svg",
+      "bytes": 281,
+      "sha256": "020256c3545800582a9fedfdad0ddc8b927ffcf3af1cb03707b2c393194bafe9"
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/tsunami.svg",
+      "bytes": 830,
+      "sha256": "a954fea222c0ca16c94376c1f5ac97c8fb10f1c880de8e204431dfec552a33a0"
+    },
+    {
+      "path": "apps/command-center/app/layout.tsx",
+      "bytes": 743,
+      "sha256": "cd32ff5c94a213110e2c3476e7772d537670815a689e04951aa4e75a59aaa7cc"
+    },
+    {
+      "path": "apps/command-center/app/page.module.css",
+      "bytes": 87902,
+      "sha256": "1440a314c3f216753ad3420d7c12968d7c29d2e9e525b97dd7c95be905e4bb10"
+    },
+    {
+      "path": "apps/command-center/components/app-shell.tsx",
+      "bytes": 1427,
+      "sha256": "7d46437ec22399d331982169bc88a71c69cf12f1d9d127faf1d8bb047de43ba7"
+    },
+    {
+      "path": "apps/command-center/components/command-center-shell.tsx",
+      "bytes": 20609,
+      "sha256": "b5f7b72f31217a123ef537ecee8444e5366e58d015c56e3d1730757b29ace055"
+    },
+    {
+      "path": "apps/command-center/components/dispatches-workspace.tsx",
+      "bytes": 13799,
+      "sha256": "6bb5cb96fddaede392a7a6242c76b9d5f6632ffb467bf178f1ca9d47278eecda"
+    },
+    {
+      "path": "apps/command-center/components/facilities-workspace.tsx",
+      "bytes": 12972,
+      "sha256": "bb409b80f508f151cab149723bb8b945a89b8b7db5c60c9618c833d9b260201b"
+    },
+    {
+      "path": "apps/command-center/components/history-workspace.tsx",
+      "bytes": 16854,
+      "sha256": "39df05f3cf5398cc54dff7db820b4ada4a3e9bbaa6c71506ccd0c34e2934ffd3"
+    },
+    {
+      "path": "apps/command-center/components/incident-map-preview.tsx",
+      "bytes": 2617,
+      "sha256": "9633be52fb575f2823a6b858c1588f3cb28e2e47a2349dd0f8b9842cf40122e2"
+    },
+    {
+      "path": "apps/command-center/components/incidents-workspace.tsx",
+      "bytes": 19214,
+      "sha256": "06e89ad404edc043c4d31d1345cb7d3aa5fa5cc44a6cdb44d55be73e52d663d3"
+    },
+    {
+      "path": "apps/command-center/components/map-view.module.css",
+      "bytes": 14086,
+      "sha256": "9879b01343114123abdb9c17a080c4a8f9d02c5bfe13bd5ec57d3e85fb3b5473"
+    },
+    {
+      "path": "apps/command-center/components/map-view.test.ts",
+      "bytes": 11347,
+      "sha256": "584b1422bc8780f118580b49ee4dee1f2c86f65e0b67a3250ed667fb9b769ee0"
+    },
+    {
+      "path": "apps/command-center/components/map-view.tsx",
+      "bytes": 40537,
+      "sha256": "a26f6f95bb68a7254992242e43914516482ad2c7ad1acd37672499e9f284675c"
+    },
+    {
+      "path": "apps/command-center/components/operations-provider.tsx",
+      "bytes": 13936,
+      "sha256": "480c8b947957d1a6342d54a7ba7bd19082e98c5f7797ef401606202b1fbcd553"
+    },
+    {
+      "path": "apps/command-center/components/operator-login-dialog.tsx",
+      "bytes": 10826,
+      "sha256": "acd1924aa69be2c9425ca50895ec5f0ab3f0d2d8565f392c404d4ddebe9d3922"
+    },
+    {
+      "path": "apps/command-center/components/operator-overview.tsx",
+      "bytes": 11550,
+      "sha256": "28753be40e86200b04eaca2685550e76d22323cc253bcfca7db61c029129e608"
+    },
+    {
+      "path": "apps/command-center/components/resources-workspace.tsx",
+      "bytes": 11751,
+      "sha256": "bc3c6e98edf852a6230245d827dd0b951ae1755b7398ddead807ece923f731b2"
+    },
+    {
+      "path": "apps/command-center/components/top-status-bar.tsx",
+      "bytes": 4107,
+      "sha256": "c5a4175714104ba8bf94bdb16d159fc66a040aef68d538d5383eecd98e2a9dc9"
+    },
+    {
+      "path": "apps/command-center/components/workspace-rail.tsx",
+      "bytes": 1492,
+      "sha256": "a704eeed9812344f72be01c5bc45d7a320feedd8bd3afb2317b7aa6e4003bd8b"
+    },
+    {
+      "path": "apps/command-center/e2e/fixtures.ts",
+      "bytes": 18690,
+      "sha256": "75f281589477fcb5fa56fd7608e398fc413990366437d2cee42e91c14295424f"
+    },
+    {
+      "path": "apps/command-center/e2e/smoke.spec.ts",
+      "bytes": 11081,
+      "sha256": "4250565c7ec0a8d9f2a7e8ae48efb1abd6ad2ee5823532da5d55e62bd8bf2022"
+    },
+    {
+      "path": "apps/command-center/lib/command-center-copy.test.ts",
+      "bytes": 1469,
+      "sha256": "3adc0edfafb5f842a68ac335c9d46c3b972e1c5e1b83c6a4e92831eab138a733"
+    },
+    {
+      "path": "apps/command-center/lib/command-center-copy.ts",
+      "bytes": 1552,
+      "sha256": "9418931c4ffbd6bd93e80a3f34f160127fa0f89499829d782b5986d730a3980f"
+    },
+    {
+      "path": "apps/command-center/lib/facilities-workspace-model.test.ts",
+      "bytes": 6540,
+      "sha256": "6c70d039786eaedbabe509a97de146b2c7bea7444627909a0d915524506ac732"
+    },
+    {
+      "path": "apps/command-center/lib/facilities-workspace-model.ts",
+      "bytes": 8235,
+      "sha256": "eb8d13fead04bbdf526f987eb9929d0ee545f30a92e59c12321b739c6ea5b7fb"
+    },
+    {
+      "path": "apps/command-center/lib/history-workspace-model.test.ts",
+      "bytes": 12976,
+      "sha256": "bdf53f43d9d634155e4e01aeb642e0e901607113bc61dc00d706f7732f594555"
+    },
+    {
+      "path": "apps/command-center/lib/history-workspace-model.ts",
+      "bytes": 18825,
+      "sha256": "739045b6a3921d1b182c5c94f294cf716d92b10df1fba3beefd64dcc9347730a"
+    },
+    {
+      "path": "apps/command-center/lib/incidents-workspace-model.test.ts",
+      "bytes": 7120,
+      "sha256": "b442f7ba183353beb42043803f808cf383f73b12ce1052de3a44954dc4e6f9ff"
+    },
+    {
+      "path": "apps/command-center/lib/incidents-workspace-model.ts",
+      "bytes": 9409,
+      "sha256": "b73280edfdd0a7798b222a4e7da78be59d8c8f571478d2d02e1c7ba07501a3ab"
+    },
+    {
+      "path": "apps/command-center/lib/map-config.test.ts",
+      "bytes": 3999,
+      "sha256": "d4305732d3b018b439a6c113aae1cca2d8c838e7c21d35cd20d0a5baf8748bb9"
+    },
+    {
+      "path": "apps/command-center/lib/map-config.ts",
+      "bytes": 8076,
+      "sha256": "1b3985abe0af567c15011ceec59117a012743f29a2835c58699bf050ca786587"
+    },
+    {
+      "path": "apps/command-center/lib/operations-state.ts",
+      "bytes": 18004,
+      "sha256": "45f5e1dbe412b0f1007e430650636a84b362b2fee8d1adbf3db84981ac6b3f9d"
+    },
+    {
+      "path": "apps/command-center/lib/operations-types.ts",
+      "bytes": 2307,
+      "sha256": "a1d7a0376caabc1e66c78c56e59ef28ef673be1fc03915a1e55ef14df20ce895"
+    },
+    {
+      "path": "apps/command-center/lib/operator-overview-model.test.ts",
+      "bytes": 10975,
+      "sha256": "8b26bb05a25889e8e0651df119b98985bd1cb53b59c18f933f69a122c9c83098"
+    },
+    {
+      "path": "apps/command-center/lib/operator-overview-model.ts",
+      "bytes": 13930,
+      "sha256": "2785cb825ee9cb01c78f4491e2cbd5483992a83330229f3bd763d341cfb5b182"
+    },
+    {
+      "path": "apps/command-center/lib/resources-workspace-model.test.ts",
+      "bytes": 8986,
+      "sha256": "f2169b55fde0747c7fe86fdfb4b81a49eee87a471f3252e7de18106340c783a0"
+    },
+    {
+      "path": "apps/command-center/lib/resources-workspace-model.ts",
+      "bytes": 10602,
+      "sha256": "d957f2d25dd57aff070e4240833d5c32298a78691b1e334e008e7ad3d2b58423"
+    }
+  ],
+  "metadataNormalization": {
+    "paths": [
+      "apps/command-center/public/icons/mobile-incidents/LICENSE",
+      "apps/command-center/public/icons/mobile-incidents/SOURCE.md"
+    ],
+    "change": "CRLF to LF only; original bytes preserved locally; no application, test or artwork geometry changed."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "review": "Single-owner source/staged-content and actual-image review; not independent review.",
+  "sourceFiles": 95,
+  "screenshots": 14,
+  "highConfidenceSecretScan": "PASS",
+  "manualDispositions": [
+    {
+      "path": "apps/command-center/e2e/sangga-login.spec.ts",
+      "line": 266,
+      "finding": "Password literal",
+      "disposition": "Explicit synthetic-ui-only fixture assertion; no account credential."
+    },
+    {
+      "finding": "Fixture session tokens, responder names, phone values and coordinates",
+      "disposition": "Explicit synthetic E2E data; no real operator/citizen/device data."
+    },
+    {
+      "finding": "Hospital map coordinates",
+      "disposition": "Public source-labeled campus references with attribution, not personal GPS."
+    },
+    {
+      "finding": "Inherited canonical ROOT/tooling paths in historical documentation",
+      "disposition": "Existing project navigation, not credentials. Fresh receipts normalize machine paths."
+    }
+  ],
+  "excludedLocalOnly": [
+    "Original C01-C07, brand, login and motion archives outside this curated checkpoint",
+    "Raw physical-device screenshots and runtime records",
+    "Unredacted local basemap/runtime diagnostics",
+    "Temporary sessions, caches, browser output, dependencies and build exports",
+    "Environment and credential files; not read or staged"
+  ],
+  "originalsDeleted": false,
+  "publicationPreparation": "Exact reviewed paths only; no indiscriminate staging."
+}
