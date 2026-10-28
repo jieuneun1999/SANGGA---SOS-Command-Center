@@ -1,0 +1,3 @@
+# Citizen incident icons
+
+Named glyphs and accents follow apps/mobile/src/category-options.ts (MaterialCommunityIcons). Unmodified upstream SVGs from https://github.com/Templarian/MaterialDesign-SVG/tree/v7.4.47/svg. Version 7.4.47. See LICENSE for Pictogrammers icon licensing. Web rendering uses alpha masks without a second icon font or dependency. UI chrome remains Phosphor. API OTHER stays generic because its original local category cannot be recovered from that value.

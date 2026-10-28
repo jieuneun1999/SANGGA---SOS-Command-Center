@@ -3,30 +3,28 @@
 import {
   ArrowClockwise,
   ArrowUpRight,
-  Broadcast,
-  CaretRight,
   CheckCircle,
   Clock,
   Crosshair,
   Drop,
   Fire,
-  Funnel,
   Heartbeat,
   Hospital,
   HouseLine,
   MapPin,
   MapTrifold,
+  MagnifyingGlass,
+  LinkSimple,
+  TextAlignLeft,
   Package,
   ShieldCheck,
   Truck,
   Triangle,
   UsersThree,
   WarningCircle,
-  WifiHigh,
-  WifiSlash,
   X,
 } from "@phosphor-icons/react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { COMMAND_CENTER_COPY, wrapReportReference } from "../lib/command-center-copy";
 import { getAlertCoordinates } from "../lib/operations-state";
@@ -34,14 +32,22 @@ import {
   buildOperationalLinks,
   findIncidentForAlert,
 } from "../lib/operational-links";
-import { useOperations, getConnectionLabel } from "./operations-provider";
+import { useOperations } from "./operations-provider";
 
 import { MapLoader } from "./map-loader";
 import { MobileAlertsSheet, MobileIncidentSheet } from "./mobile-incident-sheet";
 import { buildIncidentSurfaceModel } from "./live-operations-model";
 import { OperationsDrawer } from "./operations-drawer";
 import { OperationalWorkspace } from "./operational-workspace";
-import styles from "../app/page.module.css";
+import styles from "./live-operations.module.css";
+
+function emergencyLabel(type: string): string {
+  const labels: Record<string, string> = {
+    MEDICAL: "Medical Emergency", FIRE: "Fire", FLOOD: "Flood",
+    TRAPPED: "Trapped", SUPPLIES: "Supplies", OTHER: "Other Emergency",
+  };
+  return labels[type.toUpperCase()] ?? type;
+}
 
 function EmergencyIcon({ type, size = 17 }: { type: string; size?: number }) {
   switch (type.toUpperCase()) {
@@ -94,7 +100,6 @@ export function CommandCenterShell() {
     derived,
     loading,
     error,
-    connection,
     filter,
     layers,
     operatorSession,
@@ -114,6 +119,15 @@ export function CommandCenterShell() {
   } = useOperations();
   const [operationsOpen, setOperationsOpen] = useState(false);
   const [mobileAlertsOpen, setMobileAlertsOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [inspectorCollapsed, setInspectorCollapsed] = useState(false);
+  const [mapFocusRequest, setMapFocusRequest] = useState(0);
+  const mapPanelRef = useRef<HTMLElement>(null);
+  const query = search.trim().toLocaleLowerCase();
+  const visibleAlerts = derived.filteredAlerts.filter((alert) =>
+    !query || [alert.reference, emergencyLabel(alert.emergencyType), buildIncidentSurfaceModel(alert).location]
+      .some((value) => value.toLocaleLowerCase().includes(query)),
+  );
 
   const selectedIncident = useMemo(() => {
     if (!selectedAlert || !operationalSnapshot) return null;
@@ -147,7 +161,7 @@ export function CommandCenterShell() {
 
   return (
     <section
-      className={styles.liveOperations}
+      className={`${styles.liveOperations} ${inspectorCollapsed ? styles.mapFocused : ""}`}
       data-testid="live-operations-root"
       aria-label="Live operations"
     >
@@ -183,11 +197,9 @@ export function CommandCenterShell() {
               <div className={styles.panelTitleRow}>
                 <h2 className={styles.panelTitle} id="queue-heading">LIVE OPERATIONS</h2>
                 <span className={styles.countBadge}>{state.alerts.length}</span>
-                <span className={styles.livePill}><i aria-hidden="true" /> LIVE</span>
               </div>
-              <p className={styles.panelDescription}>Active incident reports</p>
+              <p className={styles.panelDescription}>Incoming citizen SOS reports</p>
             </div>
-            <Funnel size={17} weight="bold" aria-hidden="true" />
           </div>
 
           <div className={styles.filterBar} aria-label="Filter SOS reports">
@@ -205,6 +217,11 @@ export function CommandCenterShell() {
             ))}
           </div>
 
+          <label className={styles.queueSearch}>
+            <MagnifyingGlass size={16} aria-hidden="true" />
+            <input type="search" aria-label="Search SOS reports" placeholder="Search reports or location…"
+              value={search} onChange={(event) => setSearch(event.target.value)} />
+          </label>
           <div className={styles.queueList}>
             {loading && state.alerts.length === 0 ? (
               <div
@@ -216,14 +233,14 @@ export function CommandCenterShell() {
                 <span />
                 <span />
               </div>
-            ) : derived.filteredAlerts.length === 0 ? (
+            ) : visibleAlerts.length === 0 ? (
               <div className={styles.emptyState}>
                 <CheckCircle size={25} weight="duotone" aria-hidden="true" />
-                <strong>{COMMAND_CENTER_COPY.empty}</strong>
-                <p>New committed reports will appear here automatically.</p>
+                <strong>{query ? "No matching reports" : COMMAND_CENTER_COPY.empty}</strong>
+                <p>{query ? "Try another reference, category or location." : "New committed reports will appear here automatically."}</p>
               </div>
             ) : (
-              derived.filteredAlerts.map((alert) => {
+              visibleAlerts.map((alert) => {
                 const selected = alert.id === state.selectedAlertId;
                 const isNew = state.newAlertIds.includes(alert.id);
                 return (
@@ -239,7 +256,7 @@ export function CommandCenterShell() {
                     </span>
                     <span className={styles.alertRowBody}>
                       <span className={styles.alertRowTopline}>
-                        <strong>{alert.emergencyType}</strong>
+                        <strong>{emergencyLabel(alert.emergencyType)}</strong>
                         <span className={styles.alertRowState}>
                           {isNew ? <span className={styles.newSignal}>{COMMAND_CENTER_COPY.newAlert}</span> : null}
                           <span className={`${styles.alertRowStatus} ${alert.status === "VERIFIED" ? styles.alertRowStatusVerified : styles.alertRowStatusReceived}`}>
@@ -247,16 +264,14 @@ export function CommandCenterShell() {
                           </span>
                         </span>
                       </span>
-                      <span className={styles.alertRowLocation}>{buildIncidentSurfaceModel(alert).location}</span>
+                      <span className={styles.alertReference} title={alert.reference}>{alert.reference}</span>
+                      <span className={styles.alertRowLocation}><MapPin size={12} aria-hidden="true" />{buildIncidentSurfaceModel(alert).location}</span>
                       <span className={styles.alertRowMeta}>
-                        <span>Severity —</span>
                         <UsersThree size={13} weight="bold" aria-hidden="true" />
                         {peopleLabel(alert.peopleCount)}
-                        <Clock size={13} weight="bold" aria-hidden="true" />
-                        {formatTime(alert.receivedAt || alert.reportedAt)}
+                        <time dateTime={alert.receivedAt || alert.reportedAt || undefined}>{formatTime(alert.receivedAt || alert.reportedAt)}</time>
                       </span>
                     </span>
-                    <CaretRight size={17} weight="bold" aria-hidden="true" />
                   </button>
                 );
               })
@@ -265,26 +280,23 @@ export function CommandCenterShell() {
         </aside>
 
         <section
+          ref={mapPanelRef}
           className={`${styles.panel} ${styles.mapPanel}`}
           data-testid="live-operations-map"
           aria-labelledby="map-heading"
         >
           <div className={styles.mapPanelHeader}>
-            <div>
+            <div className={styles.mapContext}>
               <div className={styles.panelTitleRow}>
                 <MapPin size={18} weight="bold" aria-hidden="true" />
                 <h2 className={styles.panelTitle} id="map-heading">{COMMAND_CENTER_COPY.mapTitle}</h2>
               </div>
-              <p className={styles.panelDescription}>{COMMAND_CENTER_COPY.caption}</p>
             </div>
-            <div className={styles.mapReadout}>
-              <Crosshair size={15} weight="bold" aria-hidden="true" />
-              <span>
-                {selectedAlert
-                  ? `FOCUS ${formatCoordinate(getAlertCoordinates(selectedAlert).latitude)}° N · ${formatCoordinate(getAlertCoordinates(selectedAlert).longitude)}° E`
-                  : "QUEZON CITY · LIVE"}
-              </span>
-            </div>
+            <button type="button" className={styles.focusPanelButton} aria-pressed={inspectorCollapsed}
+              onClick={() => setInspectorCollapsed((value) => !value)}>
+              {inspectorCollapsed ? "Show report panel" : "Focus map"}
+            </button>
+            <a className={styles.narrowDetailsLink} href="#inspector-heading">Report details</a>
           </div>
           <div className={styles.mapFrame}>
             <MapLoader
@@ -297,6 +309,7 @@ export function CommandCenterShell() {
               layers={layers}
               operationalLinks={operationalLinks}
               onSelectAlert={selectAlert}
+              focusRequest={mapFocusRequest}
             />
           </div>
         </section>
@@ -308,10 +321,9 @@ export function CommandCenterShell() {
         >
           <div className={styles.panelHeader}>
             <div>
-              <h2 className={styles.panelTitle} id="inspector-heading">SELECTED INCIDENT</h2>
-              <p className={styles.panelDescription}>Immediate operational context</p>
+              <h2 className={styles.panelTitle} id="inspector-heading" tabIndex={-1}>SELECTED REPORT</h2>
             </div>
-            <button className={styles.inspectorClose} type="button" aria-label="Clear selected incident" onClick={clearSelection}>
+            <button className={styles.inspectorClose} type="button" aria-label="Clear selected report" onClick={clearSelection}>
               <X size={18} weight="bold" aria-hidden="true" />
             </button>
           </div>
@@ -320,7 +332,7 @@ export function CommandCenterShell() {
             <div className={styles.inspectorEmpty}>
               <Crosshair size={28} weight="duotone" aria-hidden="true" />
               <strong>{COMMAND_CENTER_COPY.selectReport}</strong>
-              <p>Choose a queue item or map marker to open its incident context.</p>
+              <p>Choose a queue item or map marker to inspect its report.</p>
             </div>
           ) : (
             <div className={styles.inspectorContent}>
@@ -329,33 +341,47 @@ export function CommandCenterShell() {
                   <EmergencyIcon type={selectedAlert.emergencyType} size={20} />
                 </span>
                 <div>
-                  <p className={styles.inspectorType}>{inspectorModel.type}</p>
-                  <h3>{wrapReportReference(inspectorModel.reference)}</h3>
-                  <p className={styles.inspectorSubline}>{inspectorModel.location}</p>
+                  <h3>{emergencyLabel(selectedAlert.emergencyType)}</h3>
                 </div>
                 <span className={`${styles.statusTag} ${selectedAlert.status === "VERIFIED" ? styles.statusVerified : styles.statusReceived}`}>
-                  {inspectorModel.status}
+                  {statusLabel(selectedAlert.status)}
                 </span>
+                <p className={styles.reference}>{wrapReportReference(inspectorModel.reference)}</p>
               </div>
 
-              <dl className={styles.inspectorSummaryList} aria-label="Selected incident summary">
-                <div><dt>REFERENCE</dt><dd>{inspectorModel.reference}</dd></div>
-                <div><dt>INCIDENT TYPE</dt><dd>{inspectorModel.type}</dd></div>
-                <div><dt>PRIORITY / SEVERITY</dt><dd>{inspectorModel.severity}</dd></div>
-                <div><dt>LOCATION</dt><dd>{inspectorModel.location}</dd></div>
-                <div><dt>CURRENT STATUS</dt><dd>{inspectorModel.status}</dd></div>
-                <div><dt>ASSIGNED TEAM</dt><dd>{inspectorModel.assignedTeam}</dd></div>
-                <div><dt>ASSIGNED UNIT</dt><dd>{inspectorModel.assignedUnit}</dd></div>
-                <div><dt>VEHICLE</dt><dd>{inspectorModel.vehicle}</dd></div>
-                <div><dt>ETA</dt><dd>{inspectorModel.eta}</dd></div>
-              </dl>
-
+              <p className={styles.reportTiming}><Clock size={13} aria-hidden="true" />
+                Reported {selectedAlert.reportedAt
+                  ? new Date(selectedAlert.reportedAt).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" })
+                  : "time unavailable"}
+              </p>
+              <section className={styles.propertyGroup} aria-label="Report location">
+                <h4 className={styles.propertyHeading}><MapPin size={18} aria-hidden="true" />Location</h4>
+                <p className={styles.propertyValue}>{formatCoordinate(getAlertCoordinates(selectedAlert).latitude)}, {formatCoordinate(getAlertCoordinates(selectedAlert).longitude)}</p>
+                {selectedAlert.barangayDisplayName || selectedAlert.districtNo ? <p className={styles.propertySupport}>{inspectorModel.location}</p> : null}
+                <p className={styles.propertySupport}>{selectedAlert.gpsAccuracyMeters == null ? "Accuracy not reported" : `Accuracy ±${Math.round(selectedAlert.gpsAccuracyMeters)} m`}</p>
+              </section>
+              <section className={styles.propertyGroup} aria-label="People affected">
+                <h4 className={styles.propertyHeading}><UsersThree size={18} aria-hidden="true" />People affected</h4>
+                <p className={styles.propertyValue}>{peopleLabel(selectedAlert.peopleCount)}</p>
+              </section>
+              <section className={styles.propertyGroup} aria-label="Report description">
+                <h4 className={styles.propertyHeading}><TextAlignLeft size={18} aria-hidden="true" />Report description</h4>
+                <p className={styles.reportDescription}>{selectedAlert.description?.trim() || "No additional description provided."}</p>
+              </section>
+              <section className={styles.propertyGroup} aria-label="Linked incident">
+                <h4 className={styles.propertyHeading}><LinkSimple size={18} aria-hidden="true" />Linked incident</h4>
+                <p className={styles.incidentLink}>{selectedIncident ? `${selectedIncident.incidentReference} · ${inspectorModel.status}` : "No linked incident yet"}</p>
+                {selectedIncident ? <p className={styles.propertySupport}>
+                  {selectedDispatch ? `Assigned team ${inspectorModel.assignedTeam} · ${inspectorModel.assignedUnit}` : "No dispatch assigned"}
+                </p> : <p className={styles.propertySupport}>Report receipt and verification do not create an incident or dispatch.</p>}
+              </section>
+              <div className={styles.inspectorActions}>
               <button className={styles.openOperationsButton} type="button" onClick={() => setOperationsOpen(true)}>
                 <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
                 {inspectorModel.primaryAction}
               </button>
 
-              {acknowledgementMessage ? <p className={styles.successMessage} role="status">{acknowledgementMessage}</p> : null}
+              {acknowledgementMessage && selectedAlert.status !== "VERIFIED" ? <p className={styles.successMessage} role="status">{acknowledgementMessage}</p> : null}
               {selectedAlert.status === "RECEIVED" ? (
                 <button className={styles.acknowledgeButton} type="button" disabled={acknowledgingId === selectedAlert.id} onClick={() => void acknowledge()}>
                   <ShieldCheck size={18} weight="bold" aria-hidden="true" />
@@ -367,6 +393,13 @@ export function CommandCenterShell() {
                   {COMMAND_CENTER_COPY.acknowledged}
                 </div>
               )}
+              <button className={styles.viewOnMap} type="button" onClick={() => {
+                setMapFocusRequest((value) => value + 1);
+                mapPanelRef.current?.scrollIntoView({ block: "nearest" });
+              }}>
+                <Crosshair size={16} aria-hidden="true" />View on map
+              </button>
+              </div>
             </div>
           )}
         </aside>
@@ -388,26 +421,6 @@ export function CommandCenterShell() {
               <span>{label}</span>
             </label>
           ))}
-          <span className={styles.layerUnavailable} aria-disabled="true">
-            <Fire size={14} weight="bold" aria-hidden="true" />
-            <span>Fire stations</span><small>—</small>
-          </span>
-          <span className={styles.layerUnavailable} aria-disabled="true">
-            <ShieldCheck size={14} weight="bold" aria-hidden="true" />
-            <span>Police stations</span><small>—</small>
-          </span>
-          <span className={styles.layerUnavailable} aria-disabled="true">
-            <Broadcast size={14} weight="bold" aria-hidden="true" />
-            <span>Traffic cameras</span><small>—</small>
-          </span>
-        </div>
-        <div className={styles.layerStatus} role="status" aria-live="polite">
-          {connection === "connected" ? (
-            <WifiHigh size={14} weight="bold" aria-hidden="true" />
-          ) : (
-            <WifiSlash size={14} weight="bold" aria-hidden="true" />
-          )}
-          {getConnectionLabel(connection)}
         </div>
       </div>
 

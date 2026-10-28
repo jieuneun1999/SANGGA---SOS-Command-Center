@@ -1,0 +1,15 @@
+.lockup { position: relative; aspect-ratio: 770 / 180; flex-shrink: 0; container-type: inline-size; }
+.symbol, .wordmark { position: absolute; top: 0; height: 100%; display: block; }
+.symbol { left: 0; width: 21.558442%; }
+.wordmark { right: 0; width: 74.805195%; }
+.wordmark > img { display: block; width: 100%; height: 100%; }
+.revealLine { position: absolute; top: 68%; left: .3%; width: 97.75%; height: 1px; opacity: .8; overflow: hidden; pointer-events: none; }
+.lineFill { display: block; height: 100%; background: #168cff; transform-origin: left; }
+.lineSweep { position: absolute; top: 0; bottom: 0; left: 0; width: 24%; background: linear-gradient(90deg, transparent, #9bd5ff, #fff, #9bd5ff, transparent); opacity: 0; transform: translateX(-100%); }
+.descriptor {
+  position: absolute; top: 79%; left: .3%; width: 97.75%;
+  color: #a5bbd5; font-family: inherit; font-size: clamp(6px, 3.25cqw, 25px);
+  font-weight: 500; line-height: 1.15; letter-spacing: .14em;
+  text-align: left; text-transform: uppercase; white-space: nowrap;
+}
+.descriptor strong { color: #d5e5fb; font-weight: 600; }

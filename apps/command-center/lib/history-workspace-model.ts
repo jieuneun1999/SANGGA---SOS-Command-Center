@@ -32,6 +32,17 @@ export type HistoryTimelineEntry =
   | OperationalIncidentDetail["timeline"][number]
   | OperationalDispatchDetail["timeline"][number];
 
+const HISTORY_TIME_FORMATS = {
+  date: new Intl.DateTimeFormat("en-PH", { timeZone: "Asia/Manila", year: "numeric", month: "short", day: "numeric" }),
+  time: new Intl.DateTimeFormat("en-PH", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit" }),
+  full: new Intl.DateTimeFormat("en-PH", { timeZone: "Asia/Manila", year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }),
+};
+export function formatHistoryTimestamp(value: string | null | undefined, format: keyof typeof HISTORY_TIME_FORMATS = "full"): string {
+  if (!value || !Number.isFinite(Date.parse(value))) return "Time unavailable";
+  const text = HISTORY_TIME_FORMATS[format].format(new Date(value));
+  return format === "full" ? `${text} PHT` : text;
+}
+
 export type HistoryEventRecord = {
   kind: "event";
   key: string;
@@ -393,6 +404,15 @@ export function getAuditTimelineEntries(
   return input.detail.timeline.filter((event) => event.eventType === "AUDIT");
 }
 
+export function orderHistoryTimeline(entries: readonly HistoryTimelineEntry[]): readonly HistoryTimelineEntry[] {
+  return [...entries].sort((left, right) => {
+    const a = cleanTimestamp(left.occurredAt), b = cleanTimestamp(right.occurredAt);
+    if (a && b) return Date.parse(a) - Date.parse(b) || left.eventId - right.eventId || left.eventType.localeCompare(right.eventType);
+    if (a || b) return a ? -1 : 1;
+    return left.eventId - right.eventId || left.eventType.localeCompare(right.eventType);
+  });
+}
+
 export function projectAuditRows(
   input: HistoryDetailInput,
 ): readonly HistoryAuditRecord[] {
@@ -536,7 +556,14 @@ export function deriveHistoryWorkspaceModel(
   const eventRecords = filterEvents(input.events, search);
   const incidentRecords = filterIncidents(input.incidents, search);
   const dispatchRecords = filterDispatches(input.dispatches, search);
-  const allAuditRows = input.auditDetail ? projectAuditRows(input.auditDetail) : [];
+  const validSource = input.auditSource?.kind === "incident"
+    ? allIncidentRecords.some(record => record.incidentId === input.auditSource?.id)
+    : input.auditSource?.kind === "dispatch"
+      ? allDispatchRecords.some(record => record.dispatchId === input.auditSource?.id) : false;
+  const matchingAuditDetail = validSource && input.auditDetail && input.auditSource &&
+    input.auditDetail.kind === input.auditSource.kind &&
+    (input.auditDetail.kind === "incident" ? input.auditDetail.detail.incidentId : input.auditDetail.detail.dispatchId) === input.auditSource.id;
+  const allAuditRows = matchingAuditDetail && input.auditDetail ? projectAuditRows(input.auditDetail) : [];
   const auditRows = filterAuditRows(allAuditRows, search);
   const visibleRecords: readonly HistoryRecord[] =
     input.activeTab === "events"

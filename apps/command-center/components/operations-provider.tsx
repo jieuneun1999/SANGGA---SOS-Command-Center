@@ -68,6 +68,8 @@ export type OperationsContextValue = {
   filter: StatusFilter;
   layers: LayerState;
   operatorSession: OperatorSession | null;
+  sessionReady: boolean;
+  resumedSession: boolean;
   operationalSnapshot: OperationalSnapshot | null;
   operationalLoading: boolean;
   reconciliationVersion: number;
@@ -140,6 +142,8 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
   const [operationalSnapshot, setOperationalSnapshot] =
     useState<OperationalSnapshot | null>(null);
   const [operationalLoading, setOperationalLoading] = useState(false);
+  const [sessionReady, setSessionReady] = useState(false);
+  const [resumedSession, setResumedSession] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [loginUsername, setLoginUsername] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
@@ -253,6 +257,8 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
         operatorSessionRef.current,
         client.session(),
       );
+      setSessionReady(true);
+      setResumedSession(Boolean(restoredSession));
       if (restoredSession === operatorSessionRef.current) return;
       operatorSessionRef.current = restoredSession;
       setOperatorSession(restoredSession);
@@ -280,6 +286,7 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
         const session = await client.login(loginUsername.trim(), loginPassword);
         operatorSessionRef.current = session;
         setOperatorSession(session);
+        setResumedSession(false);
         reconciliationCursorRef.current = createReconciliationCursor();
         setReconciliationVersion((version) => version + 1);
         setLoginOpen(false);
@@ -376,6 +383,8 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
       filter,
       layers,
       operatorSession,
+      sessionReady,
+      resumedSession,
       operationalSnapshot,
       operationalLoading,
       reconciliationVersion,
@@ -432,6 +441,8 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
       operationalMetrics,
       operationalSnapshot,
       operatorSession,
+      sessionReady,
+      resumedSession,
       openLogin,
       recentEvents,
       reconciliationVersion,

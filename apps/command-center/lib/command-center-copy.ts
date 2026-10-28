@@ -1,6 +1,6 @@
 export const COMMAND_CENTER_COPY = {
-  appName: "ResQCity Quezon City Command Center",
-  title: "ResQCity Quezon City Command Center",
+  appName: "SANGGA Command Center, Quezon City",
+  title: "SANGGA Command Center, Quezon City",
   description:
     "A focused operations view for incoming SOS reports and response context.",
   boundary: "Quezon City operations · Oracle read model",

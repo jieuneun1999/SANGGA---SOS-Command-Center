@@ -23,6 +23,24 @@ export const INCIDENT_PRIORITY_CODES = [
 export type IncidentLifecycleCode = (typeof INCIDENT_LIFECYCLE_CODES)[number];
 export type IncidentLifecycleState = "complete" | "current" | "upcoming";
 
+const INCIDENT_TIME_FORMATS = {
+  time: new Intl.DateTimeFormat("en-PH", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit" }),
+  date: new Intl.DateTimeFormat("en-PH", { timeZone: "Asia/Manila", month: "short", day: "numeric" }),
+  full: new Intl.DateTimeFormat("en-PH", { timeZone: "Asia/Manila", year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }),
+};
+
+export function formatIncidentTimestamp(value: string | null | undefined, format: keyof typeof INCIDENT_TIME_FORMATS = "full"): string {
+  if (!value || !Number.isFinite(Date.parse(value))) return "Time unavailable";
+  const text = INCIDENT_TIME_FORMATS[format].format(new Date(value));
+  return format === "full" ? `${text} PHT` : text;
+}
+
+export function incidentCoordinates(incident: OperationalIncident): string {
+  const { latitude, longitude } = incident.coordinates;
+  return latitude !== null && longitude !== null && Number.isFinite(latitude) && Number.isFinite(longitude)
+    ? `${latitude.toFixed(5)}, ${longitude.toFixed(5)}` : "Location unavailable";
+}
+
 export type IncidentFilters = {
   search: string;
   type: string;

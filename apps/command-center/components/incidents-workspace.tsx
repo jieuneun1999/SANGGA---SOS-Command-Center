@@ -1,15 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import {
-  ArrowRight,
-  CheckCircle,
-  Clock,
-  FileText,
-  MagnifyingGlass,
-  MapPin,
-  WarningCircle,
-} from "@phosphor-icons/react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CaretRight, CheckCircle, MagnifyingGlass, WarningCircle } from "@phosphor-icons/react";
 
 import { OperationsClientError } from "../lib/operations-client";
 import type {
@@ -19,19 +11,18 @@ import type {
 import {
   DEFAULT_INCIDENT_FILTERS,
   INCIDENT_PRIORITY_CODES,
-  buildIncidentDetailPeopleAffected,
   buildIncidentFilterOptions,
   deriveIncidentsWorkspaceModel,
   humanizeIncidentCode,
+  formatIncidentTimestamp,
   nextIncidentStatus,
   type IncidentFilters,
   type IncidentLifecycleCode,
-  type IncidentUnitProjection,
 } from "../lib/incidents-workspace-model";
 
 import { useOperations } from "./operations-provider";
-import { IncidentMapPreview } from "./incident-map-preview";
-import styles from "../app/page.module.css";
+import { IncidentBadge, IncidentCategoryMark, IncidentControlsHeading, IncidentNotice, IncidentOverview, IncidentRecordTime, IncidentReports, IncidentTimeline, IncidentUnits, incidentTypeLabel } from "./incident-detail-sections";
+import styles from "./incidents-workspace.module.css";
 
 type IncidentTab = "overview" | "timeline" | "units" | "reports";
 type ActionKind = "status" | "priority" | null;
@@ -46,75 +37,9 @@ const INCIDENT_TABS: readonly { key: IncidentTab; label: string }[] = [
 const EMPTY_INCIDENTS: readonly OperationalIncident[] = [];
 const EMPTY_DISPATCHES = [] as const;
 
-function formatTimestamp(value: string | null | undefined): string {
-  if (!value) return "Time unavailable";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Time unavailable";
-  return new Intl.DateTimeFormat("en-PH", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "UTC",
-  }).format(date) + " UTC";
-}
-
-function formatCoordinates(incident: OperationalIncident): string {
-  const { latitude, longitude } = incident.coordinates;
-  return latitude !== null && longitude !== null && Number.isFinite(latitude) && Number.isFinite(longitude)
-    ? `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`
-    : "Location unavailable";
-}
-
 function actionErrorMessage(error: unknown): string {
   if (error instanceof OperationsClientError) return error.message;
   return "The incident action could not be completed.";
-}
-
-function statusLabel(value: string | null | undefined): string {
-  return humanizeIncidentCode(value);
-}
-
-function incidentKey(incident: OperationalIncident): string {
-  return String(incident.incidentId);
-}
-
-function detailReference(detail: OperationalIncidentDetail | null): string {
-  return detail?.incidentReference ?? "Incident record";
-}
-
-function UnitRows({ units }: { units: readonly IncidentUnitProjection[] }) {
-  if (units.length === 0) {
-    return <p className={styles.incidentEmptyState}>No dispatch assignments for this incident.</p>;
-  }
-
-  return (
-    <div className={styles.incidentTable} role="table" aria-label="Incident units">
-      <div className={styles.incidentTableHeader} role="row">
-        <span role="columnheader">Dispatch</span>
-        <span role="columnheader">Team / unit</span>
-        <span role="columnheader">Status</span>
-      </div>
-      {units.map((unit) => (
-        <div className={styles.incidentTableRow} role="row" key={unit.dispatchId}>
-          <span role="cell">
-            <strong>{unit.dispatchReference}</strong>
-            <small>{unit.vehicle}</small>
-          </span>
-          <span role="cell">
-            <strong>{unit.team}</strong>
-            <small>{unit.unit}</small>
-          </span>
-          <span role="cell">
-            <strong>{unit.status}</strong>
-            <small>{formatTimestamp(unit.updatedAt)}</small>
-          </span>
-        </div>
-      ))}
-    </div>
-  );
 }
 
 export function IncidentsWorkspace() {
@@ -128,6 +53,8 @@ export function IncidentsWorkspace() {
   } = useOperations();
   const [filters, setFilters] = useState<IncidentFilters>(DEFAULT_INCIDENT_FILTERS);
   const [selectedIncidentId, setSelectedIncidentId] = useState<number | null>(null);
+  const selectedIdRef = useRef<number | null>(null);
+  const detailScrollRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<IncidentTab>("overview");
   const [detail, setDetail] = useState<OperationalIncidentDetail | null>(null);
   const [detailFailure, setDetailFailure] = useState<{
@@ -161,7 +88,12 @@ export function IncidentsWorkspace() {
   );
 
   useEffect(() => {
+    if (detailScrollRef.current) detailScrollRef.current.scrollTop = 0;
+  }, [model.selectedIncidentId, activeTab]);
+
+  useEffect(() => {
     const incidentId = model.selectedIncidentId;
+    selectedIdRef.current = incidentId;
     if (!operatorSession || incidentId === null) {
       return;
     }
@@ -208,9 +140,6 @@ export function IncidentsWorkspace() {
         selectedIncidentId: selectedDetail.incidentId,
       }).lifecycle
     : model.lifecycle;
-  const peopleAffected = selectedDetail
-    ? buildIncidentDetailPeopleAffected(selectedDetail)
-    : null;
   const nextStatusCode = nextIncidentStatus(selectedStatus);
   const effectiveStatusTarget =
     statusTargetIncidentId === model.selectedIncidentId
@@ -230,7 +159,7 @@ export function IncidentsWorkspace() {
 
   async function refreshIncident(id: number): Promise<void> {
     const refreshed = await client.fetchIncidentDetail(id);
-    setDetail(refreshed);
+    if (selectedIdRef.current === id) setDetail(refreshed);
     await loadOperational();
   }
 
@@ -238,6 +167,8 @@ export function IncidentsWorkspace() {
     if (
       !selectedDetail ||
       !operatorSession ||
+      actionKind !== null ||
+      effectiveStatusTarget !== nextIncidentStatus(selectedDetail.statusCode) ||
       !effectiveStatusTarget ||
       effectiveStatusTarget === selectedDetail.statusCode
     ) {
@@ -268,6 +199,7 @@ export function IncidentsWorkspace() {
     if (
       !selectedDetail ||
       !operatorSession ||
+      actionKind !== null ||
       !effectivePriorityTarget ||
       effectivePriorityTarget === selectedDetail.priorityCode
     ) {
@@ -294,8 +226,7 @@ export function IncidentsWorkspace() {
   function selectIncident(incidentId: number): void {
     setSelectedIncidentId(incidentId);
     setActiveTab("overview");
-    setActionKind(null);
-    setActionIncidentId(null);
+    if (actionKind === null) setActionIncidentId(null);
     setActionMessage(null);
     setActionError(null);
   }
@@ -310,383 +241,87 @@ export function IncidentsWorkspace() {
           : null;
 
   return (
-    <section className={styles.incidentsPage} aria-labelledby="incidents-title">
-      <header className={styles.incidentsHeader}>
-        <div>
-          <p className={styles.incidentsKicker}>Operational workspace / Incident records</p>
-          <h1 id="incidents-title" className={styles.incidentsTitle}>Incidents</h1>
-          <p className={styles.incidentsIntro}>
-            Inspect incident context, follow the supported lifecycle, and make only the updates the operations service authorizes.
-          </p>
-        </div>
-        <p className={styles.incidentsHeaderNote}>
-          <Clock size={15} weight="bold" aria-hidden="true" />
-          Protected operational view
-        </p>
-      </header>
-
-      {notice ? (
-        <div className={styles.incidentsNotice}>
-          <p role="status" aria-live="polite">{notice}</p>
-          {protectedState === "requires-auth" ? (
-            <button className={styles.incidentAccessButton} type="button" onClick={openLogin}>
-              Sign in to view
-            </button>
-          ) : null}
-        </div>
-      ) : null}
-
-      {protectedState === "ready" ? (
-        <div className={styles.incidentsGrid}>
-          <aside className={styles.incidentsListPanel} aria-labelledby="incident-list-title">
-            <div className={styles.incidentsPanelHeader}>
-              <div>
-                <p className={styles.incidentsSectionKicker}>Record queue</p>
-                <h2 id="incident-list-title">Incident list</h2>
-              </div>
-              <span className={styles.incidentsCount}>{model.filteredIncidents.length}</span>
+    <section className={`${styles.page} ${protectedState !== "ready" ? styles.pageUnavailable : ""}`} aria-labelledby="incidents-title">
+      {protectedState !== "ready" ? <div className={styles.protectedState}>
+        <WarningCircle size={28} aria-hidden="true" /><h1 id="incidents-title">Incidents</h1>
+        <IncidentNotice>{notice}</IncidentNotice>
+        {protectedState === "requires-auth" ? <button className={styles.primaryButton} type="button" onClick={openLogin}>Sign in to view</button>
+          : protectedState === "unavailable" ? <button className={styles.secondaryButton} type="button" onClick={() => void loadOperational()}>Retry loading incidents</button> : null}
+      </div> : <>
+        <aside className={styles.register} aria-label="Incident register">
+          <header className={styles.registerHeader}>
+            <span className={styles.registerIcon} aria-hidden="true"><WarningCircle size={26} /></span>
+            <div><h1 id="incidents-title">Incidents</h1><p>Review and manage incident records across Quezon City.</p></div>
+            <div className={styles.count}><strong>{filters.search || filters.type !== "ALL" || filters.priority !== "ALL" || filters.status !== "ALL" ? `${model.filteredIncidents.length} / ${incidents.length}` : incidents.length}</strong><small>Total incidents</small></div>
+          </header>
+          <form className={styles.filters} onSubmit={event => event.preventDefault()}>
+            <label className={styles.search}><span className={styles.srOnly}>Search incidents</span><MagnifyingGlass size={18} aria-hidden="true" />
+              <input type="search" value={filters.search} onChange={event => setFilters(current => ({ ...current, search: event.target.value }))} placeholder="Search incident reference or title…" />
+            </label>
+            <div className={styles.filterGrid}>
+              <label>Type<select value={filters.type} onChange={event => setFilters(current => ({ ...current, type: event.target.value }))}><option value="ALL">All types</option>{filterOptions.types.map(value => <option key={value} value={value}>{incidentTypeLabel(value)}</option>)}</select></label>
+              <label>Priority<select value={filters.priority} onChange={event => setFilters(current => ({ ...current, priority: event.target.value }))}><option value="ALL">All priorities</option>{filterOptions.priorities.map(value => <option key={value} value={value}>{humanizeIncidentCode(value)}</option>)}</select></label>
+              <label>Status<select value={filters.status} onChange={event => setFilters(current => ({ ...current, status: event.target.value }))}><option value="ALL">All statuses</option>{filterOptions.statuses.map(value => <option key={value} value={value}>{humanizeIncidentCode(value)}</option>)}</select></label>
             </div>
-
-            <form className={styles.incidentFilters} onSubmit={(event) => event.preventDefault()}>
-              <label className={styles.incidentSearchLabel} htmlFor="incident-search">
-                <span>Search incidents</span>
-                <span className={styles.incidentSearchInput}>
-                  <MagnifyingGlass size={15} weight="bold" aria-hidden="true" />
-                  <input
-                    id="incident-search"
-                    type="search"
-                    value={filters.search}
-                    onChange={(event) => setFilters((current) => ({ ...current, search: event.target.value }))}
-                    placeholder="Reference or title"
-                  />
-                </span>
-              </label>
-              <div className={styles.incidentFilterGrid}>
-                <label>
-                  <span>Type</span>
-                  <select value={filters.type} onChange={(event) => setFilters((current) => ({ ...current, type: event.target.value }))}>
-                    <option value="ALL">All types</option>
-                    {filterOptions.types.map((value) => <option key={value} value={value}>{humanizeIncidentCode(value)}</option>)}
-                  </select>
-                </label>
-                <label>
-                  <span>Priority</span>
-                  <select value={filters.priority} onChange={(event) => setFilters((current) => ({ ...current, priority: event.target.value }))}>
-                    <option value="ALL">All priorities</option>
-                    {filterOptions.priorities.map((value) => <option key={value} value={value}>{humanizeIncidentCode(value)}</option>)}
-                  </select>
-                </label>
-                <label>
-                  <span>Status</span>
-                  <select value={filters.status} onChange={(event) => setFilters((current) => ({ ...current, status: event.target.value }))}>
-                    <option value="ALL">All statuses</option>
-                    {filterOptions.statuses.map((value) => <option key={value} value={value}>{humanizeIncidentCode(value)}</option>)}
-                  </select>
-                </label>
-              </div>
-            </form>
-
-            {model.filteredIncidents.length > 0 ? (
-              <ul className={styles.incidentList} aria-label="Incidents matching filters">
-                {model.filteredIncidents.map((incident) => {
-                  const selected = incident.incidentId === model.selectedIncidentId;
-                  return (
-                    <li key={incidentKey(incident)}>
-                      <button
-                        className={`${styles.incidentListItem} ${selected ? styles.incidentListItemActive : ""}`}
-                        type="button"
-                        aria-current={selected ? "true" : undefined}
-                        onClick={() => selectIncident(incident.incidentId)}
-                      >
-                        <span className={styles.incidentListTopline}>
-                          <strong>{incident.incidentReference}</strong>
-                          <span
-                            className={styles.incidentPriorityBadge}
-                            data-priority={incident.priorityCode.trim().toUpperCase()}
-                          >
-                            {humanizeIncidentCode(incident.priorityCode)}
-                          </span>
-                        </span>
-                        <span className={styles.incidentListTitle}>{incident.title || "Incident details unavailable"}</span>
-                        <span className={styles.incidentListMeta}>
-                          {humanizeIncidentCode(incident.incidentTypeCode)} · {statusLabel(incident.statusCode)} · {formatTimestamp(incident.latestStatusChangeAt)}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p className={styles.incidentEmptyState}>No incidents match the current filters.</p>
-            )}
-          </aside>
-
-          <main className={styles.incidentDetailPanel} aria-labelledby="incident-detail-title">
-            {selectedIncident ? (
-              <>
-                <header className={styles.incidentDetailHeader}>
-                  <div>
-                    <p className={styles.incidentsSectionKicker}>Selected incident</p>
-                    <p className={styles.incidentReference}>{detailReference(selectedDetail)}</p>
-                    <h2 id="incident-detail-title">{selectedDetail?.title ?? (selectedIncident.title || "Incident details unavailable")}</h2>
-                  </div>
-                  <div className={styles.incidentDetailTags} aria-label="Incident status summary">
-                    <span
-                      className={`${styles.incidentTag} ${styles.incidentPriorityBadge}`}
-                      data-priority={selectedPriority?.trim().toUpperCase() ?? "UNKNOWN"}
-                    >
-                      {humanizeIncidentCode(selectedPriority)}
-                    </span>
-                    <span
-                      className={`${styles.incidentTag} ${styles.incidentStatusBadge}`}
-                      data-status={selectedStatus?.trim().toUpperCase() ?? "UNKNOWN"}
-                    >
-                      {statusLabel(selectedStatus)}
-                    </span>
-                  </div>
-                </header>
-
-                <div className={styles.incidentTabs} role="tablist" aria-label="Incident detail sections">
-                  {INCIDENT_TABS.map((tab) => (
-                    <button
-                      className={`${styles.incidentTab} ${activeTab === tab.key ? styles.incidentTabActive : ""}`}
-                      id={`incident-tab-${tab.key}`}
-                      key={tab.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTab === tab.key}
-                      aria-controls={`incident-tabpanel-${tab.key}`}
-                      onClick={() => setActiveTab(tab.key)}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
+          </form>
+          <ul className={styles.registerList} aria-label="Incidents matching filters">
+            {model.filteredIncidents.map(incident => <li key={incident.incidentId}>
+              <button className={styles.registerRow} type="button" aria-current={incident.incidentId === model.selectedIncidentId ? "true" : undefined} onClick={() => selectIncident(incident.incidentId)}>
+                <IncidentCategoryMark type={incident.incidentTypeCode} />
+                <span className={styles.rowIdentity}><span title={incident.incidentReference}>{incident.incidentReference}</span><strong title={incident.title}>{incident.title || "Incident details unavailable"}</strong><small>{incidentTypeLabel(incident.incidentTypeCode)}</small></span>
+                <span className={styles.rowBadges}><IncidentBadge value={incident.priorityCode} priority /><IncidentBadge value={incident.statusCode} /></span>
+                <IncidentRecordTime value={incident.latestStatusChangeAt} /><CaretRight size={14} aria-hidden="true" />
+              </button>
+            </li>)}
+            {!model.filteredIncidents.length && <li className={styles.empty}>No incidents match the current filters.</li>}
+          </ul>
+        </aside>
+        <section className={styles.detail} aria-labelledby="incident-detail-title">
+          {!selectedIncident ? <div className={styles.emptyWorkspace}><WarningCircle size={30} aria-hidden="true" /><h2 id="incident-detail-title">No incident selected</h2><p>Choose an incident or adjust the filters to inspect a record.</p></div> : <>
+            <header className={styles.detailHeader}>
+              <IncidentCategoryMark type={selectedIncident.incidentTypeCode} large />
+              <div className={styles.detailIdentity}><p>{selectedDetail?.incidentReference ?? selectedIncident.incidentReference}</p><h2 id="incident-detail-title">{selectedDetail?.title ?? selectedIncident.title}</h2><span>{incidentTypeLabel(selectedIncident.incidentTypeCode)}</span></div>
+              <div className={styles.detailBadges}><IncidentBadge value={selectedPriority} priority /><IncidentBadge value={selectedStatus} /></div>
+              <div className={styles.updated}><small>Status changed</small><time dateTime={(selectedDetail?.latestStatusChangeAt ?? selectedIncident.latestStatusChangeAt) || undefined}>{formatIncidentTimestamp(selectedDetail?.latestStatusChangeAt ?? selectedIncident.latestStatusChangeAt)}</time></div>
+            </header>
+            <div className={styles.tabs} role="tablist" aria-label="Incident detail sections">
+              {INCIDENT_TABS.map((tab, index) => <button className={styles.tab} key={tab.key} type="button" role="tab"
+                id={`incident-tab-${tab.key}`} aria-controls={`incident-tabpanel-${tab.key}`} aria-selected={activeTab === tab.key} tabIndex={activeTab === tab.key ? 0 : -1}
+                onClick={() => setActiveTab(tab.key)} onKeyDown={event => {
+                  const target = event.key === "ArrowRight" ? (index + 1) % INCIDENT_TABS.length : event.key === "ArrowLeft" ? (index + INCIDENT_TABS.length - 1) % INCIDENT_TABS.length : event.key === "Home" ? 0 : event.key === "End" ? INCIDENT_TABS.length - 1 : null;
+                  if (target === null) return;
+                  event.preventDefault(); setActiveTab(INCIDENT_TABS[target].key);
+                  event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[target]?.focus();
+                }}>{tab.label}</button>)}
+            </div>
+            <div className={styles.detailScroll} ref={detailScrollRef}>
+              {detailLoading && <div className={styles.detailLoading} role="status" aria-label="Loading incident detail"><span /><span /><span /></div>}
+              {detailError && <div className={styles.detailError}><IncidentNotice error>{detailError}</IncidentNotice><button className={styles.secondaryButton} type="button" onClick={() => {
+                setDetailFailure(null); setDetail(null); void refreshIncident(selectedIncident.incidentId).catch(error => setDetailFailure({ incidentId: selectedIncident.incidentId, message: actionErrorMessage(error) }));
+              }}>Retry incident detail</button></div>}
+              {INCIDENT_TABS.map(tab => <div className={styles.tabPanel} key={tab.key} id={`incident-tabpanel-${tab.key}`} role="tabpanel" aria-labelledby={`incident-tab-${tab.key}`} hidden={activeTab !== tab.key}>
+                {selectedDetail && !detailError ? tab.key === "overview" ? <IncidentOverview detail={selectedDetail} lifecycle={selectedLifecycle} onShowReports={() => { setActiveTab("reports"); document.getElementById("incident-tab-reports")?.focus(); }} />
+                  : tab.key === "timeline" ? <IncidentTimeline detail={selectedDetail} /> : tab.key === "units" ? <IncidentUnits units={model.units} /> : <IncidentReports detail={selectedDetail} /> : null}
+              </div>)}
+            </div>
+              <section className={styles.controls} aria-labelledby="incident-actions-title">
+                <IncidentControlsHeading />
+                <div className={styles.controlsGrid}>
+                  <div className={styles.currentState}><span>Current status</span><IncidentBadge value={selectedStatus} /></div>
+                  <div className={styles.actionGroup}><label htmlFor="incident-status-target">Update status to</label><div><select id="incident-status-target" value={effectiveStatusTarget} disabled={!selectedDetail || Boolean(detailError) || !nextStatusCode || actionKind !== null} onChange={event => { setStatusTargetIncidentId(model.selectedIncidentId); setStatusTarget(event.target.value as IncidentLifecycleCode | ""); }}>
+                    <option value="">{nextStatusCode ? "Select next status" : "No further transition"}</option>{nextStatusCode && <option value={nextStatusCode}>{humanizeIncidentCode(nextStatusCode)}</option>}
+                  </select><button className={styles.primaryButton} type="button" disabled={!selectedDetail || Boolean(detailError) || !effectiveStatusTarget || effectiveStatusTarget === selectedDetail.statusCode || actionKind !== null} onClick={() => void updateStatus()}>{actionKind === "status" && actionIncidentId === model.selectedIncidentId ? "Updating…" : "Update Status"}</button></div></div>
+                  <div className={styles.currentState}><span>Current priority</span><IncidentBadge value={selectedPriority} priority /></div>
+                  <div className={styles.actionGroup}><label htmlFor="incident-priority-target">Set priority to</label><div><select id="incident-priority-target" value={effectivePriorityTarget} disabled={!selectedDetail || Boolean(detailError) || actionKind !== null} onChange={event => { setPriorityTargetIncidentId(model.selectedIncidentId); setPriorityTarget(event.target.value); }}>
+                    <option value="">Select priority</option>{INCIDENT_PRIORITY_CODES.map(priority => <option key={priority} value={priority}>{humanizeIncidentCode(priority)}</option>)}
+                  </select><button className={styles.secondaryButton} type="button" disabled={!selectedDetail || Boolean(detailError) || !effectivePriorityTarget || effectivePriorityTarget === selectedDetail.priorityCode || actionKind !== null} onClick={() => void updatePriority()}>{actionKind === "priority" && actionIncidentId === model.selectedIncidentId ? "Updating…" : "Set Priority"}</button></div></div>
                 </div>
-
-                {detailLoading ? (
-                  <p className={styles.incidentInlineStatus} role="status" aria-live="polite">Loading incident detail…</p>
-                ) : detailError ? (
-                  <p className={styles.incidentInlineError} role="alert">{detailError}</p>
-                ) : null}
-
-                {activeTab === "overview" ? (
-                  <div className={styles.incidentTabPanel} id="incident-tabpanel-overview" role="tabpanel" aria-labelledby="incident-tab-overview">
-                    <div className={styles.incidentFacts}>
-                      <div>
-                        <span>Source / reports</span>
-                        {selectedDetail?.linkedReports.length ? (
-                          <strong>{selectedDetail.linkedReports.length} linked SOS report{selectedDetail.linkedReports.length === 1 ? "" : "s"}</strong>
-                        ) : selectedDetail ? (
-                          <strong>No linked reports returned</strong>
-                        ) : (
-                          <strong>Loading report context</strong>
-                        )}
-                      </div>
-                      <div>
-                        <span>People affected</span>
-                        <strong>{detailLoading ? "Loading" : peopleAffected === null ? "Not recorded" : peopleAffected}</strong>
-                      </div>
-                      <div>
-                        <span>Last status change</span>
-                        <strong>{formatTimestamp(selectedDetail?.latestStatusChangeAt ?? selectedIncident.latestStatusChangeAt)}</strong>
-                      </div>
-                    </div>
-
-                    {selectedDetail?.linkedReports.length ? (
-                      <div className={styles.incidentReportContext}>
-                        <span className={styles.incidentFieldLabel}>Linked report references</span>
-                        <p>{selectedDetail.linkedReports.map((report) => report.sosReference).join(" · ")}</p>
-                      </div>
-                    ) : null}
-
-                    <div className={styles.incidentNarrativeGrid}>
-                      <section className={styles.incidentNarrative} aria-labelledby="incident-summary-title">
-                        <p className={styles.incidentFieldLabel}>Summary</p>
-                        <h3 id="incident-summary-title">{selectedDetail?.summary ?? selectedIncident.summary ?? "Summary unavailable."}</h3>
-                      </section>
-                      <section className={styles.incidentLocation} aria-labelledby="incident-location-title">
-                        <div className={styles.incidentLocationHeader}>
-                          <div>
-                            <p className={styles.incidentFieldLabel}>Location</p>
-                            <h3 id="incident-location-title"><MapPin size={15} weight="bold" aria-hidden="true" /> Quezon City coordinates</h3>
-                          </div>
-                          <span>{formatCoordinates(selectedDetail ?? selectedIncident)}</span>
-                        </div>
-                        <IncidentMapPreview incident={selectedDetail ?? selectedIncident} />
-                      </section>
-                    </div>
-
-                    <section className={styles.incidentLifecycle} aria-labelledby="incident-lifecycle-title">
-                      <div className={styles.incidentSubsectionHeader}>
-                        <div>
-                          <p className={styles.incidentFieldLabel}>Supported progression</p>
-                          <h3 id="incident-lifecycle-title">Lifecycle</h3>
-                        </div>
-                        <ArrowRight size={16} weight="bold" aria-hidden="true" />
-                      </div>
-                      <ol className={styles.incidentLifecycleList}>
-                        {selectedLifecycle.map((step) => (
-                          <li className={`${styles.incidentLifecycleStep} ${styles[`incidentLifecycle${step.state.charAt(0).toUpperCase()}${step.state.slice(1)}`]}`} key={step.code}>
-                            <span aria-hidden="true">{step.state === "complete" ? <CheckCircle size={17} weight="fill" /> : step.state === "current" ? <span className={styles.incidentLifecycleDot} /> : <span className={styles.incidentLifecycleEmpty} />}</span>
-                            <span>{step.label}</span>
-                          </li>
-                        ))}
-                      </ol>
-                    </section>
-                  </div>
-                ) : activeTab === "timeline" ? (
-                  <div className={styles.incidentTabPanel} id="incident-tabpanel-timeline" role="tabpanel" aria-labelledby="incident-tab-timeline">
-                    {selectedDetail?.timeline.length ? (
-                      <ol className={styles.incidentTimeline}>
-                        {selectedDetail.timeline.map((event) => (
-                          <li key={event.eventId}>
-                            <span className={styles.incidentTimelineMarker} aria-hidden="true" />
-                            <div>
-                              <strong>{humanizeIncidentCode(event.actionType)}</strong>
-                              <span>{event.priorStatusCode ? `${humanizeIncidentCode(event.priorStatusCode)} → ` : ""}{humanizeIncidentCode(event.statusCode)}</span>
-                              <small>{event.reason || "No reason recorded"} · {formatTimestamp(event.occurredAt)}</small>
-                            </div>
-                          </li>
-                        ))}
-                      </ol>
-                    ) : selectedDetail ? (
-                      <p className={styles.incidentEmptyState}>No timeline events returned for this incident.</p>
-                    ) : (
-                      <p className={styles.incidentEmptyState}>Timeline loads with incident detail.</p>
-                    )}
-                  </div>
-                ) : activeTab === "units" ? (
-                  <div className={styles.incidentTabPanel} id="incident-tabpanel-units" role="tabpanel" aria-labelledby="incident-tab-units">
-                    <UnitRows units={model.units} />
-                  </div>
-                ) : (
-                  <div className={styles.incidentTabPanel} id="incident-tabpanel-reports" role="tabpanel" aria-labelledby="incident-tab-reports">
-                    {selectedDetail?.linkedReports.length ? (
-                      <ul className={styles.incidentReportsList}>
-                        {selectedDetail.linkedReports.map((report) => (
-                          <li key={report.sosReportId}>
-                            <div>
-                              <strong>{report.sosReference}</strong>
-                              <span>{humanizeIncidentCode(report.emergencyType)} · {humanizeIncidentCode(report.statusCode)} · {report.linkType}</span>
-                            </div>
-                            <small>{report.peopleCount === null ? "People count not recorded" : `${report.peopleCount} people reported`} · {formatTimestamp(report.receivedAt ?? report.reportedAt)}</small>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : selectedDetail ? (
-                      <p className={styles.incidentEmptyState}>No linked SOS reports returned for this incident.</p>
-                    ) : (
-                      <p className={styles.incidentEmptyState}>Reports load with incident detail.</p>
-                    )}
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className={styles.incidentEmptyWorkspace}>
-                <WarningCircle size={24} weight="regular" aria-hidden="true" />
-                <h2 id="incident-detail-title">No incident selected</h2>
-                <p>Choose a record from the filtered incident list to inspect its operational context.</p>
-              </div>
-            )}
-          </main>
-
-          <aside className={styles.incidentActionsPanel} aria-labelledby="incident-actions-title">
-            <div className={styles.incidentsPanelHeader}>
-              <div>
-                <p className={styles.incidentsSectionKicker}>Operator controls</p>
-                <h2 id="incident-actions-title">Current status</h2>
-              </div>
-              <WarningCircle size={19} weight="regular" aria-hidden="true" />
-            </div>
-            {selectedIncident ? (
-              <>
-                <dl className={styles.incidentCurrentFacts}>
-                  <div>
-                    <dt>Status</dt>
-                    <dd
-                      className={styles.incidentStatusBadge}
-                      data-status={selectedStatus?.trim().toUpperCase() ?? "UNKNOWN"}
-                    >
-                      {statusLabel(selectedStatus)}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Priority</dt>
-                    <dd
-                      className={styles.incidentPriorityBadge}
-                      data-priority={selectedPriority?.trim().toUpperCase() ?? "UNKNOWN"}
-                    >
-                      {humanizeIncidentCode(selectedPriority)}
-                    </dd>
-                  </div>
-                  <div><dt>Active dispatches</dt><dd>{selectedIncident.activeDispatchCount}</dd></div>
-                </dl>
-
-                <section className={styles.incidentActionGroup} aria-labelledby="incident-status-action-title">
-                  <p className={styles.incidentFieldLabel} id="incident-status-action-title">Update Status</p>
-                  <label htmlFor="incident-status-target">Next supported status</label>
-                  <select
-                    id="incident-status-target"
-                    value={effectiveStatusTarget}
-                    disabled={!selectedDetail || !nextStatusCode || actionKind !== null}
-                    onChange={(event) => {
-                      setStatusTargetIncidentId(model.selectedIncidentId);
-                      setStatusTarget(event.target.value as IncidentLifecycleCode | "");
-                    }}
-                  >
-                    <option value="">{nextIncidentStatus(selectedStatus) ? "Select next status" : "No further transition"}</option>
-                    {nextIncidentStatus(selectedStatus) ? <option value={nextIncidentStatus(selectedStatus) ?? ""}>{statusLabel(nextIncidentStatus(selectedStatus))}</option> : null}
-                  </select>
-                  <button
-                    className={styles.incidentActionButton}
-                    type="button"
-                    disabled={!selectedDetail || !effectiveStatusTarget || effectiveStatusTarget === selectedDetail.statusCode || actionKind !== null}
-                    onClick={() => void updateStatus()}
-                  >
-                    {actionKind === "status" ? "Updating…" : "Update Status"}
-                  </button>
-                </section>
-
-                <section className={styles.incidentActionGroup} aria-labelledby="incident-priority-action-title">
-                  <p className={styles.incidentFieldLabel} id="incident-priority-action-title">Set Priority</p>
-                  <label htmlFor="incident-priority-target">Incident priority</label>
-                  <select
-                    id="incident-priority-target"
-                    value={effectivePriorityTarget}
-                    disabled={!selectedDetail || actionKind !== null}
-                    onChange={(event) => {
-                      setPriorityTargetIncidentId(model.selectedIncidentId);
-                      setPriorityTarget(event.target.value);
-                    }}
-                  >
-                    {INCIDENT_PRIORITY_CODES.map((priority) => <option key={priority} value={priority}>{humanizeIncidentCode(priority)}</option>)}
-                  </select>
-                  <button
-                    className={styles.incidentActionButton}
-                    type="button"
-                    disabled={!selectedDetail || !effectivePriorityTarget || effectivePriorityTarget === selectedDetail.priorityCode || actionKind !== null}
-                    onClick={() => void updatePriority()}
-                  >
-                    {actionKind === "priority" ? "Updating…" : "Set Priority"}
-                  </button>
-                </section>
-
-                {actionIncidentId === model.selectedIncidentId && actionMessage ? <p className={styles.incidentActionSuccess} role="status" aria-live="polite"><CheckCircle size={15} weight="fill" aria-hidden="true" />{actionMessage}</p> : null}
-                {actionIncidentId === model.selectedIncidentId && actionError ? <p className={styles.incidentActionError} role="alert"><WarningCircle size={15} weight="fill" aria-hidden="true" />{actionError}</p> : null}
-              </>
-            ) : (
-              <p className={styles.incidentEmptyState}>Select an incident to view supported actions.</p>
-            )}
-            <p className={styles.incidentActionsNote}>Only status progression and priority changes are wired in this workspace. Assignment, notes, escalation, and attachments are not available here.</p>
-          </aside>
-        </div>
-      ) : (
-        <div className={styles.incidentProtectedEmpty}>
-          <FileText size={24} weight="regular" aria-hidden="true" />
-          <h2>Incident workspace unavailable</h2>
-          <p>{notice ?? "Sign in to load incident records."}</p>
-        </div>
-      )}
+                {actionIncidentId === model.selectedIncidentId && actionMessage && <p className={styles.success} role="status"><CheckCircle size={17} aria-hidden="true" />{actionMessage}</p>}
+                {actionIncidentId === model.selectedIncidentId && actionError && <IncidentNotice error>{actionError}</IncidentNotice>}
+              </section>
+          </>}
+        </section>
+      </>}
     </section>
   );
 }

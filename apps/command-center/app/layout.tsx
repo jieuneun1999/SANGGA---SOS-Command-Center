@@ -8,9 +8,10 @@ import { OperationsProvider } from "@/components/operations-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ResQCity | Quezon City Command Center",
+  title: "SANGGA Command Center | Quezon City",
   description:
-    "ResQCity's Oracle-backed Quezon City operations command center.",
+    "SANGGA Command Center, the Oracle-backed Quezon City operations command center.",
+  icons: { icon: "/brand/sangga-mark.svg" },
 };
 
 export default function RootLayout({

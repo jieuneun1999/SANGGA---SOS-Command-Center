@@ -19,6 +19,8 @@ import {
   projectIncidentHistoryRecord,
   resolveHistoryDetailRequest,
   synchronizeHistoryAuditSource,
+  orderHistoryTimeline,
+  formatHistoryTimestamp,
   type HistoryWorkspaceInput,
 } from "./history-workspace-model";
 
@@ -176,6 +178,25 @@ function input(overrides: Partial<HistoryWorkspaceInput> = {}): HistoryWorkspace
 }
 
 describe("history workspace model", () => {
+  it("formats the recorded instant in Manila including the year, without interpreting UTC as local time", () => {
+    expect(formatHistoryTimestamp("2026-12-31T20:30:00Z")).toBe("Jan 1, 2027, 4:30 AM PHT");
+    expect(formatHistoryTimestamp("2026-12-31T20:30:00Z", "date")).toBe("Jan 1, 2027");
+    expect(formatHistoryTimestamp(null)).toBe("Time unavailable");
+    expect(formatHistoryTimestamp("invalid")).toBe("Time unavailable");
+  });
+  it("never projects audit rows from a stale, mismatched or no-longer-terminal source", () => {
+    for (const auditSource of [null, { kind: "incident" as const, id: 12 }, { kind: "dispatch" as const, id: 21 }]) {
+      expect(deriveHistoryWorkspaceModel(input({ activeTab: "audit", auditSource, auditDetail: { kind: "incident", detail: incidentDetail } })).auditRows).toEqual([]);
+    }
+    expect(deriveHistoryWorkspaceModel(input({ activeTab: "audit", incidents: [{ ...incidentOne, statusCode: "OPEN" }], auditSource: { kind: "incident", id: 11 }, auditDetail: { kind: "incident", detail: incidentDetail } })).auditRows).toEqual([]);
+  });
+
+  it("orders only returned timeline entries chronologically, with stable ties and unknown times last", () => {
+    const original = incidentDetail.timeline[0];
+    const entries = [{ ...original, eventId: 9, occurredAt: null }, { ...original, eventId: 4 }, { ...original, eventId: 3 }, { ...original, eventId: 8, occurredAt: "invalid" }, { ...original, eventId: 2, occurredAt: "2026-09-21T08:00:00Z" }];
+    expect(orderHistoryTimeline(entries).map(entry => entry.eventId)).toEqual([2, 3, 4, 8, 9]);
+    expect(entries.map(entry => entry.eventId)).toEqual([9, 4, 3, 8, 2]);
+  });
   it("recognizes only terminal incident and dispatch statuses", () => {
     expect(isTerminalIncident("RESOLVED")).toBe(true);
     expect(isTerminalIncident("CLOSED")).toBe(true);

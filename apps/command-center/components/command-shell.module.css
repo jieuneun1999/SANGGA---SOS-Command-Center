@@ -1,0 +1,81 @@
+.appShell {
+  --uxp02-canvas: var(--rc-canvas); --uxp02-canvas-elevated: var(--rc-canvas-elevated);
+  --uxp02-surface-1: var(--rc-surface-1); --uxp02-surface-2: var(--rc-surface-2); --uxp02-surface-3: var(--rc-surface-3);
+  --uxp02-border: var(--rc-border); --uxp02-border-strong: var(--rc-border-strong);
+  --shell-canvas: #07090d;
+  --shell-surface: #090d13;
+  --shell-edge: #1a2028;
+  --shell-text: #f5f7fb;
+  --shell-secondary: #b6c1d0;
+  --dashboard-atmosphere: radial-gradient(ellipse 85% 68% at 18% 12%, rgb(18 65 114 / .24), transparent 78%), radial-gradient(ellipse 76% 72% at 48% 50%, rgb(12 48 88 / .13), transparent 80%), radial-gradient(ellipse 80% 64% at 92% 94%, rgb(14 44 79 / .09), transparent 82%), #07090d;
+  --dashboard-panel: rgb(11 16 23 / .36);
+  --dashboard-raised: rgb(14 21 30 / .84);
+  --dashboard-selected: rgb(16 31 46 / .96);
+  --dashboard-border: #1b2938;
+  --dashboard-focus: #43a3ff;
+  background: var(--shell-canvas);
+  color: var(--shell-text);
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-rows: 60px minmax(0, 1fr);
+  height: 100dvh;
+  min-height: 480px;
+  overflow: hidden;
+}
+.appShellLive {
+  --rc-canvas: #07090d; --rc-canvas-elevated: #090d13;
+  --rc-surface-1: #0b1017; --rc-surface-2: #0e151e; --rc-surface-3: #101b28;
+  --rc-surface-interactive: #101b28; --rc-border: #152334; --rc-border-strong: #1b4265;
+  --rc-text: #f5f7fb; --rc-text-muted: #b6c1d0; --rc-text-subtle: #8594a7;
+  --rc-accent: #268cff; --rc-accent-bright: #43a3ff; --rc-accent-action: #123c72;
+  --rc-danger: #e23842; --rc-danger-bright: #ff4650; --rc-warning: #d9a34a; --rc-success: #55b896;
+  --uxp02-canvas: var(--rc-canvas); --uxp02-canvas-elevated: var(--rc-canvas-elevated);
+  --uxp02-surface-1: var(--rc-surface-1); --uxp02-surface-2: var(--rc-surface-2); --uxp02-surface-3: var(--rc-surface-3);
+  --uxp02-border: var(--rc-border); --uxp02-border-strong: var(--rc-border-strong);
+}
+.appShellMain { background: var(--dashboard-atmosphere); grid-column: 2; grid-row: 2; min-width: 0; min-height: 0; overflow: hidden; }
+.appShellWorkspace .appShellMain { padding: 12px; }
+.topStatusBar { display: flex; align-items: center; justify-content: space-between; gap: 20px; grid-column: 1 / -1; border-bottom: 1px solid var(--shell-edge); padding: 0 20px; background: var(--shell-canvas); min-width: 0; }
+.shellIdentity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.shellBrand { display: block; width: 158px; height: auto; flex-shrink: 0; }
+.sessionRestore { min-height: 100svh; display: grid; place-items: center; background: #02070d; }
+.sessionIntroduction { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; background: #02070d; outline: none; }
+.sessionIntroduction[hidden] { display: none; }
+.sessionIntroduction > [data-brand-lockup] { width: min(52vw, 820px); height: auto; }
+.sessionIntroduction > button { position: absolute; bottom: 32px; padding: 12px 18px; border: 0; background: transparent; color: #a6bddb; cursor: pointer; }
+.workspaceLoading { padding: 24px; color: #b6c1d0; }
+.workspaceLoading > p { margin-bottom: 24px; font-size: 14px; }
+.workspaceLoading > div { display: grid; gap: 16px; max-width: 780px; }
+.workspaceLoading span { display: block; height: 64px; border-radius: 6px; background: #0e1823; }
+.shellContext { display: flex; align-items: center; gap: 18px; margin-left: 10px; padding-left: 18px; border-left: 1px solid var(--shell-edge); color: var(--shell-secondary); font-size: 12px; white-space: nowrap; }
+.shellContext span { border-left: 1px solid var(--shell-edge); padding-left: 18px; color: var(--shell-text); font-weight: 600; }
+.topStatusBarMeta { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.topStatusBarConnection { display: inline-flex; align-items: center; gap: 7px; color: var(--shell-secondary); font-size: 11px; white-space: nowrap; }
+.topStatusBarConnection[data-status="Operational"] > span:nth-child(2) { display: none; }
+.shellStatusDetail { color: var(--shell-secondary); }
+.shellStatusDot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: #8594a7; }
+.shellStatusDotOperational { background: #55b896; }
+.shellStatusDotAttention { background: #d9a34a; }
+.shellStatusDotPending { background: #8594a7; }
+.topStatusBarClock { display: flex; flex-direction: column-reverse; gap: 2px; padding-left: 18px; border-left: 1px solid var(--shell-edge); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.topStatusBarClock strong { font-size: 12px; font-weight: 600; color: var(--shell-text); }
+.topStatusBarClock span { font-size: 10px; color: var(--shell-secondary); }
+.topStatusBarOperator { display: flex; align-items: center; gap: 10px; padding-left: 18px; border-left: 1px solid var(--shell-edge); min-width: 0; }
+.topStatusBarOperatorLabel { color: var(--shell-secondary); font-size: 11px; }
+.topStatusBarOperator strong { font-size: 11px; font-weight: 500; color: var(--shell-text); max-width: 180px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.shellTextButton, .topStatusBarAccess { background: transparent; color: var(--shell-secondary); font-size: 11px; border: 1px solid transparent; border-radius: 4px; min-height: 32px; padding: 6px 8px; cursor: pointer; }
+.shellTextButton:hover, .topStatusBarAccess:hover { background: #101b28; color: #f5f7fb; }
+.workspaceRail { grid-row: 2; grid-column: 1; overflow: auto; scrollbar-width: thin; background: var(--shell-surface); border-right: 1px solid var(--shell-edge); padding: 8px 5px; }
+.workspaceRailList { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.workspaceRailLink { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 10px 12px; border-radius: 5px; color: var(--shell-secondary); text-decoration: none; border: 1px solid transparent; }
+.workspaceRailLink:hover { background: #0f1823; color: var(--shell-text); }
+.workspaceRailLinkActive { color: #6eb6ff; background: #0e2134; border-color: #16324c; }
+.workspaceRailIcon { display: flex; justify-content: center; width: 22px; flex: 0 0 auto; }
+.workspaceRailCopy strong { font-size: 12px; font-weight: 500; }
+.workspaceRailCopy small { display: block; font-size: 10px; margin-top: 3px; color: var(--shell-secondary); }
+.workspaceRailLive .workspaceRailLink { padding: 12px 6px; flex-direction: column; gap: 7px; min-height: 68px; justify-content: center; }
+.workspaceRailLive .workspaceRailCopy { display: block; text-align: center; }
+.workspaceRailLive .workspaceRailCopy strong { font-size: 10px; line-height: 13px; display: block; }
+.workspaceRailLive .workspaceRailCopy small { display: none; }
+@media (max-width: 1199px) { .shellContext { display: none; } .topStatusBarMeta { gap: 12px; } .topStatusBarOperator { padding-left: 12px; } }
+@media (max-width: 760px) { .appShell, .appShellWorkspace { grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: 54px minmax(0,1fr); } .topStatusBar { padding: 0 10px; } .shellBrandName { font-size: 17px; } .shellBrandMark { width: 24px; height: 28px; } .topStatusBarConnection, .topStatusBarClock, .topStatusBarOperatorLabel, .topStatusBarOperator strong { display: none; } .topStatusBarOperator { border: 0; padding: 0; } .workspaceRailCopy { display: none !important; } .workspaceRailLink, .workspaceRailLive .workspaceRailLink { min-height: 48px; padding: 8px; } .workspaceRail { padding: 5px 2px; } .workspaceRailList { gap: 4px; } }

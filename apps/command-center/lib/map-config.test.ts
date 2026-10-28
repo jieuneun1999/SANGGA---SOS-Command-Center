@@ -76,19 +76,19 @@ describe("first-slice Quezon City map configuration", () => {
     });
   });
 
-  it("keeps focused pitch subordinate to a desktop selected incident", () => {
+  it("uses perspective only when the operator chooses it on a wide map", () => {
     expect(
       getMapCameraPolicy({
         viewportWidth: 1920,
-        selectedIncident: true,
+        viewMode: "perspective",
         zoom: 15,
         reducedMotion: false,
       }),
-    ).toEqual({ pitch: 26, transition: "ease", duration: 280 });
+    ).toEqual({ pitch: 30, transition: "ease", duration: 280 });
     expect(
       getMapCameraPolicy({
         viewportWidth: 760,
-        selectedIncident: true,
+        viewMode: "perspective",
         zoom: 16,
         reducedMotion: false,
       }),
@@ -96,10 +96,16 @@ describe("first-slice Quezon City map configuration", () => {
     expect(
       getMapCameraPolicy({
         viewportWidth: 1920,
-        selectedIncident: true,
+        viewMode: "perspective",
         zoom: 16,
         reducedMotion: true,
       }),
     ).toEqual({ pitch: 0, transition: "jump", duration: 0 });
+  });
+  it("keeps report selection in 2D unless perspective is explicitly requested", () => {
+    expect(getMapCameraPolicy({ viewportWidth: 1920, zoom: 16, reducedMotion: false }))
+      .toEqual({ pitch: 0, transition: "jump", duration: 0 });
+    expect(getMapCameraPolicy({ viewportWidth: 1920, zoom: 16, reducedMotion: false, viewMode: "2d" }))
+      .toEqual({ pitch: 0, transition: "jump", duration: 0 });
   });
 });

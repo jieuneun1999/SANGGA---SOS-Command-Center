@@ -1,0 +1,12 @@
+.atmosphere { background: #02070d; isolation: isolate; }
+.atmosphere::before {
+  content: ""; position: fixed; inset: -16%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 38% 42% at 34% 34%, #04306b8c, transparent 78%), radial-gradient(ellipse 28% 42% at 3% 66%, #03234f70, transparent 80%), radial-gradient(ellipse 34% 40% at 66% 72%, #05275c70, transparent 78%);
+  animation: atmosphereDrift 16s ease-in-out infinite alternate;
+}
+@keyframes atmosphereDrift {
+  from { transform: translate(-12%, -7%) scale(1); }
+  to { transform: translate(12%, 8%) scale(1.04); }
+}
+.atmosphere[data-paused="true"]::before { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .atmosphere::before { animation: none; } }

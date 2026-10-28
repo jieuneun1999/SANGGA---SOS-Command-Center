@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { WifiHigh, WifiSlash } from "@phosphor-icons/react";
+import { usePathname } from "next/navigation";
+import { WORKSPACE_REGISTRY } from "../lib/workspace-registry";
 
 import {
   getConnectionLabel,
   useOperations,
 } from "./operations-provider";
-import styles from "../app/page.module.css";
+import { SanggaBrand } from "./sangga-brand";
+import styles from "./command-shell.module.css";
 
 function formatClock(value: Date | null): string {
   if (!value) return "--:--:--";
@@ -29,11 +32,12 @@ function formatDate(value: Date | null): string {
 }
 
 export function TopStatusBar() {
+  const pathname = usePathname() ?? "/";
+  const workspace = WORKSPACE_REGISTRY.find((item) => item.href === pathname);
   const {
     connection,
     error,
     operatorSession,
-    openLogin,
     signOut,
   } = useOperations();
   const [clock, setClock] = useState<Date | null>(null);
@@ -61,21 +65,14 @@ export function TopStatusBar() {
   return (
     <header className={styles.topStatusBar} data-testid="top-status-bar">
       <div className={styles.shellIdentity}>
-        <div className={styles.shellBrandMark} aria-hidden="true">
-          <svg viewBox="0 0 32 36" focusable="false">
-            <path d="M16 1.5 29 6.2v10.4c0 8.1-5.2 14.8-13 17.8C8.2 31.4 3 24.7 3 16.6V6.2z" />
-            <path d="M16 9v14M9 16h14" className={styles.shellBrandMarkCross} />
-          </svg>
-        </div>
-        <div>
-          <p className={styles.shellBrandName}>ResQCity</p>
-          <p className={styles.shellBrandSubtitle}>Operations Command Center</p>
-        </div>
+        <SanggaBrand className={styles.shellBrand} />
+        <p className={styles.shellContext}>Command Center <span>{workspace?.name ?? "Operations"}</span></p>
       </div>
 
       <div className={styles.topStatusBarMeta}>
         <div
           className={styles.topStatusBarConnection}
+          data-status={statusLabel}
           role="status"
           aria-label={`${statusLabel}: ${getConnectionLabel(connection)}`}
           aria-live="polite"
@@ -127,15 +124,7 @@ export function TopStatusBar() {
               Sign out
             </button>
           </div>
-        ) : (
-          <button
-            className={styles.topStatusBarAccess}
-            type="button"
-            onClick={openLogin}
-          >
-            Operator access
-          </button>
-        )}
+        ) : null}
       </div>
     </header>
   );

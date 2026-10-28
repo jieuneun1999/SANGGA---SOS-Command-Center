@@ -216,19 +216,20 @@ describe("operator overview model", () => {
         dispatchReference: "DSP-20260922-0021",
         incidentReference: "INC-20260922-0012",
         title: "Medical response at District 2",
+        category: "MEDICAL",
+        location: "14.67700, 121.04400",
         team: "QC-MED-04",
         unit: "UNIT-09",
         status: "En route",
         timestamp: "2026-09-22T08:26:00.000Z",
-        eta: "—",
       },
     ]);
     expect(model.readiness).toEqual({
       state: "ready",
       items: [
-        { key: "teams", label: "Teams ready", value: "1", detail: "Available for assignment" },
-        { key: "responders", label: "Units ready", value: "1", detail: "Available responders" },
-        { key: "vehicles", label: "Vehicles ready", value: "1", detail: "Available vehicles" },
+        { key: "teams", label: "Teams ready", value: "1", total: 3, detail: "Available for assignment" },
+        { key: "responders", label: "Units ready", value: "1", total: 2, detail: "Available responders" },
+        { key: "vehicles", label: "Vehicles ready", value: "1", total: 1, detail: "Available vehicles" },
       ],
     });
   });
@@ -330,5 +331,26 @@ describe("operator overview model", () => {
       value: "—",
       availability: "loading",
     });
+  });
+
+  it("does not invent follow-up for unmatched verified reports or missing report geography", () => {
+    const model = deriveOperatorOverview({
+      alerts: [verifiedAlert, { ...receivedAlert, latitude: Number.NaN, longitude: Number.NaN }],
+      publicLoading: false, snapshot: null, authenticated: false, operationalLoading: false,
+    });
+    expect(model.attention).toHaveLength(1);
+    expect(model.attention[0]).toMatchObject({ reference: receivedAlert.reference, category: "FIRE", location: "Location not recorded" });
+  });
+
+  it("reports actual listed denominators without fabricated capacity or ETA fields", () => {
+    const model = deriveOperatorOverview({
+      alerts: [], publicLoading: false, snapshot: { ...snapshot, teams: [], responders: [], vehicles: [] },
+      authenticated: true, operationalLoading: false,
+    });
+    expect(model.readiness.state).toBe("ready");
+    if (model.readiness.state === "ready") {
+      expect(model.readiness.items.map(item => [item.value, item.total])).toEqual([["0", 0], ["0", 0], ["0", 0]]);
+    }
+    expect(model.activeResponses[0]).not.toHaveProperty("eta");
   });
 });

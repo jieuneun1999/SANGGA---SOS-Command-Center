@@ -47,6 +47,8 @@ export type OverviewOperationalAttention = {
   incidentId: number;
   reference: string;
   title: string;
+  category: string;
+  location: string;
   priority: string;
   status: string;
   timestamp: string | null;
@@ -58,6 +60,8 @@ export type OverviewPublicAttention = {
   alertId: string;
   reference: string;
   title: string;
+  category: string;
+  location: string;
   priority: "—";
   status: "Received";
   timestamp: string | null;
@@ -72,17 +76,19 @@ export type OverviewActiveResponse = {
   dispatchReference: string;
   incidentReference: string;
   title: string;
+  category: string;
+  location: string;
   team: string;
   unit: string;
   status: string;
   timestamp: string | null;
-  eta: "—";
 };
 
 export type OverviewReadinessItem = {
   key: "teams" | "responders" | "vehicles";
   label: string;
   value: string;
+  total: number;
   detail: string;
 };
 
@@ -163,6 +169,12 @@ function timestampValue(value: string | null): number {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
+function coordinateLabel(latitude: number | null, longitude: number | null): string {
+  return latitude === null || longitude === null || !Number.isFinite(latitude) || !Number.isFinite(longitude)
+    ? "Location not recorded"
+    : `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+}
+
 function compareRecent(
   left: { timestamp: string | null; reference: string },
   right: { timestamp: string | null; reference: string },
@@ -204,6 +216,8 @@ function buildPublicAttention(
       alertId: alert.id,
       reference: firstText([alert.reference], "SOS report"),
       title: `${humanize(alert.emergencyType)} report`,
+      category: alert.emergencyType,
+      location: alert.barangayDisplayName?.trim() || coordinateLabel(alert.latitude, alert.longitude),
       priority: "—" as const,
       status: "Received" as const,
       timestamp: firstTimestamp([alert.receivedAt, alert.reportedAt]),
@@ -225,6 +239,8 @@ function buildOperationalAttention(
       incidentId: incident.incidentId,
       reference: firstText([incident.incidentReference], "Incident record"),
       title: firstText([incident.title], "Incident details unavailable"),
+      category: incident.incidentTypeCode,
+      location: coordinateLabel(incident.coordinates.latitude, incident.coordinates.longitude),
       priority: humanize(incident.priorityCode),
       status: humanize(incident.statusCode),
       timestamp: incident.latestStatusChangeAt,
@@ -255,13 +271,14 @@ function buildActiveResponses(
           "Incident details unavailable",
         ),
         team: firstText([dispatch.teamCode], "Team unassigned"),
+        category: incident?.incidentTypeCode ?? "OTHER",
+        location: incident ? coordinateLabel(incident.coordinates.latitude, incident.coordinates.longitude) : "Location not recorded",
         unit: firstText(
           [dispatch.responderCode, dispatch.vehicleCode],
           "Unit unassigned",
         ),
         status: humanize(dispatch.statusCode),
         timestamp: firstTimestamp([dispatch.updatedAt, dispatch.requestedAt]),
-        eta: "—" as const,
       };
     })
     .sort((left, right) => {
@@ -459,18 +476,21 @@ export function deriveOperatorOverview(
           key: "teams",
           label: "Teams ready",
           value: String(availableTeams),
+          total: snapshot.teams.length,
           detail: "Available for assignment",
         },
         {
           key: "responders",
           label: "Units ready",
           value: String(availableResponders),
+          total: snapshot.responders.length,
           detail: "Available responders",
         },
         {
           key: "vehicles",
           label: "Vehicles ready",
           value: String(availableVehicles),
+          total: snapshot.vehicles.length,
           detail: "Available vehicles",
         },
       ],

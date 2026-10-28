@@ -236,10 +236,12 @@ describe("map legend modes", () => {
   it("keeps the operations legend as the default", () => {
     const markup = renderToStaticMarkup(createElement(MapView, emptyMapProps));
 
-    expect(markup).toContain("Active incident");
-    expect(markup).toContain("Incoming report");
+    expect(markup).toContain("Selected report");
+    expect(markup).toContain("Report category icon");
+    expect(markup).not.toContain("Active incident");
     expect(markup).toContain('aria-label="Map controls"');
-    expect(markup).toContain("QUEZON CITY OPERATIONS");
+    expect(markup).toContain('aria-label="Switch to perspective view"');
+    expect(markup).toContain('aria-pressed="false"');
   });
 
   it("removes full-map chrome from incident previews and keeps the preview named", () => {
@@ -249,8 +251,8 @@ describe("map legend modes", () => {
 
     expect(markup).toContain("Interactive incident location map preview");
     expect(markup).not.toContain("Map controls");
-    expect(markup).not.toContain("Active incident");
-    expect(markup).not.toContain("QUEZON CITY OPERATIONS");
+    expect(markup).not.toContain("Selected report");
+    expect(markup).not.toContain("Switch to perspective view");
   });
 
   it("uses a facility-only legend when requested", () => {
@@ -258,11 +260,12 @@ describe("map legend modes", () => {
       createElement(MapView, { ...emptyMapProps, legendMode: "facilities" }),
     );
 
-    expect(markup).toContain("FACILITY LEGEND");
-    expect(markup).toContain("Facility location");
-    expect(markup).toContain("QUEZON CITY FACILITIES");
-    expect(markup).not.toContain("Active incident");
-    expect(markup).not.toContain("Incoming report");
+    expect(markup).toContain("Facility legend");
+    expect(markup).toContain('data-facility-symbol="hospital"');
+    expect(markup).toContain("Reference locations");
+    expect(markup).toContain('aria-label="Facility map legend"');
+    expect(markup).not.toContain("Selected report");
+    expect(markup).not.toContain("Report category icon");
   });
 });
 
@@ -319,8 +322,8 @@ describe("initial map loading surface", () => {
   it("shows truthful startup status without exposing the legacy schematic or markers", () => {
     const markup = renderToStaticMarkup(createElement(MapView, emptyMapProps));
 
-    expect(markup).toContain("INITIALIZING LIVE MAP");
-    expect(markup).toContain("Loading verified map context and response layers.");
+    expect(markup).toContain("Preparing the operations map");
+    expect(markup).toContain("Loading streets, labels and report locations.");
     expect(markup).not.toContain("RESQCITY / COMMAND CENTER");
     expect(markup).not.toContain("street map");
     expect(markup).not.toContain("data-map-marker");

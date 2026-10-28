@@ -57,7 +57,10 @@ export type OperationsEvacuationCenter = {
   operationalValuesSynthetic?: string | null;
 };
 
+export type HospitalMapLocationSource = { label: string; url: string; fallback: boolean };
+
 export type OperationsHospital = {
+  mapLocationSource?: HospitalMapLocationSource;
   id: string;
   code?: string | null;
   name?: string | null;

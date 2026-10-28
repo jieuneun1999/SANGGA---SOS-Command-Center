@@ -476,15 +476,19 @@ export const E2E_DISPATCH_DETAILS: Record<number, OperationalDispatchDetail> = {
   },
 };
 
-export async function installResQCityFixture(page: Page): Promise<void> {
+export async function installResQCityFixture(
+  page: Page,
+  { operatorSession = ADMIN_SESSION }: { operatorSession?: OperatorSession | null } = {},
+): Promise<void> {
   await page.clock.setFixedTime(new Date(ALERT_RECEIVED));
 
-  await page.addInitScript((session: OperatorSession) => {
+  await page.addInitScript((session: OperatorSession | null) => {
+    if (!session) return;
     window.sessionStorage.setItem(
       "resqcity.command-center.operator-session",
       JSON.stringify(session),
     );
-  }, ADMIN_SESSION);
+  }, operatorSession);
 
   await page.routeWebSocket(
     (url) =>

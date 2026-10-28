@@ -2,6 +2,7 @@ import type {
   OperationsCoordinates,
   OperationsEvacuationCenter,
   OperationsHospital,
+  HospitalMapLocationSource,
 } from "./operations-types";
 
 export const FACILITY_TABS = ["hospitals", "evacuation-centers"] as const;
@@ -24,6 +25,7 @@ export function getFacilityTabForKey(
 
 export type HospitalProjection = {
   kind: "hospital";
+  mapLocationSource?: HospitalMapLocationSource;
   key: string;
   id: string;
   code: string;
@@ -151,6 +153,7 @@ function isSynthetic(value: string | null | undefined): boolean {
 export function projectHospital(hospital: OperationsHospital): HospitalProjection {
   return {
     kind: "hospital",
+    mapLocationSource: hospital.mapLocationSource,
     key: `hospital:${hospital.id}`,
     id: hospital.id,
     code: displayCode(hospital.code),
@@ -206,6 +209,7 @@ function filterHospitals(
           hospital.code,
           hospital.ownershipCode,
           hospital.status,
+          getHospitalStatusLabel(hospital),
           hospital.address,
           hospital.contactText,
           hospital.barangayDisplayName,

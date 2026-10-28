@@ -1,539 +1,127 @@
 "use client";
 
-import Link from "next/link";
-import {
-  ArrowRight,
-  CheckCircle,
-  Clock,
-  MagnifyingGlass,
-  SpinnerGap,
-  Truck,
-  WarningCircle,
-  XCircle,
-} from "@phosphor-icons/react";
-import { useEffect, useMemo, useState } from "react";
-
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight, ArrowsClockwise, CaretRight, Lightning, MagnifyingGlass, Truck, WarningCircle } from "@phosphor-icons/react";
+import type { OperationalDispatch, OperationalDispatchDetail, OperationalIncident } from "../lib/operational-types";
 import { OperationsClientError } from "../lib/operations-client";
-import type {
-  OperationalDispatch,
-  OperationalDispatchDetail,
-} from "../lib/operational-types";
-import {
-  buildDispatchLifecycle,
-  buildDispatchProjection,
-  DEFAULT_DISPATCH_FILTERS,
-  deriveDispatchesWorkspaceModel,
-  humanizeDispatchCode,
-  nextDispatchAction,
-  type DispatchAction,
-  type DispatchFilters,
-} from "../lib/dispatches-workspace-model";
-
+import { DEFAULT_DISPATCH_FILTERS, deriveDispatchesWorkspaceModel, nextDispatchAction, type DispatchFilters } from "../lib/dispatches-workspace-model";
 import { useOperations } from "./operations-provider";
-import styles from "../app/page.module.css";
+import { WorkspaceLink as Link } from "./workspace-motion";
+import { AssignedResponse, DispatchAllocations, DispatchBadge, DispatchCategory, DispatchContext, DispatchLifecycle, DispatchSection, DispatchTime, dispatchTypeLabel } from "./dispatch-detail-sections";
+import styles from "./dispatches-workspace.module.css";
 
 const EMPTY_DISPATCHES: readonly OperationalDispatch[] = [];
+type ActionState = { kind: "idle" } | { kind: "pending" | "success" | "error"; dispatchId: number; message: string };
 
-function formatTimestamp(value: string | null | undefined): string {
-  if (!value) return "Time unavailable";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Time unavailable";
-  return new Intl.DateTimeFormat("en-PH", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "UTC",
-  }).format(date) + " UTC";
+function errorMessage(error: unknown) {
+  return error instanceof OperationsClientError ? error.message : "The dispatch action could not be completed. Try refreshing the record.";
 }
 
-function actionErrorMessage(error: unknown): string {
-  if (error instanceof OperationsClientError) return error.message;
-  return "The dispatch action could not be completed.";
-}
-
-function dispatchKey(dispatch: OperationalDispatch): string {
-  return String(dispatch.dispatchId);
-}
-
-function listEmptyMessage(
-  kind: "pending" | "active",
-  hasFilters: boolean,
-): string {
-  if (hasFilters) return "No dispatches match the current filter.";
-  return kind === "pending"
-    ? "No recommended dispatches are waiting for approval."
-    : "No active assignments are currently in progress.";
-}
-
-function DetailNotice({
-  children,
-  tone = "neutral",
-}: {
-  children: React.ReactNode;
-  tone?: "neutral" | "error";
-}) {
-  return (
-    <p
-      className={tone === "error" ? styles.dispatchesDetailError : styles.dispatchesDetailNotice}
-      role={tone === "error" ? "alert" : "status"}
-    >
-      {children}
-    </p>
-  );
-}
-
-function DispatchList({
-  dispatches,
-  selectedDispatchId,
-  onSelect,
-  emptyMessage,
-  label,
-}: {
-  dispatches: readonly OperationalDispatch[];
-  selectedDispatchId: number | null;
-  onSelect: (dispatchId: number) => void;
-  emptyMessage: string;
-  label: string;
-}) {
-  if (dispatches.length === 0) {
-    return <p className={styles.dispatchesEmptyState}>{emptyMessage}</p>;
-  }
-
-  return (
-    <ul className={styles.dispatchesList} aria-label={label}>
-      {dispatches.map((dispatch) => {
-        const selected = dispatch.dispatchId === selectedDispatchId;
-        return (
-          <li key={dispatchKey(dispatch)}>
-            <button
-              className={`${styles.dispatchesListItem} ${
-                selected ? styles.dispatchesListItemSelected : ""
-              }`}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => onSelect(dispatch.dispatchId)}
-            >
-              <span className={styles.dispatchesListTopline}>
-                <strong>{dispatch.dispatchReference}</strong>
-                <span className={styles.dispatchesStatus} data-status={dispatch.statusCode}>
-                  {humanizeDispatchCode(dispatch.statusCode)}
-                </span>
-              </span>
-              <span className={styles.dispatchesListIncident}>{dispatch.incidentReference}</span>
-              <span className={styles.dispatchesListAssignment}>
-                <span>{dispatch.teamCode?.trim() || "Team unassigned"}</span>
-                <span>{dispatch.responderCode?.trim() || "Unit unassigned"}</span>
-              </span>
-              <span className={styles.dispatchesListTime}>
-                <Clock size={13} weight="bold" aria-hidden="true" />
-                {formatTimestamp(dispatch.updatedAt ?? dispatch.requestedAt)}
-              </span>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function Lifecycle({
-  steps,
-}: {
-  steps: ReturnType<typeof buildDispatchLifecycle>;
-}) {
-  if (steps.length === 0) return null;
-
-  return (
-    <ol className={styles.dispatchesLifecycle} aria-label="Dispatch lifecycle">
-      {steps.map((step) => (
-        <li
-          className={`${styles.dispatchesLifecycleStep} ${
-            step.state === "complete"
-              ? styles.dispatchesLifecycleComplete
-              : step.state === "current"
-                ? styles.dispatchesLifecycleCurrent
-                : ""
-          }`}
-          key={step.code}
-        >
-          <span className={styles.dispatchesLifecycleMarker} aria-hidden="true">
-            {step.state === "complete" ? <CheckCircle size={15} weight="fill" /> : null}
-          </span>
-          <span>{step.label}</span>
-        </li>
-      ))}
-    </ol>
-  );
+function DispatchGroup({ title, description, records, incidents, selectedId, onSelect }: { title: string; description: string; records: readonly OperationalDispatch[]; incidents: readonly OperationalIncident[]; selectedId: number | null; onSelect: (id: number) => void }) {
+  return <section className={styles.group} aria-label={title}><header><h2>{title} <span>{records.length}</span></h2><p>{description}</p></header>
+    {records.length ? <ul className={styles.list} aria-label={title}>{records.map(record => {
+      const incident = incidents.find(item => item.incidentId === record.incidentId);
+      return <li key={record.dispatchId}><button type="button" className={styles.row} aria-pressed={record.dispatchId === selectedId} onClick={() => onSelect(record.dispatchId)}>
+        <DispatchCategory type={incident?.incidentTypeCode || "OTHER"} />
+        <span className={styles.rowCopy}><small title={record.dispatchReference}>{record.dispatchReference}</small><strong title={incident?.title}>{incident?.title || record.incidentReference}</strong><span>{record.incidentReference} · {record.teamCode || "Team unassigned"}</span></span>
+        <DispatchTime value={record.updatedAt || record.requestedAt} /><DispatchBadge code={record.statusCode} /><CaretRight size={15} aria-hidden="true" />
+      </button></li>;
+    })}</ul> : <p className={styles.empty}>No matching {title.toLowerCase()}.</p>}
+  </section>;
 }
 
 export function DispatchesWorkspace() {
-  const {
-    client,
-    operatorSession,
-    operationalSnapshot,
-    operationalLoading,
-    openLogin,
-    loadOperational,
-  } = useOperations();
+  const { client, operatorSession, operationalSnapshot, operationalLoading, openLogin, loadOperational } = useOperations();
   const [filters, setFilters] = useState<DispatchFilters>(DEFAULT_DISPATCH_FILTERS);
   const [selectedDispatchId, setSelectedDispatchId] = useState<number | null>(null);
   const [detail, setDetail] = useState<OperationalDispatchDetail | null>(null);
-  const [detailFailure, setDetailFailure] = useState<{
-    dispatchId: number;
-    message: string;
-  } | null>(null);
-  const [actionKind, setActionKind] = useState<Exclude<DispatchAction, null>["action"] | null>(null);
-  const [actionDispatchId, setActionDispatchId] = useState<number | null>(null);
-  const [actionMessage, setActionMessage] = useState<string | null>(null);
-  const [actionError, setActionError] = useState<string | null>(null);
-
+  const [detailFailure, setDetailFailure] = useState<{ dispatchId: number; message: string } | null>(null);
+  const [refreshVersion, setRefreshVersion] = useState(0);
+  const [action, setAction] = useState<ActionState>({ kind: "idle" });
+  const busyRef = useRef(false);
+  const selectedRef = useRef<number | null>(null);
+  const detailScrollRef = useRef<HTMLDivElement>(null);
   const dispatches = operationalSnapshot?.dispatches ?? EMPTY_DISPATCHES;
-  const model = useMemo(
-    () =>
-      deriveDispatchesWorkspaceModel({
-        dispatches,
-        filters,
-        selectedDispatchId,
-      }),
-    [dispatches, filters, selectedDispatchId],
-  );
+  const model = useMemo(() => deriveDispatchesWorkspaceModel({ dispatches, filters, selectedDispatchId }), [dispatches, filters, selectedDispatchId]);
+  const selected = model.selectedDispatch;
+  const selectedDetail = detail?.dispatchId === model.selectedDispatchId ? detail : null;
+  const record = selectedDetail ?? selected;
+  const incident = operationalSnapshot?.incidents.find(item => item.incidentId === record?.incidentId);
+  const nextAction = record ? nextDispatchAction(record.statusCode) : null;
+  const detailError = detailFailure?.dispatchId === model.selectedDispatchId ? detailFailure.message : null;
+  const actionForSelection = action.kind !== "idle" && action.dispatchId === model.selectedDispatchId ? action : null;
+  const actionBusy = action.kind === "pending";
 
   useEffect(() => {
-    const dispatchId = model.selectedDispatchId;
-    if (!operatorSession || dispatchId === null) return;
+    selectedRef.current = model.selectedDispatchId;
+    if (detailScrollRef.current) detailScrollRef.current.scrollTop = 0;
+  }, [model.selectedDispatchId]);
 
+  useEffect(() => {
+    const id = model.selectedDispatchId;
+    if (!operatorSession || id === null) return;
     let current = true;
-    void client
-      .fetchDispatchDetail(dispatchId)
-      .then((nextDetail) => {
-        if (!current) return;
-        setDetail(nextDetail);
-        setDetailFailure((previous) =>
-          previous?.dispatchId === dispatchId ? null : previous,
-        );
-      })
-      .catch((error: unknown) => {
-        if (!current) return;
-        setDetailFailure({ dispatchId, message: actionErrorMessage(error) });
-      });
-
-    return () => {
-      current = false;
-    };
-  }, [client, model.selectedDispatchId, operatorSession]);
-
-  const selectedDispatch = model.selectedDispatch;
-  const selectedDetail = detail?.dispatchId === model.selectedDispatchId ? detail : null;
-  const selectedRecord = selectedDetail ?? selectedDispatch;
-  const selectedProjection = selectedRecord ? buildDispatchProjection(selectedRecord) : null;
-  const selectedLifecycle = selectedRecord
-    ? buildDispatchLifecycle(selectedRecord.statusCode)
-    : [];
-  const selectedAction = selectedRecord ? nextDispatchAction(selectedRecord.statusCode) : null;
-  const detailError =
-    detailFailure?.dispatchId === model.selectedDispatchId ? detailFailure.message : null;
-  const detailLoading =
-    operatorSession !== null &&
-    model.selectedDispatchId !== null &&
-    selectedDetail === null &&
-    detailError === null;
-  const actionBusy =
-    actionDispatchId === model.selectedDispatchId && actionKind !== null;
-  const hasFilters = filters.search.trim().length > 0 || filters.status !== "ALL";
+    void client.fetchDispatchDetail(id).then(result => {
+      if (!current) return;
+      setDetail(result); setDetailFailure(null);
+    }).catch((error: unknown) => {
+      if (current) setDetailFailure({ dispatchId: id, message: errorMessage(error) });
+    });
+    return () => { current = false; };
+  }, [client, model.selectedDispatchId, selected?.statusCode, selected?.updatedAt, operatorSession, refreshVersion]);
 
   async function handleProgress() {
-    const dispatchId = model.selectedDispatchId;
-    if (!operatorSession || dispatchId === null || !selectedAction || actionBusy) {
-      if (!operatorSession) openLogin();
-      return;
-    }
-
-    setActionKind(selectedAction.action);
-    setActionDispatchId(dispatchId);
-    setActionMessage(null);
-    setActionError(null);
-
+    const id = model.selectedDispatchId;
+    if (!operatorSession || id === null || !selectedDetail || !nextAction || busyRef.current) return;
+    busyRef.current = true;
+    setAction({ kind: "pending", dispatchId: id, message: "Updating dispatch…" });
     try {
-      await client.progressDispatch(dispatchId, selectedAction.action);
-      const refreshedDetail = await client.fetchDispatchDetail(dispatchId);
-      setDetail(refreshedDetail);
+      await client.progressDispatch(id, nextAction.action);
+      const refreshed = await client.fetchDispatchDetail(id);
+      if (selectedRef.current === id) setDetail(refreshed);
       await loadOperational();
-      setActionMessage(`${selectedAction.label} completed.`);
+      setAction({ kind: "success", dispatchId: id, message: `${nextAction.label} completed. The dispatch record has been refreshed.` });
     } catch (error: unknown) {
-      setActionError(actionErrorMessage(error));
-    } finally {
-      setActionKind(null);
-      setActionDispatchId(null);
-    }
+      const conflict = error instanceof OperationsClientError && (error.status === 409 || error.status === 423);
+      setAction({ kind: "error", dispatchId: id, message: conflict ? "The dispatch changed before this action completed. Refreshing authoritative state; review it before trying again." : errorMessage(error) });
+      try {
+        const refreshed = await client.fetchDispatchDetail(id);
+        if (selectedRef.current === id) setDetail(refreshed);
+        await loadOperational();
+      } catch {
+        if (selectedRef.current === id) setDetailFailure({ dispatchId: id, message: "The latest dispatch state could not be refreshed. Refresh the record before another action." });
+      }
+    } finally { busyRef.current = false; }
   }
 
-  const pageHeader = (
-    <header className={styles.dispatchesHeader}>
-      <div>
-        <p className={styles.dispatchesKicker}>Operational movement / Quezon City</p>
-        <h1 id="dispatches-title" className={styles.dispatchesTitle}>
-          Dispatches
-        </h1>
-        <p className={styles.dispatchesIntro}>
-          Review pending assignments, active movement, and the next supported lifecycle action.
-        </p>
-      </div>
-      <p className={styles.dispatchesUpdated}>
-        <Clock size={15} weight="bold" aria-hidden="true" />
-        {operationalLoading ? "Refreshing operational snapshot" : "Snapshot follows the operations feed"}
-      </p>
-    </header>
-  );
+  const registerHeader = <><header className={styles.registerHeader}><span className={styles.registerIcon} aria-hidden="true"><Truck size={29} weight="duotone" /></span><div><h1 id="dispatches-title">Dispatches</h1><p>Monitor and manage response assignments.</p></div><div className={styles.count}><strong>{operationalSnapshot ? dispatches.length : "—"}</strong><small>Total dispatches</small></div></header>
+    <form className={styles.filters} aria-label="Filter dispatches" onSubmit={event => event.preventDefault()}><label className={styles.search}><MagnifyingGlass size={17} aria-hidden="true" /><input type="search" aria-label="Search dispatches" placeholder="Search dispatch reference, incident, team, or unit…" value={filters.search} onChange={event => setFilters(previous => ({ ...previous, search: event.target.value }))} /></label><div className={styles.filterRow}><label>Status<select value={filters.status} onChange={event => setFilters(previous => ({ ...previous, status: event.target.value }))}>{["ALL", "RECOMMENDED", "APPROVED", "EN_ROUTE", "ARRIVED", "COMPLETED", "CANCELLED"].map(code => <option key={code} value={code}>{code === "ALL" ? "All statuses" : code.replaceAll("_", " ")}</option>)}</select></label><button className={styles.refresh} type="button" onClick={() => { setRefreshVersion(v => v + 1); void loadOperational(); }} disabled={operationalLoading}><ArrowsClockwise size={17} aria-hidden="true" />{operationalLoading ? "Refreshing…" : "Refresh"}</button>{(filters.search || filters.status !== "ALL") && <button className={styles.textButton} type="button" onClick={() => setFilters(DEFAULT_DISPATCH_FILTERS)}>Clear filters</button>}</div></form></>;
 
-  if (!operatorSession) {
-    return (
-      <section className={styles.dispatchesPage} aria-labelledby="dispatches-title">
-        {pageHeader}
-        <div className={styles.dispatchesProtectedState}>
-          <WarningCircle size={28} weight="duotone" aria-hidden="true" />
-          <h2>Operator access required</h2>
-          <p>Dispatch assignments and lifecycle controls require an operator session.</p>
-          <button className={styles.dispatchesPrimaryButton} type="button" onClick={openLogin}>
-            Sign in to view dispatches
-          </button>
+  if (!operatorSession || !operationalSnapshot) return <section className={styles.page} aria-labelledby="dispatches-title"><div className={styles.register}>{registerHeader}</div><div className={styles.unavailable} role="status"><WarningCircle size={28} aria-hidden="true" /><h2>{!operatorSession ? "Operator access required" : operationalLoading ? "Loading dispatches" : "Dispatch data unavailable"}</h2><p>{!operatorSession ? "Sign in to inspect dispatch assignments and authorized actions." : "The authenticated operational snapshot is required."}</p><button className={styles.secondaryButton} type="button" onClick={() => !operatorSession ? openLogin() : void loadOperational()}>{!operatorSession ? "Sign in" : "Try again"}</button></div></section>;
+
+  return <section className={styles.page} aria-labelledby="dispatches-title">
+    <div className={styles.register}>{registerHeader}<div className={styles.registerScroll}>
+      <DispatchGroup title="Pending / Recommended" description="Recommendations awaiting operator review." records={model.pending} incidents={operationalSnapshot.incidents} selectedId={model.selectedDispatchId} onSelect={setSelectedDispatchId} />
+      <DispatchGroup title="Active Assignments" description="Approved and in-progress dispatches." records={model.active} incidents={operationalSnapshot.incidents} selectedId={model.selectedDispatchId} onSelect={setSelectedDispatchId} />
+      {model.terminal.length > 0 && <details className={styles.terminal} open={filters.status === "COMPLETED" || filters.status === "CANCELLED" || model.terminal.some(item => item.dispatchId === model.selectedDispatchId)}><summary>Completed / Cancelled ({model.terminal.length})</summary><DispatchGroup title="Terminal dispatches" description="Completed and cancelled assignment records." records={model.terminal} incidents={operationalSnapshot.incidents} selectedId={model.selectedDispatchId} onSelect={setSelectedDispatchId} /></details>}
+      {model.unknown.length > 0 && <DispatchGroup title="Other statuses" description="Records with an unrecognized status." records={model.unknown} incidents={operationalSnapshot.incidents} selectedId={model.selectedDispatchId} onSelect={setSelectedDispatchId} />}
+    </div></div>
+    <div className={styles.detail} aria-label="Selected dispatch">
+      {record ? <><header className={styles.detailHeader}><DispatchCategory type={incident?.incidentTypeCode || "OTHER"} large /><div className={styles.identity}><div><h2 title={record.dispatchReference}>{record.dispatchReference}</h2><DispatchBadge code={record.statusCode} /></div><strong>{incident?.title || record.incidentReference}</strong><p>{record.incidentReference}{incident ? ` · ${dispatchTypeLabel(incident.incidentTypeCode)}` : ""}</p></div><div className={styles.headerMeta}><div><span>Requested</span><DispatchTime value={record.requestedAt} /></div><div><span>Last updated</span><DispatchTime value={record.updatedAt} /></div><div><span>Linked incident</span><Link className={styles.textLink} href="/incidents">{record.incidentReference}<ArrowRight size={14} aria-hidden="true" /></Link></div></div></header>
+        <div className={styles.detailScroll} ref={detailScrollRef}>
+          {detailError && <div className={styles.error} role="alert">{detailError}<button type="button" className={styles.textButton} onClick={() => { setDetailFailure(null); setRefreshVersion(v => v + 1); }}>Retry detail</button></div>}
+          {selectedDetail ? <div className={styles.detailGrid}>
+            <AssignedResponse detail={selectedDetail} snapshot={operationalSnapshot} incident={incident} />
+            <DispatchContext detail={selectedDetail} incident={incident} />
+            <DispatchLifecycle detail={selectedDetail} />
+            <DispatchSection title="Next Authorized Action" icon={<Lightning size={21} />} className={styles.actionPanel}><div className={styles.actionBody}>
+              {nextAction ? <><p>Confirm the team’s actual progress before updating this dispatch.</p><button type="button" className={styles.primaryButton} disabled={actionBusy || Boolean(detailError)} onClick={() => void handleProgress()}><Truck size={19} aria-hidden="true" />{actionForSelection?.kind === "pending" ? "Updating dispatch…" : nextAction.label}</button><small>Records {nextAction.targetStatus.replaceAll("_", " ")} in the dispatch lifecycle.</small></> : record.statusCode === "RECOMMENDED" ? <><p>Approval and resource reservation are managed in Live Operations deep controls.</p><Link className={styles.secondaryButton} href="/">Open Live Operations <ArrowRight size={16} aria-hidden="true" /></Link></> : <p>{["COMPLETED", "CANCELLED"].includes(record.statusCode) ? "This dispatch is terminal and read-only here." : "No supported forward action is available for this status."}</p>}
+              {actionForSelection && <p className={actionForSelection.kind === "error" ? styles.error : styles.feedback} role={actionForSelection.kind === "error" ? "alert" : "status"}>{actionForSelection.message}</p>}
+            </div></DispatchSection>
+            <DispatchAllocations detail={selectedDetail} snapshot={operationalSnapshot} />
+          </div> : !detailError && <div className={styles.loading} role="status" aria-label="Loading dispatch detail"><span /><span /><span /><p>Loading assignment and allocation records…</p></div>}
         </div>
-      </section>
-    );
-  }
-
-  if (!operationalSnapshot) {
-    return (
-      <section className={styles.dispatchesPage} aria-labelledby="dispatches-title">
-        {pageHeader}
-        <div className={styles.dispatchesProtectedState}>
-          {operationalLoading ? (
-            <SpinnerGap className={styles.dispatchesSpinner} size={28} weight="bold" aria-hidden="true" />
-          ) : (
-            <XCircle size={28} weight="duotone" aria-hidden="true" />
-          )}
-          <h2>{operationalLoading ? "Loading dispatches" : "Dispatch data unavailable"}</h2>
-          <p>
-            {operationalLoading
-              ? "Loading the latest authenticated operational snapshot."
-              : "The authenticated operational snapshot could not be loaded."}
-          </p>
-          {!operationalLoading ? (
-            <button className={styles.dispatchesSecondaryButton} type="button" onClick={() => void loadOperational()}>
-              Try again
-            </button>
-          ) : null}
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section className={styles.dispatchesPage} aria-labelledby="dispatches-title">
-      {pageHeader}
-
-      <form
-        className={styles.dispatchesFilters}
-        aria-label="Filter dispatches"
-        onSubmit={(event) => event.preventDefault()}
-      >
-        <label className={styles.dispatchesSearchField}>
-          <span>Search</span>
-          <span className={styles.dispatchesSearchControl}>
-            <MagnifyingGlass size={16} weight="bold" aria-hidden="true" />
-            <input
-              type="search"
-              value={filters.search}
-              onChange={(event) => setFilters((previous) => ({ ...previous, search: event.target.value }))}
-              placeholder="Dispatch, incident, team, or unit"
-            />
-          </span>
-        </label>
-        <label className={styles.dispatchesFilterField}>
-          <span>Status</span>
-          <select
-            value={filters.status}
-            onChange={(event) => setFilters((previous) => ({ ...previous, status: event.target.value }))}
-          >
-            <option value="ALL">All statuses</option>
-            <option value="RECOMMENDED">Recommended</option>
-            <option value="APPROVED">Approved</option>
-            <option value="EN_ROUTE">En route</option>
-            <option value="ARRIVED">Arrived</option>
-            <option value="COMPLETED">Completed</option>
-            <option value="CANCELLED">Cancelled</option>
-          </select>
-        </label>
-        {hasFilters ? (
-          <button
-            className={styles.dispatchesClearButton}
-            type="button"
-            onClick={() => setFilters(DEFAULT_DISPATCH_FILTERS)}
-          >
-            Clear filters
-          </button>
-        ) : null}
-      </form>
-
-      <dl className={styles.dispatchesCountStrip} aria-label="Dispatch status counts">
-        <div>
-          <dt>Pending</dt>
-          <dd>{model.counts.pending}</dd>
-        </div>
-        <div>
-          <dt>Active</dt>
-          <dd>{model.counts.active}</dd>
-        </div>
-        <div>
-          <dt>En Route</dt>
-          <dd>{model.counts.enRoute}</dd>
-        </div>
-        <div>
-          <dt>On Scene</dt>
-          <dd>{model.counts.onScene}</dd>
-        </div>
-      </dl>
-
-      <div className={styles.dispatchesGrid}>
-        <section className={styles.dispatchesPanel} aria-labelledby="dispatches-pending-title">
-          <header className={styles.dispatchesPanelHeader}>
-            <div>
-              <p className={styles.dispatchesSectionKicker}>Awaiting approval</p>
-              <h2 id="dispatches-pending-title">Pending Dispatches</h2>
-            </div>
-            <span className={styles.dispatchesPanelCount}>{model.pending.length}</span>
-          </header>
-          <DispatchList
-            dispatches={model.pending}
-            selectedDispatchId={model.selectedDispatchId}
-            onSelect={setSelectedDispatchId}
-            emptyMessage={listEmptyMessage("pending", hasFilters)}
-            label="Pending dispatches"
-          />
-          {model.terminal.length > 0 ? (
-            <p className={styles.dispatchesQuietNote}>
-              {model.terminal.length} terminal dispatch{model.terminal.length === 1 ? "" : "es"} remain in the operational record.
-            </p>
-          ) : null}
-          {model.unknown.length > 0 ? (
-            <p className={styles.dispatchesQuietNote}>
-              {model.unknown.length} dispatch{model.unknown.length === 1 ? " has" : "es have"} an unrecognized status and is not grouped above.
-            </p>
-          ) : null}
-        </section>
-
-        <section className={styles.dispatchesPanel} aria-labelledby="dispatches-active-title">
-          <header className={styles.dispatchesPanelHeader}>
-            <div>
-              <p className={styles.dispatchesSectionKicker}>Current movement</p>
-              <h2 id="dispatches-active-title">Active Assignments</h2>
-            </div>
-            <span className={styles.dispatchesPanelCount}>{model.active.length}</span>
-          </header>
-          <DispatchList
-            dispatches={model.active}
-            selectedDispatchId={model.selectedDispatchId}
-            onSelect={setSelectedDispatchId}
-            emptyMessage={listEmptyMessage("active", hasFilters)}
-            label="Active dispatch assignments"
-          />
-        </section>
-
-        <aside className={`${styles.dispatchesPanel} ${styles.dispatchesSelectedPanel}`} aria-labelledby="dispatches-selected-title">
-          <header className={styles.dispatchesPanelHeader}>
-            <div>
-              <p className={styles.dispatchesSectionKicker}>Assignment record</p>
-              <h2 id="dispatches-selected-title">Selected Dispatch</h2>
-            </div>
-            <Truck size={20} weight="duotone" aria-hidden="true" />
-          </header>
-
-          {selectedProjection ? (
-            <div className={styles.dispatchesSelectedContent}>
-              <div className={styles.dispatchesSelectedIdentity}>
-                <span>{selectedProjection.dispatchReference}</span>
-                <strong>{selectedProjection.incidentReference}</strong>
-                <em data-status={selectedProjection.statusCode}>{selectedProjection.statusLabel}</em>
-              </div>
-
-              <dl className={styles.dispatchesFacts}>
-                <div>
-                  <dt>Team</dt>
-                  <dd>{selectedProjection.team}</dd>
-                </div>
-                <div>
-                  <dt>Responder / unit</dt>
-                  <dd>{selectedProjection.unit}</dd>
-                </div>
-                <div>
-                  <dt>Vehicle</dt>
-                  <dd>{selectedProjection.vehicle}</dd>
-                </div>
-                <div>
-                  <dt>Requested</dt>
-                  <dd>{formatTimestamp(selectedProjection.requestedAt)}</dd>
-                </div>
-                <div>
-                  <dt>Updated</dt>
-                  <dd>{formatTimestamp(selectedProjection.updatedAt)}</dd>
-                </div>
-                <div>
-                  <dt>ETA</dt>
-                  <dd>{selectedProjection.eta}</dd>
-                </div>
-              </dl>
-
-              {detailLoading ? <DetailNotice>Loading dispatch detail.</DetailNotice> : null}
-              {detailError ? <DetailNotice tone="error">{detailError}</DetailNotice> : null}
-
-              <div className={styles.dispatchesLifecycleBlock}>
-                <h3>Lifecycle</h3>
-                <Lifecycle steps={selectedLifecycle} />
-              </div>
-
-              <div className={styles.dispatchesActionBlock}>
-                {selectedAction ? (
-                  <>
-                    <button
-                      className={styles.dispatchesPrimaryButton}
-                      type="button"
-                      onClick={() => void handleProgress()}
-                      disabled={selectedDetail === null || Boolean(actionBusy)}
-                    >
-                      {actionBusy ? "Updating dispatch…" : selectedAction.label}
-                    </button>
-                    <p className={styles.dispatchesActionHint}>
-                      This advances the existing dispatch lifecycle only.
-                    </p>
-                  </>
-                ) : selectedProjection.statusCode === "RECOMMENDED" ? (
-                  <>
-                    <p className={styles.dispatchesActionHint}>
-                      Approval and resource reservation remain in Live Operations deep controls.
-                    </p>
-                    <Link className={styles.dispatchesSecondaryButton} href="/">
-                      Open Live Operations <ArrowRight size={14} weight="bold" aria-hidden="true" />
-                    </Link>
-                  </>
-                ) : selectedProjection.statusCode === "COMPLETED" || selectedProjection.statusCode === "CANCELLED" ? (
-                  <p className={styles.dispatchesActionHint}>This dispatch is terminal and read-only here.</p>
-                ) : (
-                  <p className={styles.dispatchesActionHint}>No supported forward action is available for this status.</p>
-                )}
-                {actionMessage ? <p className={styles.dispatchesActionSuccess} role="status">{actionMessage}</p> : null}
-                {actionError ? <p className={styles.dispatchesActionError} role="alert">{actionError}</p> : null}
-              </div>
-            </div>
-          ) : (
-            <div className={styles.dispatchesSelectedEmpty}>
-              <Truck size={26} weight="duotone" aria-hidden="true" />
-              <p>Select a pending or active dispatch to inspect its assignment record.</p>
-            </div>
-          )}
-        </aside>
-      </div>
-    </section>
-  );
+      </> : <div className={styles.unavailable}><Truck size={30} aria-hidden="true" /><h2>No dispatch selected</h2><p>Select a dispatch from the register, or clear the current filters.</p></div>}
+    </div>
+  </section>;
 }

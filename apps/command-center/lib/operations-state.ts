@@ -1,3 +1,4 @@
+import { withHospitalMapLocation } from "./hospital-map-references";
 import type {
   OperationsAlert,
   OperationsCoordinates,
@@ -434,7 +435,7 @@ function normalizeHospital(value: unknown): OperationsHospital | null {
     const valueForKey = optionalNumber(read(record, ...keys));
     if (valueForKey !== undefined) result[target as keyof typeof result] = valueForKey as never;
   }
-  return result;
+  return withHospitalMapLocation(result);
 }
 
 function asArray(value: unknown): unknown[] {

@@ -1,11 +1,13 @@
 "use client";
 
+import { memo } from "react";
+
 import type { OperationsAlert } from "../lib/operations-types";
 import type { OperationalIncident } from "../lib/operational-types";
 
 import { MapLoader } from "./map-loader";
 import type { AlertMarkerSemantics } from "./map-view";
-import styles from "../app/page.module.css";
+import styles from "./incidents-workspace.module.css";
 
 const INCIDENT_MARKER_SEMANTICS: AlertMarkerSemantics = {
   noun: "incident",
@@ -48,7 +50,7 @@ function mapAlertForIncident(
   };
 }
 
-export function IncidentMapPreview({
+export const IncidentMapPreview = memo(function IncidentMapPreview({
   incident,
 }: {
   incident: OperationalIncident;
@@ -77,8 +79,8 @@ export function IncidentMapPreview({
         presentation="preview"
       />
       <figcaption className={styles.incidentMapCaption}>
-        Selected incident location · {incident.coordinates.latitude.toFixed(5)}, {incident.coordinates.longitude.toFixed(5)}
+        Selected incident location
       </figcaption>
     </figure>
   );
-}
+});

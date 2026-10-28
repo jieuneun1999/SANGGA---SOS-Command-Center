@@ -1,284 +1,159 @@
 "use client";
 
+import { WorkspaceLink as Link } from "./workspace-motion";
+import { useState, type ReactNode } from "react";
 import {
-  Broadcast,
-  Clock,
-  ShieldCheck,
-  Truck,
-  UsersThree,
-  WarningCircle,
+  ArrowClockwise, ArrowRight, CarProfile, ChartBar, ChartLineUp, CheckCircle,
+  CaretRight, MapPin, Truck, UsersThree,
+  WarningCircle, Warning,
 } from "@phosphor-icons/react";
 
-import {
-  deriveOperatorOverview,
-  type OverviewAttentionItem,
-  type OverviewAccess,
-  type OverviewMetric,
-} from "@/lib/operator-overview-model";
-
+import { deriveOperatorOverview, type OverviewAccess, type OverviewMetricKey } from "@/lib/operator-overview-model";
+import { mobileIncidentIcon } from "@/lib/mobile-incident-icons";
 import { useOperations } from "./operations-provider";
-import styles from "../app/page.module.css";
+import styles from "./operator-overview.module.css";
 
-const UTC_MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-] as const;
-
-function formatOverviewTimestamp(value: string | null): string {
-  if (!value) return "Time unavailable";
+function timestamp(value: string | null): { time: string; date: string } {
+  if (!value || !Number.isFinite(Date.parse(value))) return { time: "Time unavailable", date: "" };
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Time unavailable";
-
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  const month = UTC_MONTHS[date.getUTCMonth()];
-  const hours = String(date.getUTCHours()).padStart(2, "0");
-  const minutes = String(date.getUTCMinutes()).padStart(2, "0");
-  return `${day} ${month} ${date.getUTCFullYear()}, ${hours}:${minutes} UTC`;
+  return {
+    time: new Intl.DateTimeFormat("en-PH", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit" }).format(date),
+    date: new Intl.DateTimeFormat("en-PH", { timeZone: "Asia/Manila", month: "short", day: "numeric" }).format(date),
+  };
 }
 
-function MetricIcon({ metric }: { metric: OverviewMetric }) {
-  const iconProps = { size: 20, weight: "bold" as const, "aria-hidden": true };
-  switch (metric.key) {
-    case "attention":
-      return <WarningCircle {...iconProps} />;
-    case "responding":
-      return <Broadcast {...iconProps} />;
-    case "capacity":
-      return <UsersThree {...iconProps} />;
-    case "critical":
-      return <ShieldCheck {...iconProps} />;
-    default: {
-      const exhaustiveMetric: never = metric.key;
-      return exhaustiveMetric;
-    }
-  }
+function RecordTime({ value }: { value: string | null }) {
+  const formatted = timestamp(value);
+  return <time className={styles.recordTime} dateTime={value || undefined}><span>{formatted.time}</span><small>{formatted.date}</small></time>;
 }
 
-function metricClassName(metric: OverviewMetric): string {
-  return `${styles.overviewMetric} ${styles[`overviewMetric${capitalize(metric.tone)}`]}`;
+function CategoryIcon({ category }: { category: string }) {
+  const icon = mobileIncidentIcon(category);
+  return <span className={styles.categoryIcon} data-category={category.toUpperCase()} style={{ color: icon.accent }} aria-hidden="true">
+    <span className={styles.categoryGlyph} style={{ maskImage: `url(/icons/mobile-incidents/${icon.glyph}.svg)` }} />
+  </span>;
 }
 
-function capitalize(value: string): string {
-  return value.charAt(0).toUpperCase() + value.slice(1);
+const METRIC_ICONS = { attention: WarningCircle, responding: CarProfile, capacity: UsersThree, critical: Warning };
+const METRIC_LABELS: Record<OverviewMetricKey, string> = {
+  attention: "Needs Attention", responding: "Responding", capacity: "Available Response Capacity", critical: "Critical Incidents",
+};
+
+function SectionHeader({ id, title, description, icon, href, linkLabel = "View all" }: {
+  id: string; title: string; description: string; icon: ReactNode; href: string; linkLabel?: string;
+}) {
+  return <header className={styles.panelHeader}>
+    <span className={styles.sectionIcon} aria-hidden="true">{icon}</span>
+    <div className={styles.sectionCopy}><h2 id={id}>{title}</h2><p>{description}</p></div>
+    <Link className={styles.textLink} href={href}>{linkLabel}<ArrowRight size={16} aria-hidden="true" /></Link>
+  </header>;
 }
 
-function attentionKey(item: OverviewAttentionItem): string {
-  return item.source === "operational"
-    ? `incident-${item.incidentId}`
-    : `alert-${item.alertId}`;
-}
-
-function attentionEmptyMessage(access: OverviewAccess): string {
-  if (access === "ready") return "No active incidents are waiting for assignment.";
-  if (access === "requires-auth") return "Received SOS reports appear here. Sign in for incident assignment detail.";
-  if (access === "loading") return "Loading the latest attention signals.";
-  return "Operational attention data is unavailable.";
-}
-
-function responseEmptyMessage(access: OverviewAccess): string {
-  if (access === "ready") return "No active dispatches are in progress.";
-  if (access === "requires-auth") return "Sign in to view active response assignments.";
-  if (access === "loading") return "Loading active response assignments.";
-  return "Operational response data is unavailable.";
-}
-
-function noticeCopy(access: OverviewAccess): string | null {
-  switch (access) {
-    case "requires-auth":
-      return "Operational response and capacity figures require an operator session.";
-    case "loading":
-      return "Loading the latest operational snapshot.";
-    case "unavailable":
-      return "The operational snapshot is unavailable. Live Operations remains available.";
-    default:
-      return null;
-  }
+function emptyMessage(access: OverviewAccess, section: "attention" | "responses") {
+  if (access === "loading") return "Loading the latest operational snapshot…";
+  if (access === "unavailable") return "The operational snapshot is unavailable. Refresh to try again.";
+  if (access === "requires-auth") return section === "attention"
+    ? "Received SOS reports appear here. Sign in for incident assignment detail."
+    : "Sign in to view active response assignments.";
+  return section === "attention" ? "No active incidents are waiting for assignment." : "No active dispatches are in progress.";
 }
 
 export function OperatorOverview() {
-  const {
-    state,
-    operationalSnapshot,
-    operatorSession,
-    loading,
-    operationalLoading,
-    openLogin,
-  } = useOperations();
-  const model = deriveOperatorOverview({
-    alerts: state.alerts,
-    publicLoading: loading,
-    snapshot: operationalSnapshot,
-    authenticated: operatorSession !== null,
-    operationalLoading,
-  });
-  const notice = noticeCopy(model.access);
+  const { state, operationalSnapshot, operatorSession, loading, operationalLoading,
+    openLogin, loadSnapshot, loadOperational, selectAlert, setFilter, error } = useOperations();
+  const [refreshing, setRefreshing] = useState(false);
+  const model = deriveOperatorOverview({ alerts: state.alerts, publicLoading: loading,
+    snapshot: operationalSnapshot, authenticated: operatorSession !== null, operationalLoading });
+  const notice = error || (model.access === "requires-auth" ? "Sign in to view operational response and capacity figures."
+    : model.access === "loading" ? "Loading the latest operational snapshot."
+      : model.access === "unavailable" ? "Operational data is unavailable. Live Operations remains available." : null);
+  const readyItems = model.readiness.state === "ready" ? model.readiness.items : [];
+  const busy = refreshing || loading || operationalLoading;
+  const refresh = async () => {
+    setRefreshing(true);
+    try { await Promise.all([loadSnapshot(), ...(operatorSession ? [loadOperational()] : [])]); }
+    finally { setRefreshing(false); }
+  };
 
-  return (
-    <section className={styles.overviewPage} aria-labelledby="overview-title">
-      <header className={styles.overviewHeader}>
-        <div>
-          <p className={styles.overviewKicker}>Situation brief / Quezon City</p>
-          <h1 id="overview-title" className={styles.overviewTitle}>
-            Overview
-          </h1>
-          <p className={styles.overviewIntro}>
-            A working summary of attention, response activity, and available capacity.
-          </p>
+  return <section className={styles.page} aria-labelledby="overview-title">
+    <section className={styles.summary} aria-label="Citywide situation summary">
+      <header className={styles.pageHeader}>
+        <span className={styles.sectionIcon} aria-hidden="true"><ChartLineUp size={28} /></span>
+        <div className={styles.headingCopy}>
+          <h1 id="overview-title">Citywide Situation Overview</h1>
+          <p>Key operational status of reports, incidents, responses and resources across Quezon City.</p>
         </div>
-        <p className={styles.overviewUpdated}>
-          <Clock size={15} weight="bold" aria-hidden="true" />
-          Snapshot follows the current operations feed
-        </p>
+        <span className={styles.feedNote}>Current operations feed</span>
+        <button className={styles.refresh} type="button" onClick={refresh} disabled={busy} aria-busy={refreshing}>
+          <ArrowClockwise size={18} aria-hidden="true" />{refreshing ? "Refreshing…" : "Refresh"}
+        </button>
       </header>
-
-      {notice ? (
-        <div className={styles.overviewNotice}>
-          <p role="status" aria-live="polite">
-            {notice}
-          </p>
-          {model.access === "requires-auth" ? (
-            <button
-              className={styles.overviewAccessButton}
-              type="button"
-              onClick={openLogin}
-            >
-              Sign in to view
-            </button>
-          ) : null}
-        </div>
-      ) : null}
-
-      <div className={styles.overviewMetrics} role="group" aria-label="Overview summary">
-        {model.metrics.map((metric) => (
-          <article className={metricClassName(metric)} key={metric.key}>
-            <div className={styles.overviewMetricHeader}>
-              <span className={styles.overviewMetricIcon} aria-hidden="true">
-                <MetricIcon metric={metric} />
-              </span>
-              <span className={styles.overviewMetricLabel}>{metric.label}</span>
+      <div className={styles.metrics} role="group" aria-label="Overview summary">
+        {model.metrics.map(metric => {
+          const Icon = METRIC_ICONS[metric.key];
+          return <article className={styles.metric} key={metric.key} data-tone={metric.key} data-availability={metric.availability}>
+            <span className={styles.metricIcon} aria-hidden="true"><Icon size={34} weight="bold" /></span>
+            <div className={styles.metricCopy}>
+              <h2>{METRIC_LABELS[metric.key]}</h2>
+              {metric.key === "capacity" && model.readiness.state === "ready" ? <dl className={styles.capacityValues}>
+                {readyItems.slice(0, 2).map(item => <div key={item.key}><dt>{item.key === "teams" ? "Response teams ready" : "Responder units ready"}</dt><dd>{item.value}</dd></div>)}
+              </dl> : <><strong className={styles.metricValue}>{metric.value}</strong><p>{metric.detail}</p></>}
+              {metric.key === "attention" && model.access === "ready" ? <p className={styles.metricSubline}>{model.attention.filter(item => item.source === "public").length} reports · {model.attention.filter(item => item.source === "operational").length} incidents</p> : null}
             </div>
-            <strong className={styles.overviewMetricValue}>{metric.value}</strong>
-            <span className={styles.overviewMetricDetail}>{metric.detail}</span>
-          </article>
-        ))}
-      </div>
-
-      <div className={styles.overviewGrid}>
-        <section className={`${styles.overviewPanel} ${styles.overviewAttentionPanel}`} aria-labelledby="overview-attention-title">
-          <div className={styles.overviewPanelHeader}>
-            <div>
-              <p className={styles.overviewSectionKicker}>Needs attention</p>
-              <h2 id="overview-attention-title">Needs Attention</h2>
-            </div>
-            <span className={styles.overviewPanelCount}>{model.attention.length}</span>
-          </div>
-          {model.attention.length > 0 ? (
-            <ul className={styles.overviewList}>
-              {model.attention.map((item) => (
-                <li className={styles.overviewAttentionItem} key={attentionKey(item)}>
-                  <div className={styles.overviewAttentionTopline}>
-                    <span className={styles.overviewReference}>{item.reference}</span>
-                    <span className={styles.overviewPriority}>{item.priority}</span>
-                  </div>
-                  <strong>{item.title}</strong>
-                  <span className={styles.overviewRowMeta}>
-                    {item.status} · {item.reason} · {formatOverviewTimestamp(item.timestamp)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className={styles.overviewEmptyState}>{attentionEmptyMessage(model.access)}</p>
-          )}
-        </section>
-
-        <section className={`${styles.overviewPanel} ${styles.overviewResponsesPanel}`} aria-labelledby="overview-responses-title">
-          <div className={styles.overviewPanelHeader}>
-            <div>
-              <p className={styles.overviewSectionKicker}>Dispatch activity</p>
-              <h2 id="overview-responses-title">Active Responses</h2>
-            </div>
-            <span className={styles.overviewPanelCount}>{model.activeResponses.length}</span>
-          </div>
-          {model.activeResponses.length > 0 ? (
-            <ul className={styles.overviewList}>
-              {model.activeResponses.map((response) => (
-                <li className={styles.overviewResponseItem} key={response.dispatchReference}>
-                  <div className={styles.overviewResponseHeading}>
-                    <div className={styles.overviewResponseIdentity}>
-                      <span className={styles.overviewReference}>{response.incidentReference}</span>
-                      <strong>{response.title}</strong>
-                    </div>
-                    <span className={styles.overviewStatus}>{response.status}</span>
-                  </div>
-                  <dl className={styles.overviewResponseDetails}>
-                    <div>
-                      <dt>Team</dt>
-                      <dd>{response.team}</dd>
-                    </div>
-                    <div>
-                      <dt>Unit</dt>
-                      <dd>{response.unit}</dd>
-                    </div>
-                    <div>
-                      <dt>Updated</dt>
-                      <dd>{formatOverviewTimestamp(response.timestamp)}</dd>
-                    </div>
-                    <div>
-                      <dt>ETA</dt>
-                      <dd>{response.eta}</dd>
-                    </div>
-                  </dl>
-                  <span className={styles.overviewDispatchReference}>
-                    <Truck size={14} weight="bold" aria-hidden="true" />
-                    {response.dispatchReference}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className={styles.overviewEmptyState}>{responseEmptyMessage(model.access)}</p>
-          )}
-        </section>
-
-        <aside className={`${styles.overviewPanel} ${styles.overviewReadinessPanel}`} aria-labelledby="overview-readiness-title">
-          <div className={styles.overviewPanelHeader}>
-            <div>
-              <p className={styles.overviewSectionKicker}>Available capacity</p>
-              <h2 id="overview-readiness-title">Readiness</h2>
-            </div>
-            <UsersThree size={20} weight="bold" aria-hidden="true" />
-          </div>
-          {model.readiness.state === "ready" ? (
-            <ul className={styles.overviewReadinessList}>
-              {model.readiness.items.map((item) => (
-                <li key={item.key}>
-                  <div>
-                    <strong>{item.label}</strong>
-                    <span>{item.detail}</span>
-                  </div>
-                  <b>{item.value}</b>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className={styles.overviewEmptyState}>{model.readiness.message}</p>
-          )}
-          <p className={styles.overviewReadinessNote}>
-            Hospital capacity and stock thresholds are not shown without authoritative data.
-          </p>
-        </aside>
+          </article>;
+        })}
       </div>
     </section>
-  );
+
+    {notice ? <div className={styles.notice} role="status"><p>{notice}</p>{model.access === "requires-auth" ? <button type="button" onClick={openLogin}>Sign in to view<ArrowRight size={16} aria-hidden="true" /></button> : null}</div> : null}
+
+    <div className={styles.operationalGrid}>
+      <section className={`${styles.panel} ${styles.attentionPanel}`} aria-labelledby="overview-attention-title">
+        <SectionHeader id="overview-attention-title" title="Needs Attention" description="Reports and incidents that require operator review or assignment." icon={<WarningCircle size={31} weight="bold" />} href="/" linkLabel="View reports" />
+        {model.attention.length ? <ul className={styles.list} aria-label="Needs Attention records" tabIndex={0}>
+          {model.attention.map(item => <li key={item.source === "public" ? `report-${item.alertId}` : `incident-${item.incidentId}`}>
+            <Link className={styles.attentionRow} href={item.source === "public" ? "/" : "/incidents"}
+              onClick={item.source === "public" ? () => { setFilter("ALL"); selectAlert(item.alertId); } : undefined}>
+              <CategoryIcon category={item.category} />
+              <div className={styles.recordIdentity}><small>{item.source === "public" ? "Report" : "Incident"}</small><span title={item.reference}>{item.reference}</span></div>
+              <div className={styles.recordContent}><strong>{item.source === "public" ? mobileIncidentIcon(item.category).label : item.title}</strong><span className={styles.location}><MapPin size={13} aria-hidden="true" />{item.location}</span><span className={styles.attentionReason}>{item.reason}</span></div>
+              <RecordTime value={item.timestamp} />
+              <span className={styles.status} data-tone={item.source === "public" ? "received" : item.priority.toLowerCase()}>{item.source === "public" ? item.status : `${item.priority} · ${item.status}`}</span>
+              <CaretRight className={styles.rowArrow} size={17} aria-hidden="true" />
+            </Link>
+          </li>)}
+        </ul> : <div className={styles.empty}><CheckCircle size={28} aria-hidden="true" /><p>{emptyMessage(model.access, "attention")}</p></div>}
+      </section>
+
+      <section className={styles.panel} aria-labelledby="overview-responses-title">
+        <SectionHeader id="overview-responses-title" title="Active Responses" description="Current dispatches and their confirmed assignment status." icon={<CarProfile size={31} />} href="/dispatches" />
+        {model.activeResponses.length ? <ul className={styles.list} aria-label="Active Response records" tabIndex={0}>
+          {model.activeResponses.map(response => <li key={response.dispatchReference}>
+            <Link className={styles.responseRow} href="/dispatches">
+              <CategoryIcon category={response.category} />
+              <div className={styles.recordIdentity}><span title={response.incidentReference}>{response.incidentReference}</span><small title={response.dispatchReference}>{response.dispatchReference}</small></div>
+              <div className={styles.recordContent}><strong>{response.title}</strong><span className={styles.location}><MapPin size={13} aria-hidden="true" />{response.location}</span><span className={styles.assignment}>{response.team} · {response.unit}</span></div>
+              <div className={styles.responseState}><span className={styles.status} data-tone="response">{response.status}</span><RecordTime value={response.timestamp} /></div>
+              <CaretRight className={styles.rowArrow} size={17} aria-hidden="true" />
+            </Link>
+          </li>)}
+        </ul> : <div className={styles.empty}><CarProfile size={28} aria-hidden="true" /><p>{emptyMessage(model.access, "responses")}</p></div>}
+      </section>
+    </div>
+
+    <section className={`${styles.panel} ${styles.readiness}`} aria-labelledby="overview-readiness-title">
+      <SectionHeader id="overview-readiness-title" title="Operational Readiness" description="Current availability within the listed response resources." icon={<ChartBar size={29} />} href="/resources" linkLabel="View resources" />
+      {model.readiness.state === "ready" ? <ul className={styles.readinessList}>
+        {model.readiness.items.map(item => {
+          const Icon = item.key === "vehicles" ? Truck : UsersThree;
+          return <li key={item.key}><span className={styles.readinessIcon} aria-hidden="true"><Icon size={28} weight="fill" /></span>
+            <div className={styles.readinessContent}><div className={styles.readinessLabel}><span>{item.key === "teams" ? "Response Teams" : item.key === "responders" ? "Responder Units" : "Vehicles"}</span><strong>{item.value} <small>/ {item.total} listed</small></strong></div>
+              {item.total > 0 ? <meter aria-label={`${item.label} out of listed resources`} min={0} max={item.total} value={Number(item.value)} /> : <div className={styles.emptyTrack} />}
+              <p>{item.value} ready · {item.detail}</p>
+            </div>
+          </li>;
+        })}
+      </ul> : <p className={styles.readinessMessage}>{model.readiness.message}</p>}
+    </section>
+  </section>;
 }

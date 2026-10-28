@@ -12,6 +12,8 @@ import {
   filterIncidents,
   nextIncidentStatus,
   sumKnownPeopleAffected,
+  formatIncidentTimestamp,
+  incidentCoordinates,
 } from "./incidents-workspace-model";
 
 const openIncident: OperationalIncident = {
@@ -89,6 +91,20 @@ const missingPeopleReport: OperationalLinkedReport = {
 };
 
 describe("incidents workspace model", () => {
+  it("presents UTC instants in Philippine time without changing the stored timestamp", () => {
+    const input = "2026-10-27T18:24:00Z";
+    expect(formatIncidentTimestamp(input, "date")).toBe("Oct 28");
+    expect(formatIncidentTimestamp(input, "time")).toBe("2:24 AM");
+    expect(formatIncidentTimestamp(input)).toContain("PHT");
+    expect(input).toBe("2026-10-27T18:24:00Z");
+  });
+
+  it("keeps unavailable times and coordinates explicit", () => {
+    expect(formatIncidentTimestamp(null)).toBe("Time unavailable");
+    expect(formatIncidentTimestamp("invalid")).toBe("Time unavailable");
+    expect(incidentCoordinates({ ...openIncident, coordinates: { latitude: null, longitude: null } })).toBe("Location unavailable");
+    expect(incidentCoordinates(openIncident)).toBe("14.67600, 121.04370");
+  });
   it("filters by search and coded facets while sorting newest records first", () => {
     expect(
       filterIncidents([openIncident, respondingIncident], {

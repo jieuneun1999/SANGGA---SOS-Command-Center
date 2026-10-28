@@ -173,3 +173,16 @@ describe("facilities workspace model", () => {
     expect(getFacilityTabForKey("hospitals", "Enter")).toBeNull();
   });
 });
+
+
+describe("facility selection reconciliation", () => {
+  it("separates colliding raw IDs across categories and resolves removed records", () => {
+    const hospitals = [{ ...hospitalOne, id: "1" }, { ...hospitalTwo, id: "2" }];
+    const evacuationCenters = [{ ...evacuationCenter, id: "1" }];
+    expect(deriveFacilitiesWorkspaceModel(input({ hospitals, evacuationCenters, activeTab: "evacuation-centers", selectedFacilityKey: "hospital:1" })).selectedFacilityKey).toBe("evacuation-center:1");
+    expect(deriveFacilitiesWorkspaceModel(input({ hospitals: [hospitals[1]], selectedFacilityKey: "hospital:1" })).selectedFacilityKey).toBe("hospital:2");
+  });
+  it("searches a hospital's derived recorded activity when its status is absent", () => {
+    expect(deriveFacilitiesWorkspaceModel(input({ hospitals: [{ ...hospitalOne, status: null, isActive: "Y" }], search: "active" })).filteredFacilities).toHaveLength(1);
+  });
+});

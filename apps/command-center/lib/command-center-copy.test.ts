@@ -6,7 +6,8 @@ describe("command-center operations copy", () => {
   it("identifies the Quezon City command center and its Oracle-backed read model", () => {
     const visibleCopy = JSON.stringify(COMMAND_CENTER_COPY);
 
-    expect(visibleCopy).toContain("ResQCity Quezon City Command Center");
+    expect(visibleCopy).toContain("SANGGA Command Center, Quezon City");
+    expect(visibleCopy).not.toContain("ResQCity");
     expect(visibleCopy).toMatch(/Oracle read model/i);
     expect(visibleCopy).not.toMatch(/local synthetic|live demo|development boundary/i);
   });

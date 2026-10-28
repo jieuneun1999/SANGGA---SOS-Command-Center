@@ -11,7 +11,7 @@ const ROUTES = [
   },
   {
     path: "/overview",
-    heading: "Overview",
+    heading: "Citywide Situation Overview",
     headingSelector: "#overview-title",
     regionSelector: 'section[aria-labelledby="overview-title"]',
   },

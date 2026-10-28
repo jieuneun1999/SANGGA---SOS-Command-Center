@@ -19,20 +19,21 @@
 }
 
 .mapEnhanced {
+  animation: map-reveal 420ms cubic-bezier(0.16, 1, 0.3, 1);
   opacity: 1;
   pointer-events: auto;
-  transition: opacity 220ms ease;
 }
 
-/*
- * OpenFreeMap's dark basemap is deliberately restrained. The command wall
- * needs the same cool QC-blue separation as the reference while retaining
- * the real street, building, and place-label pixels underneath. Tint only
- * MapLibre's canvas so the live response markers and map chrome keep their
- * semantic status colours.
- */
-.map :global(.maplibregl-canvas) {
-  filter: saturate(0.9) brightness(1.06) contrast(1.08);
+@keyframes map-reveal {
+  from {
+    filter: blur(6px);
+    opacity: 0;
+  }
+
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
 }
 
 .loading {
@@ -66,6 +67,23 @@
   display: block;
   font-size: 0.61rem;
   margin-top: 0.18rem;
+}
+
+.mapTileStatus {
+  align-items: center;
+  background: rgb(7 13 20 / 0.94);
+  border: 1px solid var(--uxp02-border);
+  border-radius: var(--rc-radius-sm);
+  color: var(--rc-text-muted);
+  display: flex;
+  font-size: 11px;
+  gap: 7px;
+  left: 14px;
+  padding: 7px 10px;
+  pointer-events: none;
+  position: absolute;
+  top: 66px;
+  z-index: 5;
 }
 
 .mapSurface :global(.maplibregl-ctrl-attrib) {
@@ -104,11 +122,12 @@
   min-height: 1.75rem;
   min-width: 1.75rem;
   padding: 0;
-  transition: box-shadow 180ms ease, transform 180ms ease;
+  transition: box-shadow 180ms ease;
   width: 1.75rem;
 }
 
 .alertMarker {
+  z-index: 1;
   background: var(--rc-danger);
   border-radius: 50%;
   color: #fff;
@@ -151,21 +170,19 @@
   color: var(--rc-text);
 }
 
-.alertMarker:hover {
-  transform: scale(1.04);
-}
-
 .alertMarker:focus-visible {
   outline: 2px solid var(--rc-accent-bright);
   outline-offset: 3px;
 }
 
-.markerPulse {
-  animation: marker-pulse 2.8s ease-out 1;
-}
-
-.markerStatusVerified.markerPulse {
-  animation: none;
+.markerPulse.markerStatusReceived::before {
+  animation: marker-pulse 3s ease-out infinite;
+  border: 1px solid var(--rc-danger-bright);
+  border-radius: inherit;
+  content: "";
+  inset: -4px;
+  pointer-events: none;
+  position: absolute;
 }
 
 .overlayMarker {
@@ -181,13 +198,7 @@
   color: var(--rc-accent-bright);
 }
 
-.overlayevacuationCenters {
-  background: var(--rc-warning);
-}
 
-.overlayhospitals {
-  background: var(--rc-accent-bright);
-}
 
 .markerGlyph {
   align-items: center;
@@ -210,15 +221,14 @@
 
 @keyframes marker-pulse {
   0% {
-    box-shadow: 0 0 0 2px var(--uxp02-canvas), 0 0 0 0 color-mix(in srgb, var(--rc-danger-bright) 75%, transparent);
+    opacity: 0.55;
+    transform: scale(0.9);
   }
 
-  70% {
-    box-shadow: 0 0 0 2px var(--uxp02-canvas), 0 0 0 13px color-mix(in srgb, var(--rc-danger-bright) 0%, transparent);
-  }
-
+  70%,
   100% {
-    box-shadow: 0 0 0 2px var(--uxp02-canvas), 0 0 0 0 color-mix(in srgb, var(--rc-danger-bright) 0%, transparent);
+    opacity: 0;
+    transform: scale(1.65);
   }
 }
 
@@ -228,8 +238,9 @@
     transition: none;
   }
 
-  .markerPulse {
+  .markerPulse.markerStatusReceived::before {
     animation: none;
+    content: none;
   }
 
   .mapEnhanced {
@@ -309,7 +320,7 @@
 
 .mapLegendPanel span {
   align-items: center;
-  display: inline-flex;
+  display: flex;
   gap: 0.35rem;
 }
 
@@ -320,22 +331,10 @@
   width: 0.45rem;
 }
 
-.legendIncidentMarker {
-  background: var(--rc-danger);
-  box-shadow: 0 0 0 0.16rem color-mix(in srgb, var(--rc-danger) 24%, transparent);
-}
+.legendSelectedMarker { background: var(--rc-surface-3); box-shadow: 0 0 0 2px var(--rc-accent); }
+.legendReportMarker { background: var(--rc-text-muted); }
+.legendResponderMarker { background: var(--rc-surface-3); border: 1px solid var(--rc-accent-bright); }
 
-.legendIncomingMarker {
-  background: var(--rc-warning);
-}
-
-.legendMedicalMarker {
-  background: var(--rc-success);
-}
-
-.legendFacilityMarker {
-  background: var(--rc-accent-bright);
-}
 
 .mapStatus {
   bottom: 0.8rem;
@@ -371,14 +370,6 @@
   min-height: 0;
 }
 
-.map :global(.maplibregl-canvas) {
-  filter: sepia(0.8) hue-rotate(160deg) saturate(2) brightness(1.3) contrast(1.05);
-}
-
-.mapEnhanced {
-  transition: opacity 180ms ease;
-}
-
 .mapSurfaceLoading .mapControls,
 .mapSurfaceLoading .mapLegendPanel,
 .mapSurfaceLoading .mapStatus {
@@ -399,16 +390,14 @@
   z-index: 4;
 }
 
-.mapLoadingSurface::before {
-  border: 1px solid color-mix(in srgb, var(--uxp02-border) 72%, transparent);
-  content: "";
-  inset: 1rem;
-  pointer-events: none;
-  position: absolute;
-}
-
 .mapLoadingSurfaceReady {
   opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+}
+
+.mapLoadingSurfaceReady .mapLoadingSignal::after {
+  animation: none;
 }
 
 .mapLoadingContent {
@@ -421,32 +410,44 @@
 }
 
 .mapLoadingSignal {
-  display: flex;
-  gap: 0.24rem;
-  margin-bottom: 0.15rem;
-}
-
-.mapLoadingSignal i {
-  background: var(--rc-accent-bright);
+  align-items: center;
+  border: 1px solid var(--uxp02-border);
   border-radius: 50%;
-  display: block;
-  height: 0.36rem;
-  opacity: 0.45;
-  width: 0.36rem;
+  color: var(--rc-text-muted);
+  display: flex;
+  height: 80px;
+  justify-content: center;
+  margin-bottom: 14px;
+  position: relative;
+  width: 80px;
 }
 
-.mapLoadingSignal i:nth-child(2) {
-  opacity: 0.75;
+.mapLoadingSignal::after {
+  animation: map-loading-turn 2.4s linear infinite;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  border-top-color: var(--rc-accent-action);
+  content: "";
+  inset: -1px;
+  position: absolute;
 }
 
-.mapLoadingSignal i:nth-child(3) {
-  opacity: 1;
+.mapLoadingPin {
+  color: var(--rc-accent-bright);
+  position: absolute;
+  right: 17px;
+  top: 17px;
+}
+
+@keyframes map-loading-turn {
+  to { transform: rotate(360deg); }
 }
 
 .mapLoadingContent strong {
   color: var(--rc-text);
-  font-size: clamp(0.75rem, 1vw, 1.05rem);
-  letter-spacing: 0.16em;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .mapLoadingContent p {
@@ -474,7 +475,7 @@
   pointer-events: auto;
   right: 0.7rem;
   top: 0.7rem;
-  width: 3rem;
+  width: 40px;
   z-index: 8;
 }
 
@@ -486,9 +487,9 @@
   color: var(--rc-text-muted);
   cursor: pointer;
   display: flex;
-  height: 3rem;
-  min-height: 3rem;
-  min-width: 3rem;
+  height: 40px;
+  min-height: 40px;
+  min-width: 40px;
   justify-content: center;
   padding: 0;
   width: 100%;
@@ -510,6 +511,8 @@
   color: var(--rc-text-subtle);
 }
 
+.mapControls button[aria-pressed="true"] { color: var(--rc-accent-bright); background: var(--uxp02-surface-3); }
+
 .mapControls button:disabled {
   cursor: not-allowed;
   opacity: 0.5;
@@ -523,15 +526,19 @@
   background: color-mix(in srgb, var(--uxp02-canvas-elevated) 96%, transparent);
   border: 1px solid var(--uxp02-border);
   border-radius: var(--rc-radius-md);
-  bottom: 0.7rem;
+  bottom: 30px;
   color: var(--rc-text-muted);
   font-size: 12px;
   gap: 0.36rem;
   left: 0.7rem;
   padding: 0.55rem 0.65rem;
-  width: min(13rem, calc(100% - 1.4rem));
+  width: min(180px, calc(100% - 1.4rem));
   z-index: 8;
+  display: block;
 }
+
+.mapLegendPanel summary { color: var(--rc-text); cursor: pointer; font-size: 11px; font-weight: 600; line-height: 20px; }
+.mapLegendPanel span { margin-top: 6px; font-size: 11px; }
 
 .mapLegendPanel strong {
   color: var(--rc-text);
@@ -623,13 +630,11 @@
     0 0 0 3px var(--rc-accent-action),
     0 4px 10px rgb(0 0 0 / 0.42);
   isolation: isolate;
-  transform: scale(1.06);
   z-index: 2;
 }
 
 .mapSurfacePreview .markerSelected {
   box-shadow: 0 0 0 2px var(--uxp02-canvas), 0 0 0 3px var(--uxp02-border-strong);
-  transform: none;
 }
 
 .markerGlyph {
@@ -654,6 +659,10 @@
   .mapLoadingSurface {
     transition: none;
   }
+
+  .mapLoadingSignal::after {
+    animation: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -675,3 +684,18 @@
     min-width: 48px;
   }
 }
+
+/* Shared facility reference symbols never inherit SOS pulse or transform transitions. */
+.facilityMarker { width:34px; height:34px; padding:0; border:1px solid #344a50; border-radius:7px; background:transparent; display:grid; place-items:center; cursor:default; }
+.facilityMarker > span { width:32px; height:32px; border-radius:6px; }
+.facilityMarker svg { width:24px; height:24px; }
+button.facilityMarker { cursor:pointer; }
+.facilityMarker[data-selected="true"] { border-color:#8cc7f5; outline:2px solid #268cff; outline-offset:3px; z-index:3; }
+.facilityMarker:focus-visible { outline:2px solid #f5f7fb; outline-offset:3px; }
+.mapLegendPanel [data-facility-symbol] { width:24px; height:24px; border-radius:4px; }
+.mapLegendPanel [data-facility-symbol] svg { width:19px; height:19px; }
+.mapLegendPanel small { font-size:10px; line-height:1.5; color:var(--rc-text-muted); }
+
+.mapLegendPanel span[data-facility-symbol] { margin:0; }
+
+.facilitySurface .mapLegendPanel { pointer-events:auto; }

@@ -8,7 +8,11 @@ import type {
 
 export type ResourceFilters = {
   search: string;
+  status?: string;
+  categoryCode?: string;
 };
+
+export type ResourceCategory = "team" | "vehicle" | "inventory";
 
 export const DEFAULT_RESOURCE_FILTERS: ResourceFilters = {
   search: "",
@@ -77,6 +81,7 @@ export type ResourceAssetProjection =
   | ResourceInventoryProjection;
 
 export type ResourcesWorkspaceInput = {
+  category: ResourceCategory;
   teams: readonly OperationalTeam[];
   responders: readonly OperationalResponder[];
   vehicles: readonly OperationalVehicle[];
@@ -87,6 +92,8 @@ export type ResourcesWorkspaceInput = {
 
 export type ResourcesWorkspaceModel = {
   summary: ResourceSummary;
+  counts: Record<ResourceCategory, number>;
+  activeRows: readonly ResourceAssetProjection[];
   teamRows: readonly ResourceTeamProjection[];
   vehicleRows: readonly ResourceVehicleProjection[];
   inventoryRows: readonly ResourceInventoryProjection[];
@@ -174,7 +181,7 @@ function projectTeams(
     }))
     .filter((team) =>
       matchesSearch(
-        [team.teamCode, team.teamName, team.statusCode],
+        [team.teamCode, team.teamName, team.statusCode, team.statusLabel],
         search,
       ),
     )
@@ -212,6 +219,7 @@ function projectVehicles(
           vehicle.teamCode,
           vehicle.teamName,
           vehicle.statusCode,
+          vehicle.statusLabel,
         ],
         search,
       ),
@@ -303,21 +311,20 @@ export function deriveResourcesWorkspaceModel(
   input: ResourcesWorkspaceInput,
 ): ResourcesWorkspaceModel {
   const search = input.filters.search.trim().toLowerCase();
-  const teamRows = projectTeams(input.teams, search);
-  const vehicleRows = projectVehicles(input.vehicles, input.teams, search);
-  const inventoryRows = projectInventory(input.inventory, search);
-  const rows: readonly ResourceAssetProjection[] = [
-    ...teamRows,
-    ...vehicleRows,
-    ...inventoryRows,
-  ];
+  const status = normalized(input.filters.status);
+  const categoryCode = normalized(input.filters.categoryCode);
+  const teamRows = projectTeams(input.teams, search).filter(row => !status || normalized(row.statusCode) === status);
+  const vehicleRows = projectVehicles(input.vehicles, input.teams, search).filter(row => !status || normalized(row.statusCode) === status);
+  const inventoryRows = projectInventory(input.inventory, search).filter(row => !categoryCode || (normalized(row.categoryCode) || "UNCLASSIFIED") === categoryCode);
+  const rowsByCategory = { team: teamRows, vehicle: vehicleRows, inventory: inventoryRows };
+  const rows: readonly ResourceAssetProjection[] = rowsByCategory[input.category];
   const selectedAsset = resolveSelectedAsset(rows, input.selectedAssetKey);
 
   return {
     summary: {
       teamsReady: input.teams.filter(isReadyTeam).length,
-      personnelReady: input.responders.length,
-      vehiclesReady: input.vehicles.length,
+      personnelReady: input.responders.filter(row => normalized(row.statusCode) === "AVAILABLE").length,
+      vehiclesReady: input.vehicles.filter(row => normalized(row.statusCode) === "AVAILABLE").length,
       equipmentAvailable: summarizeInventory(
         input.inventory,
         (item) => normalized(item.categoryCode) === "EQUIPMENT",
@@ -331,6 +338,8 @@ export function deriveResourcesWorkspaceModel(
         true,
       ),
     },
+    counts: { team: input.teams.length, vehicle: input.vehicles.length, inventory: input.inventory.length },
+    activeRows: rows,
     teamRows,
     vehicleRows,
     inventoryRows,

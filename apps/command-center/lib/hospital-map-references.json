@@ -1,0 +1,123 @@
+[
+  {
+    "code": "QC-HOSP-001",
+    "name": "Novaliches District Hospital",
+    "latitude": 14.70039,
+    "longitude": 121.0343,
+    "sourceLabel": "OpenStreetMap via Mapcarta",
+    "sourceUrl": "https://mapcarta.com/Novaliches_District_Hospital_R17896272",
+    "featureUrl": "https://www.openstreetmap.org/relation/17896272",
+    "licenseUrl": "https://www.openstreetmap.org/copyright",
+    "checkedOn": "2026-10-28"
+  },
+  {
+    "code": "QC-HOSP-002",
+    "name": "Quezon City General Hospital",
+    "latitude": 14.66092,
+    "longitude": 121.01869,
+    "sourceLabel": "OpenStreetMap via Mapcarta",
+    "sourceUrl": "https://mapcarta.com/Quezon_City_General_Hospital_R14582129",
+    "featureUrl": "https://www.openstreetmap.org/relation/14582129",
+    "licenseUrl": "https://www.openstreetmap.org/copyright",
+    "checkedOn": "2026-10-28"
+  },
+  {
+    "code": "QC-HOSP-003",
+    "name": "Rosario Maclang Bautista General Hospital",
+    "latitude": 14.6861,
+    "longitude": 121.0891,
+    "sourceLabel": "OpenStreetMap via Mapcarta",
+    "sourceUrl": "https://mapcarta.com/W784554612",
+    "featureUrl": "https://www.openstreetmap.org/way/784554612",
+    "licenseUrl": "https://www.openstreetmap.org/copyright",
+    "checkedOn": "2026-10-28"
+  },
+  {
+    "code": "QC-HOSP-004",
+    "name": "National Children's Hospital",
+    "latitude": 14.62031,
+    "longitude": 121.02093,
+    "sourceLabel": "Wikidata",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q114352381",
+    "revision": 2548815798,
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "checkedOn": "2026-10-28"
+  },
+  {
+    "code": "QC-HOSP-005",
+    "name": "Philippine Orthopedic Center",
+    "latitude": 14.6275,
+    "longitude": 121.003056,
+    "sourceLabel": "Wikidata",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7185182",
+    "revision": 2560714912,
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "checkedOn": "2026-10-28"
+  },
+  {
+    "code": "QC-HOSP-006",
+    "name": "Quirino Memorial Medical Center",
+    "latitude": 14.6222,
+    "longitude": 121.07238,
+    "sourceLabel": "Wikidata",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q118868597",
+    "revision": 2388451713,
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "checkedOn": "2026-10-28"
+  },
+  {
+    "code": "QC-HOSP-007",
+    "name": "Lung Center of the Philippines",
+    "latitude": 14.646948,
+    "longitude": 121.045877,
+    "sourceLabel": "Wikidata",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6704245",
+    "revision": 2560756643,
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "checkedOn": "2026-10-28"
+  },
+  {
+    "code": "QC-HOSP-008",
+    "name": "Philippine Children's Medical Center",
+    "latitude": 14.64756,
+    "longitude": 121.04131,
+    "sourceLabel": "Wikidata",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q31810116",
+    "revision": 2560689758,
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "checkedOn": "2026-10-28"
+  },
+  {
+    "code": "QC-HOSP-009",
+    "name": "National Kidney and Transplant Institute",
+    "latitude": 14.64719,
+    "longitude": 121.04723,
+    "sourceLabel": "Wikidata",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q6973916",
+    "revision": 2560753756,
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "checkedOn": "2026-10-28"
+  },
+  {
+    "code": "QC-HOSP-010",
+    "name": "Philippine Heart Center",
+    "latitude": 14.643611,
+    "longitude": 121.048333,
+    "sourceLabel": "Wikidata",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2144614",
+    "revision": 2523269571,
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "checkedOn": "2026-10-28"
+  },
+  {
+    "code": "QC-HOSP-011",
+    "name": "East Avenue Medical Center",
+    "latitude": 14.642036,
+    "longitude": 121.04732,
+    "sourceLabel": "Wikidata",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q28449283",
+    "revision": 2560705036,
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "checkedOn": "2026-10-28"
+  }
+]

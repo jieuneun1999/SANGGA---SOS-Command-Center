@@ -4,14 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { Minus } from "@phosphor-icons/react/dist/csr/Minus";
 import { NavigationArrow } from "@phosphor-icons/react/dist/csr/NavigationArrow";
 import { Plus } from "@phosphor-icons/react/dist/csr/Plus";
-import { StackSimple } from "@phosphor-icons/react/dist/csr/StackSimple";
+import { Cube } from "@phosphor-icons/react/dist/csr/Cube";
+import { MapTrifold } from "@phosphor-icons/react/dist/csr/MapTrifold";
+import { MapPin } from "@phosphor-icons/react/dist/csr/MapPin";
 import {
   AttributionControl,
   ErrorEvent,
   GeoJSONSource,
   Map as MapLibreMap,
   Marker,
-  NavigationControl,
   setWorkerUrl,
 } from "maplibre-gl";
 
@@ -30,7 +31,7 @@ import {
   getMapConfig,
   getMapCameraPolicy,
   OPENFREEMAP_ATTRIBUTION,
-  OPENFREEMAP_STYLE_URL,
+  type MapViewMode,
 } from "../lib/map-config";
 import {
   EMPTY_OPERATIONAL_LINKS,
@@ -44,6 +45,8 @@ import {
   QUEZON_CITY_BOUNDARY_SOURCE_ID,
 } from "../lib/quezon-city-boundary";
 
+import { FACILITY_SYMBOLS, facilityMarkerKey, hasFacilityCoordinates, type FacilityKind } from "../lib/facility-symbols";
+import { FacilitySymbol, createFacilitySymbol } from "./facility-symbol";
 import styles from "./map-view.module.css";
 
 export const SVG_MAP_WIDTH = 1000;
@@ -143,6 +146,8 @@ export type MapViewProps = {
   markerSemantics?: AlertMarkerSemantics;
   legendMode?: MapLegendMode;
   presentation?: "full" | "preview";
+  focusRequest?: number;
+  facilitySelection?: { category: FacilityKind; selectedKey: string | null; onSelect: (key: string) => void; focusRequest?: number };
 };
 
 type AttributionDisclosureElement = Pick<HTMLElement, "removeAttribute"> & {
@@ -180,7 +185,7 @@ export const OPERATIONAL_LINK_SOURCE_ID = "resqcity-operational-links";
 export const OPERATIONAL_LINK_HALO_LAYER_ID = "resqcity-operational-links-halo";
 export const OPERATIONAL_LINK_LAYER_ID = "resqcity-operational-links-assigned";
 
-export function MapLoadingSurface({ mapReady }: { mapReady: boolean }) {
+export function MapLoadingSurface({ mapReady, facilities = false, failed = false }: { mapReady: boolean; facilities?: boolean; failed?: boolean }) {
   return (
     <div
       className={`${styles.mapLoadingSurface} ${mapReady ? styles.mapLoadingSurfaceReady : ""}`}
@@ -191,12 +196,11 @@ export function MapLoadingSurface({ mapReady }: { mapReady: boolean }) {
     >
       <div className={styles.mapLoadingContent}>
         <span className={styles.mapLoadingSignal} aria-hidden="true">
-          <i />
-          <i />
-          <i />
+          <MapTrifold size={38} weight="light" />
+          <MapPin className={styles.mapLoadingPin} size={18} weight="fill" />
         </span>
-        <strong>INITIALIZING LIVE MAP</strong>
-        <p>Loading verified map context and response layers.</p>
+        <strong>{failed ? "Map unavailable" : facilities ? "Preparing the facilities map" : "Preparing the operations map"}</strong>
+        <p>{failed ? "Street-map data could not load. Facility records remain available; reload to retry the map." : facilities ? "Loading streets, labels and facility locations." : "Loading streets, labels and report locations."}</p>
       </div>
     </div>
   );
@@ -211,7 +215,7 @@ function responsiveQcZoom(containerWidth: number, baseZoom: number): number {
   return Math.min(baseZoom + 2.25, baseZoom + Math.log2(containerWidth / REFERENCE_MAP_WIDTH));
 }
 
-type LayerName = "responders" | "evacuationCenters" | "hospitals";
+type LayerName = "responders";
 
 function validCoordinates(
   coordinates: OperationsCoordinates | undefined,
@@ -328,8 +332,6 @@ function markerGlyphMarkup(label: string): string {
     SUPPLY: '<path d="m5 8 7-4 7 4v9l-7 3-7-3V8Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/><path d="m5 8 7 4 7-4M12 12v8" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/>',
     OTHER: '<circle cx="12" cy="12" fill="currentColor" r="3"/>',
     R: '<path d="M5 18 18 5M9 5h9v9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>',
-    E: '<path d="m4 10 8-6 8 6v9H4v-9Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/><path d="M9 19v-5h6v5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
-    H: '<path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8"/>',
   };
   return glyphs[label] ?? glyphs.OTHER;
 }
@@ -449,6 +451,33 @@ export function getHospitalMarkerLabel(hospital: OperationsHospital): string {
   return `${name} · ${getHospitalStatusLabel(hospital)}`;
 }
 
+export function createFacilityMarker(kind: FacilityKind, id: string, name: string, status: string, onSelect?: (key: string) => void): HTMLElement {
+  const element = document.createElement(onSelect ? "button" : "div");
+  if (element instanceof HTMLButtonElement) element.type = "button";
+  else element.setAttribute("role", "img");
+  const label = `${FACILITY_SYMBOLS[kind].label}: ${name} · ${status}`;
+  element.className = styles.facilityMarker;
+  element.dataset.facilityKey = facilityMarkerKey(kind, id);
+  element.setAttribute("aria-label", label);
+  element.title = label;
+  element.append(createFacilitySymbol(kind));
+  if (onSelect) {
+    element.setAttribute("aria-pressed", "false");
+    element.addEventListener("click", event => { event.stopPropagation(); onSelect(facilityMarkerKey(kind, id)); });
+  }
+  return element;
+}
+
+function syncFacilityMarkers(markers: Map<string, Marker>, selectedKey: string | null) {
+  for (const [key, marker] of markers) {
+    if (!key.startsWith("hospital:") && !key.startsWith("evacuation-center:")) continue;
+    const element = marker.getElement();
+    const selected = key === selectedKey;
+    element.dataset.selected = String(selected);
+    if (element.tagName === "BUTTON") element.setAttribute("aria-pressed", String(selected));
+  }
+}
+
 export default function MapView({
   alerts,
   responders,
@@ -462,7 +491,14 @@ export default function MapView({
   markerSemantics = DEFAULT_ALERT_MARKER_SEMANTICS,
   legendMode = "operations",
   presentation = "full",
+  focusRequest = 0,
+  facilitySelection,
 }: MapViewProps) {
+  const facilityCategory = facilitySelection?.category;
+  const facilitySelectionRef = useRef(facilitySelection);
+  const facilityCameraRef = useRef("");
+  const [mapFailed, setMapFailed] = useState(false);
+  useEffect(() => { facilitySelectionRef.current = facilitySelection; }, [facilitySelection]);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markerRefs = useRef<Map<string, Marker>>(new Map());
@@ -471,11 +507,17 @@ export default function MapView({
   const cameraSelectionRef = useRef<string | null>(null);
   const initialCameraStateRef = useRef(false);
   const selectedAlertIdRef = useRef<string | null>(selectedAlertId);
+  const initialSelectionRef = useRef(alerts.find(alert => alert.id === selectedAlertId));
   const operationalLinksRef = useRef<OperationalLinks>(operationalLinks);
   const [mapReady, setMapReady] = useState(false);
+  const [mapDetailLoading, setMapDetailLoading] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [viewMode, setViewMode] = useState<MapViewMode>("2d");
+  const [mapWidth, setMapWidth] = useState(0);
+  const focusRequestRef = useRef(focusRequest);
   const mapSurfaceClassName = [
     styles.mapSurface,
+    facilityCategory ? styles.facilitySurface : "",
     presentation === "preview" ? styles.mapSurfacePreview : "",
     mapReady ? styles.mapSurfaceReady : styles.mapSurfaceLoading,
   ].join(" ");
@@ -488,12 +530,7 @@ export default function MapView({
       "(prefers-reduced-motion: reduce)",
     ).matches;
     setReducedMotion(prefersReducedMotion);
-    // OpenFreeMap's maintained dark style is the runtime default. The local
-    // StyleSpecification remains available from map-config for deterministic
-    // consumers/tests, but the hosted style keeps source/layer/font metadata
-    // in lockstep with the public vector tiles so MapLibre can finish loading.
-    const configuredStyle =
-      process.env.NEXT_PUBLIC_MAP_STYLE_URL?.trim() || OPENFREEMAP_STYLE_URL;
+    const configuredStyle = process.env.NEXT_PUBLIC_MAP_STYLE_URL?.trim();
     const config = getMapConfig(configuredStyle, {
       reducedMotion: prefersReducedMotion,
     });
@@ -511,16 +548,56 @@ export default function MapView({
       `https://unpkg.com/maplibre-gl@6.6.0/dist/${mapLibreWorkerFile}`,
     );
 
+    const previewTarget = presentation === "preview" && initialSelectionRef.current
+      ? getSelectionCameraTarget(initialSelectionRef.current, 14)
+      : null;
     const map = new MapLibreMap({
       container: mapContainer,
-      center: config.center,
-      zoom: responsiveQcZoom(mapContainer.clientWidth, config.zoom),
+      center: previewTarget?.center ?? config.center,
+      zoom: previewTarget?.zoom ?? responsiveQcZoom(mapContainer.clientWidth, config.zoom),
       style: config.style,
       attributionControl: false,
     });
     mapRef.current = map;
+    let tileStatusTimer: ReturnType<typeof setTimeout> | undefined;
+    const clearTileStatus = () => {
+      clearTimeout(tileStatusTimer);
+      tileStatusTimer = undefined;
+      setMapDetailLoading(false);
+    };
+    const scheduleTileStatus = () => {
+      if (presentation !== "full" || !mapReadyRef.current || tileStatusTimer !== undefined) return;
+      tileStatusTimer = setTimeout(() => {
+        tileStatusTimer = undefined;
+        setMapDetailLoading(mapReadyRef.current && !map.areTilesLoaded());
+      }, 180);
+    };
+    map.on("sourcedataloading", scheduleTileStatus);
+    map.on("idle", clearTileStatus);
     const removeMissingStyleImageResolver = installMissingStyleImageResolver(map);
-    map.addControl(new NavigationControl({ showCompass: true }), "top-right");
+    const reflectCamera = () => {
+      mapContainer.dataset.cameraPitch = map.getPitch().toFixed(2);
+      mapContainer.dataset.cameraBearing = map.getBearing().toFixed(2);
+      mapContainer.dataset.cameraLongitude = map.getCenter().lng.toFixed(6);
+      mapContainer.dataset.cameraLatitude = map.getCenter().lat.toFixed(6);
+    };
+    const markMapBusy = () => { mapContainer.dataset.mapIdle = "false"; };
+    const markMapIdle = () => {
+      mapContainer.dataset.mapIdle = String(map.areTilesLoaded() && map.isStyleLoaded() && !map.isMoving());
+      reflectCamera();
+    };
+    map.on("moveend", reflectCamera);
+    map.on("movestart", markMapBusy);
+    map.on("resize", markMapBusy);
+    map.on("dataloading", markMapBusy);
+    map.on("idle", markMapIdle);
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => {
+      setReducedMotion(motionPreference.matches);
+      if (motionPreference.matches) setViewMode("2d");
+      config.camera.reducedMotion = motionPreference.matches;
+    };
+    motionPreference.addEventListener("change", updateMotion);
     const attributionOptions = {
       compact: true,
       customAttribution: OPENFREEMAP_ATTRIBUTION,
@@ -613,7 +690,7 @@ export default function MapView({
     };
     const addMapOverlays = () => {
       addQuezonCityBoundary();
-      addOperationalRelationshipLayers();
+      if (!facilitySelectionRef.current) addOperationalRelationshipLayers();
     };
     const markReady = () => {
       if (mapReadyRef.current) return;
@@ -627,28 +704,34 @@ export default function MapView({
       )
         return;
       mapReadyRef.current = true;
+      setMapFailed(false);
       setMapReady(true);
-      map.resize();
+      reflectCamera();
     };
     const reportMapError = (event: ErrorEvent) => {
       console.error("[ResQCity] MapLibre error", event.error);
+      if (facilitySelectionRef.current && !mapReadyRef.current) setMapFailed(true);
     };
     map.on("error", reportMapError);
     map.on("style.load", addMapOverlays);
-    map.on("load", markReady);
-    // `idle` is the reliable readiness signal when a style is fetched from a
-    // URL. A final render check covers browsers where the initial load event
-    // races the worker's first completed frame without exposing a blank map.
+    // Reveal only after tiles, label placement and the initial layout settle.
+    // Load/render can fire before the final symbol-placement frame.
     map.on("idle", markReady);
-    map.on("render", markReady);
     const markers = markerRefs.current;
 
     return () => {
-      map.off("load", markReady);
+      clearTimeout(tileStatusTimer);
+      map.off("sourcedataloading", scheduleTileStatus);
+      map.off("idle", clearTileStatus);
       map.off("style.load", addMapOverlays);
       map.off("idle", markReady);
-      map.off("render", markReady);
       map.off("error", reportMapError);
+      map.off("moveend", reflectCamera);
+      map.off("movestart", markMapBusy);
+      map.off("resize", markMapBusy);
+      map.off("dataloading", markMapBusy);
+      map.off("idle", markMapIdle);
+      motionPreference.removeEventListener("change", updateMotion);
       removeMissingStyleImageResolver();
       markers.forEach((marker) => marker.remove());
       markers.clear();
@@ -659,6 +742,7 @@ export default function MapView({
       cameraSelectionRef.current = null;
       initialCameraStateRef.current = false;
       setMapReady(false);
+      setMapDetailLoading(false);
       setReducedMotion(false);
     };
   }, [presentation]);
@@ -666,28 +750,32 @@ export default function MapView({
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
+    let previousWidth = 0;
+    let previousHeight = 0;
     const resizeMap = () => {
+      const container = map.getContainer();
+      if (container.clientWidth === previousWidth && container.clientHeight === previousHeight) return;
+      previousWidth = container.clientWidth;
+      previousHeight = container.clientHeight;
       map.resize();
-      const config = configRef.current;
-      if (!config || map.isMoving()) return;
-      const viewportWidth = map.getContainer().clientWidth;
-      const zoom = responsiveQcZoom(viewportWidth, config.zoom);
-      if (Math.abs(map.getZoom() - zoom) > 0.15) {
-        map.jumpTo({ zoom });
-      }
-      const cameraPolicy = getMapCameraPolicy({
-        viewportWidth,
-        selectedIncident: selectedAlertIdRef.current !== null,
-        zoom: map.getZoom(),
-        reducedMotion: config.camera.reducedMotion,
-      });
-      if (cameraPolicy.pitch === 0 && map.getPitch() !== 0) {
-        map.jumpTo({ pitch: 0 });
-      }
+      setMapWidth(previousWidth);
     };
+    const observer = new ResizeObserver(resizeMap);
+    observer.observe(map.getContainer());
+    resizeMap();
     window.addEventListener("resize", resizeMap);
-    return () => window.removeEventListener("resize", resizeMap);
-  }, [mapReady]);
+    return () => { observer.disconnect(); window.removeEventListener("resize", resizeMap); };
+  }, [presentation]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const policy = getMapCameraPolicy({ viewportWidth: mapWidth, zoom: map.getZoom(), viewMode, reducedMotion });
+    if (Math.abs(map.getPitch() - policy.pitch) < 0.1 && (viewMode !== "2d" || map.getBearing() === 0)) return;
+    const camera = { pitch: policy.pitch, ...(viewMode === "2d" ? { bearing: 0 } : {}) };
+    if (policy.transition === "jump") map.jumpTo(camera);
+    else map.easeTo({ ...camera, duration: policy.duration });
+  }, [mapReady, mapWidth, reducedMotion, viewMode]);
 
   useEffect(() => {
     selectedAlertIdRef.current = selectedAlertId;
@@ -696,13 +784,13 @@ export default function MapView({
   useEffect(() => {
     operationalLinksRef.current = operationalLinks;
     const map = mapRef.current;
-    if (!map || !mapReady) return;
+    if (!map) return;
 
     const source = map.getSource(OPERATIONAL_LINK_SOURCE_ID);
-    if (source instanceof GeoJSONSource) {
+    if (!facilitySelectionRef.current && source instanceof GeoJSONSource) {
       source.setData(operationalLinks);
     }
-  }, [mapReady, operationalLinks]);
+  }, [operationalLinks]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -712,7 +800,7 @@ export default function MapView({
     markerRefs.current.clear();
     const reducedMotion = configRef.current?.camera.reducedMotion ?? false;
     const duplicateCounts = new Map<string, number>();
-    for (const alert of alerts) {
+    for (const alert of facilityCategory ? [] : alerts) {
       const coordinates = getAlertCoordinates(alert);
       if (validCoordinates(coordinates)) {
         const key = coordinateKey(coordinates);
@@ -721,7 +809,7 @@ export default function MapView({
     }
     const duplicateRanks = new Map<string, number>();
 
-    for (const alert of alerts) {
+    for (const alert of facilityCategory ? [] : alerts) {
       const coordinates = getAlertCoordinates(alert);
       if (!validCoordinates(coordinates)) continue;
       const key = coordinateKey(coordinates);
@@ -743,7 +831,7 @@ export default function MapView({
       markerRefs.current.set(`alert:${alert.id}`, marker);
     }
 
-    if (layers.responders) {
+    if (!facilityCategory && layers.responders) {
       for (const responder of responders) {
         if (!validCoordinates(responder.coordinates)) continue;
         const label = responder.vehicleCode?.slice(-2) || "R";
@@ -764,15 +852,11 @@ export default function MapView({
       }
     }
 
-    if (layers.evacuationCenters) {
+    if (layers.evacuationCenters && (!facilityCategory || facilityCategory === "evacuation-center")) {
       for (const center of evacuationCenters) {
-        if (!validCoordinates(center.coordinates)) continue;
+        if (!hasFacilityCoordinates(center.coordinates)) continue;
         const marker = new Marker({
-          element: createOverlayMarker(
-            "evacuationCenters",
-            "E",
-            `${center.name || center.code || "Evacuation site"} · ${center.statusLabel || center.status || "status unknown"}`,
-          ),
+          element: createFacilityMarker("evacuation-center", center.id, center.name || center.code || "Name unavailable", center.statusLabel || center.status || "Status unavailable", facilityCategory ? key => facilitySelectionRef.current?.onSelect(key) : undefined),
           anchor: "center",
         })
           .setLngLat([
@@ -780,19 +864,15 @@ export default function MapView({
             center.coordinates.latitude,
           ])
           .addTo(map);
-        markerRefs.current.set(`center:${center.id}`, marker);
+        markerRefs.current.set(facilityMarkerKey("evacuation-center", center.id), marker);
       }
     }
 
-    if (layers.hospitals) {
+    if (layers.hospitals && (!facilityCategory || facilityCategory === "hospital")) {
       for (const hospital of hospitals) {
-        if (!validCoordinates(hospital.coordinates)) continue;
+        if (!hasFacilityCoordinates(hospital.coordinates)) continue;
         const marker = new Marker({
-          element: createOverlayMarker(
-            "hospitals",
-            "H",
-            getHospitalMarkerLabel(hospital),
-          ),
+          element: createFacilityMarker("hospital", hospital.id, hospital.name || hospital.code || "Name unavailable", getHospitalStatusLabel(hospital), facilityCategory ? key => facilitySelectionRef.current?.onSelect(key) : undefined),
           anchor: "center",
         })
           .setLngLat([
@@ -800,10 +880,11 @@ export default function MapView({
             hospital.coordinates.latitude,
           ])
           .addTo(map);
-        markerRefs.current.set(`hospital:${hospital.id}`, marker);
+        markerRefs.current.set(facilityMarkerKey("hospital", hospital.id), marker);
       }
     }
 
+    syncFacilityMarkers(markerRefs.current, facilitySelectionRef.current?.selectedKey ?? null);
     // A snapshot/layer refresh can rebuild the marker set while the selected
     // report remains unchanged. Apply the current class to the new elements
     // here without making selectedAlertId a marker-building dependency.
@@ -822,7 +903,26 @@ export default function MapView({
     onSelectAlert,
     responders,
     markerSemantics,
+    facilityCategory,
   ]);
+
+  useEffect(() => {
+    if (!facilitySelection) return;
+    if (mapReady) syncFacilityMarkers(markerRefs.current, facilitySelection.selectedKey);
+    const map = mapRef.current;
+    if (!map) return;
+    const records = facilitySelection.category === "hospital" ? hospitals : evacuationCenters;
+    const record = records.find(item => facilityMarkerKey(facilitySelection.category, item.id) === facilitySelection.selectedKey);
+    if (!record || !hasFacilityCoordinates(record.coordinates)) { facilityCameraRef.current = ""; return; }
+    const { latitude, longitude } = record.coordinates;
+    const targetKey = `${facilitySelection.selectedKey}:${latitude}:${longitude}:${facilitySelection.focusRequest ?? 0}`;
+    if (facilityCameraRef.current === targetKey) return;
+    const initial = !facilityCameraRef.current;
+    facilityCameraRef.current = targetKey;
+    const camera = { center: [longitude, latitude] as [number, number], zoom: Math.max(13, Math.min(map.getZoom(), 14)), padding: { top: 48, right: 48, bottom: 48, left: 48 } };
+    if (initial || reducedMotion || !mapReady) map.jumpTo(camera);
+    else map.easeTo({ ...camera, duration: 360 });
+  }, [mapReady, facilitySelection, hospitals, evacuationCenters, reducedMotion]);
 
   useEffect(() => {
     if (!mapReady) return;
@@ -838,21 +938,25 @@ export default function MapView({
     const map = mapRef.current;
     if (!map || !mapReady) return;
 
+    if (facilitySelectionRef.current) return;
     const transition = getSelectionTransition(
       initialCameraStateRef.current,
       cameraSelectionRef.current,
       selectedAlertId,
     );
+    const refocus = focusRequestRef.current !== focusRequest;
+    focusRequestRef.current = focusRequest;
 
-    if (!initialCameraStateRef.current) {
+    const firstSelection = !initialCameraStateRef.current;
+    if (firstSelection) {
       initialCameraStateRef.current = true;
       cameraSelectionRef.current = selectedAlertId;
-      return;
+      if (presentation === "full") return;
     }
 
     if (!selectedAlertId) {
       cameraSelectionRef.current = null;
-      if (map.getPitch() !== 0) {
+      if (viewMode === "2d" && map.getPitch() !== 0) {
         if (configRef.current?.camera.reducedMotion) {
           map.jumpTo({ pitch: 0 });
         } else {
@@ -862,7 +966,7 @@ export default function MapView({
       return;
     }
 
-    if (transition !== "animate") return;
+    if (transition !== "animate" && !refocus && !firstSelection) return;
 
     cameraSelectionRef.current = selectedAlertId;
     const selectedAlert = alerts.find((alert) => alert.id === selectedAlertId);
@@ -871,27 +975,36 @@ export default function MapView({
     const target = getSelectionCameraTarget(selectedAlert, map.getZoom());
     if (!target) return;
 
-    if (configRef.current?.camera.reducedMotion) {
-      map.jumpTo(target);
+    const padding = presentation === "preview"
+      ? { top: 0, right: 0, bottom: 0, left: 0 }
+      : { top: 72, right: 64, bottom: 72, left: 64 };
+    if (firstSelection || configRef.current?.camera.reducedMotion) {
+      map.jumpTo({ ...target, padding });
     } else {
-      map.flyTo({ ...target, duration: 450, essential: true });
+      map.flyTo({ ...target, padding, duration: 450 });
     }
-  }, [alerts, mapReady, selectedAlertId]);
+  }, [alerts, mapReady, selectedAlertId, focusRequest, viewMode, presentation]);
 
   return (
-    <div className={mapSurfaceClassName}>
-      <MapLoadingSurface mapReady={mapReady} />
+    <div className={mapSurfaceClassName} data-map-mode={viewMode}>
+      <MapLoadingSurface mapReady={mapReady} facilities={Boolean(facilityCategory)} failed={mapFailed} />
       <div
         ref={mapContainerRef}
         className={`${styles.map} ${mapReady ? styles.mapEnhanced : ""}`}
         role="application"
         aria-label={
-          presentation === "preview"
+          facilityCategory ? "Interactive Quezon City facilities map" : presentation === "preview"
             ? "Interactive incident location map preview"
             : "Interactive Quezon City operations map"
         }
         aria-hidden={!mapReady}
       />
+      {mapReady && mapDetailLoading && presentation === "full" && (
+        <div className={styles.mapTileStatus} role="status">
+          <MapTrifold size={14} aria-hidden="true" />
+          Loading map detail…
+        </div>
+      )}
       {presentation === "full" && (
         <div
           className={styles.mapControls}
@@ -933,10 +1046,11 @@ export default function MapView({
                   bearing: 0,
                   pitch: 0,
                 };
+                setViewMode("2d");
                 if (config.camera.reducedMotion) {
                   map.jumpTo(camera);
                 } else {
-                  map.flyTo({ ...camera, duration: 420, essential: true });
+                  map.flyTo({ ...camera, duration: 420 });
                 }
                 return;
               }
@@ -947,57 +1061,40 @@ export default function MapView({
           </button>
           <button
             type="button"
-            aria-label="Layer filters are shown below"
-            title="Layer filters are shown below"
-            disabled
+            aria-label={viewMode === "2d" ? "Switch to perspective view" : "Return to 2D north-up view"}
+            aria-pressed={viewMode === "perspective"}
+            title={reducedMotion ? "Perspective is disabled with reduced motion" : mapWidth <= 760 ? "Perspective needs a wider map" : viewMode === "2d" ? "Perspective view · camera tilt only" : "Return to 2D north-up view"}
+            disabled={!mapReady || reducedMotion || mapWidth <= 760}
+            onClick={() => setViewMode((mode) => mode === "2d" ? "perspective" : "2d")}
           >
-            <StackSimple size={15} weight="bold" aria-hidden="true" />
+            <Cube size={17} weight="regular" aria-hidden="true" />
           </button>
         </div>
       )}
       {presentation === "full" && (
         <>
-          <div
+          <details open
             className={styles.mapLegendPanel}
             aria-label={legendMode === "facilities" ? "Facility map legend" : "Map legend"}
             aria-hidden={!mapReady}
           >
             {legendMode === "facilities" ? (
               <>
-                <strong>FACILITY LEGEND</strong>
-                <span><i className={styles.legendFacilityMarker} /> Facility location</span>
+                <summary>Facility legend</summary>
+                <span><FacilitySymbol kind={facilityCategory ?? "hospital"} /> {FACILITY_SYMBOLS[facilityCategory ?? "hospital"].label}</span>
+                <small>Reference locations · not live availability</small>
               </>
             ) : (
               <>
-                <strong>MAP LEGEND</strong>
-                <span><i className={styles.legendIncidentMarker} /> Active incident</span>
-                <span><i className={styles.legendIncomingMarker} /> Incoming report</span>
-                <span><i className={styles.legendMedicalMarker} /> Medical emergency</span>
-                <span><i className={styles.legendFacilityMarker} /> Response facility</span>
+                <summary>Map legend</summary>
+                <span><i className={styles.legendSelectedMarker} /> Selected report</span>
+                <span><i className={styles.legendReportMarker} /> Report category icon</span>
+                <span><i className={styles.legendResponderMarker} /> Response asset</span>
+                {layers.evacuationCenters && <span><FacilitySymbol kind="evacuation-center" /> Evacuation center</span>}
+                {layers.hospitals && <span><FacilitySymbol kind="hospital" /> Hospital</span>}
               </>
             )}
-          </div>
-          <div
-            className={styles.mapStatus}
-            role="status"
-            aria-live="polite"
-            aria-hidden={!mapReady}
-          >
-            <span>
-              {legendMode === "facilities"
-                ? "QUEZON CITY FACILITIES · PUBLIC COORDINATES"
-                : "QUEZON CITY OPERATIONS · EXACT REPORT COORDINATES"}
-            </span>
-            <span className={styles.mapStatusDetail}>
-              {mapReady
-                ? legendMode === "facilities"
-                  ? "OpenStreetMap vector data · facility locations"
-                  : "OpenStreetMap vector data · response overlays"
-                : legendMode === "facilities"
-                  ? "Public facility records · city map context"
-                  : "Response overlays · city map context"}
-            </span>
-          </div>
+          </details>
         </>
       )}
     </div>

@@ -1,21 +1,18 @@
 "use client";
 
-import Link from "next/link";
+import { WorkspaceLink as Link } from "./workspace-motion";
 import { usePathname } from "next/navigation";
 
 import { WORKSPACE_REGISTRY } from "@/lib/workspace-registry";
 
-import styles from "../app/page.module.css";
+import styles from "./command-shell.module.css";
 
 export function WorkspaceRail() {
   const pathname = usePathname() ?? "/";
-  const collapsed = pathname === "/";
 
   return (
     <nav
-      className={`${styles.workspaceRail} ${
-        collapsed ? styles.workspaceRailLive : styles.workspaceRailExpanded
-      }`}
+      className={`${styles.workspaceRail} ${styles.workspaceRailLive}`}
       aria-label="Operator workspaces"
     >
       <ul className={styles.workspaceRailList}>
@@ -32,14 +29,13 @@ export function WorkspaceRail() {
                 href={workspace.href}
                 aria-current={active ? "page" : undefined}
                 aria-label={workspace.name}
-                title={collapsed ? `${workspace.name}: ${workspace.subtitle}` : undefined}
+                title={`${workspace.name}: ${workspace.subtitle}`}
               >
                 <span className={styles.workspaceRailIcon} aria-hidden="true">
                   <Icon size={19} weight={active ? "fill" : "regular"} />
                 </span>
                 <span className={styles.workspaceRailCopy}>
                   <strong>{workspace.name}</strong>
-                  <small>{workspace.subtitle}</small>
                 </span>
               </Link>
             </li>

@@ -10,6 +10,7 @@ import {
   DEFAULT_RESOURCE_FILTERS,
   deriveResourcesWorkspaceModel,
   type ResourceFilters,
+  type ResourceCategory,
 } from "./resources-workspace-model";
 
 const readyTeam: OperationalTeam = {
@@ -112,6 +113,7 @@ const medicalPackStock: OperationalInventory = {
 
 function derive(
   overrides: Partial<{
+    category: ResourceCategory;
     teams: readonly OperationalTeam[];
     responders: readonly OperationalResponder[];
     vehicles: readonly OperationalVehicle[];
@@ -121,6 +123,7 @@ function derive(
   }> = {},
 ) {
   return deriveResourcesWorkspaceModel({
+    category: overrides.category ?? "team",
     teams: overrides.teams ?? [readyTeam, busyTeam, noResponderTeam],
     responders: overrides.responders ?? [responderOne, responderTwo],
     vehicles: overrides.vehicles ?? [vehicleTwo, vehicleOne],
@@ -131,6 +134,37 @@ function derive(
 }
 
 describe("resources workspace model", () => {
+  it("keeps category selection isolated and falls back after filtering or refresh", () => {
+    expect(derive({ selectedAssetKey: "vehicle:21" }).selectedAsset?.kind).toBe("team");
+    expect(derive({ category: "vehicle", selectedAssetKey: "team:1" }).selectedAsset?.kind).toBe("vehicle");
+    expect(derive({ category: "inventory", filters: { search: "no match" }, selectedAssetKey: "inventory:31" }).selectedAsset).toBeNull();
+    expect(derive({ teams: [], selectedAssetKey: "team:1" }).selectedAsset).toBeNull();
+    expect(derive({ selectedAssetKey: "team:1", teams: [{ ...readyTeam, teamName: "Updated" }] }).selectedAsset).toMatchObject({ teamName: "Updated" });
+  });
+
+  it("filters actual status and category values without changing unfiltered counts", () => {
+    const teams = derive({ filters: { search: "", status: "ACTIVE" } });
+    expect(teams.teamRows).toHaveLength(3);
+    expect(derive({ filters: { search: "", status: "DEPLOYED" } }).selectedAsset).toBeNull();
+    const inventory = derive({ category: "inventory", filters: { search: "", categoryCode: "MEDICAL" } });
+    expect(inventory.activeRows).toHaveLength(2);
+    expect(inventory.counts).toEqual({ team: 3, vehicle: 2, inventory: 3 });
+  });
+
+  it("does not count unavailable records as available or reconstruct recorded stock", () => {
+    const model = derive({ category: "inventory", vehicles: [vehicleOne, { ...vehicleTwo, statusCode: "MAINTENANCE" }], responders: [responderOne, { ...responderTwo, statusCode: "ASSIGNED" }], inventory: [{ ...equipmentStock, availableQuantity: -3 }] });
+    expect(model.summary.vehiclesReady).toBe(1);
+    expect(model.summary.personnelReady).toBe(1);
+    expect(model.inventoryRows[0].availableQuantity).toBe(-3);
+  });
+
+  it("retains missing associations, classification and unknown status without invented fields", () => {
+    const vehicle = derive({ category: "vehicle", vehicles: [{ ...vehicleOne, teamId: 999, statusCode: "INSPECTION" }] }).selectedAsset;
+    expect(vehicle).toMatchObject({ kind: "vehicle", teamId: 999, teamCode: null, teamName: null, statusLabel: "Inspection" });
+    const model = derive({ category: "inventory", inventory: [{ ...equipmentStock, categoryCode: null, categoryLabel: null }], filters: { search: "", categoryCode: "UNCLASSIFIED" } });
+    expect(model.activeRows).toHaveLength(1);
+    expect(model.selectedAsset).toMatchObject({ categoryCode: null });
+  });
   it("uses the exact ready-team predicate and direct personnel/vehicle counts", () => {
     const model = derive();
 
@@ -176,6 +210,7 @@ describe("resources workspace model", () => {
 
   it("filters, sorts, and keeps a selected asset projection truthful", () => {
     const model = derive({
+      category: "vehicle",
       selectedAssetKey: "vehicle:21",
     });
 
@@ -198,6 +233,7 @@ describe("resources workspace model", () => {
     expect(filtered.inventoryRows.map((item) => item.inventoryId)).toEqual([32, 33]);
 
     const fallback = derive({
+      category: "inventory",
       filters: { search: "kit" },
       selectedAssetKey: "team:999",
     });
