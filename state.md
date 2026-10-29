@@ -4,16 +4,22 @@ STATE_VERSION: 9
 STATE_MARKERS: 9/9
 UPDATED: 2026-10-29 (Asia/Manila)
 PROJECT: ResQCity
-ROOT: C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity
+ROOT: .
 
 ## Lifecycle
 
 STATUS: M6_M8_ACTIVE_WIP_VALIDATION
 READINESS: CP1-CP7 have historical local Oracle/API/browser verification, including CP6 action/reconnect. Auxiliary `UXP1_READY` and `UXP2_DEMO_READY_IN_SANDBOX` remain historical UI checkpoints. Mobile M01–M07 and the observed physical integration slice retain their bounded acceptance. On 2026-10-28 the owner approves the current SANGGA Command Center C01–C07 visual direction, shared branding/shell/materials and separate login/startup presentation for a development checkpoint. Earlier failed/pending visual reviews remain dated history. Full C01–C07 functional audit, M6–M8 reconciliation and release/merge gates remain open. No M9, M10, M15 or production completion is claimed.
 SCOPE: Preserved M0–M5 foundation and first slice; M6–M8 is active/incomplete, not excluded.
-NEXT_ACTION: C01–C07 Functional End-to-End Integration Audit is planned and NOT STARTED. Begin only under its own bounded execution packet from the published visual checkpoint. No automatic audit, merge, deployment or additional design work.
-ACTIVE_PACKET: implementation/UXP-02 implementation.md, C01–C07 visual checkpoint publication, 2026-10-28
-CHECKPOINT: docs/evidence/uxp02-2/command-center-checkpoint/README.md (authoritative current checkpoint and curated public evidence). Earlier untracked C01–C07/brand/motion archives remain local historical evidence; their owner-review-pending statements are superseded only for current visual direction.
+NEXT_ACTION: Preserve and publish the owner-authorized conditional functional checkpoint on codex/m6-m8-functional-e2e. Tested source is committed as b59f84f27592c03bdaa34e488c8aea8c52d5c86a over visual parent e21701b. The evidence commit and external post-push readback identify the full savepoint. Next authorized functional work must resolve the citizen lifecycle access/projection contract and remaining operator/independent/owner gates; physical Android is deferred. No new database test, merge, deployment, release or M9 implementation belongs to this publication packet.
+ACTIVE_PACKET: M6–M8 Functional E2E Checkpoint, Final Review/Evidence/Commit/GitHub Push, 2026-10-29; bounded preservation and publication only. Execution record implementation/ResQCity_M6-M8_Operational_Response_Core_ExecPlan.md.
+CHECKPOINT: docs/evidence/m6-m8-functional-e2e/CHECKPOINT.md. The preserved visual authority remains docs/evidence/uxp02-2/command-center-checkpoint/README.md. Earlier untracked visual archives and raw runtime evidence stay local.
+
+## M6–M8 functional checkpoint (2026-10-29, conditional development savepoint)
+
+The owner-approved visual source is preserved under functional commit b59f84f27592c03bdaa34e488c8aea8c52d5c86a. All 22 source/test files match the validated bytes. Recorded checks pass API 163 unit/50 HTTP contract tests, Mobile 84, Command Center 132 unit/9 selected browser checks, database source contracts 20 and the opt-in real Oracle gate 10/10. Typecheck, lint, Nest/Next builds and Android/web exports pass. The real browser/API/Oracle/realtime scenario verifies outage/restart, lost-after-commit receipt and idempotent replay, matching C01 report/marker, acknowledgement and Mobile VERIFIED, incident linking, Spatial eligibility, dispatch reservation/replay/progression/release, C03 closure and C07 terminal history. Final synthetic report 685, race report 689, incident 718 and dispatch 317 were removed with their exact fixture graph; all 18 tracked table counts returned to baseline. No existing account/device or schema was targeted. Those tests retain their original execution times; publication does not rerun Oracle writes.
+
+Current evidence: docs/evidence/m6-m8-functional-e2e/CHECKPOINT.md, RESULTS.md and source-manifest.json. The public citizen status source omits LINKED records; later dispatch/incident projection requires an approved contract and remains awaiting/unavailable. Physical Android/native SQLite/keyboard acceptance is DEFERRED BY OWNER; independent review and complete two-size operator acceptance remain open. M6_M8_ACTIVE_WIP_VALIDATION is retained; CP8 and M9 readiness are not declared. The owner authorizes this separate-branch checkpoint publication, with no merge, deployment, release or n8n implementation.
 
 ## SANGGA C01–C07 visual convergence checkpoint (2026-10-28)
 

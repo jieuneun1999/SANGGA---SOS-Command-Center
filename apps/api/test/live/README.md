@@ -26,3 +26,26 @@ The gate intentionally fails closed when version 3, the idempotency table, or
 the eight Spatial metadata/index prerequisites are missing. It does not apply
 DDL or migrations and must never be added to the ordinary `test` or `test:e2e`
 scripts.
+
+## Current cross-application browser verification
+
+The [2026-10-29 functional evidence](../../../../docs/evidence/m6-m8-functional-e2e/README.md)
+keeps this ten-test Oracle gate separate from the real Expo-web/Command-Center
+driver. That driver uses the built current API, an existing loopback preview on
+3100 and the actual Mobile export at `tmp/m6-m8-functional-e2e/web-final`.
+It requires port 3000 to be free; it will not stop an existing service.
+
+After verifying the target and obtaining exact isolated-write/cleanup approval,
+run PowerShell 7 from the repository root:
+
+```powershell
+pwsh -File docs/evidence/m6-m8-functional-e2e/run-live-flow.ps1 -ApproveIsolatedWrites
+```
+
+The helper securely prompts for the existing application password, generates
+temporary synthetic credentials only in process memory, restores its process
+environment and stops only its own test API. Normal auth/RBAC stays enabled.
+Raw screenshots and receipts are labeled under a unique ignored test directory.
+Inspect the receipt's cleanup result before considering a failed run complete.
+Browser persistence is not native SQLite evidence. This script does not run
+Metro, migrations, n8n, an external emergency submission or a Git operation.

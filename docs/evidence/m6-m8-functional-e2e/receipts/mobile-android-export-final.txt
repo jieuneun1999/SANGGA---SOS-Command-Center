@@ -1,0 +1,38 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundled 25548ms apps\mobile\index.ts (770 modules)
+
+› Assets (20):
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\AntDesign.ttf (130KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\Entypo.ttf (66KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\EvilIcons.ttf (13KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\Feather.ttf (56KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\FontAwesome.ttf (166KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\FontAwesome5_Brands.ttf (134KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\FontAwesome5_Regular.ttf (34KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\FontAwesome5_Solid.ttf (203KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\FontAwesome6_Brands.ttf (209KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\FontAwesome6_Regular.ttf (68KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\FontAwesome6_Solid.ttf (424KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\Fontisto.ttf (314KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\Foundation.ttf (57KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\Ionicons.ttf (390KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\MaterialCommunityIcons.ttf (1.3MB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\MaterialIcons.ttf (357KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\Octicons.ttf (69KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\SimpleLineIcons.ttf (54KB)
+..\..\node_modules\.pnpm\@expo+vector-icons@15.1.1_e_c6bd94023e243da9471bfa623d31e30a\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\Fonts\Zocial.ttf (26KB)
+src\theme\assets\quezon-city-location-preview.png (684KB)
+
+› android bundles (1):
+_expo/static/js/android/index-0f721f9a6e48ecc2231248e5c0fa4ee6.hbc (2.3MB)
+
+› Files (1):
+metadata.json (1.4KB)
+
+Exported: ../../tmp/m6-m8-functional-e2e/android-final

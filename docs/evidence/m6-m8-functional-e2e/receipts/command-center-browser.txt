@@ -1,0 +1,55 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+Running 9 tests using 1 worker
+
+(node:14080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 e2e\functional-read-model.spec.ts:5:5 › isolated C01 inspector resolves stored links after an incident title changes (1.9m)
+(node:30908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 e2e\functional-read-model.spec.ts:28:5 › isolated C05 keeps deployed teams and en-route vehicles visible after assignment (9.1s)
+  ok 3 e2e\smoke.spec.ts:68:9 › command-center route smoke › / exposes its primary heading and region without overflow (4.0s)
+  ok 4 e2e\smoke.spec.ts:68:9 › command-center route smoke › /overview exposes its primary heading and region without overflow (1.9s)
+  ok 5 e2e\smoke.spec.ts:68:9 › command-center route smoke › /incidents exposes its primary heading and region without overflow (2.0s)
+  ok 6 e2e\smoke.spec.ts:68:9 › command-center route smoke › /dispatches exposes its primary heading and region without overflow (1.5s)
+  ok 7 e2e\smoke.spec.ts:68:9 › command-center route smoke › /resources exposes its primary heading and region without overflow (1.5s)
+  ok 8 e2e\smoke.spec.ts:68:9 › command-center route smoke › /facilities exposes its primary heading and region without overflow (2.9s)
+  ok 9 e2e\smoke.spec.ts:68:9 › command-center route smoke › /history exposes its primary heading and region without overflow (1.9s)
+
+
+  1) e2e\functional-read-model.spec.ts:5:5 › isolated C01 inspector resolves stored links after an incident title changes
+
+    Tearing down "context" exceeded the test timeout of 60000ms.
+
+    Error: browserContext.close: Test ended.
+    Browser logs:
+
+    <launching> C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --enable-webgl --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --user-data-dir=<local-user-home>\AppData\Local\Temp\playwright_chromiumdev_profile-y9OhHA --remote-debugging-pipe --no-startup-window
+    <launched> pid=33124
+    [pid=33124][err] [33124:28200:1029/065252.492:ERROR:components\edge_ess\vbs_encoder.cc:100] LoadEnclaveImageW failed, error code 577
+    [pid=33124] <gracefully close start>
+    [pid=33124] <kill>
+    [pid=33124] <will force kill>
+    [pid=33124] taskkill stdout: SUCCESS: The process with PID 33344 (child process of PID 33124) has been terminated.
+    SUCCESS: The process with PID 8560 (child process of PID 33124) has been terminated.
+    SUCCESS: The process with PID 39860 (child process of PID 33124) has been terminated.
+    SUCCESS: The process with PID 40400 (child process of PID 33124) has been terminated.
+    SUCCESS: The process with PID 8532 (child process of PID 33124) has been terminated.
+    SUCCESS: The process with PID 23232 (child process of PID 33124) has been terminated.
+    SUCCESS: The process with PID 5584 (child process of PID 33124) has been terminated.
+    SUCCESS: The process with PID 17868 (child process of PID 33124) has been terminated.
+    SUCCESS: The process with PID 33124 (child process of PID 14080) has been terminated.
+
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\tmp\m6-m8-functional-e2e\command-center-results\functional-read-model-isol-32b34-r-an-incident-title-changes\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\tmp\m6-m8-functional-e2e\command-center-results\functional-read-model-isol-32b34-r-an-incident-title-changes\error-context.md
+
+  1 failed
+    e2e\functional-read-model.spec.ts:5:5 › isolated C01 inspector resolves stored links after an incident title changes
+  8 passed (3.8m)

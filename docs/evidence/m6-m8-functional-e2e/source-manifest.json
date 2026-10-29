@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 2,
+  "baseline": "e21701b301ab06bf83ad49fec5e34fc6459fa738",
+  "sourceCommit": "b59f84f27592c03bdaa34e488c8aea8c52d5c86a",
+  "branch": "codex/m6-m8-functional-e2e",
+  "scope": "Exact reviewed checkpoint allowlist. Historical/raw untracked evidence, dependencies, exports and local runtime files excluded.",
+  "validationReuse": {
+    "originalManifestSha256": "f98437699403b8db20332e2779be634b45cf9f5559710c2dc0ed9f4abc5837bd",
+    "originalEntriesCompared": 114,
+    "behavioralSourceDrift": 0,
+    "statement": "Original application/test inputs match exactly. Publication metadata changes were reviewed separately. No application or Oracle test rerun."
+  },
+  "validatedSourceFiles": [
+    {
+      "path": "apps/api/src/incidents/incident.repository.spec.ts",
+      "sha256": "d1605482ed62f2da53916fdf56788b2e18a75d90de31bda1329752c941f8e00e",
+      "bytes": 7495
+    },
+    {
+      "path": "apps/api/src/incidents/incident.repository.ts",
+      "sha256": "3fdb278271e63a1dee96dd941e13b4dabebf1099bb891c2fec3c0647cbc89c4d",
+      "bytes": 17768
+    },
+    {
+      "path": "apps/api/src/incidents/incident.service.spec.ts",
+      "sha256": "770600c9b591b4ac3c9581cde7ddd69f143fc73a9fa592f451cc484757405f96",
+      "bytes": 12268
+    },
+    {
+      "path": "apps/api/src/incidents/incident.types.ts",
+      "sha256": "3de79fc9d9fa3c730ac9c637a6a20491978407d19613613d5fb94eb4cfe18808",
+      "bytes": 3938
+    },
+    {
+      "path": "apps/api/src/sos/oracle.repository.spec.ts",
+      "sha256": "94a4fbf7d08718d218a6042f9188211ac6a9535659e66afa9ffddf3162178aa3",
+      "bytes": 4967
+    },
+    {
+      "path": "apps/api/src/sos/oracle.repository.ts",
+      "sha256": "646f0a7280d8ccd86f00c59f226fb86569a8d3cf6c36f84e64ac48ee48a49e51",
+      "bytes": 10477
+    },
+    {
+      "path": "apps/api/test/incidents.e2e-spec.ts",
+      "sha256": "58f356f8eb8427bca2eb6d8cf039a22ef4d5b14cb6d5cf100d4caf891805d87e",
+      "bytes": 17401
+    },
+    {
+      "path": "apps/command-center/components/resource-inspector.tsx",
+      "sha256": "61cdd8f13077981ecd192678cd781bb999a2278697833a8bada515a76e8e46e3",
+      "bytes": 9092
+    },
+    {
+      "path": "apps/command-center/e2e/fixtures.ts",
+      "sha256": "b40155ca08e5c2d30275119960aa33d878082c0f30fcba3232c4a31469b3191d",
+      "bytes": 18748
+    },
+    {
+      "path": "apps/command-center/e2e/functional-read-model.spec.ts",
+      "sha256": "68ebcfcd0551701925d0b4fef273a46d49cb840f8da868342904dd862e3821a3",
+      "bytes": 2968
+    },
+    {
+      "path": "apps/command-center/lib/operational-links.test.ts",
+      "sha256": "06b4298247ec60eec2f30e8a45c2b1a2335a72b64c7ceb38d959cc604210b8a9",
+      "bytes": 5955
+    },
+    {
+      "path": "apps/command-center/lib/operational-links.ts",
+      "sha256": "4580fccd4340dd2c77ad952a6244a991e552db3ebf17bab3b770ed676c15e50f",
+      "bytes": 7351
+    },
+    {
+      "path": "apps/command-center/lib/operational-types.ts",
+      "sha256": "55884d7d7e5cfd771633e95b6e96e969f263a4e64f0f820169d9521050270899",
+      "bytes": 5173
+    },
+    {
+      "path": "apps/command-center/lib/operations-client.test.ts",
+      "sha256": "421c6d12b9f68e1aaa5b344787fc2b73b06376a40d2b83b09baf5bded25276ac",
+      "bytes": 9189
+    },
+    {
+      "path": "apps/command-center/lib/operations-client.ts",
+      "sha256": "3a8fcf985b3e7e00368c84f57c659ceb849d2d410226a79476269f67228e42ad",
+      "bytes": 15643
+    },
+    {
+      "path": "apps/command-center/lib/operations-state.test.ts",
+      "sha256": "e5b71f06d6af3416513e919ce6830c7c083cda3754d6cc7fa667993d26e92aed",
+      "bytes": 6718
+    },
+    {
+      "path": "apps/command-center/lib/operations-state.ts",
+      "sha256": "e03d8e0b477c4ea1a2654a0b1e55921e5799a20953d9ec98f534170228e2aa51",
+      "bytes": 18145
+    },
+    {
+      "path": "apps/command-center/lib/operator-overview-model.test.ts",
+      "sha256": "7b14dc7d50ded8d6f1388c9b513a80149d5d39c29d9b6f67f2f2401995bd2631",
+      "bytes": 11005
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "sha256": "04a898054c4346ae7bfc0928815e5cef4fdb960c0135b4dd34acd0e113ffa86d",
+      "bytes": 114922
+    },
+    {
+      "path": "apps/mobile/src/sos/transport.test.ts",
+      "sha256": "db8e6fec7cc6a02ffcaf6aef2721023173c353a218b3cc6c44b1abcb98880c8c",
+      "bytes": 2756
+    },
+    {
+      "path": "apps/mobile/src/sos/transport.ts",
+      "sha256": "6f005ba92dde04f041cfb1ead138483d9aa5eb0b5c6462681fffc86def7edd5d",
+      "bytes": 2933
+    },
+    {
+      "path": "apps/mobile/src/sos/web-recovery.test.ts",
+      "sha256": "32b60d0a72fee17029d78376802d9911d5817d379fadb99adeb76f24daa30575",
+      "bytes": 2368
+    }
+  ],
+  "unchangedRenderedFiles": [
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/c01-real-verified.png",
+      "sha256": "efcab27cbb185ec73c2912b6c00db7f6c390511a040474dc44f6da4521aa282f",
+      "bytes": 1588997
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/c05-real-assigned-assets.png",
+      "sha256": "6b379fbb3dbcd45b6a2f293e6147a3b607deb3b06a420dc976fe4f9e7f5c2b33",
+      "bytes": 417442
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/c07-terminal-incident-timeline.png",
+      "sha256": "c83eeebe5944f047608ee1e3bb63de8be24ae92a5cfec944426417f4831f8080",
+      "bytes": 512411
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/m03-real-flow.png",
+      "sha256": "bad135f2c0e004884972e4d467013f68660141d64a66991636e094c5458ea676",
+      "bytes": 162386
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/m05-real-api-outage.png",
+      "sha256": "2f7c83ab78b8c21ac0690c6f9fe52e198ea781b4ee2e7c24c1a0d3426fb4ef23",
+      "bytes": 98671
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/m07-real-verified.png",
+      "sha256": "19cc8c299b76e37c4d26b5af4cde582948ebbbf5a68d5b5ced246e857388ad8e",
+      "bytes": 104807
+    }
+  ],
+  "files": [
+    {
+      "path": "apps/api/src/incidents/incident.repository.spec.ts",
+      "sha256": "d1605482ed62f2da53916fdf56788b2e18a75d90de31bda1329752c941f8e00e",
+      "bytes": 7495,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/api/src/incidents/incident.repository.ts",
+      "sha256": "3fdb278271e63a1dee96dd941e13b4dabebf1099bb891c2fec3c0647cbc89c4d",
+      "bytes": 17768,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/api/src/incidents/incident.service.spec.ts",
+      "sha256": "770600c9b591b4ac3c9581cde7ddd69f143fc73a9fa592f451cc484757405f96",
+      "bytes": 12268,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/api/src/incidents/incident.types.ts",
+      "sha256": "3de79fc9d9fa3c730ac9c637a6a20491978407d19613613d5fb94eb4cfe18808",
+      "bytes": 3938,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/api/src/sos/oracle.repository.spec.ts",
+      "sha256": "94a4fbf7d08718d218a6042f9188211ac6a9535659e66afa9ffddf3162178aa3",
+      "bytes": 4967,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/api/src/sos/oracle.repository.ts",
+      "sha256": "646f0a7280d8ccd86f00c59f226fb86569a8d3cf6c36f84e64ac48ee48a49e51",
+      "bytes": 10477,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/api/test/incidents.e2e-spec.ts",
+      "sha256": "58f356f8eb8427bca2eb6d8cf039a22ef4d5b14cb6d5cf100d4caf891805d87e",
+      "bytes": 17401,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/api/test/live/README.md",
+      "sha256": "b8bb9e39473cdbcb050db85290acfb7b7bb11d71df9208171e13e41c980b136c",
+      "bytes": 2557,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "apps/command-center/components/resource-inspector.tsx",
+      "sha256": "61cdd8f13077981ecd192678cd781bb999a2278697833a8bada515a76e8e46e3",
+      "bytes": 9092,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/command-center/e2e/fixtures.ts",
+      "sha256": "b40155ca08e5c2d30275119960aa33d878082c0f30fcba3232c4a31469b3191d",
+      "bytes": 18748,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/command-center/e2e/functional-read-model.spec.ts",
+      "sha256": "68ebcfcd0551701925d0b4fef273a46d49cb840f8da868342904dd862e3821a3",
+      "bytes": 2968,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/command-center/lib/operational-links.test.ts",
+      "sha256": "06b4298247ec60eec2f30e8a45c2b1a2335a72b64c7ceb38d959cc604210b8a9",
+      "bytes": 5955,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/command-center/lib/operational-links.ts",
+      "sha256": "4580fccd4340dd2c77ad952a6244a991e552db3ebf17bab3b770ed676c15e50f",
+      "bytes": 7351,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/command-center/lib/operational-types.ts",
+      "sha256": "55884d7d7e5cfd771633e95b6e96e969f263a4e64f0f820169d9521050270899",
+      "bytes": 5173,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/command-center/lib/operations-client.test.ts",
+      "sha256": "421c6d12b9f68e1aaa5b344787fc2b73b06376a40d2b83b09baf5bded25276ac",
+      "bytes": 9189,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/command-center/lib/operations-client.ts",
+      "sha256": "3a8fcf985b3e7e00368c84f57c659ceb849d2d410226a79476269f67228e42ad",
+      "bytes": 15643,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/command-center/lib/operations-state.test.ts",
+      "sha256": "e5b71f06d6af3416513e919ce6830c7c083cda3754d6cc7fa667993d26e92aed",
+      "bytes": 6718,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/command-center/lib/operations-state.ts",
+      "sha256": "e03d8e0b477c4ea1a2654a0b1e55921e5799a20953d9ec98f534170228e2aa51",
+      "bytes": 18145,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/command-center/lib/operator-overview-model.test.ts",
+      "sha256": "7b14dc7d50ded8d6f1388c9b513a80149d5d39c29d9b6f67f2f2401995bd2631",
+      "bytes": 11005,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "sha256": "04a898054c4346ae7bfc0928815e5cef4fdb960c0135b4dd34acd0e113ffa86d",
+      "bytes": 114922,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/mobile/src/sos/transport.test.ts",
+      "sha256": "db8e6fec7cc6a02ffcaf6aef2721023173c353a218b3cc6c44b1abcb98880c8c",
+      "bytes": 2756,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/mobile/src/sos/transport.ts",
+      "sha256": "6f005ba92dde04f041cfb1ead138483d9aa5eb0b5c6462681fffc86def7edd5d",
+      "bytes": 2933,
+      "role": "validated-source"
+    },
+    {
+      "path": "apps/mobile/src/sos/web-recovery.test.ts",
+      "sha256": "32b60d0a72fee17029d78376802d9911d5817d379fadb99adeb76f24daa30575",
+      "bytes": 2368,
+      "role": "validated-source"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "02c8f4db5f9afe7071ed849829d84b748c9c6886532186b131f4e417fe120eb9",
+      "bytes": 5685,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/AUDIT.md",
+      "sha256": "d63e306c6b22dd9ac81dacdf7fe0f669085919ee5ecd0a03a179b8d52f10c5bc",
+      "bytes": 12872,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/CHECKPOINT.md",
+      "sha256": "7184cd22fbb85f7467ac4e8c9cd419ad126f8cc3465a11edd01160b63d601f94",
+      "bytes": 7480,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/M9-HANDOFF.md",
+      "sha256": "94979f9b5d5f050ea1f579f69e7b38c49d332779839abb925d86ffec20ae87bb",
+      "bytes": 5660,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/README.md",
+      "sha256": "a8632d1d7dfcfeed71242a95a1191ca44e8880177af9383077416f60ef56a39c",
+      "bytes": 14493,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/RESULTS.md",
+      "sha256": "377870a9ad8801efd6ce4f76dc5a7d1de9996d0c2e494297c9378c0b59206a88",
+      "bytes": 15140,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/decisions.tsv",
+      "sha256": "5343c204bba909c5e8ffbc766e7c866d4e45b8f589a778bfe4cac20c70ef72de",
+      "bytes": 4041,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/live-flow-receipt.json",
+      "sha256": "d4d09bf3eb8bbbd7c40f09be54945e4dd8acc52bf3c26bf35e6372bcf9b9f5fe",
+      "bytes": 10323,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/005_m6_m8_auth_contract.txt",
+      "sha256": "4fc31458227d5085fcf04ba9f19d8a8a01fb7ab76a892c393e2911b608a8d348",
+      "bytes": 264,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/006_m7_spatial_contract.txt",
+      "sha256": "1373a367b6d776b27d0afc4f57d7688d4cba816c5daaaf7b57ae16ff2b963d83",
+      "bytes": 455,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/007_m8_atomic_dispatch_contract.txt",
+      "sha256": "6613fb18ac922d1b665c06da35d111d3c51af6e966b3474f317e552d76b91b35",
+      "bytes": 490,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/ambiguous-receipt-before.txt",
+      "sha256": "b6943184ca23c0b32c5ea649f0e16f892b6a034962ff60dfdf21e447ea9ec641",
+      "bytes": 1725,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/api-baseline.txt",
+      "sha256": "a976a689ba27a0d3af7266ee9c2244aac936361b4cff31b64930ffa758cfe635",
+      "bytes": 1227,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/api-build-final.txt",
+      "sha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "bytes": 238,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/api-http-complete.txt",
+      "sha256": "e32d11df867c3f0971e7253b7854c9166c58fa2b71ea8c6c6f1a38d4d8c573b8",
+      "bytes": 448,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/api-http-contracts.txt",
+      "sha256": "f225930ab1f9462a081fcafea9e29e5b403b20f0d4f42ecd936188de2aa48466",
+      "bytes": 1307,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/api-lint-final.txt",
+      "sha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "bytes": 238,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/api-typecheck-final.txt",
+      "sha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "bytes": 238,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/api-unit-complete.txt",
+      "sha256": "13963ddc4b04b136df73a907ff138357ddcf925f033b1563c3a6815a4a3e1386",
+      "bytes": 452,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/asset-readback-after.txt",
+      "sha256": "f1eed47f6bda8a7cb44e59103e4fb8a26d20797bdf505286d7c528710328e527",
+      "bytes": 456,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/asset-readback-before.txt",
+      "sha256": "f2187c82214647b789beadcd79f34bc1f5b6b5fd0a585ca94ae8ed7493bce264",
+      "bytes": 1486,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-browser-final.txt",
+      "sha256": "8116f94c6d664fd5575eb54e0b71947cdf5cba9bc29767c7587069fbd3a4f511",
+      "bytes": 1690,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-browser.txt",
+      "sha256": "157690f275bcffe28ed34f40473b42601b3ecbaae1b488077b9b4f026a2a0e8b",
+      "bytes": 5981,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-build-final.txt",
+      "sha256": "b6e10dc2a08a450be100ff168b4d27f83df3da388d63b67c8c99eb733acf6a68",
+      "bytes": 1019,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-lint-final.txt",
+      "sha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "bytes": 238,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-typecheck-final.txt",
+      "sha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "bytes": 238,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-unit-final.txt",
+      "sha256": "c0fcde96d011295618cd78c9a1bfdb8069cd93262382800514db79ea9ae10d9c",
+      "bytes": 463,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/database-source-contracts.txt",
+      "sha256": "a0cf434d0f17f52cc19440ade5c1fd0c4d28da1b1cd73c1f87b8c5943fb51d5c",
+      "bytes": 4699,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/implementation-audit.json",
+      "sha256": "1ef49002539abc1283580811fd73e7d0b621555fb7ef23c3dcc2c832b89347a7",
+      "bytes": 690,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/incident-identities-query.txt",
+      "sha256": "f5bbd3970be60b0fc637447b58404f4b39f12b59f0bee810e1eaa0b8c91fe8bc",
+      "bytes": 358,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-api-after.txt",
+      "sha256": "bc559dfcde82de8dd190e84527f5f470997f6323764c195346e6f6b413f9dede",
+      "bytes": 445,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-api-before.txt",
+      "sha256": "1b8cd47dd0143a36719bf767cf3a19f80c173b1f38cf98a572c0d4a765cf5c2c",
+      "bytes": 2303,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-client-after.txt",
+      "sha256": "27fd6e96c0bc2ee8145bb8d4dc4e052e5d206d909905dc3d5a6f6a56af85da85",
+      "bytes": 456,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-client-before.txt",
+      "sha256": "df40fd063e174f5735295f66c24eba5bc8ecd6d9c78e242426ccb4575e48a0fc",
+      "bytes": 3063,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-android-export-final.txt",
+      "sha256": "15ed4f5d11230ef40c59f1230f5d43d972a0c49d01ae3da3770f5b5ceab5b2b0",
+      "bytes": 4217,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-browser-before-readback.txt",
+      "sha256": "25e22579d02d4233365dd058883a3b2d466230ff8adef7b87dca8dbebf82adbc",
+      "bytes": 1123,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-browser-final.txt",
+      "sha256": "d86d7540ed657e1e397eed1868618a6b5bf04f3e70c4201583b1dd6d83ad89d0",
+      "bytes": 1085,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-lint-final.txt",
+      "sha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "bytes": 238,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-typecheck-final.txt",
+      "sha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "bytes": 238,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-unit-complete.txt",
+      "sha256": "e0043911fc66ce117aae4d40a1e7d8e506c756bc793ba93d11c3ff92651937a5",
+      "bytes": 451,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-web-export-final.txt",
+      "sha256": "e1a590a5fbb05234a6223da44e34df272ab86671df61f616d2322df736b73fae",
+      "bytes": 4877,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/oracle-after-live.txt",
+      "sha256": "32ca717808da0037f63391a105d03a8e6ba10a54982cec35ec861ad99740eb7b",
+      "bytes": 372,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/oracle-before-live.txt",
+      "sha256": "32ca717808da0037f63391a105d03a8e6ba10a54982cec35ec861ad99740eb7b",
+      "bytes": 372,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/oracle-live-gate.txt",
+      "sha256": "2e6b07439dfe4071a109206a4f9b7c6ce77bf136b4933634c664f88812efdaeb",
+      "bytes": 449,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/provenance.json",
+      "sha256": "30856820bc0bf9915fe8ffee9a212a29a6a01381322282569ca4485a7d2a6087",
+      "bytes": 27528,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-confirmed.txt",
+      "sha256": "58674a50b69c522340098f973132e804458b983f78df1bdc2d400dcf27ee886c",
+      "bytes": 11651,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-diagnostic.txt",
+      "sha256": "f25dee29f43d62c797fc6f5a8e50b900b13557ecb124d2d70e61206a941a9cdb",
+      "bytes": 13461,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-source-final.txt",
+      "sha256": "d9a00a0cb79040f7b78caa11921eb1d8dabd3826bba9818f8c8c662e406e5a30",
+      "bytes": 6580,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-verified.txt",
+      "sha256": "93a97780c716902d42fb9202f1652bfd99cb054b3b8c612cf37f84dd220bd816",
+      "bytes": 7630,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/realtime-replay-after.txt",
+      "sha256": "87c393fb38eb036749f84a87aba009910b46912e2be28e484451a47589c23965",
+      "bytes": 456,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/realtime-replay-before.txt",
+      "sha256": "261ad901ed2997a280814af664671dcf2a64436dbb207a5fed6e047253df775a",
+      "bytes": 1825,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/relationship-readback.txt",
+      "sha256": "184b45d05cf4c1b4ced24321b09c03b78675c33f365f15569d097ed4321aa93f",
+      "bytes": 466,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/sos-race-after.txt",
+      "sha256": "34a61f48df4e779d2b77503eae00fe265a75d9a3a168ff4617635cf1e881493c",
+      "bytes": 445,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/receipts/sos-race-before.txt",
+      "sha256": "422bd27eb91ff561b35e6edeb72206f9cafb67df4b4d9ad064d4be06cb9c0679",
+      "bytes": 2141,
+      "role": "curated-publication-receipt"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/c01-real-verified.png",
+      "sha256": "efcab27cbb185ec73c2912b6c00db7f6c390511a040474dc44f6da4521aa282f",
+      "bytes": 1588997,
+      "role": "unchanged-synthetic-web-capture"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/c05-real-assigned-assets.png",
+      "sha256": "6b379fbb3dbcd45b6a2f293e6147a3b607deb3b06a420dc976fe4f9e7f5c2b33",
+      "bytes": 417442,
+      "role": "unchanged-synthetic-web-capture"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/c07-terminal-incident-timeline.png",
+      "sha256": "c83eeebe5944f047608ee1e3bb63de8be24ae92a5cfec944426417f4831f8080",
+      "bytes": 512411,
+      "role": "unchanged-synthetic-web-capture"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/m03-real-flow.png",
+      "sha256": "bad135f2c0e004884972e4d467013f68660141d64a66991636e094c5458ea676",
+      "bytes": 162386,
+      "role": "unchanged-synthetic-web-capture"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/m05-real-api-outage.png",
+      "sha256": "2f7c83ab78b8c21ac0690c6f9fe52e198ea781b4ee2e7c24c1a0d3426fb4ef23",
+      "bytes": 98671,
+      "role": "unchanged-synthetic-web-capture"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/rendered/m07-real-verified.png",
+      "sha256": "19cc8c299b76e37c4d26b5af4cde582948ebbbf5a68d5b5ced246e857388ad8e",
+      "bytes": 104807,
+      "role": "unchanged-synthetic-web-capture"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/run-live-flow.ps1",
+      "sha256": "dab6081fc3014ea0e7bec215086d5e842cea2d64deab97c45aa4d129c6d6996d",
+      "bytes": 1961,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/verify-live-flow.cjs",
+      "sha256": "ef3ae75ec54d11fa9e829475f9684f8bb07a00ebfce290a7f94c67b2e1edfac3",
+      "bytes": 32189,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/verify-mobile-export.cjs",
+      "sha256": "4c60841f3ae6e9d373283d64791018592fb51fb122982e506d93a2493c9802d3",
+      "bytes": 10029,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/evidence/m6-m8-functional-e2e/verify-publication.cjs",
+      "sha256": "26713be1592230406f5cfe3de207e5f73e59864dcadcdfe6a054bf4f08db921f",
+      "bytes": 6671,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "docs/milestones/m6-m8-operational-response-core-report.md",
+      "sha256": "fe8bc84a4fcf11833ca83bd0550e1d262560adb2bfa28e8ae508313898a6230e",
+      "bytes": 17756,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "implementation/ResQCity_M6-M8_Operational_Response_Core_ExecPlan.md",
+      "sha256": "770765ec38d25367085c1921302251036b517d3e2dd1ab400bb2e67cd816fa48",
+      "bytes": 24748,
+      "role": "reviewed-checkpoint-metadata"
+    },
+    {
+      "path": "state.md",
+      "sha256": "254bea593b452243041e57ebb507d9090e964d59f18fc96f85013ec513bd29ad",
+      "bytes": 108565,
+      "role": "reviewed-checkpoint-metadata"
+    }
+  ],
+  "publicationFiles": [
+    "apps/api/src/incidents/incident.repository.spec.ts",
+    "apps/api/src/incidents/incident.repository.ts",
+    "apps/api/src/incidents/incident.service.spec.ts",
+    "apps/api/src/incidents/incident.types.ts",
+    "apps/api/src/sos/oracle.repository.spec.ts",
+    "apps/api/src/sos/oracle.repository.ts",
+    "apps/api/test/incidents.e2e-spec.ts",
+    "apps/api/test/live/README.md",
+    "apps/command-center/components/resource-inspector.tsx",
+    "apps/command-center/e2e/fixtures.ts",
+    "apps/command-center/e2e/functional-read-model.spec.ts",
+    "apps/command-center/lib/operational-links.test.ts",
+    "apps/command-center/lib/operational-links.ts",
+    "apps/command-center/lib/operational-types.ts",
+    "apps/command-center/lib/operations-client.test.ts",
+    "apps/command-center/lib/operations-client.ts",
+    "apps/command-center/lib/operations-state.test.ts",
+    "apps/command-center/lib/operations-state.ts",
+    "apps/command-center/lib/operator-overview-model.test.ts",
+    "apps/mobile/App.tsx",
+    "apps/mobile/src/sos/transport.test.ts",
+    "apps/mobile/src/sos/transport.ts",
+    "apps/mobile/src/sos/web-recovery.test.ts",
+    "docs/README.md",
+    "docs/evidence/m6-m8-functional-e2e/AUDIT.md",
+    "docs/evidence/m6-m8-functional-e2e/CHECKPOINT.md",
+    "docs/evidence/m6-m8-functional-e2e/M9-HANDOFF.md",
+    "docs/evidence/m6-m8-functional-e2e/README.md",
+    "docs/evidence/m6-m8-functional-e2e/RESULTS.md",
+    "docs/evidence/m6-m8-functional-e2e/checkpoint-audit.json",
+    "docs/evidence/m6-m8-functional-e2e/decisions.tsv",
+    "docs/evidence/m6-m8-functional-e2e/live-flow-receipt.json",
+    "docs/evidence/m6-m8-functional-e2e/receipts/005_m6_m8_auth_contract.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/006_m7_spatial_contract.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/007_m8_atomic_dispatch_contract.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/ambiguous-receipt-before.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/api-baseline.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/api-build-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/api-http-complete.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/api-http-contracts.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/api-lint-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/api-typecheck-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/api-unit-complete.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/asset-readback-after.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/asset-readback-before.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/command-center-browser-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/command-center-browser.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/command-center-build-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/command-center-lint-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/command-center-typecheck-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/command-center-unit-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/database-source-contracts.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/implementation-audit.json",
+    "docs/evidence/m6-m8-functional-e2e/receipts/incident-identities-query.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-api-after.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-api-before.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-client-after.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-client-before.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/mobile-android-export-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/mobile-browser-before-readback.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/mobile-browser-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/mobile-lint-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/mobile-typecheck-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/mobile-unit-complete.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/mobile-web-export-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/oracle-after-live.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/oracle-before-live.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/oracle-live-gate.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/provenance.json",
+    "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-confirmed.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-diagnostic.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-source-final.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-verified.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/realtime-replay-after.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/realtime-replay-before.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/relationship-readback.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/sos-race-after.txt",
+    "docs/evidence/m6-m8-functional-e2e/receipts/sos-race-before.txt",
+    "docs/evidence/m6-m8-functional-e2e/rendered/c01-real-verified.png",
+    "docs/evidence/m6-m8-functional-e2e/rendered/c05-real-assigned-assets.png",
+    "docs/evidence/m6-m8-functional-e2e/rendered/c07-terminal-incident-timeline.png",
+    "docs/evidence/m6-m8-functional-e2e/rendered/m03-real-flow.png",
+    "docs/evidence/m6-m8-functional-e2e/rendered/m05-real-api-outage.png",
+    "docs/evidence/m6-m8-functional-e2e/rendered/m07-real-verified.png",
+    "docs/evidence/m6-m8-functional-e2e/run-live-flow.ps1",
+    "docs/evidence/m6-m8-functional-e2e/source-manifest.json",
+    "docs/evidence/m6-m8-functional-e2e/verify-live-flow.cjs",
+    "docs/evidence/m6-m8-functional-e2e/verify-mobile-export.cjs",
+    "docs/evidence/m6-m8-functional-e2e/verify-publication.cjs",
+    "docs/milestones/m6-m8-operational-response-core-report.md",
+    "implementation/ResQCity_M6-M8_Operational_Response_Core_ExecPlan.md",
+    "state.md"
+  ],
+  "generatedReceiptExclusions": [
+    "source-manifest.json is self-describing; checkpoint-audit.json is the separately checked verifier result"
+  ]
+}

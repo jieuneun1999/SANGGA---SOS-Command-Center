@@ -1,0 +1,68 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+ RUN  v4.1.11 <repository>/apps/api
+
+ ❯ src/incidents/incident.repository.spec.ts (5 tests | 1 failed) 27ms
+     × returns authoritative report identities for every linked report independent of title text 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/incidents/incident.repository.spec.ts > OracleIncidentRepository > returns authoritative report identities for every linked report independent of title text
+AssertionError: expected [ { incidentId: 44, …(22) } ] to deeply equal [ ObjectContaining{…} ]
+
+- Expected
++ Received
+
+  [
+    {
++     "acknowledgedAt": null,
++     "activeDispatchCount": 0,
++     "barangayDisplayName": "Pansol",
++     "barangayId": 7,
++     "closedAt": null,
++     "coordinates": {
++       "latitude": 14.676,
++       "longitude": 121.0437,
++     },
++     "createdAt": "2026-09-13T00:00:00.000Z",
++     "districtNo": 3,
+      "incidentId": 44,
+-     "linkedReportIds": [
+-       101,
+-       102,
+-     ],
++     "incidentReference": "INC-44",
++     "incidentTypeCode": "FLOOD",
++     "incidentTypeLabel": "Flood",
++     "latestStatusChangeAt": "2026-09-13T00:00:00.000Z",
++     "linkedReportCount": 1,
++     "openedAt": "2026-09-13T00:00:00.000Z",
++     "priorityCode": "HIGH",
++     "priorityLabel": "High",
++     "resolvedAt": null,
++     "statusCode": "OPEN",
++     "statusLabel": "Open",
++     "summary": "Water is rising.",
++     "title": "Flooding near creek",
++     "updatedAt": "2026-09-13T00:00:00.000Z",
+    },
+  ]
+
+ ❯ src/incidents/incident.repository.spec.ts:106:52
+    104|     }));
+    105|
+    106|     expect(await repositoryFor(connection).list()).toEqual([
+       |                                                    ^
+    107|       expect.objectContaining({ incidentId: 44, linkedReportIds: [101,…
+    108|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  06:27:49
+   Duration  2.26s (transform 1.32s, setup 0ms, import 1.92s, tests 27ms, environment 0ms)

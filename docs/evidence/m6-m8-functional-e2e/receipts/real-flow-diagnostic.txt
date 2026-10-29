@@ -1,0 +1,430 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+PASS Unique owned operator/citizen/device/assets provisioned
+PASS Real API health, normal operator login and unauthorized-write/read rejection
+PASS Command Center signs in through real login form
+PASS Real API outage and browser restart retain one PENDING report
+PASS Receipt lost after actual Oracle commit
+{
+  "run": "SYN-E2E-cc5c9370",
+  "startedAt": "2026-10-28T23:14:44.493Z",
+  "method": "Actual Expo export and running Command Center; real loopback Nest, Oracle and Socket.IO",
+  "native": "DEFERRED BY OWNER; browser localStorage is not native SQLite",
+  "checks": [
+    {
+      "name": "Unique owned operator/citizen/device/assets provisioned",
+      "result": "PASS",
+      "detail": "Existing device LAST_SEEN and existing accounts are not used"
+    },
+    {
+      "name": "Real API health, normal operator login and unauthorized-write/read rejection",
+      "result": "PASS"
+    },
+    {
+      "name": "Command Center signs in through real login form",
+      "result": "PASS"
+    },
+    {
+      "name": "Real API outage and browser restart retain one PENDING report",
+      "result": "PASS",
+      "detail": {
+        "clientId": "a98e4938-0df2-4e61-aebb-75dcbdd5bc23"
+      }
+    },
+    {
+      "name": "Receipt lost after actual Oracle commit",
+      "result": "PASS",
+      "detail": "Browser response aborted after real API 201; payload identity retained"
+    }
+  ],
+  "ids": {
+    "operator": 406,
+    "citizenUser": 407,
+    "citizen": 102,
+    "device": 482,
+    "team": 315,
+    "responder": 736,
+    "vehicle": 315,
+    "resource": 250,
+    "inventory": 650
+  },
+  "attempts": [
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+    "a98e4938-0df2-4e61-aebb-75dcbdd5bc23"
+  ],
+  "pageErrors": [],
+  "events": [
+    {
+      "name": "sos.created",
+      "id": 664,
+      "status": "RECEIVED"
+    }
+  ],
+  "cleanup": "PASS: exact new fixture graph removed; all 18 table counts match",
+  "before": {
+    "USERS": 27,
+    "CITIZENS": 20,
+    "DEVICES": 24,
+    "SOS_REPORTS": 96,
+    "INCIDENTS": 25,
+    "INCIDENT_REPORT_LINKS": 61,
+    "INCIDENT_STATUS_HISTORY": 97,
+    "DISPATCHES": 15,
+    "RESPONDER_TEAMS": 12,
+    "RESPONDERS": 48,
+    "RESPONDER_CAPABILITIES": 96,
+    "VEHICLES": 18,
+    "RESOURCES": 13,
+    "RESOURCE_INVENTORY": 108,
+    "DISPATCH_RESOURCE_ALLOCATIONS": 15,
+    "RESOURCE_MOVEMENTS": 61,
+    "IDEMPOTENCY_COMMANDS": 1,
+    "AUDIT_LOG": 90
+  },
+  "mobileNetwork": [
+    {
+      "kind": "failed",
+      "method": "GET",
+      "path": "/api/operations/snapshot",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "GET",
+      "path": "/api/operations/snapshot",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/operations/snapshot' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "GET",
+      "path": "/api/operations/snapshot",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/sos' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/sos' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/sos' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/sos' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/sos' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_RESET"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/operations/snapshot' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "GET",
+      "path": "/api/operations/snapshot",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/sos' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/sos' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/sos' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/sos' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/sos' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Access to fetch at 'http://localhost:3000/api/sos' from origin 'http://localhost:8082' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address space."
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    }
+  ],
+  "mobileBundleSha256": "21c4893dc8c25c5b75758197a074ec74c66abf7154640a0cca33e8a457d46631",
+  "result": "FAIL",
+  "failure": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"SENT\"\nReceived: \"PENDING\"\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate",
+  "queueOnFailure": [
+    {
+      "clientReportId": "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+      "payload": {
+        "clientReportId": "a98e4938-0df2-4e61-aebb-75dcbdd5bc23",
+        "emergencyType": "OTHER",
+        "peopleCount": 2,
+        "reportedAt": "2026-10-28T23:14:53.872Z",
+        "latitude": 14.676,
+        "longitude": 121.0437,
+        "description": "LOCAL TEST SYNTHETIC SYN-E2E-cc5c9370. Integration only. Do not dispatch outside this isolated fixture."
+      },
+      "status": "PENDING",
+      "retryCount": 4,
+      "createdAt": "2026-10-28T23:14:53.873Z",
+      "updatedAt": "2026-10-28T23:14:56.383Z",
+      "errorCode": "NETWORK"
+    }
+  ],
+  "after": {
+    "USERS": 27,
+    "CITIZENS": 20,
+    "DEVICES": 24,
+    "SOS_REPORTS": 96,
+    "INCIDENTS": 25,
+    "INCIDENT_REPORT_LINKS": 61,
+    "INCIDENT_STATUS_HISTORY": 97,
+    "DISPATCHES": 15,
+    "RESPONDER_TEAMS": 12,
+    "RESPONDERS": 48,
+    "RESPONDER_CAPABILITIES": 96,
+    "VEHICLES": 18,
+    "RESOURCES": 13,
+    "RESOURCE_INVENTORY": 108,
+    "DISPATCH_RESOURCE_ALLOCATIONS": 15,
+    "RESOURCE_MOVEMENTS": 61,
+    "IDEMPOTENCY_COMMANDS": 1,
+    "AUDIT_LOG": 90
+  },
+  "finishedAt": "2026-10-28T23:15:26.834Z"
+}

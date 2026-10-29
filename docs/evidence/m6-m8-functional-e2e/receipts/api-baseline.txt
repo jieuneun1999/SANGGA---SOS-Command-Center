@@ -1,0 +1,30 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+ RUN  v4.1.11 <repository>/apps/api
+
+ ❯ src/app.controller.spec.ts (2 tests | 1 failed) 16949ms
+       × should return "Hello World!" 16939ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app.controller.spec.ts > AppController > root > should return "Hello World!"
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/app.controller.spec.ts:8:3
+      6|   let appController: AppController;
+      7|
+      8|   beforeEach(async () => {
+       |   ^
+      9|     const app: TestingModule = await Test.createTestingModule({
+     10|       controllers: [AppController],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 32 passed (33)
+      Tests  1 failed | 158 passed (159)
+   Start at  05:57:18
+   Duration  137.49s (transform 8.50s, setup 0ms, import 105.48s, tests 18.05s, environment 6ms)

@@ -1,0 +1,12 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+ RUN  v4.1.11 <repository>/apps/command-center
+
+
+ Test Files  21 passed (21)
+      Tests  132 passed (132)
+   Start at  07:26:20
+   Duration  41.97s (transform 3.19s, setup 0ms, import 44.49s, tests 529ms, environment 4ms)

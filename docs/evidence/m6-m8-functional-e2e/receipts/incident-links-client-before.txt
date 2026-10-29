@@ -1,0 +1,93 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+ RUN  v4.1.11 <repository>/apps/command-center
+
+ ❯ lib/operational-links.test.ts (7 tests | 2 failed) 16ms
+     × resolves renamed incidents and related reports through stored report IDs 9ms
+     × does not turn a copied SOS title into an authoritative incident association 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/operational-links.test.ts > operational relationship geometry > resolves renamed incidents and related reports through stored report IDs
+AssertionError: expected null to be { incidentId: 42, …(11) } // Object.is equality
+
+- Expected:
+{
+  "activeDispatchCount": 1,
+  "coordinates": {
+    "latitude": 14.676,
+    "longitude": 121.0437,
+  },
+  "incidentId": 42,
+  "incidentReference": "INC-2026-0042",
+  "incidentTypeCode": "MEDICAL",
+  "latestStatusChangeAt": null,
+  "linkedReportCount": 1,
+  "linkedReportIds": [
+    101,
+    102,
+  ],
+  "priorityCode": "HIGH",
+  "statusCode": "OPEN",
+  "summary": null,
+  "title": "Operator-entered title without a report reference",
+}
+
++ Received:
+null
+
+ ❯ lib/operational-links.test.ts:70:79
+     68|       linkedReportIds: [101, 102],
+     69|     });
+     70|     expect(findIncidentForAlert({ ...selectedAlert, id: "101" }, [inci…
+       |                                                                               ^
+     71|     expect(findIncidentForAlert({ ...selectedAlert, id: "102" }, [inci…
+     72|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  lib/operational-links.test.ts > operational relationship geometry > does not turn a copied SOS title into an authoritative incident association
+AssertionError: expected { incidentId: 42, …(11) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "activeDispatchCount": 1,
+  "coordinates": {
+    "latitude": 14.676,
+    "longitude": 121.0437,
+  },
+  "incidentId": 42,
+  "incidentReference": "INC-2026-0042",
+  "incidentTypeCode": "MEDICAL",
+  "latestStatusChangeAt": null,
+  "linkedReportCount": 1,
+  "linkedReportIds": [
+    999,
+  ],
+  "priorityCode": "HIGH",
+  "statusCode": "OPEN",
+  "summary": null,
+  "title": "Medical response · SOS-2026-0042",
+}
+
+ ❯ lib/operational-links.test.ts:76:79
+     74|   it("does not turn a copied SOS title into an authoritative incident …
+     75|     const incident = Object.assign({}, linkedIncident, { linkedReportI…
+     76|     expect(findIncidentForAlert({ ...selectedAlert, id: "101" }, [inci…
+       |                                                                               ^
+     77|   });
+     78|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  06:27:46
+   Duration  1.18s (transform 366ms, setup 0ms, import 409ms, tests 16ms, environment 0ms)

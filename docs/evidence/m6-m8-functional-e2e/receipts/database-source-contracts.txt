@@ -1,0 +1,134 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+TAP version 13
+# Subtest: catches missing or incomplete M2 source-manifest provenance
+ok 1 - catches missing or incomplete M2 source-manifest provenance
+  ---
+  duration_ms: 117.4895
+  type: 'test'
+  ...
+# Subtest: catches quoted-CSV parsing drift and wrong public snapshot row counts
+ok 2 - catches quoted-CSV parsing drift and wrong public snapshot row counts
+  ---
+  duration_ms: 6.7855
+  type: 'test'
+  ...
+# Subtest: catches barangay snapshots with missing PSGC rows, urban flags, population, or district split
+ok 3 - catches barangay snapshots with missing PSGC rows, urban flags, population, or district split
+  ---
+  duration_ms: 42.9408
+  type: 'test'
+  ...
+# Subtest: catches hospital and evacuation snapshots that drift from official rows or required fields
+ok 4 - catches hospital and evacuation snapshots that drift from official rows or required fields
+  ---
+  duration_ms: 5.7945
+  type: 'test'
+  ...
+# Subtest: catches operational evacuation rows missing verification URLs or plausible nonzero QC coordinates
+ok 5 - catches operational evacuation rows missing verification URLs or plausible nonzero QC coordinates
+  ---
+  duration_ms: 1.185
+  type: 'test'
+  ...
+# Subtest: catches missing canonical M2 query scripts
+ok 6 - catches missing canonical M2 query scripts
+  ---
+  duration_ms: 4.2134
+  type: 'test'
+  ...
+# Subtest: M6-M8 privilege preflight requires both direct owner system privileges
+ok 7 - M6-M8 privilege preflight requires both direct owner system privileges
+  ---
+  duration_ms: 2.6649
+  type: 'test'
+  ...
+# Subtest: M6-M8 storage preflight enforces 64 MiB quota and tablespace headroom
+ok 8 - M6-M8 storage preflight enforces 64 MiB quota and tablespace headroom
+  ---
+  duration_ms: 1.1344
+  type: 'test'
+  ...
+# Subtest: M6-M8 privilege and storage gates run before both schema includes
+ok 9 - M6-M8 privilege and storage gates run before both schema includes
+  ---
+  duration_ms: 0.5101
+  type: 'test'
+  ...
+# Subtest: M6-M8 migration contains no executable GRANT or REVOKE statement
+ok 10 - M6-M8 migration contains no executable GRANT or REVOKE statement
+  ---
+  duration_ms: 3.8211
+  type: 'test'
+  ...
+# Subtest: M7 metadata registration is a temporary RESQCITY_APP definer helper
+ok 11 - M7 metadata registration is a temporary RESQCITY_APP definer helper
+  ---
+  duration_ms: 2.9318
+  type: 'test'
+  ...
+# Subtest: M7 team-location postflight qualifies SDO_POINT dereferences through its table alias
+ok 12 - M7 team-location postflight qualifies SDO_POINT dereferences through its table alias
+  ---
+  duration_ms: 0.7205
+  type: 'test'
+  ...
+# Subtest: M7 migration isolates point validation in a temporary owner definer helper
+ok 13 - M7 migration isolates point validation in a temporary owner definer helper
+  ---
+  duration_ms: 1.0921
+  type: 'test'
+  ...
+# Subtest: M7 Spatial contract stays read-only without invoker-rights geometry calls
+ok 14 - M7 Spatial contract stays read-only without invoker-rights geometry calls
+  ---
+  duration_ms: 1.5474
+  type: 'test'
+  ...
+# Subtest: M7 Spatial contract uses local OS auth before switching to FREEPDB1
+ok 15 - M7 Spatial contract uses local OS auth before switching to FREEPDB1
+  ---
+  duration_ms: 1.3575
+  type: 'test'
+  ...
+# Subtest: M7 point-geometry validation queries alias all LOCATION dereferences in migration and contract
+ok 16 - M7 point-geometry validation queries alias all LOCATION dereferences in migration and contract
+  ---
+  duration_ms: 2.5034
+  type: 'test'
+  ...
+# Subtest: M6-M8 migration recompiles M2 dependents before its invalid-object gate
+ok 17 - M6-M8 migration recompiles M2 dependents before its invalid-object gate
+  ---
+  duration_ms: 0.8927
+  type: 'test'
+  ...
+# Subtest: M7 Spatial contract preserves Oracle timestamp precision in boundary columns
+ok 18 - M7 Spatial contract preserves Oracle timestamp precision in boundary columns
+  ---
+  duration_ms: 0.4599
+  type: 'test'
+  ...
+# Subtest: M8 contract preserves Oracle timestamp precision in idempotency columns
+ok 19 - M8 contract preserves Oracle timestamp precision in idempotency columns
+  ---
+  duration_ms: 0.4448
+  type: 'test'
+  ...
+# Subtest: M8 contract accepts Oracle timezone index representation and valid error ranges
+ok 20 - M8 contract accepts Oracle timezone index representation and valid error ranges
+  ---
+  duration_ms: 0.604
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 433.7917

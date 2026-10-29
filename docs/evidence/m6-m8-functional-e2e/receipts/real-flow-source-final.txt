@@ -1,0 +1,206 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+PASS Unique owned operator/citizen/device/assets provisioned
+PASS Real API health, normal operator login and unauthorized-write/read rejection
+PASS Command Center signs in through real login form
+{
+  "run": "SYN-E2E-e7e3b0d0",
+  "startedAt": "2026-10-28T23:29:41.213Z",
+  "method": "Actual Expo export and running Command Center; real loopback Nest, Oracle and Socket.IO",
+  "native": "DEFERRED BY OWNER; browser localStorage is not native SQLite",
+  "checks": [
+    {
+      "name": "Unique owned operator/citizen/device/assets provisioned",
+      "result": "PASS",
+      "detail": "Existing device LAST_SEEN and existing accounts are not used"
+    },
+    {
+      "name": "Real API health, normal operator login and unauthorized-write/read rejection",
+      "result": "PASS"
+    },
+    {
+      "name": "Command Center signs in through real login form",
+      "result": "PASS"
+    }
+  ],
+  "ids": {
+    "operator": 414,
+    "citizenUser": 415,
+    "citizen": 106,
+    "device": 486,
+    "team": 319,
+    "responder": 740,
+    "vehicle": 319,
+    "resource": 254,
+    "inventory": 654
+  },
+  "attempts": [
+    "f1566d97-3f69-4d8b-a874-ce2887ea090d",
+    "f1566d97-3f69-4d8b-a874-ce2887ea090d",
+    "f1566d97-3f69-4d8b-a874-ce2887ea090d",
+    "f1566d97-3f69-4d8b-a874-ce2887ea090d",
+    "f1566d97-3f69-4d8b-a874-ce2887ea090d",
+    "f1566d97-3f69-4d8b-a874-ce2887ea090d",
+    "f1566d97-3f69-4d8b-a874-ce2887ea090d"
+  ],
+  "pageErrors": [],
+  "events": [],
+  "cleanup": "PASS: exact new fixture graph removed; all 18 table counts match",
+  "before": {
+    "USERS": 27,
+    "CITIZENS": 20,
+    "DEVICES": 24,
+    "SOS_REPORTS": 96,
+    "INCIDENTS": 25,
+    "INCIDENT_REPORT_LINKS": 61,
+    "INCIDENT_STATUS_HISTORY": 97,
+    "DISPATCHES": 15,
+    "RESPONDER_TEAMS": 12,
+    "RESPONDERS": 48,
+    "RESPONDER_CAPABILITIES": 96,
+    "VEHICLES": 18,
+    "RESOURCES": 13,
+    "RESOURCE_INVENTORY": 108,
+    "DISPATCH_RESOURCE_ALLOCATIONS": 15,
+    "RESOURCE_MOVEMENTS": 61,
+    "IDEMPOTENCY_COMMANDS": 1,
+    "AUDIT_LOG": 90
+  },
+  "mobileNetwork": [
+    {
+      "kind": "failed",
+      "method": "GET",
+      "path": "/api/operations/snapshot",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "GET",
+      "path": "/api/operations/snapshot",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    }
+  ],
+  "mobileBundleSha256": "21c4893dc8c25c5b75758197a074ec74c66abf7154640a0cca33e8a457d46631",
+  "result": "FAIL",
+  "failure": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('Report progress', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('Report progress', { exact: true }) resolved to 2 elements:\n    1) <h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-sy1hbv r-1i10wst r-majxgm r-135wba7 r-q4m81j r-13qz1uu\">Report progress</h1> aka getByRole('heading', { name: 'Report progress' })\n    2) <div dir=\"auto\" class=\"css-146c3p1 r-sy1hbv r-1x35g6 r-1kfrs79 r-17rnw9f r-q4m81j\">Report progress</div> aka getByTestId('screen-transition').getByText('Report progress', { exact: true })\n\nCall log:\n  - Expect \"toBeVisible\" getByText('Report progress', { exact: true }) with timeout 5000ms\n  - waiting for getByText('Report progress', { exact: true })\n",
+  "queueOnFailure": [
+    {
+      "clientReportId": "f1566d97-3f69-4d8b-a874-ce2887ea090d",
+      "payload": {
+        "clientReportId": "f1566d97-3f69-4d8b-a874-ce2887ea090d",
+        "emergencyType": "OTHER",
+        "peopleCount": 2,
+        "reportedAt": "2026-10-28T23:29:51.898Z",
+        "latitude": 14.676,
+        "longitude": 121.0437,
+        "description": "LOCAL TEST SYNTHETIC SYN-E2E-e7e3b0d0. Integration only. Do not dispatch outside this isolated fixture."
+      },
+      "status": "PENDING",
+      "retryCount": 2,
+      "createdAt": "2026-10-28T23:29:51.898Z",
+      "updatedAt": "2026-10-28T23:29:52.199Z",
+      "errorCode": "NETWORK"
+    }
+  ],
+  "after": {
+    "USERS": 27,
+    "CITIZENS": 20,
+    "DEVICES": 24,
+    "SOS_REPORTS": 96,
+    "INCIDENTS": 25,
+    "INCIDENT_REPORT_LINKS": 61,
+    "INCIDENT_STATUS_HISTORY": 97,
+    "DISPATCHES": 15,
+    "RESPONDER_TEAMS": 12,
+    "RESPONDERS": 48,
+    "RESPONDER_CAPABILITIES": 96,
+    "VEHICLES": 18,
+    "RESOURCES": 13,
+    "RESOURCE_INVENTORY": 108,
+    "DISPATCH_RESOURCE_ALLOCATIONS": 15,
+    "RESOURCE_MOVEMENTS": 61,
+    "IDEMPOTENCY_COMMANDS": 1,
+    "AUDIT_LOG": 90
+  },
+  "finishedAt": "2026-10-28T23:29:57.506Z"
+}

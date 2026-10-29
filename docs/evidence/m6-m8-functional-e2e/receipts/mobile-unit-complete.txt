@@ -1,0 +1,12 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+ RUN  v4.1.11 <repository>/apps/mobile
+
+
+ Test Files  13 passed (13)
+      Tests  84 passed (84)
+   Start at  06:42:43
+   Duration  5.34s (transform 635ms, setup 0ms, import 1.23s, tests 373ms, environment 2ms)

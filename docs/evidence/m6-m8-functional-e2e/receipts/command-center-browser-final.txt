@@ -1,0 +1,20 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+Running 9 tests using 1 worker
+
+(node:31488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\functional-read-model.spec.ts:5:5 › isolated C01 inspector resolves stored links after an incident title changes (5.2s)
+  ok 2 e2e\functional-read-model.spec.ts:28:5 › isolated C05 keeps deployed teams and en-route vehicles visible after assignment (2.8s)
+  ok 3 e2e\smoke.spec.ts:68:9 › command-center route smoke › / exposes its primary heading and region without overflow (2.3s)
+  ok 4 e2e\smoke.spec.ts:68:9 › command-center route smoke › /overview exposes its primary heading and region without overflow (1.6s)
+  ok 5 e2e\smoke.spec.ts:68:9 › command-center route smoke › /incidents exposes its primary heading and region without overflow (1.5s)
+  ok 6 e2e\smoke.spec.ts:68:9 › command-center route smoke › /dispatches exposes its primary heading and region without overflow (1.7s)
+  ok 7 e2e\smoke.spec.ts:68:9 › command-center route smoke › /resources exposes its primary heading and region without overflow (1.4s)
+  ok 8 e2e\smoke.spec.ts:68:9 › command-center route smoke › /facilities exposes its primary heading and region without overflow (2.7s)
+  ok 9 e2e\smoke.spec.ts:68:9 › command-center route smoke › /history exposes its primary heading and region without overflow (1.6s)
+
+  9 passed (23.2s)

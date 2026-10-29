@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-10-28T23:41:54.325Z",
+  "result": "PASS",
+  "baseline": "e21701b301ab06bf83ad49fec5e34fc6459fa738",
+  "checks": {
+    "exactChangeScope": "PASS",
+    "whitespace": "PASS",
+    "frozenBackendAuthDependenciesAndDesign": "PASS: unchanged",
+    "inspectorPresentation": "PASS: only the truthful responder note changes",
+    "sensitiveText": {
+      "result": "PASS",
+      "files": 108,
+      "exactCredentialCompared": true,
+      "matches": []
+    },
+    "liveReceiptAndCuratedProvenance": {
+      "result": "PASS",
+      "run": "SYN-E2E-8fc39cd3",
+      "checks": 15,
+      "exactCounts": 18,
+      "unchangedCopies": 6
+    },
+    "selectedMarkdownLinks": "PASS"
+  }
+}

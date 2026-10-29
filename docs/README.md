@@ -1,5 +1,7 @@
 > **Current UI/UX docs (updated 2026-10-26):** Start with the [design authority index](design/README.md), [frozen screen structure](design/ResQCity_Frozen_Screen_Structure_v1.md) / [CSV](design/ResQCity_Frozen_Screen_Map_v1.csv), and [Blackened Navy visual direction](design/ResQCity_Blackened_Navy_Visual_Direction_v1.md). Older milestone statements below are dated historical documentation, not a new acceptance or release claim.
 
+> **Current functional checkpoint (2026-10-29):** The [controlled checkpoint](evidence/m6-m8-functional-e2e/CHECKPOINT.md), [M6–M8 results](evidence/m6-m8-functional-e2e/RESULTS.md) and [gate matrix](evidence/m6-m8-functional-e2e/README.md) record the real Expo-web/Nest/Oracle/Socket.IO/C01–C07 run, six corrected defects, recorded validation and exact fixture cleanup. Verdict: CONDITIONAL; `M6_M8_ACTIVE_WIP_VALIDATION` remains canonical. The owner authorizes this separate-branch checkpoint publication only. Native testing, citizen lifecycle contract and final review gates remain open; M9 is not started.
+
 ---
 
 # ResQCity documentation
@@ -16,12 +18,12 @@ commit
 documentation successor intentionally does not self-record its own hash. No
 password, token, or other secret belongs in this repository.
 
-M6–M8 is active and unreleased. Local CP1–CP5 and CP7 code/evidence exists, but
-the guarded clean Oracle restore, corrected migration `003`, SQL/live gates,
-command-center CP6/reconciliation, and final CP8 remain. No M6–M8 completion or
-live Oracle success is claimed. M9+ orchestration, external weather/AI
-providers, and production deployment, publication, and activation remain
-deferred.
+M6–M8 is active and unreleased. Migration 003 is already installed in the healthy
+local demonstration database; current SQL/live gates and a bounded real
+operational browser scenario pass. Older recovery/restore notes are historical;
+no restore/reseed was performed for this checkpoint. Remaining acceptance and
+citizen projection boundaries are listed in the current results. M9+
+orchestration and production effects remain deferred.
 
 ## Milestone navigation
 

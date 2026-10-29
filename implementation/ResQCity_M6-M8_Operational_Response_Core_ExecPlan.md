@@ -4,7 +4,35 @@ STATUS: ACTIVE_WIP_VALIDATION
 MODE: GUARDED
 OWNER: Sol orchestrator
 IMPLEMENTATION_WORKERS: Luna implementation workers, one writer at a time
-UPDATED: 2026-09-20 (Asia/Manila)
+UPDATED: 2026-10-29 (Asia/Manila)
+
+## Controlled functional checkpoint publication, 2026-10-29
+
+The current owner packet authorizes two bounded checkpoint commits and a normal push to origin/codex/m6-m8-functional-e2e. It supersedes only the earlier no-commit/no-push boundary below. It does not authorize feature work, another Oracle write/cleanup, a merge, release, deployment, M9, new citizen status contract or visual changes. Lifecycle and verdict remain M6_M8_ACTIVE_WIP_VALIDATION and M6–M8 CONDITIONAL.
+
+Method discovery/loading: canonical Manual 01, Workflow 02, Routing 05 and Craft 06 sections were retrieved for source binding, protected publication, recovery and single-owner adaptations. Installed Pstack 1.16.0 poteto-mode and figure-it-out were read in full in dedicated calls. Supporting deslop, no-comments, technical-writing, unslop, Prove It Works and Sequence Verifiable Units were read. Material application: compare the original source manifest with actual worktree and staged bytes; review the complete source diff; use two verifiable commits; preserve raw evidence and publish labeled path-redacted copies; verify the actual pushed SHA and GitHub content. No new design skill, dependency, router or product behavior is introduced.
+
+Frame/definition of done: reviewed source and curated evidence on the exact functional branch, normal push accepted, fresh remote SHA equal to local HEAD, required GitHub files read back, visual branch and main unchanged. Rigor is GUARDED publication with exact allowlists and sensitive-data review. Throughput checkpoint: 22 already-tested source/test files plus bounded documentation/evidence curation; hashes show zero behavioral drift, so reuse original test receipts and do not rerun live Oracle tests. One execution owner/writer. No-comments and deslop review are scoped to the functional delta, not all prior visual work. Delegated comment review, PR creation, rebasing and merge playbooks are skipped under the canonical Craft adaptation and owner's exact scope; independent milestone review stays open.
+
+Sequence: A/Frame and B/Design verify baseline, remote, scope and evidence; C/Run commits source then evidence; D/Audit records decisions in the existing evidence ledger; E/Verify reads back local trees and remote GitHub artifacts. Source commit b59f84f27592c03bdaa34e488c8aea8c52d5c86a contains all 22 validated application/test files byte for byte. The evidence commit is identified by Git history and the final publication receipt, avoiding a circular self-hash. No fixture, schema, credentials or protected branch was changed for this packet. See docs/evidence/m6-m8-functional-e2e/CHECKPOINT.md.
+
+## Current functional stabilization packet, 2026-10-29
+
+The owner now authorizes actual M6–M8 integration/defect stabilization from published visual checkpoint e21701b301ab06bf83ad49fec5e34fc6459fa738. Local branch codex/m6-m8-functional-e2e was created from that verified remote HEAD, preserving approved visuals and all historical evidence. This is not a commit/push/merge/release authorization. Citizen Mobile testing uses Expo web at the owner's request; physical Android/native SQLite/keyboard acceptance is deferred and must remain distinct. M9 is not implemented or self-approved.
+
+The guarded active envelope, Pstack method/application/adaptations, phases A–M, live-environment safety boundary and acceptance matrix are in docs/evidence/m6-m8-functional-e2e/README.md. One execution owner/writer. Existing API/provider/Oracle contracts govern corrections. Reproduce before fixing. Inspect migration and fixture-cleanup state before opt-in live testing. Persistent writes to a non-disposable database require exact approval; local host/container placement does not grant it. No restore, reseed, schema/privilege change, deletion of prior records or exposure of credentials. Continue independent source/unit/controlled-network work when live writes are gated.
+
+Earlier recovery failures and later successful contract/harness evidence below remain dated history. Current metadata must decide whether migrations are needed; do not execute the older restore/migration steps merely because they appear here. Canonical lifecycle remains M6_M8_ACTIVE_WIP_VALIDATION pending new source-bound evidence and owner acceptance.
+
+### Current result, 2026-10-29 — conditional functional checkpoint
+
+The owner explicitly authorized isolated synthetic persistent writes and exact fixture cleanup, plus lookup of the relevant ResQCity runtime credential in this chat's history. The existing application credential was consumed in process only. Normal synthetic operator login and all consequential commands retain existing authentication/RBAC; no original account was changed. No migration, schema/privilege change, restore or reseed ran.
+
+Six reproduced defects are corrected: concurrent SOS replay falsely claiming creation publication; delayed RECEIVED events replacing VERIFIED; ambiguous HTTP receipts becoming non-retryable; report/incident associations guessed from titles; assigned assets disappearing from the shared snapshot; reopening a saved report clearing its confirmed readback. The stale available-only responder note now matches the unfiltered register. Approved visuals, frozen screen responsibilities, 15-second transport deadline and package legality rules are preserved.
+
+Fresh results: API 163 unit/50 HTTP contract checks; Mobile 84 tests; Command Center 132 unit/9 selected browser checks; database source contracts 20; current opt-in Oracle gate 10/10. Typechecks/lints, Nest/Next builds and Mobile Android/web exports pass. Earlier failed baseline/harness attempts remain documented separately. Actual compiled Expo web and the Command Center ran against real loopback Nest/Oracle/Socket.IO: outage/restart, commit followed by lost receipt, replay, one observed creation publication for six concurrent SOS requests, C01 acknowledgement, Mobile VERIFIED, linked incidents, Spatial candidates, dispatch approval/replay, C04 progress buttons, C03 closure controls, C05 resource state and C07 archives/timelines. Final run SYN-E2E-8fc39cd3 created report 685 (race report 689), incident 718 and dispatch 317, then removed only its own fixture graph; all 18 tracked table counts match. Identity sequences naturally advance; they were not reset.
+
+Evidence and source bindings: docs/evidence/m6-m8-functional-e2e/README.md, RESULTS.md, AUDIT.md, live-flow-receipt.json and curated rendered/. Physical Android/native SQLite/keyboard testing remains DEFERRED BY OWNER. The public inbox excludes LINKED reports, so later citizen lifecycle projection needs an approved access/identity/multiple-association contract; future stages remain awaiting. Real browser coverage is a bounded 1672x941 operational run and selected fixture checks, not full two-size operator acceptance. Review is single-context; independent review and owner closure remain open. M6–M8 is CONDITIONAL, CP8 is not complete, and M9 is not ready or implemented. No commit, push, merge or release.
 
 ## Authority and boundary
 

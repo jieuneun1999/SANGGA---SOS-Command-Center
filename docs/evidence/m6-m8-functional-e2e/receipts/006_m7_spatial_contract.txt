@@ -1,0 +1,13 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+M7_MIGRATION_CONTRACT|PASS
+M7_BOUNDARY_COLUMNS|PASS
+M7_BOUNDARY_CONSTRAINTS|PASS
+M7_TEAM_LOCATION_SCHEMA|PASS
+M7_METADATA|PASS
+M7_INDEXES|PASS
+M7_POINT_GEOMETRY|PASS
+M7_NO_BOUNDARY_DATA|PASS
+M7_SPATIAL_CONTRACT|PASS

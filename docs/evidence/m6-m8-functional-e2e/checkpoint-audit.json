@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "checkedAt": "2026-10-29T03:48:51.047Z",
+  "result": "PASS",
+  "branch": "codex/m6-m8-functional-e2e",
+  "baseline": "e21701b301ab06bf83ad49fec5e34fc6459fa738",
+  "sourceCommit": "b59f84f27592c03bdaa34e488c8aea8c52d5c86a",
+  "method": "Publication verification only. No application test or Oracle action is run.",
+  "checks": {
+    "testedSource": "PASS: all 22 tested source/test files match validated bytes and functional commit",
+    "scopeAndWhitespace": "PASS",
+    "protectedImplementation": "PASS: unchanged database, auth, dependencies, frozen design and M9",
+    "evidence": {
+      "result": "PASS",
+      "liveChecks": 15,
+      "cleanupTables": 18,
+      "unchangedSyntheticCaptures": 6,
+      "labeledReceiptCopies": 44
+    },
+    "sensitiveTextAndLinks": {
+      "result": "PASS",
+      "textFiles": 86,
+      "exactCredentialCompared": true,
+      "findings": []
+    }
+  }
+}

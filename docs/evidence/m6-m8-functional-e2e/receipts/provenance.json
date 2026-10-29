@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "method": "Curated, explicitly labeled redacted copies; originals remain local and untracked",
+  "originalManifestSha256": "f98437699403b8db20332e2779be634b45cf9f5559710c2dc0ed9f4abc5837bd",
+  "implementationAuditSha256": "1ef49002539abc1283580811fd73e7d0b621555fb7ef23c3dcc2c832b89347a7",
+  "entries": [
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/005_m6_m8_auth_contract.txt",
+      "originalSha256": "e2f73d7d9ec6db156b5592c51afd562e0e7e1c69b1fc792562c960a6ba7ff2f5",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/005_m6_m8_auth_contract.txt",
+      "publishedSha256": "4fc31458227d5085fcf04ba9f19d8a8a01fb7ab76a892c393e2911b608a8d348",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/006_m7_spatial_contract.txt",
+      "originalSha256": "28e1268578077afdcbb27dfdc6514fb1e443c545a28d10486c7a053aa01d15c7",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/006_m7_spatial_contract.txt",
+      "publishedSha256": "1373a367b6d776b27d0afc4f57d7688d4cba816c5daaaf7b57ae16ff2b963d83",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/007_m8_atomic_dispatch_contract.txt",
+      "originalSha256": "855a304f91838e7963c820d08592a2328b3660810505e425a35165a143a27c81",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/007_m8_atomic_dispatch_contract.txt",
+      "publishedSha256": "6613fb18ac922d1b665c06da35d111d3c51af6e966b3474f317e552d76b91b35",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/api-unit-complete.txt",
+      "originalSha256": "332dfc4d76f2b26da76e96459320748947a010ed32a116653129112027f9fc1a",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/api-unit-complete.txt",
+      "publishedSha256": "13963ddc4b04b136df73a907ff138357ddcf925f033b1563c3a6815a4a3e1386",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/api-http-complete.txt",
+      "originalSha256": "074e37109436af95c43625d15bc3f23e0f1684f5d6cdc90d6fa76d27a6329701",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/api-http-complete.txt",
+      "publishedSha256": "e32d11df867c3f0971e7253b7854c9166c58fa2b71ea8c6c6f1a38d4d8c573b8",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/mobile-unit-complete.txt",
+      "originalSha256": "cd4b8e3f371ff06d87c55625d5e60a1ae884ae7d12d17fcef1c85884971e7e49",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-unit-complete.txt",
+      "publishedSha256": "e0043911fc66ce117aae4d40a1e7d8e506c756bc793ba93d11c3ff92651937a5",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/command-center-unit-final.txt",
+      "originalSha256": "79a7b26c5a8a96483f816e495d538d79b7efedc3f590939ea398bd249050037b",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-unit-final.txt",
+      "publishedSha256": "c0fcde96d011295618cd78c9a1bfdb8069cd93262382800514db79ea9ae10d9c",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/command-center-browser-final.txt",
+      "originalSha256": "69de28c1435d270f8e02b7a265863c5e7c2ae5430b90307a5abc703c3b9bdc2a",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-browser-final.txt",
+      "publishedSha256": "8116f94c6d664fd5575eb54e0b71947cdf5cba9bc29767c7587069fbd3a4f511",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/database-source-contracts.txt",
+      "originalSha256": "4dd7958a6f034eaede1fef741d00d126ee081f4289843e396d99afd8361d27ff",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/database-source-contracts.txt",
+      "publishedSha256": "a0cf434d0f17f52cc19440ade5c1fd0c4d28da1b1cd73c1f87b8c5943fb51d5c",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/oracle-live-gate.txt",
+      "originalSha256": "fed97522c6c93e7b44e66863b8e668db2b7cef2d4b1f870549cbf3dac4b55bba",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/oracle-live-gate.txt",
+      "publishedSha256": "2e6b07439dfe4071a109206a4f9b7c6ce77bf136b4933634c664f88812efdaeb",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/oracle-before-live.txt",
+      "originalSha256": "239b2e9809a5a8f22854a41040a9fcaab72a0f4393ac95180be17761c317d467",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/oracle-before-live.txt",
+      "publishedSha256": "32ca717808da0037f63391a105d03a8e6ba10a54982cec35ec861ad99740eb7b",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/oracle-after-live.txt",
+      "originalSha256": "239b2e9809a5a8f22854a41040a9fcaab72a0f4393ac95180be17761c317d467",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/oracle-after-live.txt",
+      "publishedSha256": "32ca717808da0037f63391a105d03a8e6ba10a54982cec35ec861ad99740eb7b",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/api-typecheck-final.txt",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/api-typecheck-final.txt",
+      "publishedSha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/api-lint-final.txt",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/api-lint-final.txt",
+      "publishedSha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/mobile-typecheck-final.txt",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-typecheck-final.txt",
+      "publishedSha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/mobile-lint-final.txt",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-lint-final.txt",
+      "publishedSha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/command-center-typecheck-final.txt",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-typecheck-final.txt",
+      "publishedSha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/command-center-lint-final.txt",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-lint-final.txt",
+      "publishedSha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/api-build-final.txt",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/api-build-final.txt",
+      "publishedSha256": "dfb0c26e1a1fd0114eeba217ba2b7b57b56b2603e02a7a6fabff7489c30add77",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/command-center-build-final.txt",
+      "originalSha256": "9fd1ae5dd1a5232a8ddbd1d6d225922f0968ad1f6b39b36f927cc8646a76dc58",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-build-final.txt",
+      "publishedSha256": "b6e10dc2a08a450be100ff168b4d27f83df3da388d63b67c8c99eb733acf6a68",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/mobile-android-export-final.txt",
+      "originalSha256": "3c77ecc45f26741523bd4c8639ef39cdc096d261c8dc52c382872541e1d9f524",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-android-export-final.txt",
+      "publishedSha256": "15ed4f5d11230ef40c59f1230f5d43d972a0c49d01ae3da3770f5b5ceab5b2b0",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/mobile-web-export-final.txt",
+      "originalSha256": "0533b2c13624bf93275a1e73ba736814dd0ddb239560a82123699c73e309bb1e",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-web-export-final.txt",
+      "publishedSha256": "e1a590a5fbb05234a6223da44e34df272ab86671df61f616d2322df736b73fae",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/mobile-browser-final.txt",
+      "originalSha256": "a6f6d955b825a053b06d617c3b932518375e73b06d3ee672de2b5b0fafb71c3a",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-browser-final.txt",
+      "publishedSha256": "d86d7540ed657e1e397eed1868618a6b5bf04f3e70c4201583b1dd6d83ad89d0",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/real-flow-confirmed.txt",
+      "originalSha256": "8828c556280432f73e4f742b1c0b4b85de403a561e62cf87885b910dc15d4f2e",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-confirmed.txt",
+      "publishedSha256": "58674a50b69c522340098f973132e804458b983f78df1bdc2d400dcf27ee886c",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/sos-race-before.txt",
+      "originalSha256": "212f9c8b62e25c739cba571940cd42665e96569efb5121e9c8d182ee09d73d97",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/sos-race-before.txt",
+      "publishedSha256": "422bd27eb91ff561b35e6edeb72206f9cafb67df4b4d9ad064d4be06cb9c0679",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/sos-race-after.txt",
+      "originalSha256": "aa49d55f9ab7ab6b05b4d63fcc16a9f6a26eeae0b105957f78677307ff5601ec",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/sos-race-after.txt",
+      "publishedSha256": "34a61f48df4e779d2b77503eae00fe265a75d9a3a168ff4617635cf1e881493c",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/realtime-replay-before.txt",
+      "originalSha256": "93651f86fcffc5777b6466281d447737fe2caf9e7eb6d838f257ae258edda1fe",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/realtime-replay-before.txt",
+      "publishedSha256": "261ad901ed2997a280814af664671dcf2a64436dbb207a5fed6e047253df775a",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/realtime-replay-after.txt",
+      "originalSha256": "6d26024b9dee8edfb136119758022e7cac1e0a760f08acd2521e693135f82795",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/realtime-replay-after.txt",
+      "publishedSha256": "87c393fb38eb036749f84a87aba009910b46912e2be28e484451a47589c23965",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/ambiguous-receipt-before.txt",
+      "originalSha256": "2a145788669c6d9d23acdc50e2815d616aa7d4555c31e480d2e94f1ef57744b3",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/ambiguous-receipt-before.txt",
+      "publishedSha256": "b6943184ca23c0b32c5ea649f0e16f892b6a034962ff60dfdf21e447ea9ec641",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/incident-links-api-before.txt",
+      "originalSha256": "ad3d652862456fbe105caf7c284d038eb0b4c9fd2314b05574a0708375aef0e1",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-api-before.txt",
+      "publishedSha256": "1b8cd47dd0143a36719bf767cf3a19f80c173b1f38cf98a572c0d4a765cf5c2c",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/incident-links-api-after.txt",
+      "originalSha256": "9997edfa0061b474ab2b53833a788346210814ba75400c7bac6c44dc19d6b2d1",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-api-after.txt",
+      "publishedSha256": "bc559dfcde82de8dd190e84527f5f470997f6323764c195346e6f6b413f9dede",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/incident-links-client-before.txt",
+      "originalSha256": "f1b53c8ec356c494f99654f5183475f79bf14e47d84bc72c02c01b6612abd0ab",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-client-before.txt",
+      "publishedSha256": "df40fd063e174f5735295f66c24eba5bc8ecd6d9c78e242426ccb4575e48a0fc",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/incident-links-client-after.txt",
+      "originalSha256": "cf95437a7486d8db0501a2e5a36213e0b96c3887188b7c7288ccb0c220aaed19",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/incident-links-client-after.txt",
+      "publishedSha256": "27fd6e96c0bc2ee8145bb8d4dc4e052e5d206d909905dc3d5a6f6a56af85da85",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/relationship-readback.txt",
+      "originalSha256": "36444f6491c00e37f69bc9a4b30fcfc4daacb8d6070fc80cd216bade02fbaa26",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/relationship-readback.txt",
+      "publishedSha256": "184b45d05cf4c1b4ced24321b09c03b78675c33f365f15569d097ed4321aa93f",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/incident-identities-query.txt",
+      "originalSha256": "1ae6c4a549a49dbd1b20077f8033f07a030358c362a9005091b4818eadc3b09a",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/incident-identities-query.txt",
+      "publishedSha256": "f5bbd3970be60b0fc637447b58404f4b39f12b59f0bee810e1eaa0b8c91fe8bc",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/asset-readback-before.txt",
+      "originalSha256": "43eac75bf05f2bb3ca249da3937bf6e0fb34c95bdf393e4031c0a30823a2976f",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/asset-readback-before.txt",
+      "publishedSha256": "f2187c82214647b789beadcd79f34bc1f5b6b5fd0a585ca94ae8ed7493bce264",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/asset-readback-after.txt",
+      "originalSha256": "176d1a3d3eec99f3c468d85e93808867c1f8399ec7343fd67b9bd8464ba791a0",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/asset-readback-after.txt",
+      "publishedSha256": "f1eed47f6bda8a7cb44e59103e4fb8a26d20797bdf505286d7c528710328e527",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/mobile-browser-before-readback.txt",
+      "originalSha256": "bfb28a8a345cb7d25c47878ec92eb1125eaa67cb9860e8cb47012933aa8aae7a",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/mobile-browser-before-readback.txt",
+      "publishedSha256": "25e22579d02d4233365dd058883a3b2d466230ff8adef7b87dca8dbebf82adbc",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/api-baseline.txt",
+      "originalSha256": "6ea3a57b2893e3fb20fd9f5501ba9f7ebdea162469afa6f7d6d48b613cbf4ccf",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/api-baseline.txt",
+      "publishedSha256": "a976a689ba27a0d3af7266ee9c2244aac936361b4cff31b64930ffa758cfe635",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/api-http-contracts.txt",
+      "originalSha256": "fcc70f06aef48a628fca824705b23a9e00a14a6dfcfdf25089dccc1494a08a2c",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/api-http-contracts.txt",
+      "publishedSha256": "f225930ab1f9462a081fcafea9e29e5b403b20f0d4f42ecd936188de2aa48466",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/command-center-browser.txt",
+      "originalSha256": "5ab32456a5813435e5b3bcdfc63b5e80821ccefa049d37f1d9357c14dd425f61",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/command-center-browser.txt",
+      "publishedSha256": "157690f275bcffe28ed34f40473b42601b3ecbaae1b488077b9b4f026a2a0e8b",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/real-flow-diagnostic.txt",
+      "originalSha256": "71ad98b8f6a4c9e3f585e99e46ee1e04e168be047c18f3da51b448cb84bb130e",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-diagnostic.txt",
+      "publishedSha256": "f25dee29f43d62c797fc6f5a8e50b900b13557ecb124d2d70e61206a941a9cdb",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/real-flow-source-final.txt",
+      "originalSha256": "31bac1c710eed3dd69508ef26434c1356dccb5c06514a5053c926e656437cf47",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-source-final.txt",
+      "publishedSha256": "d9a00a0cb79040f7b78caa11921eb1d8dabd3826bba9818f8c8c662e406e5a30",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    },
+    {
+      "originalLocalPath": "docs/evidence/m6-m8-functional-e2e/real-flow-verified.txt",
+      "originalSha256": "ce8fd4a1058ec63c44daedd59f72c65012b770ab147d131540a1919687de47f1",
+      "publishedPath": "docs/evidence/m6-m8-functional-e2e/receipts/real-flow-verified.txt",
+      "publishedSha256": "93a97780c716902d42fb9202f1652bfd99cb054b3b8c612cf37f84dd220bd816",
+      "transformation": "Explicit publication header; UTF-8 BOM removed if present; repository and user-home paths redacted; CRLF converted to LF; trailing spaces and terminal blank lines normalized. Test outcomes/times unchanged."
+    }
+  ]
+}

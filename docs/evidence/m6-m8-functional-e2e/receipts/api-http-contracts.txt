@@ -1,0 +1,30 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+ RUN  v4.1.11 <repository>/apps/api
+
+ ❯ test/dispatches.e2e-spec.ts (12 tests | 1 failed) 14208ms
+     × requires authentication for every dispatch operation 12156ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/dispatches.e2e-spec.ts > M6 dispatch API routes > requires authentication for every dispatch operation
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ test/dispatches.e2e-spec.ts:241:3
+    239|   let eventTransport: CapturingOperationalEventTransport;
+    240|
+    241|   beforeEach(async () => {
+       |   ^
+    242|     vi.stubEnv('NODE_ENV', 'test');
+    243|     vi.stubEnv('RESQCITY_JWT_SECRET', randomBytes(32).toString('base64…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 49 passed (50)
+   Start at  06:16:22
+   Duration  52.32s (transform 3.89s, setup 0ms, import 28.70s, tests 20.57s, environment 1ms)

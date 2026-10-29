@@ -1,0 +1,12 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+ RUN  v4.1.11 <repository>/apps/api
+
+
+ Test Files  34 passed (34)
+      Tests  163 passed (163)
+   Start at  06:39:50
+   Duration  42.93s (transform 1.81s, setup 0ms, import 28.80s, tests 2.92s, environment 5ms)

@@ -1,0 +1,17 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+{
+  "method": "Actual Expo export in isolated Edge; all HTTP intercepted in memory",
+  "backend": "MOCK FIXTURE ONLY; zero Oracle writes",
+  "sourceBaseline": "e21701b301ab06bf83ad49fec5e34fc6459fa738 plus current local corrections",
+  "scenarios": [
+    "M01–M05: real UI, category/details/review, browser storage before mocked HTTP, outage PENDING",
+    "Browser reload preserves exactly one pending report and its original client identity"
+  ],
+  "blockedUnexpectedRequests": [],
+  "pageErrors": [],
+  "result": "FAIL",
+  "failure": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('VERIFIED', { exact: true }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('VERIFIED', { exact: true }).first() with timeout 5000ms\n  - waiting for getByText('VERIFIED', { exact: true }).first()\n"
+}

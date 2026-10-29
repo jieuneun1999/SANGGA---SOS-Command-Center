@@ -1,0 +1,42 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+ RUN  v4.1.11 <repository>/apps/mobile
+
+ ❯ src/sos/transport.test.ts (5 tests | 2 failed) 74ms
+     × keeps a successful HTTP response retryable after an ambiguous unreadable receipt 51ms
+     × keeps a successful HTTP response retryable after an ambiguous missing reference 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/sos/transport.test.ts > SOS transport deadline > keeps a successful HTTP response retryable after an ambiguous unreadable receipt
+ FAIL  src/sos/transport.test.ts > SOS transport deadline > keeps a successful HTTP response retryable after an ambiguous missing reference
+AssertionError: expected Error: The service returned an incomplete… { …(2) } to match object { code: 'BAD_RESPONSE', …(1) }
+
+- Expected
++ Received
+
+- {
++ Error {
+    "code": "BAD_RESPONSE",
+-   "retriable": true,
++   "retriable": false,
+  }
+
+ ❯ src/sos/transport.test.ts:24:96
+     22|       );
+     23|
+     24|       await expect(createHttpSosTransport(fetchImpl, 'http://local-tes…
+       |                                                                                                ^
+     25|         .rejects.toMatchObject({ code: 'BAD_RESPONSE', retriable: true…
+     26|     },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  06:23:04
+   Duration  708ms (transform 135ms, setup 0ms, import 213ms, tests 74ms, environment 0ms)

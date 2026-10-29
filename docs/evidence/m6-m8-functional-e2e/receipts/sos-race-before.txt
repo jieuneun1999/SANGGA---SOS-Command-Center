@@ -1,0 +1,44 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+ RUN  v4.1.11 <repository>/apps/api
+
+ ❯ src/sos/oracle.repository.spec.ts (3 tests | 1 failed) 71ms
+     × publishes one creation when concurrent first requests receive the same committed report 66ms
+ ❯ src/app.controller.spec.ts (2 tests | 1 failed) 28108ms
+       × should return "Hello World!" 27851ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app.controller.spec.ts > AppController > root > should return "Hello World!"
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/app.controller.spec.ts:8:3
+      6|   let appController: AppController;
+      7|
+      8|   beforeEach(async () => {
+       |   ^
+      9|     const app: TestingModule = await Test.createTestingModule({
+     10|       controllers: [AppController],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/sos/oracle.repository.spec.ts > Oracle SOS creation publication ownership > publishes one creation when concurrent first requests receive the same committed report
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ src/sos/oracle.repository.spec.ts:86:40
+     84|     expect(scenario.insertions()).toBe(1);
+     85|     expect(scenario.commits()).toBe(2);
+     86|     expect(scenario.publisher.publish).toHaveBeenCalledTimes(1);
+       |                                        ^
+     87|     expect(scenario.publisher.publish).toHaveBeenCalledWith('sos.creat…
+     88|     expect(await scenario.service.createReport(payload)).toEqual(repor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 3 passed (5)
+   Start at  06:05:26
+   Duration  90.56s (transform 3.85s, setup 0ms, import 59.21s, tests 28.18s, environment 0ms)

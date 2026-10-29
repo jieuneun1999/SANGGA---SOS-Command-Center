@@ -1,0 +1,38 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+ RUN  v4.1.11 <repository>/apps/command-center
+
+ ❯ lib/operations-client.test.ts (7 tests | 1 failed) 44ms
+     × retains deployed and assigned assets in the shared Resources and Dispatch snapshot 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/operations-client.test.ts > operations client > retains deployed and assigned assets in the shared Resources and Dispatch snapshot
+AssertionError: expected [ 'ACTIVE' ] to deeply equal [ 'ACTIVE', 'DEPLOYED' ]
+
+- Expected
++ Received
+
+  [
+    "ACTIVE",
+-   "DEPLOYED",
+  ]
+
+ ❯ lib/operations-client.test.ts:64:57
+     62|     const snapshot = await client.fetchOperationalSnapshot();
+     63|
+     64|     expect(snapshot.teams.map((row) => row.statusCode)).toEqual(["ACTI…
+       |                                                         ^
+     65|     expect(snapshot.responders.map((row) => row.statusCode)).toEqual([…
+     66|     expect(snapshot.vehicles.map((row) => row.statusCode)).toEqual(["A…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  06:33:29
+   Duration  481ms (transform 74ms, setup 0ms, import 118ms, tests 44ms, environment 0ms)

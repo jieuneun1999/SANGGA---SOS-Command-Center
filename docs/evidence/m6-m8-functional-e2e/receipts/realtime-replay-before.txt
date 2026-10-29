@@ -1,0 +1,46 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+
+ RUN  v4.1.11 <repository>/apps/command-center
+
+ ❯ lib/operations-state.test.ts (10 tests | 2 failed) 75ms
+     × keeps acknowledgement and selection when a delayed sos.created carries RECEIVED 8ms
+     × keeps acknowledgement and selection when a delayed sos.updated carries RECEIVED 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/operations-state.test.ts > command-center operations state contract > keeps acknowledgement and selection when a delayed sos.created carries RECEIVED
+ FAIL  lib/operations-state.test.ts > command-center operations state contract > keeps acknowledgement and selection when a delayed sos.updated carries RECEIVED
+AssertionError: expected [ { id: 'sos-1', …(6) } ] to deeply equal [ { id: 'sos-1', …(6) } ]
+
+- Expected
++ Received
+
+@@ -4,8 +4,8 @@
+      "id": "sos-1",
+      "latitude": 14.676,
+      "longitude": 121.0437,
+      "peopleCount": 3,
+      "reference": "SOS-20260902-000101",
+-     "status": "VERIFIED",
++     "status": "RECEIVED",
+    },
+  ]
+
+ ❯ lib/operations-state.test.ts:154:31
+    152|       });
+    153|
+    154|       expect(replayed.alerts).toEqual(verified.alerts);
+       |                               ^
+    155|       expect(replayed.newAlertIds).toEqual([]);
+    156|       expect(replayed.selectedAlertId).toBe(firstAlert.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  06:15:58
+   Duration  834ms (transform 371ms, setup 0ms, import 410ms, tests 75ms, environment 0ms)

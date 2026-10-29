@@ -1,0 +1,19 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+{
+  "method": "Actual Expo export in isolated Edge; all HTTP intercepted in memory",
+  "backend": "MOCK FIXTURE ONLY; zero Oracle writes",
+  "sourceBaseline": "e21701b301ab06bf83ad49fec5e34fc6459fa738 plus current local corrections",
+  "scenarios": [
+    "M01–M05: real UI, category/details/review, browser storage before mocked HTTP, outage PENDING",
+    "Browser reload preserves exactly one pending report and its original client identity",
+    "Mocked recovery: SENT with one original identity; Saved Reports and matching VERIFIED readback; four future stages remain AWAITING",
+    "A separate seeded browser fixture never inherits another report’s VERIFIED observation"
+  ],
+  "blockedUnexpectedRequests": [],
+  "pageErrors": [],
+  "bundleSha256": "21c4893dc8c25c5b75758197a074ec74c66abf7154640a0cca33e8a457d46631",
+  "result": "PASS"
+}

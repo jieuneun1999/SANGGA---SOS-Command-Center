@@ -1,5 +1,17 @@
 # ResQCity M6–M8 operational response core report
 
+## Current functional checkpoint — 2026-10-29
+
+**Verdict: M6–M8 CONDITIONAL.** Canonical lifecycle remains `M6_M8_ACTIVE_WIP_VALIDATION`. Branch `codex/m6-m8-functional-e2e`; tested source commit `b59f84f27592c03bdaa34e488c8aea8c52d5c86a`, visual baseline `e21701b301ab06bf83ad49fec5e34fc6459fa738`. The owner authorizes the [controlled development checkpoint](../evidence/m6-m8-functional-e2e/CHECKPOINT.md) commit/push only. Approved Mobile/C01–C07 visuals remain intact. Earlier dated recovery/restore notes remain historical.
+
+Six reproduced integration defects were corrected at their existing owners: SOS creation publication ownership, stale event status regression, ambiguous receipt retry classification, authoritative report/incident IDs, complete assigned-asset snapshots and retained matching Mobile status readback. Current source passes API 163 unit/50 HTTP contract tests, Mobile 84 tests, Command Center 132 unit/9 selected browser checks, database source contracts 20 and real Oracle live gate 10/10; all affected typechecks/lints/builds and Android/web exports pass.
+
+With explicit isolated-write/cleanup approval, actual Expo web assets and the Command Center exercised real Nest/Oracle/Socket.IO, outage/restart, commit-before-response-loss replay, six-request SOS concurrency, authenticated C01 acknowledgement/Mobile VERIFIED, incident linking/priority, Spatial recommendations, dispatch approval/replay/progression/release, C03 closure and C07 recorded terminal history. Final run `SYN-E2E-8fc39cd3` created report 685, race report 689, incident 718 and dispatch 317, then deleted only its exact fixture graph. All 18 tracked table counts match. No original record/account/device, schema, credential or package was changed by fixture setup/cleanup.
+
+See the [current results and limitations](../evidence/m6-m8-functional-e2e/RESULTS.md), [gate matrix](../evidence/m6-m8-functional-e2e/README.md), [defect audit](../evidence/m6-m8-functional-e2e/AUDIT.md) and [M9 handoff preparation](../evidence/m6-m8-functional-e2e/M9-HANDOFF.md). Physical Android/native SQLite/keyboard is deferred; complete two-size operator and independent/owner closure remain open. A citizen access/identity/lifecycle projection contract is missing after a report becomes LINKED; future stages remain awaiting. No global M6–M8 closure, CP8 completion, M9 readiness/implementation, merge or deployment is claimed. Checkpoint publication preserves the existing tests and does not run additional Oracle writes.
+
+## Historical checkpoint — 2026-09-20
+
 **Result/Status:** `M6_M8_IMPLEMENTATION_ACTIVE_CP1_CP5_CP6_WIP`
 
 **Readiness:** `ORACLE_CORE_AND_CONTRACTS_VERIFIED_CP6_BROWSER_WIP`

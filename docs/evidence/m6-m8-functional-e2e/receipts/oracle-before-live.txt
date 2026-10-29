@@ -1,0 +1,5 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+{"connection":"PASS","counts":{"USERS":27,"REPORTS":96,"INCIDENTS":25,"DISPATCHES":15,"INVENTORY":108,"AUDIT_ROWS":90,"COMMANDS":1}}

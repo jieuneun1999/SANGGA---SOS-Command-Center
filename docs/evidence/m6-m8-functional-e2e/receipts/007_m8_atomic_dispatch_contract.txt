@@ -1,0 +1,12 @@
+PUBLICATION COPY. Local filesystem paths redacted. Original result and execution times retained.
+UTF-8 BOM, line endings and trailing whitespace normalized. Untouched originals stay local; see provenance.json.
+This is not a new test run.
+
+M8_MIGRATION_CONTRACT|PASS
+M8_IDEMPOTENCY_COLUMNS|PASS
+M8_IDEMPOTENCY_CONSTRAINTS|PASS
+M8_IDEMPOTENCY_INDEX|PASS
+M8_PACKAGE_TRANSACTION_CONTRACT|PASS
+M8_APPROVAL_LOCK_ORDER|PASS
+M8_IDEMPOTENCY_COMPLETION_CONTRACT|PASS
+M8_ATOMIC_DISPATCH_CONTRACT|PASS
