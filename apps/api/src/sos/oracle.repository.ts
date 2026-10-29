@@ -71,6 +71,14 @@ SELECT d.DEVICE_ID, c.USER_ID
  WHERE d.INSTALLATION_ID = :installationId
    AND d.STATUS_CODE = 'ACTIVE'`;
 
+const SOS_CREATION_OWNERSHIP_SQL = `
+SELECT COUNT(*) AS CREATED_COUNT
+  FROM RESQCITY_APP.AUDIT_LOG
+ WHERE ENTITY_TYPE = 'SOS_REPORT'
+   AND ENTITY_ID = :sosReportId
+   AND ACTION_TYPE = 'CREATE_REPORT'
+   AND CORRELATION_ID = :correlationId`;
+
 export const CREATE_SOS_REPORT_SQL = `
 BEGIN
   RESQCITY_APP.PKG_SOS.CREATE_REPORT(
@@ -216,6 +224,7 @@ export class OracleSosRepository implements SosRepository {
         );
       }
 
+      const correlationId = randomUUID();
       const result = (await connection.execute<OracleRow>(
         CREATE_SOS_REPORT_SQL,
         {
@@ -232,7 +241,7 @@ export class OracleSosRepository implements SosRepository {
           transportCode: 'HTTPS',
           barangayId: null,
           actorUserId: device.userId,
-          correlationId: randomUUID(),
+          correlationId,
           sosReportId: { dir: oracledb.BIND_OUT, type: oracledb.NUMBER },
           sosReference: { dir: oracledb.BIND_OUT, type: oracledb.STRING },
         },
@@ -255,8 +264,15 @@ export class OracleSosRepository implements SosRepository {
         );
       }
 
+      const ownership = await connection.execute<OracleRow>(
+        SOS_CREATION_OWNERSHIP_SQL,
+        { sosReportId: report.sosReportId, correlationId },
+        { outFormat: this.driver.OUT_FORMAT_OBJECT },
+      );
+      const created = toSafeNumber(firstRow(ownership)?.CREATED_COUNT) === 1;
+
       await connection.commit();
-      return { report, created: true };
+      return { report, created };
     });
   }
 

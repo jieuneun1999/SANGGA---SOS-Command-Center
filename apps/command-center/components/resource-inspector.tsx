@@ -79,7 +79,7 @@ export function ResourceInspector({ asset, responders }: { asset: ResourceAssetP
       </Section>
       {listedResponders.length > 0 && <Section title="Returned Responders" icon={<UsersThree size={20} aria-hidden="true" />}>
         <ul className={styles.responders}>{listedResponders.map(row => <li key={row.responderId}><div><strong>{row.displayName}</strong><small>{row.responderCode}</small></div><StatusBadge code={row.statusCode} label={row.statusCode.replaceAll("_", " ")} /></li>)}</ul>
-        <p className={styles.note}>Available-only snapshot. This is not the complete team roster.</p>
+        <p className={styles.note}>Recorded responders and their current states in this snapshot.</p>
       </Section>}
     </>}
     {asset.kind === "vehicle" && <Section title="Team Association" icon={<UsersThree size={20} aria-hidden="true" />}><div className={styles.association}><AssetIcon kind="team" /><div><strong>{vehicleTeam(asset)}</strong><p>{asset.teamName ?? (asset.teamId === null ? "No team is assigned to this vehicle." : "The associated team is not returned in this snapshot.")}</p></div></div></Section>}

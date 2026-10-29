@@ -11,7 +11,7 @@ import {
 } from "./operational-links";
 
 const selectedAlert: OperationsAlert = {
-  id: "alert-1",
+  id: "101",
   reference: "SOS-2026-0042",
   status: "VERIFIED",
   emergencyType: "MEDICAL",
@@ -30,6 +30,7 @@ const linkedIncident: OperationalIncident = {
   priorityCode: "HIGH",
   coordinates: { latitude: 14.676, longitude: 121.0437 },
   linkedReportCount: 1,
+  linkedReportIds: [101],
   activeDispatchCount: 1,
   latestStatusChangeAt: null,
 };
@@ -62,7 +63,21 @@ const visibleResponder: OperationsResponder = {
 };
 
 describe("operational relationship geometry", () => {
-  it("resolves an INC incident by the exact SOS reference suffix used in its title", () => {
+  it("resolves renamed incidents and related reports through stored report IDs", () => {
+    const incident = Object.assign({}, linkedIncident, {
+      title: "Operator-entered title without a report reference",
+      linkedReportIds: [101, 102],
+    });
+    expect(findIncidentForAlert({ ...selectedAlert, id: "101" }, [incident])).toBe(incident);
+    expect(findIncidentForAlert({ ...selectedAlert, id: "102" }, [incident])).toBe(incident);
+  });
+
+  it("does not turn a copied SOS title into an authoritative incident association", () => {
+    const incident = Object.assign({}, linkedIncident, { linkedReportIds: [999] });
+    expect(findIncidentForAlert({ ...selectedAlert, id: "101" }, [incident])).toBeNull();
+  });
+
+  it("uses stored identities and leaves missing relationship data unassociated", () => {
     expect(findIncidentForAlert(selectedAlert, [linkedIncident])).toBe(
       linkedIncident,
     );
@@ -70,7 +85,7 @@ describe("operational relationship geometry", () => {
       findIncidentForAlert(selectedAlert, [
         {
           ...linkedIncident,
-          title: "Medical response · SOS-2026-004",
+          linkedReportIds: undefined,
         },
       ]),
     ).toBeNull();
@@ -78,7 +93,7 @@ describe("operational relationship geometry", () => {
       findIncidentForAlert(selectedAlert, [
         {
           ...linkedIncident,
-          title: "Medical response · SOS-2026-00420",
+          linkedReportIds: [],
         },
       ]),
     ).toBeNull();
@@ -128,6 +143,7 @@ describe("operational relationship geometry", () => {
     const unrelatedIncident = {
       ...linkedIncident,
       title: "Medical response · SOS-2026-0999",
+      linkedReportIds: [999],
     };
     const unrelatedDispatch = {
       ...assignedDispatch,

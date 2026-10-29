@@ -736,7 +736,6 @@ export default function App() {
     const destination = screenForRootTab(tab, isSubmitting);
     if (!destination) return;
     if (tab === 'progress') {
-      clearReportReadback();
       setLastRecord(queueReadState === 'ready' ? selectProgressRecord(queueRecords) : null);
     }
     setScreen(destination);
@@ -864,7 +863,6 @@ export default function App() {
                       observedReport={observedReport}
                       onRetry={(record) => void retryRecord(record)}
                       onViewStatus={(record) => {
-                        clearReportReadback();
                         setLastRecord(record);
                         setScreen('status');
                       }}
@@ -888,7 +886,6 @@ export default function App() {
                       onRetryAll={() => void retryPending(true)}
                       onRetry={(record) => void retryRecord(record)}
                       onOpen={(record) => {
-                        clearReportReadback();
                         setLastRecord(record);
                         setScreen(record.status === 'SENT' ? 'status' : 'result');
                       }}

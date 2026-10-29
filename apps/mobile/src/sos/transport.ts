@@ -84,7 +84,11 @@ export function createHttpSosTransport(
       const id = Number(body?.sosReportId ?? body?.id);
       const reference = body?.sosReference ?? body?.reference;
       if (!Number.isSafeInteger(id) || id < 1 || typeof reference !== 'string' || reference.length === 0) {
-        throw safeError('The service returned an incomplete report receipt.', 'BAD_RESPONSE', false);
+        throw safeError(
+          'The report receipt is unavailable. Your saved report will retry to confirm delivery.',
+          'BAD_RESPONSE',
+          true,
+        );
       }
 
       return { id, reference };

@@ -46,6 +46,26 @@ afterEach(() => {
 });
 
 describe("operations client", () => {
+  it("retains deployed and assigned assets in the shared Resources and Dispatch snapshot", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
+      const url = new URL(String(input));
+      if (url.pathname === "/api/auth/login") return jsonResponse(session);
+      const states = url.pathname.endsWith("/teams") ? ["ACTIVE", "DEPLOYED"]
+        : url.pathname.endsWith("/responders") ? ["AVAILABLE", "ASSIGNED"]
+          : url.pathname.endsWith("/vehicles") ? ["AVAILABLE", "EN_ROUTE"] : [];
+      return jsonResponse(states
+        .filter((_, index) => url.searchParams.get("availableOnly") !== "true" || index === 0)
+        .map((statusCode) => ({ statusCode })));
+    }));
+    const client = createOperationsClient();
+    await client.login("operator", "secret");
+    const snapshot = await client.fetchOperationalSnapshot();
+
+    expect(snapshot.teams.map((row) => row.statusCode)).toEqual(["ACTIVE", "DEPLOYED"]);
+    expect(snapshot.responders.map((row) => row.statusCode)).toEqual(["AVAILABLE", "ASSIGNED"]);
+    expect(snapshot.vehicles.map((row) => row.statusCode)).toEqual(["AVAILABLE", "EN_ROUTE"]);
+  });
+
   it("logs in, attaches the bearer token, and reads the operational snapshot", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const path = new URL(String(input)).pathname;

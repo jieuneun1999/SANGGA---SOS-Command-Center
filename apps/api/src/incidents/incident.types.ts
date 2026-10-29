@@ -42,6 +42,7 @@ export interface IncidentListItem {
   createdAt: string | null;
   updatedAt: string | null;
   linkedReportCount: number;
+  linkedReportIds: number[];
   activeDispatchCount: number;
   latestStatusChangeAt: string | null;
 }

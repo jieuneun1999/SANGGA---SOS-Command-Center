@@ -257,9 +257,9 @@ export function createOperationsClient(): OperationsClient {
       const [incidents, dispatches, teams, responders, vehicles, inventory] = await Promise.all([
         requestJson<OperationalSnapshot["incidents"]>("/api/incidents"),
         requestJson<OperationalSnapshot["dispatches"]>("/api/dispatches"),
-        requestJson<OperationalSnapshot["teams"]>("/api/assets/teams?availableOnly=true"),
-        requestJson<OperationalSnapshot["responders"]>("/api/assets/responders?availableOnly=true"),
-        requestJson<OperationalSnapshot["vehicles"]>("/api/assets/vehicles?availableOnly=true"),
+        requestJson<OperationalSnapshot["teams"]>("/api/assets/teams"),
+        requestJson<OperationalSnapshot["responders"]>("/api/assets/responders"),
+        requestJson<OperationalSnapshot["vehicles"]>("/api/assets/vehicles"),
         requestJson<OperationalSnapshot["inventory"]>("/api/resources/inventory"),
       ]);
       return { incidents, dispatches, teams, responders, vehicles, inventory };

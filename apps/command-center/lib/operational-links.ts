@@ -70,41 +70,13 @@ function toCoordinatePair(
   return [coordinates.longitude, coordinates.latitude];
 }
 
-/**
- * Incident titles currently end with `· ${sosReference}`.  Keeping the
- * delimiter check exact prevents an unrelated reference that merely shares a
- * prefix from becoming a visible association.
- */
-function containsExactReference(value: string | null | undefined, reference: string): boolean {
-  const normalizedValue = clean(value);
-  const normalizedReference = clean(reference);
-  if (!normalizedValue || !normalizedReference) return false;
-  if (normalizedValue === normalizedReference) return true;
-
-  return ["·", "-", ":"].some((delimiter) =>
-    normalizedValue.endsWith(`${delimiter} ${normalizedReference}`),
-  );
-}
-
-function incidentMatchesAlert(
-  incident: OperationalIncident,
-  alertReference: string,
-): boolean {
-  return (
-    containsExactReference(incident.incidentReference, alertReference) ||
-    containsExactReference(incident.title, alertReference) ||
-    containsExactReference(incident.summary, alertReference)
-  );
-}
-
 export function findIncidentForAlert(
   selectedAlert: OperationsAlert | null,
   incidents: readonly OperationalIncident[],
 ): OperationalIncident | null {
-  const alertReference = clean(selectedAlert?.reference);
-  if (!selectedAlert || !alertReference) return null;
+  if (!selectedAlert) return null;
   return incidents.find((candidate) =>
-    incidentMatchesAlert(candidate, alertReference),
+    candidate.linkedReportIds?.some((reportId) => String(reportId) === selectedAlert.id),
   ) ?? null;
 }
 

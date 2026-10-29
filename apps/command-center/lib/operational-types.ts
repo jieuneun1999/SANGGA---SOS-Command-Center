@@ -20,6 +20,7 @@ export type OperationalIncident = {
   priorityCode: string;
   coordinates: { latitude: number | null; longitude: number | null };
   linkedReportCount: number;
+  linkedReportIds?: number[];
   activeDispatchCount: number;
   latestStatusChangeAt: string | null;
 };

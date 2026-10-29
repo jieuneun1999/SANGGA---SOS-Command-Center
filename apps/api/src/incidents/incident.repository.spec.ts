@@ -93,6 +93,23 @@ function repositoryFor(connection: OracleConnection) {
 }
 
 describe('OracleIncidentRepository', () => {
+  it('returns authoritative report identities for every linked report independent of title text', async () => {
+    const { connection, execute } = connectionFor(new Map());
+    execute.mockImplementation(async (sql: string) => ({
+      rows: sql === INCIDENT_LIST_SQL ? [baseRow] : [
+        { incidentId: 44, sosReportId: 101 },
+        { incidentId: 44, sosReportId: 102 },
+        { incidentId: 45, sosReportId: 103 },
+      ],
+    }));
+
+    expect(await repositoryFor(connection).list()).toEqual([
+      expect.objectContaining({ incidentId: 44, linkedReportIds: [101, 102] }),
+    ]);
+    expect(connection.close).toHaveBeenCalledOnce();
+    expect(connection.commit).not.toHaveBeenCalled();
+  });
+
   it('reads incident lists through a pooled connection and always closes it', async () => {
     const { connection, execute } = connectionFor(
       new Map([[INCIDENT_LIST_SQL, [baseRow]]]),

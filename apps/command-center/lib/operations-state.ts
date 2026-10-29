@@ -497,6 +497,13 @@ export function applyOperationsEvent(
   if (!alert) return state;
 
   const index = state.alerts.findIndex((candidate) => candidate.id === alert.id);
+  if (
+    index !== -1 &&
+    isSettledStatus(state.alerts[index].status) &&
+    !isSettledStatus(alert.status)
+  ) {
+    return state;
+  }
   const alerts = [...state.alerts];
   const newAlertIds = [...state.newAlertIds];
 

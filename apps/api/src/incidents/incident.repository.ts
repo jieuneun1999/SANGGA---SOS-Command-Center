@@ -93,6 +93,11 @@ export const INCIDENT_LIST_SQL = `${INCIDENT_SELECT}
 export const INCIDENT_DETAIL_SQL = `${INCIDENT_SELECT}
  WHERE i.INCIDENT_ID = :incidentId`;
 
+export const INCIDENT_REPORT_IDENTITIES_SQL = `
+SELECT l.INCIDENT_ID AS "incidentId", l.SOS_REPORT_ID AS "sosReportId"
+  FROM RESQCITY_APP.INCIDENT_REPORT_LINKS l
+ ORDER BY l.INCIDENT_ID, l.SOS_REPORT_ID`;
+
 export const INCIDENT_LINKED_REPORTS_SQL = `
 SELECT l.INCIDENT_ID AS "incidentId",
        l.SOS_REPORT_ID AS "sosReportId",
@@ -263,6 +268,7 @@ function mapIncidentRow(row: OracleRow): IncidentListItem {
     createdAt: toSafeTimestamp(row.createdAt),
     updatedAt: toSafeTimestamp(row.updatedAt),
     linkedReportCount: toSafeNumber(row.linkedReportCount) ?? 0,
+    linkedReportIds: [],
     activeDispatchCount: toSafeNumber(row.activeDispatchCount) ?? 0,
     latestStatusChangeAt: toSafeTimestamp(row.latestStatusChangeAt),
   };
@@ -321,7 +327,20 @@ export class OracleIncidentRepository implements IncidentRepository {
         {},
         { outFormat: OUT_FORMAT_OBJECT },
       );
-      return (result.rows ?? []).map(mapIncidentRow);
+      const incidents = (result.rows ?? []).map(mapIncidentRow);
+      if (incidents.length === 0) return incidents;
+      const identities = await connection.execute<OracleRow>(
+        INCIDENT_REPORT_IDENTITIES_SQL,
+        {},
+        { outFormat: OUT_FORMAT_OBJECT },
+      );
+      const byId = new Map(incidents.map((incident) => [incident.incidentId, incident]));
+      for (const row of identities.rows ?? []) {
+        const incidentId = requiredNumber(row.incidentId, 'linked incident id');
+        const reportId = requiredNumber(row.sosReportId, 'linked SOS report id');
+        byId.get(incidentId)?.linkedReportIds.push(reportId);
+      }
+      return incidents;
     });
   }
 
@@ -436,7 +455,12 @@ export class OracleIncidentRepository implements IncidentRepository {
     // deterministic before OracleTransactionService commits it.
     const linkedReports = await this.readLinkedReports(connection, incidentId);
     const timeline = await this.readTimeline(connection, incidentId);
-    return { ...base, linkedReports, timeline };
+    return {
+      ...base,
+      linkedReportIds: linkedReports.map((report) => report.sosReportId),
+      linkedReports,
+      timeline,
+    };
   }
 
   private async readBase(

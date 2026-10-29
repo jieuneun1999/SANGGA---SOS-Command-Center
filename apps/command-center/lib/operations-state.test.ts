@@ -136,6 +136,28 @@ describe("command-center operations state contract", () => {
     ]);
   });
 
+  it.each(["sos.created", "sos.updated"] as const)(
+    "keeps acknowledgement and selection when a delayed %s carries RECEIVED",
+    (type) => {
+      const verified = {
+        ...createOperationsState({
+          ...initialSnapshot,
+          sosInbox: [{ ...firstAlert, status: "VERIFIED" }],
+        }),
+        selectedAlertId: firstAlert.id,
+      };
+      const replayed = applyOperationsEvent(verified, {
+        type,
+        payload: firstAlert,
+      });
+
+      expect(replayed.alerts).toEqual(verified.alerts);
+      expect(replayed.newAlertIds).toEqual([]);
+      expect(replayed.selectedAlertId).toBe(firstAlert.id);
+      expect(deriveOperations(replayed).statusCounts).toEqual({ VERIFIED: 1 });
+    },
+  );
+
   it("reconciles a reconnect snapshot without duplicate markers or stale selection", () => {
     const state = {
       ...applyOperationsEvent(createOperationsState(initialSnapshot), {

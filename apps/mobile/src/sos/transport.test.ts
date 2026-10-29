@@ -13,6 +13,19 @@ const payload: SosPayload = {
 afterEach(() => vi.useRealTimers());
 
 describe('SOS transport deadline', () => {
+  it.each(['unreadable receipt', 'missing reference'])(
+    'keeps a successful HTTP response retryable after an ambiguous %s',
+    async (scenario) => {
+      const fetchImpl: typeof fetch = async () => new Response(
+        scenario === 'unreadable receipt' ? '{' : JSON.stringify({ id: 42 }),
+        { status: 201 },
+      );
+
+      await expect(createHttpSosTransport(fetchImpl, 'http://local-test:3000').submit(payload))
+        .rejects.toMatchObject({ code: 'BAD_RESPONSE', retriable: true });
+    },
+  );
+
   it('returns a retryable network failure when the API does not respond', async () => {
     vi.useFakeTimers();
     const fetchImpl: typeof fetch = async (_url, init) => new Promise((_resolve, reject) => {

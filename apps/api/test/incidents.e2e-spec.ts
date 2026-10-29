@@ -98,6 +98,7 @@ const incident: IncidentDetail = {
   createdAt: '2026-09-13T00:00:00.000Z',
   updatedAt: '2026-09-13T00:00:00.000Z',
   linkedReportCount: 1,
+  linkedReportIds: [101],
   activeDispatchCount: 0,
   latestStatusChangeAt: '2026-09-13T00:00:00.000Z',
   linkedReports: [

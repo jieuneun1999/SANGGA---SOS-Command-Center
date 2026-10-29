@@ -5,7 +5,7 @@ import type { OperationalSnapshot } from "./operational-types";
 import { deriveOperatorOverview, isReadyTeam } from "./operator-overview-model";
 
 const receivedAlert: OperationsAlert = {
-  id: "sos-101",
+  id: "101",
   reference: "SOS-20260922-000101",
   status: "RECEIVED",
   emergencyType: "FIRE",
@@ -16,7 +16,7 @@ const receivedAlert: OperationsAlert = {
 };
 
 const verifiedAlert: OperationsAlert = {
-  id: "sos-102",
+  id: "102",
   reference: "SOS-20260922-000102",
   status: "VERIFIED",
   emergencyType: "MEDICAL",
@@ -292,6 +292,7 @@ describe("operator overview model", () => {
           ? {
               ...incident,
               title: `${incident.title} · ${receivedAlert.reference}`,
+              linkedReportIds: [101],
             }
           : incident,
       ),
