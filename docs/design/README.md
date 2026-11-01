@@ -4,6 +4,8 @@
 
 ## Current / governing documents
 
+[Mobile UI screenshot gallery, M01 to M07](MOBILE_UI_REFERENCE.md) collects the latest available committed phone and web captures, including SOS Home, all reporting steps, transmission, saved reports and status. Capture dates, platform and redactions are labeled.
+
 Owner-approved checkpoint, 2026-10-28: [SANGGA C01–C07 visual convergence](../evidence/uxp02-2/command-center-checkpoint/README.md) records all seven implemented workspaces, approved shared identity/materials, current bounded validation and curated synthetic renders. Full functional end-to-end audit and production readiness remain pending. Canonical state remains `M6_M8_ACTIVE_WIP_VALIDATION`. The current Command Center branch is `codex/uxp02-2-command-center-blackened`.
 
 Earlier summaries below are dated implementation history. Their then-pending visual review and stop points do not override this owner-approved checkpoint.

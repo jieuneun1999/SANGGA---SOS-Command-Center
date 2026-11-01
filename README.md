@@ -4,6 +4,8 @@
 
 # ResQCity
 
+[Mobile UI screenshots, M01 to M07](docs/design/MOBILE_UI_REFERENCE.md) show the latest available implemented SOS flow and additional queue, offline and history states in one gallery.
+
 ResQCity is an Oracle-powered disaster-response and citizen SOS information
 system. The frozen V1 architecture keeps Oracle as the authoritative
 operational and intelligence layer, n8n as the orchestration layer, AI as a
