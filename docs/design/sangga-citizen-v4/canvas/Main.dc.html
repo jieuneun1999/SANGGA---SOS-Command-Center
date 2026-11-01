@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SANGGA Citizen V4 prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5AA9FF}a:hover{color:#8CC4FF}
+</style>
+</helmet>
+<div style="width: 1360px; height: 1000px; box-sizing: border-box; padding: 40px; display: flex; gap: 40px; background: #05070A; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #F5F7FB">
+
+  <aside aria-label="Design review controls" style="width: 300px; flex: none; display: flex; flex-direction: column; gap: 22px; padding: 22px; box-sizing: border-box; border: 1px dashed #2B3F55; border-radius: 16px; background: #0A0D12; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="align-self: flex-start; font-size: 11px; line-height: 16px; letter-spacing: .12em; font-weight: 700; color: #D9A34A; border: 1px solid #5A4318; border-radius: 999px; padding: 2px 10px">DESIGN REVIEW ONLY</span>
+      <h1 style="margin: 6px 0 0; font-size: 20px; line-height: 26px; font-weight: 700">Prototype controls</h1>
+      <p style="margin: 0; font-size: 13px; line-height: 19px; color: #8594A7">Not part of the citizen app. Simulated data only — no live API, Oracle, accounts or emergency services.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #B6C1D0">SCENARIO</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{scenarios}}" as="s" hint-placeholder-count="8">
+          <button onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="min-height: 40px; padding: 8px 10px; border-radius: 10px; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.color}}; font: 600 13px/18px Inter, system-ui, sans-serif; text-align: left; cursor: pointer">{{s.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #B6C1D0">NETWORK (LIVE TOGGLE)</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{nets}}" as="n" hint-placeholder-count="2">
+          <button onClick="{{n.pick}}" aria-pressed="{{n.pressed}}" style="min-height: 40px; border-radius: 10px; border: 1px solid {{n.border}}; background: {{n.bg}}; color: {{n.color}}; font: 600 13px/18px Inter, system-ui, sans-serif; cursor: pointer">{{n.label}}</button>
+        </sc-for>
+      </div>
+      <button onClick="{{toggleFail}}" aria-pressed="{{failStr}}" style="min-height: 40px; border-radius: 10px; border: 1px solid {{failBorder}}; background: {{failBg}}; color: {{failColor}}; font: 600 13px/18px Inter, system-ui, sans-serif; cursor: pointer; text-align: left; padding: 8px 12px">{{failLabel}}</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #B6C1D0">JUMP TO SCREEN</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{jumps}}" as="j" hint-placeholder-count="9">
+          <button onClick="{{j.pick}}" aria-label="{{j.aria}}" style="min-height: 36px; border-radius: 9px; border: 1px solid {{j.border}}; background: {{j.bg}}; color: {{j.color}}; font: 600 12px/16px Inter, system-ui, sans-serif; cursor: pointer">{{j.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #B6C1D0">VIEWPORT</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{vps}}" as="v" hint-placeholder-count="3">
+          <button onClick="{{v.pick}}" aria-pressed="{{v.pressed}}" style="min-height: 36px; border-radius: 9px; border: 1px solid {{v.border}}; background: {{v.bg}}; color: {{v.color}}; font: 600 12px/16px Inter, system-ui, sans-serif; cursor: pointer">{{v.label}}</button>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 12px; line-height: 17px; color: #8594A7">Design viewports, not native device tests.</p>
+    </div>
+
+    <button onClick="{{restart}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #1B324A; background: #0E151E; color: #F5F7FB; font: 600 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Restart from Welcome</button>
+  </aside>
+
+  <main style="flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center">
+    <dc-import name="Phone" start-screen="{{start}}" scenario="{{scenario}}" review-key="{{rkey}}" net="{{net}}" fail-next="{{failNext}}" vw="{{vw}}" vh="{{vh}}" on-screen="{{onScreen}}" hint-size="393px,852px"></dc-import>
+  </main>
+
+  <aside aria-label="Screen notes" style="width: 340px; flex: none; display: flex; flex-direction: column; gap: 18px; padding: 22px; box-sizing: border-box; border: 1px solid #152334; border-radius: 16px; background: #0A0D12; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #5AA9FF">{{note.code}}</span>
+      <h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">{{note.name}}</h2>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #B6C1D0">BEFORE · CURRENT BUILD</span>
+      <sc-if value="{{note.hasBefore}}" hint-placeholder-val="{{true}}">
+        <div style="height: 400px; border-radius: 12px; background: #000; border: 1px solid #152334; display: flex; align-items: center; justify-content: center; overflow: hidden">
+          <img src="{{note.before}}" alt="{{note.alt}}" style="height: 400px; width: 100%; object-fit: contain">
+        </div>
+        <span style="font-size: 12px; line-height: 16px; color: #8594A7">{{note.src}}</span>
+      </sc-if>
+      <sc-if value="{{note.noBefore}}" hint-placeholder-val="{{false}}">
+        <div style="padding: 18px; border-radius: 12px; border: 1px dashed #2B3F55; font-size: 13px; line-height: 19px; color: #B6C1D0">No existing screen in the repository. This is a new proposed concept.</div>
+      </sc-if>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: #B6C1D0">WHAT CHANGED</span>
+      <sc-for list="{{note.bullets}}" as="b" hint-placeholder-count="3">
+        <div style="display: flex; gap: 10px; font-size: 13px; line-height: 19px; color: #DDE3EC">
+          <span style="width: 6px; height: 6px; border-radius: 3px; background: #268CFF; margin-top: 7px; flex: none"></span>
+          <span>{{b}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1000}}'>
+const BLOB = {
+  m01: '/_blob/d4c12c5a80cff74e5a0126f8eb793e05',
+  m02: '/_blob/1dff21354f83f87109173ab65e6f1129',
+  m03: '/_blob/5adf1edcb1060d623257eb29734a9858',
+  m04: '/_blob/50a3277086a80ea4a793770956aae425',
+  m05: '/_blob/7562f2a40706b81d60869bbd3277fc18',
+  m06: '/_blob/3a27f27f13fe3cb3e0d78f69e25ff4b9',
+  m07: '/_blob/3458ce18ec9e13b2bc0dc657c9fa9761'
+};
+const NOTES = {
+  welcome: { code: 'NEW · A', name: 'SANGGA Citizen Welcome', bullets: ['Brand-first entry: the Guardian Core mark sits in a halo that echoes the SOS core, above the SANGGA wordmark, CITIZEN and the Filipino tagline.', 'One red action goes straight to M01. The brand motion is under 600 ms and skipped with reduced motion.', 'Location and network readiness show before the first tap. It says plainly that no account is needed.'] },
+  signin: { code: 'NEW · B · FUTURE CONCEPT', name: 'Optional sign-in', bullets: ['Not connected to any authentication service. Tapping Sign in only shows a concept notice.', 'An "Emergency? Go to SOS" bypass sits in the header, and "Continue without an account" sits under the form.', 'Labels sit above 52 dp fields. The password toggle has an accessible name.'] },
+  m01: { code: 'M01', name: 'SOS Home', src: 'Android · 2026-10-26 · redacted', bullets: ['The SANGGA header replaces ResQCity and its medical-cross shield.', 'A crafted SOS core: a crimson dome in a graphite housing, with a blue-to-white rim taken from the mark. A plain question above it and a review reassurance below it.', 'Two large status cards become one translucent readiness panel with Quiet built in. Kept on the original blurred atmosphere.'] },
+  m02: { code: 'M02', name: 'Emergency Category', src: 'Android · 2026-10-26 · redacted', bullets: ['Selection turns blue, so red stays reserved for SOS and Send.', 'The one-line descriptions already in category-options.ts are shown. They separate Hazard / Utility from Utility Outage.', 'Each category keeps its own colour on a softly tinted icon disc. Tiles stay neutral and tapping still advances.'] },
+  m03: { code: 'M03', name: 'Location & Details', src: 'Web · 2026-10-29 · synthetic demo location', bullets: ['One title instead of a header title plus an H1.', 'An emergency chip with Change, and a flatter location module that keeps the demo disclosure.', 'A sticky Continue that stays above the keyboard. Inline validation.'] },
+  m04: { code: 'M04', name: 'Review SOS', src: 'Android · 2026-10-26 · redacted', bullets: ['The summary leads with the emergency and the number of people.', 'The network implication is a status banner, and it changes when offline.', 'Send SOS is the largest control, in the thumb zone. Edit report is demoted.'] },
+  m05: { code: 'M05', name: 'Progress / Transmission', src: 'Web · 2026-10-29 · actual local API outage', bullets: ['"Report progress" no longer appears three times.', 'The cloud and rings are kept and refined, with a state badge. This device / Connection / Operations rows show where the report is.', 'A plain headline for each state and only the controls that are valid. No idle ring animation.'] },
+  m06: { code: 'M06', name: 'Saved Reports', src: 'Android · 2026-10-26 · redacted', bullets: ['Register rows with a truncated reference and no repeated support sentence.', 'Inline Retry. Retry all appears only when more than one report can be retried.', 'The floating Return home link is removed, since the SOS tab already covers it.'] },
+  m07: { code: 'M07', name: 'Report Detail / Status', src: 'Web · 2026-10-29 · Oracle-backed synthetic', bullets: ['A status summary and the last-check time sit above the fold.', 'Confirmed and "Awaiting confirmation" stages look different. The speculative "unit" copy is gone.', 'A compact details card.'] }
+};
+const SCEN = [
+  ['online', 'Online', 'm01', 'online'], ['offline', 'Offline', 'm01', 'offline'],
+  ['pending', 'Pending', 'm05', 'online'], ['sent', 'Sent', 'm05', 'online'],
+  ['verified', 'Verified', 'm07', 'online'], ['error', 'Error', 'm05', 'online'],
+  ['empty', 'Empty reports', 'm06', 'online'], ['multiple', 'Multiple reports', 'm06', 'online']
+];
+const JUMPS = [['welcome', 'Welcome'], ['signin', 'Sign-in'], ['m01', 'M01'], ['m02', 'M02'], ['m03', 'M03'], ['m04', 'M04'], ['m05', 'M05'], ['m06', 'M06'], ['m07', 'M07']];
+const VPS = [['360', '360×740', 360, 740], ['393', '393×852', 393, 852], ['411', '411×891', 411, 891]];
+function chip(on) {
+  return on ? { border: '#268CFF', bg: '#101B28', color: '#F5F7FB' } : { border: '#152334', bg: '#0B1017', color: '#B6C1D0' };
+}
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const scenario = s.scenario || 'online';
+    const net = s.net || 'online';
+    const vp = s.vp || '393';
+    const cur = s.cur || s.start || 'welcome';
+    const k = s.k || 0;
+    const set = (o) => this.setState(o);
+    const scenarios = SCEN.map(([id, label, start, n]) => Object.assign({ label, pressed: String(scenario === id), pick: () => set({ scenario: id, net: n, start, k: k + 1, cur: start }) }, chip(scenario === id)));
+    const nets = [['online', 'Online'], ['offline', 'Offline']].map(([id, label]) => Object.assign({ label, pressed: String(net === id), pick: () => set({ net: id }) }, chip(net === id)));
+    const jumps = JUMPS.map(([id, label]) => Object.assign({ label, aria: 'Jump to ' + label, pick: () => set({ start: id, k: k + 1, cur: id }) }, chip(cur === id)));
+    const vpo = VPS.find((v) => v[0] === vp) || VPS[1];
+    const vps = VPS.map(([id, label]) => Object.assign({ label, pressed: String(vp === id), pick: () => set({ vp: id }) }, chip(vp === id)));
+    const n = NOTES[cur] || NOTES.welcome;
+    const note = Object.assign({}, n, { before: BLOB[cur] || '', hasBefore: !!BLOB[cur], noBefore: !BLOB[cur], alt: 'Current build capture of ' + n.name, src: n.src || '' });
+    const fail = !!s.failNext;
+    return {
+      scenarios, nets, jumps, vps, note,
+      start: s.start || 'welcome', scenario, net, rkey: String(k), failNext: fail,
+      vw: vpo[2], vh: vpo[3],
+      failStr: String(fail), failLabel: fail ? 'Next send fails: ON' : 'Next send fails: off',
+      failBorder: fail ? '#6E2630' : '#152334', failBg: fail ? '#2A1218' : '#0B1017', failColor: fail ? '#FF8A90' : '#B6C1D0',
+      toggleFail: () => set({ failNext: !fail }),
+      restart: () => set({ scenario: 'online', net: 'online', start: 'welcome', k: k + 1, cur: 'welcome' }),
+      onScreen: (scr) => { if ((this.state || {}).cur !== scr) this.setState({ cur: scr }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

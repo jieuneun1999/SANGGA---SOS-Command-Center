@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before and after</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 2768px; height: 2140px; box-sizing: border-box; padding: 64px; background: #05070A; font-family: Inter, system-ui, sans-serif; color: #F5F7FB; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; flex-direction: column; gap: 8px; max-width: 1400px">
+    <h1 style="margin: 0; font-size: 40px; line-height: 48px; font-weight: 700">Before / after</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 26px; color: #B6C1D0">Left: the real captures referenced in docs/design/MOBILE_UI_REFERENCE.md at commit 67e538a (Android 2026-10-26 redacted copies; web 2026-10-29 synthetic captures). Right: the proposed V4 screen at the same state. Android captures include the system bar and redaction footer. Header gear icons in the Android captures look like a development overlay, not product UI. That is an assumption, not verified.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 40px">
+    <sc-for list="{{pairs}}" as="p" hint-placeholder-count="7">
+      <article style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 20px; border: 1px solid #152334; background: #0A0D12">
+        <header style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #5AA9FF">{{p.code}}</span>
+          <span style="font-size: 20px; line-height: 26px; font-weight: 700">{{p.name}}</span>
+        </header>
+        <div style="display: flex; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #8594A7">BEFORE · {{p.src}}</span>
+            <div style="width: 300px; height: 650px; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid #152334; display: flex; align-items: center; justify-content: center">
+              <img src="{{p.img}}" alt="{{p.alt}}" style="width: 300px; height: 650px; object-fit: contain">
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #55B896">AFTER · V4 PROPOSAL</span>
+            <div style="width: 300px; height: 650px; overflow: hidden; border-radius: 26px">
+              <div style="width: 393px; height: 852px; transform: scale(.7634); transform-origin: 0 0">
+                <dc-import name="Phone" start-screen="{{p.screen}}" scenario="{{p.scenario}}" hint-size="393px,852px"></dc-import>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{p.notes}}" as="n" hint-placeholder-count="4">
+            <li style="display: flex; gap: 10px; font-size: 14px; line-height: 20px; color: #DDE3EC">
+              <span style="width: 20px; height: 20px; border-radius: 10px; background: #101B28; border: 1px solid #1B324A; color: #8CC4FF; font-size: 11px; line-height: 18px; font-weight: 700; text-align: center; flex: none; box-sizing: border-box">{{n.i}}</span>
+              <span>{{n.t}}</span>
+            </li>
+          </sc-for>
+        </ol>
+      </article>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2768,"height":2140}}'>
+const P = [
+  ['M01', 'SOS Home', '/_blob/d4c12c5a80cff74e5a0126f8eb793e05', 'Android 10-26', 'm01', 'online', [
+    'ResQCity text and a red medical-cross shield become the SANGGA Guardian Core mark, wordmark and CITIZEN descriptor.',
+    'The bell icon, which suggested alerts, becomes a Saved reports icon with a waiting count.',
+    'The SOS becomes a crafted core: a crimson dome in a graphite housing with a blue-to-white rim from the mark. The size is kept.',
+    'Two 200 px status cards become one translucent readiness panel (GPS · Network · Queue) with Quiet built in. The active tab is white with a blue dot, not red.'
+  ]],
+  ['M02', 'Emergency Category', '/_blob/1dff21354f83f87109173ab65e6f1129', 'Android 10-26', 'm02', 'online', [
+    'The selected state changes from a red border to blue, so red stays exclusive to SOS and Send.',
+    'The descriptions from category-options.ts now appear on the tiles and separate the two "Utility" categories.',
+    'Category colours are kept but refined: line icons on softly tinted discs over neutral translucent tiles. Fire moves to orange so it no longer matches Medical red.',
+    'The empty lower third is filled by taller, readable tiles. The footer note keeps tap-to-continue clear.'
+  ]],
+  ['M03', 'Location & Details', '/_blob/5adf1edcb1060d623257eb29734a9858', 'Web 10-29', 'm03', 'online', [
+    'The header title and the two-line H1 are merged into one title, which saves about 80 px.',
+    'The "Emergency type" field-like card becomes a chip with an explicit Change action.',
+    'Location is flattened (no card inside a card). Coordinates, accuracy and Update sit on one row, and the demo disclosure is kept.',
+    'Continue to review is sticky above the safe area and the keyboard. The counter turns red with an inline message when over the limit.'
+  ]],
+  ['M04', 'Review SOS', '/_blob/50a3277086a80ea4a793770956aae425', 'Android 10-26', 'm04', 'online', [
+    'Seven equal-weight rows become a summary card that leads with the emergency and the number of people.',
+    'Location and GPS accuracy are merged. The duplicated crosshair icon is removed.',
+    'The network row becomes a status banner that turns amber when offline and explains the local-save path.',
+    'Edit report is lighter and 48 dp. Send SOS is 58 dp, red, and nearest the thumb.'
+  ]],
+  ['M05', 'Progress / Transmission', '/_blob/7562f2a40706b81d60869bbd3277fc18', 'Web 10-29 outage', 'm05', 'pending', [
+    '"Report progress" appeared three times. It now appears once, in the header.',
+    'The cloud and rings are kept. They now carry a state badge and tint, and stay still unless a send is in progress.',
+    'The plain-language headline ("Not sent yet") replaces jargon such as "Retry: Manual".',
+    'This device / Connection / Operations rows replace Report / Connection / Retry and keep the retry count. Only the valid actions appear.'
+  ]],
+  ['M06', 'Saved Reports', '/_blob/3a27f27f13fe3cb3e0d78f69e25ff4b9', 'Android 10-26', 'm06', 'multiple', [
+    'The 32-character reference is truncated in the row. The full reference stays on M07.',
+    'The repeated support sentence is removed from every row.',
+    'Inline Retry for waiting or failed reports. The Retry all banner appears only when more than one report can be retried.',
+    'The floating Return home link is removed, since the SOS tab covers it.'
+  ]],
+  ['M07', 'Report Detail / Status', '/_blob/3458ce18ec9e13b2bc0dc657c9fa9761', 'Web 10-29 verified', 'm07', 'verified', [
+    'A status summary card states the latest confirmed stage, with its time and source.',
+    'The last successful check moves above the fold.',
+    'AWAITING in capitals is replaced by calm "Awaiting confirmation" with dashed nodes. The speculative "unit assignment" copy is removed.',
+    'Details move into one compact list. The full reference wraps instead of overflowing.'
+  ]]
+];
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      pairs: P.map(([code, name, img, src, screen, scenario, notes]) => ({
+        code, name, img, src, screen, scenario, alt: 'Current ' + name + ' capture',
+        notes: notes.map((t, i) => ({ i: String(i + 1), t }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

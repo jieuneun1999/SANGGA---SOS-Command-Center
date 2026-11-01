@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Codex handoff and open decisions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2100px; box-sizing: border-box; padding: 72px 80px; background: radial-gradient(ellipse 90% 34% at 24% 18%, rgba(4,29,48,.65) 0%, rgba(4,23,39,.36) 36%, rgba(7,9,13,0) 80%), radial-gradient(ellipse 85% 30% at 18% 68%, rgba(3,26,44,.64) 0%, rgba(4,20,35,.30) 38%, rgba(7,9,13,0) 80%), #07090D; font-family: Inter, system-ui, sans-serif; color: #F5F7FB; display: flex; flex-direction: column; gap: 40px">
+  <header style="display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: .16em; color: #5AA9FF">DELIVERABLE 6 · CODEX HANDOFF NOTES</span>
+    <h1 style="margin: 0; font-size: 44px; line-height: 52px; font-weight: 600; letter-spacing: -.02em">If the owner approves V4</h1>
+    <p style="margin: 0; max-width: 980px; font-size: 16px; line-height: 24px; color: #B6C1D0">This is presentation only. Queue, transport, validation, status polling, the category apiType mapping and the three-tab navigation are untouched. No production code was edited, nothing was pushed, and the 2026-10-26 checkpoint is unchanged.</p>
+  </header>
+
+  <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="14">
+      <div style="display: flex; gap: 16px; padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(20,29,40,.55) 0%, rgba(11,16,23,.55) 100%)">
+        <span style="font-size: 13px; font-weight: 600; color: #5AA9FF; width: 26px; flex: none; padding-top: 2px">{{s.i}}</span>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600">{{s.t}}</span>
+          <span style="font-size: 12px; line-height: 16px; color: #8CC4FF; font-family: ui-monospace, Menlo, Consolas, monospace">{{s.f}}</span>
+          <span style="font-size: 14px; line-height: 21px; color: #B6C1D0">{{s.d}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: .16em; color: #E9BD6C">DELIVERABLE 7 · OPEN PRODUCT DECISIONS</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+      <sc-for list="{{decisions}}" as="d" hint-placeholder-count="6">
+        <div style="padding: 20px 22px; border-radius: 16px; border: 1px solid rgba(217,163,74,.22); background: rgba(217,163,74,.05); display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 17px; line-height: 24px; font-weight: 600">{{d.q}}</span>
+          <span style="font-size: 14px; line-height: 21px; color: #B6C1D0">{{d.a}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const steps = [
+      ['Theme tokens', 'src/theme/resqcity-theme.ts', 'Add the V4 values: surfaces #0B1017 / #0E151E / #101B28, hairline rgba(255,255,255,.07), the action gradient #2367C6→#1A55A8 and the emergency gradient #D7303D→#B51B29. Keep RC_ATMOSPHERE exactly as it is. Alias the old RC_* exports so screens migrate one at a time.'],
+      ['Brand components', 'src/brand/SanggaMark.tsx, SanggaWordmark.tsx', 'Port the paths from apps/command-center/public/brand with react-native-svg. Replace BrandShield and the ResQ/City text in AppHeader. Set screen-copy appName to SANGGA and the descriptor to CITIZEN.'],
+      ['Translucent panel primitive', 'MobilePrimitives.tsx → MobileSurface', 'Gradient graphite at 55% opacity, a 1 px hairline and an inset top highlight. Use expo-blur BlurView (intensity about 18, tint dark) where available. Fall back to an opaque #0E151E on low-end Android.'],
+      ['SOS core', 'HomeScreen → new SosCore', 'A 188 dp Pressable (168 dp below 380 dp width) with a radial crimson fill, a top sheen and an inner shadow, set in a 220 dp graphite housing. The rim is react-native-svg with a blue → transparent → cool-white gradient. Keep the label "SOS. Start an emergency report".'],
+      ['Readiness panel', 'HomeStatusPanel', 'Three cells (GPS · Network · Queue) with status dots, plus the Quiet feedback switch row inside the same panel. Queue opens Saved reports. The header bell becomes a reports icon with an amber dot.'],
+      ['Navigation', 'BottomNav', 'A translucent blurred bar. Active tab is white with a 4 dp blue dot, not red. Reports gets an amber dot when waiting > 0. Still hidden on M02–M04.'],
+      ['Icons', 'category-options.ts (icon field only)', 'One line-icon set (for example lucide-react-native) at 1.7 stroke. Keep the per-category accents, refined (see Tokens), on a 10% tint disc. apiType values are unchanged.'],
+      ['Flow headers', 'AppHeader + ReportStep', 'Back button, a "STEP n OF 3" eyebrow and a 2 dp segmented bar. One 28/34 semibold title per screen in the body. Remove the centred header titles on M02–M04.'],
+      ['M03 Details', 'DetailsScreen', 'An emergency row with Change, a flattened location panel that keeps the demo disclosure, a translucent people stepper, and a sticky Continue inside KeyboardAvoidingView. Validation logic is unchanged.'],
+      ['M04 Review', 'ReviewScreen', 'One summary panel (emergency + people, then LOCATION / DETAILS / REPORT TIME). A network dot line that says online or offline. Send SOS 58 dp first, then Edit report 48 dp.'],
+      ['M05 Transmission', 'TransmissionScreen + TransmissionRings', 'Keep the cloud and rings. Tint them by tone and add a 34 dp state badge. Animate only while isSubmitting, and respect AccessibilityInfo.isReduceMotionEnabled. Rows: This device / Connection / Operations. Use the getTransmissionPresentation output and change only the copy.'],
+      ['M06 Reports', 'ReportsScreen + QueueRow', 'Rows with a dot-and-text status tag, the time on the right, and "#id · SOS-XXXX…XXXXXX". Inline Retry (44 dp) for PENDING / ERROR. Keep the existing Retry all rule. Remove the bottom Return home link.'],
+      ['M07 Status', 'ResultScreen + StatusStep', 'A status tag, the title and the line "Verified by SANGGA Command at …" above the fold. Small dot nodes: solid for confirmed, dashed for "Awaiting confirmation". Remove the "Awaiting unit assignment" style sub-copy. Details become an eyebrow list.'],
+      ['Welcome (if approved)', 'new WelcomeScreen, not a tab', 'A halo around the mark, then the wordmark, underline, CITIZEN, the tagline and a location and network readiness line. Motion of 700 ms or less, skipped with reduced motion. Continue to SOS goes to M01. Tests to update: mobile-flow-presentation, screen-copy, status-announcements.']
+    ].map(([t, f, d], i) => ({ i: String(i + 1).padStart(2, '0'), t, f, d }));
+    const decisions = [
+      { q: 'Should an optional citizen login ever exist?', a: 'Not decided. The sign-in frame is a concept with no backend, no OTP, no biometrics and no recovery. Recommendation: do not build it until an account gives a clear citizen benefit, and never gate SOS behind it.' },
+      { q: 'Welcome on every launch, or only the first?', a: 'Not decided. Every launch adds one tap before SOS. Recommendation: first launch and after major updates only, opening straight to M01 otherwise.' },
+      { q: 'Later status stages need a citizen-facing contract', a: 'Dispatched, En Route, On Scene and Resolved stay "Awaiting confirmation". Showing them would need new authorized backend fields, which are out of scope here.' },
+      { q: 'What depends on capabilities not in the build?', a: 'Welcome and sign-in screens, translucent blur (expo-blur), the line-icon set (new dependency), and the SANGGA SVG components. The map is illustrative in this prototype only. The app already has its real map preview.' },
+      { q: 'Brand vector fidelity', a: 'The SANGGA mark and wordmark used here are the repo reconstruction (SOURCE.md). Replace them with the owner-supplied V3 vector before shipping.' },
+      { q: 'Tap-to-advance on M02', a: 'Kept, because it is fastest. If owners prefer an explicit Continue, add it to the footer. That costs one extra tap during an emergency.' }
+    ];
+    return { steps, decisions };
+  }
+}
+</script>
+</body>
+</html>

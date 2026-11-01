@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Responsive viewports</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1820px; height: 1071px; box-sizing: border-box; padding: 56px 64px; display: flex; align-items: flex-start; gap: 56px; background: #05070A; font-family: Inter, system-ui, sans-serif; color: #F5F7FB">
+  <sc-for list="{{frames}}" as="f" hint-placeholder-count="4">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 16px">
+      <figcaption style="display: flex; align-items: baseline; gap: 10px; height: 28px">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #5AA9FF">{{f.code}}</span>
+        <span style="font-size: 18px; font-weight: 600">{{f.name}}</span>
+      </figcaption>
+      <dc-import name="Phone" start-screen="{{f.screen}}" scenario="{{f.scenario}}" vw="{{f.w}}" vh="{{f.h}}" hint-size="{{f.hint}}"></dc-import>
+    </figure>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1820,"height":1071}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const F = [
+      ['M01', '360 × 740 · compact', 'm01', 'online', 360, 740],
+      ['M01', '411 × 891 · large', 'm01', 'offline', 411, 891],
+      ['M03', '360 × 740', 'm03', 'online', 360, 740],
+      ['M04', '360 × 740 · offline', 'm04', 'offline', 360, 740]
+    ];
+    return { frames: F.map(([code, name, screen, scenario, w, h]) => ({ code, name, screen, scenario, w, h, hint: w + 'px,' + h + 'px' })) };
+  }
+}
+</script>
+</body>
+</html>

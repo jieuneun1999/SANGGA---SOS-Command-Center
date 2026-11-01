@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SANGGA Citizen phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{vw}}px; height: {{vh}}px; position: relative; overflow: hidden; border-radius: 34px; border: 1px solid rgba(255,255,255,.07); box-sizing: border-box; background: radial-gradient(ellipse 90% 34% at 24% 18%, rgba(4,29,48,.65) 0%, rgba(4,23,39,.36) 36%, rgba(7,9,13,0) 80%), radial-gradient(ellipse 85% 30% at 18% 68%, rgba(3,26,44,.64) 0%, rgba(4,20,35,.30) 38%, rgba(7,9,13,0) 80%), radial-gradient(ellipse 70% 28% at 88% 86%, rgba(4,22,36,.40) 0%, rgba(7,9,13,0) 78%), #07090D; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #F5F7FB; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased">
+
+<!-- ================= A · WELCOME ================= -->
+<sc-if value="{{isWelcome}}" hint-placeholder-val="{{true}}">
+<div style="height: 100%; display: flex; flex-direction: column; box-sizing: border-box; padding: 28px 24px 22px; background: radial-gradient(ellipse 80% 30% at 50% 36%, rgba(22,62,110,.32) 0%, rgba(7,9,13,0) 72%)">
+  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center">
+    <div style="position: relative; width: 208px; height: 208px; display: flex; align-items: center; justify-content: center; opacity: {{wOp}}; transform: {{wTr}}; transition: opacity 600ms ease-out, transform 700ms cubic-bezier(.2,.8,.2,1)">
+      <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(38,140,255,.16) 0%, rgba(38,140,255,.05) 42%, rgba(7,9,13,0) 70%)"></span>
+      <span aria-hidden="true" style="position: absolute; inset: 6px; border-radius: 50%; border: 1px solid rgba(255,255,255,.05)"></span>
+      <span aria-hidden="true" style="position: absolute; inset: 34px; border-radius: 50%; padding: 1px; background: conic-gradient(from 200deg, rgba(38,140,255,.55), rgba(38,140,255,0) 25%, rgba(220,230,242,0) 50%, rgba(220,230,242,.35) 75%, rgba(38,140,255,.55)); -webkit-mask: radial-gradient(circle, transparent 69px, #000 70px); mask: radial-gradient(circle, transparent 69px, #000 70px)"></span>
+      <span aria-hidden="true" style="position: absolute; inset: 52px; border-radius: 50%; background: radial-gradient(circle at 50% 20%, #142131 0%, #0B1119 60%, #080B10 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 20px 50px rgba(0,0,0,.55)"></span>
+      <img src="/_blob/7129752343570c5a11875c7342e9541b" alt="SANGGA Guardian Core mark" style="position: relative; width: 56px; height: 61px">
+    </div>
+    <img src="/_blob/aaffe3f009c7c9170aff54ced47a942f" alt="SANGGA" style="width: 220px; height: 69px; margin-top: 6px; opacity: {{wOp}}; transition: opacity 460ms ease-out 180ms">
+    <div style="width: {{wLine}}px; height: 1px; margin-top: -19px; background: linear-gradient(90deg, rgba(38,140,255,0) 0%, #268CFF 22%, #268CFF 78%, rgba(38,140,255,0) 100%); transition: width 600ms ease-out 300ms"></div>
+    <div style="margin-top: 14px; padding-left: .5em; font-size: 11px; line-height: 14px; letter-spacing: .5em; font-weight: 500; color: #B6C1D0; opacity: {{wOp}}; transition: opacity 460ms ease-out 280ms">CITIZEN</div>
+    <p style="margin: 30px 0 0; font-size: 17px; line-height: 26px; font-weight: 300; font-style: italic; letter-spacing: .01em; color: #DCE3EC">Kasangga sa oras ng saklolo.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <div role="status" style="display: flex; justify-content: center; gap: 18px; padding-bottom: 6px; font-size: 12px; line-height: 16px; color: #B6C1D0">
+      <span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 6px; height: 6px; border-radius: 3px; background: #55B896; box-shadow: 0 0 0 3px rgba(85,184,150,.16)"></span>Location ready</span>
+      <span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{netColor}}; box-shadow: 0 0 0 3px {{netHalo}}"></span>{{netWord}}</span>
+    </div>
+    <button onClick="{{goHome}}" style="height: 58px; border-radius: 14px; border: 1px solid rgba(255,130,138,.32); background: linear-gradient(180deg, #D9323F 0%, #B51B29 100%); color: #FFFFFF; font: 600 16px/22px Inter, system-ui, sans-serif; letter-spacing: .01em; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 14px 34px rgba(203,32,48,.30)">Continue to SOS</button>
+    <button onClick="{{goReports}}" style="height: 52px; border-radius: 14px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.03); color: #F5F7FB; font: 500 15px/20px Inter, system-ui, sans-serif; cursor: pointer">View saved reports</button>
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 2px; padding: 0 4px">
+      <span style="font-size: 12px; line-height: 16px; color: #8594A7">No account needed to send an SOS</span>
+      <button onClick="{{goSignin}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: #8CC4FF; font: 500 12px/16px Inter, system-ui, sans-serif; cursor: pointer">Sign in</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= B · SIGN-IN (FUTURE CONCEPT) ================= -->
+<sc-if value="{{isSignin}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; display: flex; flex-direction: column; box-sizing: border-box; background: radial-gradient(ellipse 80% 26% at 50% 14%, rgba(22,62,110,.28) 0%, rgba(7,9,13,0) 72%)">
+  <div style="height: 28px; flex: none"></div>
+  <div style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 6px">
+    <button onClick="{{goWelcome}}" aria-label="Back to welcome" style="width: 48px; height: 48px; border: 0; background: transparent; color: #F5F7FB; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.back}}"></path></svg>
+    </button>
+    <button onClick="{{goHome}}" style="height: 40px; padding: 0 14px 0 12px; border-radius: 20px; border: 1px solid rgba(255,110,120,.30); background: rgba(203,32,48,.12); color: #FFFFFF; font: 600 13px/18px Inter, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">
+      <span style="width: 7px; height: 7px; border-radius: 4px; background: #FF4650; box-shadow: 0 0 0 3px rgba(255,70,80,.22)"></span>
+      Emergency? Go to SOS
+    </button>
+  </div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 18px 24px 22px; display: flex; flex-direction: column; gap: 30px">
+    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <img src="/_blob/7129752343570c5a11875c7342e9541b" alt="" style="width: 34px; height: 37px">
+        <div style="display: flex; flex-direction: column; align-items: flex-start">
+          <img src="/_blob/aaffe3f009c7c9170aff54ced47a942f" alt="SANGGA" style="width: 118px; height: 37px; margin: -10px 0 -10px -3px">
+          <span style="font-size: 9px; line-height: 12px; letter-spacing: .44em; font-weight: 500; color: #8594A7">CITIZEN</span>
+        </div>
+      </div>
+      <h1 style="margin: 26px 0 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em">Welcome back</h1>
+      <p style="margin: 0; max-width: 290px; font-size: 15px; line-height: 22px; color: #B6C1D0">Signing in is optional. You never need an account to send an SOS.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="si-id" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #B6C1D0">Mobile number or email</label>
+        <input id="si-id" type="text" autocomplete="username" placeholder="09XX XXX XXXX" style="height: 54px; box-sizing: border-box; border-radius: 14px; border: 1px solid rgba(255,255,255,.09); background: rgba(14,21,30,.62); color: #F5F7FB; font: 400 16px/22px Inter, system-ui, sans-serif; padding: 0 16px; outline-color: #268CFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.03)">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="si-pw" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #B6C1D0">Password</label>
+        <div style="position: relative">
+          <input id="si-pw" type="{{pwType}}" autocomplete="current-password" placeholder="Enter password" style="width: 100%; height: 54px; box-sizing: border-box; border-radius: 14px; border: 1px solid rgba(255,255,255,.09); background: rgba(14,21,30,.62); color: #F5F7FB; font: 400 16px/22px Inter, system-ui, sans-serif; padding: 0 56px 0 16px; outline-color: #268CFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.03)">
+          <button onClick="{{togglePw}}" aria-label="{{pwAria}}" style="position: absolute; right: 3px; top: 3px; width: 48px; height: 48px; border: 0; background: transparent; color: #8594A7; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pwIcon}}"></path></svg>
+          </button>
+        </div>
+      </div>
+      <button onClick="{{trySignin}}" style="height: 54px; margin-top: 6px; border-radius: 14px; border: 1px solid rgba(120,170,255,.30); background: linear-gradient(180deg, #2468C8 0%, #1A55A8 100%); color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 12px 28px rgba(12,40,90,.38)">Sign in</button>
+      <sc-if value="{{signinNote}}" hint-placeholder-val="{{false}}">
+        <div role="status" style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 19px; color: #E9BD6C">
+          <span style="width: 6px; height: 6px; border-radius: 3px; background: #D9A34A; margin-top: 6px; flex: none"></span>
+          Concept only. No sign-in service is connected in this design.
+        </div>
+      </sc-if>
+      <button onClick="{{goHome}}" style="height: 50px; border-radius: 14px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #F5F7FB; font: 500 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Continue without an account</button>
+    </div>
+    <p style="margin: auto 0 0; display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 17px; color: #8594A7">
+      <span style="width: 5px; height: 5px; border-radius: 3px; background: #D9A34A; margin-top: 6px; flex: none"></span>
+      Future concept, not connected. Account recovery, one-time codes and biometrics are open product decisions.
+    </p>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= M01 · SOS HOME ================= -->
+<sc-if value="{{isM01}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; box-sizing: border-box; padding-bottom: 80px; display: flex; flex-direction: column">
+  <div style="height: 28px; flex: none"></div>
+  <header style="height: 60px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 20px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <img src="/_blob/7129752343570c5a11875c7342e9541b" alt="" style="width: 24px; height: 26px">
+      <div style="display: flex; flex-direction: column">
+        <img src="/_blob/aaffe3f009c7c9170aff54ced47a942f" alt="SANGGA" style="width: 102px; height: 32px; margin: -9px 0 -9px -3px">
+        <span style="font-size: 8px; line-height: 11px; letter-spacing: .48em; font-weight: 500; color: #8594A7; margin-top: 1px">CITIZEN</span>
+      </div>
+    </div>
+    <button onClick="{{goReports}}" aria-label="{{savedAria}}" style="position: relative; width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); color: #DCE6F2; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.reports}}"></path></svg>
+      <sc-if value="{{hasWaiting}}" hint-placeholder-val="{{false}}">
+        <span style="position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 4px; background: #D9A34A; box-shadow: 0 0 0 2px #0B1017"></span>
+      </sc-if>
+    </button>
+  </header>
+
+  <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 0 20px">
+    <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: -.01em; color: #F5F7FB">Need help right now?</h1>
+    <div style="position: relative; width: {{sosBox}}px; height: {{sosBox}}px; flex: none; display: flex; align-items: center; justify-content: center">
+      <span aria-hidden="true" style="position: absolute; inset: -26px; border-radius: 50%; background: radial-gradient(circle, rgba(203,32,48,.20) 0%, rgba(203,32,48,.07) 40%, rgba(7,9,13,0) 70%)"></span>
+      <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.05)"></span>
+      <span aria-hidden="true" style="position: absolute; inset: 16px; border-radius: 50%; border: 1px solid rgba(226,56,66,.14)"></span>
+      <span aria-hidden="true" style="position: relative; display: block; width: {{rimSize}}px; height: {{rimSize}}px; border-radius: 50%; padding: 1.5px; box-sizing: border-box; background: conic-gradient(from 200deg, rgba(38,140,255,.80), rgba(38,140,255,.05) 22%, rgba(220,230,242,.02) 46%, rgba(220,230,242,.55) 72%, rgba(38,140,255,.80)); box-shadow: 0 28px 70px rgba(0,0,0,.62)">
+        <span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 50% 16%, #1C2633 0%, #0E141C 55%, #080B10 100%); box-shadow: inset 0 3px 10px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,255,255,.05)"></span>
+      </span>
+      <button onClick="{{startSOS}}" aria-label="SOS. Start an emergency report" style="position: absolute; left: 50%; top: 50%; width: {{sosSize}}px; height: {{sosSize}}px; margin-left: {{sosOff}}px; margin-top: {{sosOff}}px; border-radius: 50%; border: 0; overflow: hidden; background: radial-gradient(circle at 50% 30%, #EC4853 0%, #D32937 34%, #B91C2A 68%, #8C111E 100%); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.30), inset 0 -18px 32px rgba(70,0,10,.50), 0 0 0 1px rgba(255,110,120,.20), 0 16px 40px rgba(203,32,48,.36)">
+        <span aria-hidden="true" style="position: absolute; left: 18%; right: 18%; top: 5%; height: 36%; border-radius: 50%; background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 72%)"></span>
+        <span style="position: relative; font-size: {{sosFont}}px; line-height: 1; font-weight: 700; letter-spacing: .08em; padding-left: .08em; text-shadow: 0 2px 10px rgba(70,0,10,.45)">SOS</span>
+        <span style="position: relative; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: .26em; padding-left: .26em; opacity: .88">TAP TO REPORT</span>
+      </button>
+    </div>
+    <p style="margin: 0; text-align: center; font-size: 14px; line-height: 21px; font-weight: 400; color: #B6C1D0">You'll review before anything is sent.<br><span style="color: #8594A7">Saved on this device first, even offline.</span></p>
+  </div>
+
+  <div style="flex: none; padding: 0 16px 12px">
+    <div style="border-radius: 18px; border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(20,29,40,.55) 0%, rgba(11,16,23,.55) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); overflow: hidden">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+        <div style="padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 5px">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 10px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7"><span style="width: 6px; height: 6px; border-radius: 3px; background: #55B896"></span>GPS</span>
+          <span style="font-size: 15px; line-height: 20px; font-weight: 500">Ready</span>
+          <span style="font-size: 12px; line-height: 16px; color: #8594A7; white-space: nowrap">Demo, ±100 m</span>
+        </div>
+        <div style="padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 5px; border-left: 1px solid rgba(255,255,255,.06)">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 10px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{netColor}}"></span>NETWORK</span>
+          <span style="font-size: 15px; line-height: 20px; font-weight: 500">{{netLabel}}</span>
+          <span style="font-size: 12px; line-height: 16px; color: #8594A7">{{netSub}}</span>
+        </div>
+        <button onClick="{{goReports}}" aria-label="{{queueAria}}" style="padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 5px; border: 0; border-left: 1px solid rgba(255,255,255,.06); background: transparent; color: #F5F7FB; text-align: left; cursor: pointer; font-family: inherit">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 10px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{queueDot}}"></span>QUEUE</span>
+          <span style="font-size: 15px; line-height: 20px; font-weight: 500">{{queueLabel}}</span>
+          <span style="font-size: 12px; line-height: 16px; color: #8594A7">{{queueSub}}</span>
+        </button>
+      </div>
+      <button onClick="{{toggleQuiet}}" role="switch" aria-checked="{{quietStr}}" aria-label="Quiet feedback" style="width: 100%; min-height: 50px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border: 0; border-top: 1px solid rgba(255,255,255,.06); background: transparent; color: #F5F7FB; cursor: pointer; font-family: inherit; text-align: left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8594A7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{quietIcon}}"></path></svg>
+        <span style="flex: 1; font-size: 14px; line-height: 20px; font-weight: 500">Quiet feedback <span style="font-weight: 400; color: #8594A7">· {{quietSub}}</span></span>
+        <span style="width: 40px; height: 24px; border-radius: 12px; background: {{swBg}}; position: relative; flex: none; transition: background 160ms; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06)">
+          <span style="position: absolute; top: 3px; left: {{swX}}px; width: 18px; height: 18px; border-radius: 9px; background: #F5F7FB; transition: left 160ms; box-shadow: 0 1px 3px rgba(0,0,0,.4)"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= M02 · CATEGORY ================= -->
+<sc-if value="{{isM02}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="height: 28px; flex: none"></div>
+  <div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 6px">
+    <button onClick="{{goHome}}" aria-label="Go back" style="width: 48px; height: 48px; border: 0; background: transparent; color: #F5F7FB; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.back}}"></path></svg>
+    </button>
+    <span style="font-size: 11px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">STEP 1 OF 3</span>
+  </div>
+  <div style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 0 20px"><span style="height: 2px; border-radius: 1px; background: #268CFF"></span><span style="height: 2px; border-radius: 1px; background: rgba(255,255,255,.08)"></span><span style="height: 2px; border-radius: 1px; background: rgba(255,255,255,.08)"></span></div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em">What's the emergency?</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: #B6C1D0">Choose the closest match.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+        <button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="position: relative; min-height: 112px; padding: 14px; border-radius: 16px; border: 1px solid {{c.border}}; background: {{c.bg}}; box-shadow: {{c.shadow}}; color: #F5F7FB; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 12px; text-align: left; cursor: pointer; font-family: inherit; box-sizing: border-box; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px)">
+          <span style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid {{c.ring}}; background: radial-gradient(circle at 50% 30%, {{c.tintHi}} 0%, {{c.tint}} 100%); color: {{c.accent}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px {{c.glow}}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 3px">
+            <span style="font-size: 15px; line-height: 20px; font-weight: 500">{{c.label}}</span>
+            <span style="font-size: 12px; line-height: 16px; color: #8594A7">{{c.desc}}</span>
+          </span>
+          <sc-if value="{{c.sel}}" hint-placeholder-val="{{false}}">
+            <span style="position: absolute; top: 14px; right: 14px; width: 20px; height: 20px; border-radius: 10px; background: #268CFF; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(38,140,255,.16)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.check}}"></path></svg>
+            </span>
+          </sc-if>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="flex: none; padding: 14px 20px 26px; text-align: center; font-size: 12px; line-height: 16px; color: #8594A7">Tap one to continue · Saved on this device first</div>
+</div>
+</sc-if>
+
+<!-- ================= M03 · LOCATION & DETAILS ================= -->
+<sc-if value="{{isM03}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="height: 28px; flex: none"></div>
+  <div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 6px">
+    <button onClick="{{goM02}}" aria-label="Go back" style="width: 48px; height: 48px; border: 0; background: transparent; color: #F5F7FB; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.back}}"></path></svg>
+    </button>
+    <span style="font-size: 11px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">STEP 2 OF 3</span>
+  </div>
+  <div style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 0 20px"><span style="height: 2px; border-radius: 1px; background: #268CFF"></span><span style="height: 2px; border-radius: 1px; background: #268CFF"></span><span style="height: 2px; border-radius: 1px; background: rgba(255,255,255,.08)"></span></div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em">Location &amp; details</h1>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="width: 36px; height: 36px; border-radius: 18px; border: 1px solid {{selCat.ring}}; background: {{selCat.tint}}; color: {{selCat.accent}}; display: flex; align-items: center; justify-content: center; flex: none">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{selCat.d}}"></path></svg>
+        </span>
+        <span style="flex: 1; font-size: 15px; line-height: 20px; font-weight: 500">{{selCat.label}}</span>
+        <button onClick="{{goM02}}" style="height: 44px; padding: 0 2px 0 12px; border: 0; background: transparent; color: #8CC4FF; font: 500 14px/20px Inter, system-ui, sans-serif; cursor: pointer">Change</button>
+      </div>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <h2 style="margin: 0; font-size: 11px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">YOUR LOCATION</h2>
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; line-height: 14px; font-weight: 500; color: #D9A34A"><span style="width: 5px; height: 5px; border-radius: 3px; background: #D9A34A"></span>Demo · not live GPS</span>
+      </div>
+      <div style="border-radius: 18px; border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(20,29,40,.55) 0%, rgba(11,16,23,.55) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); overflow: hidden">
+        <div style="position: relative; height: 132px">
+          <svg width="100%" height="132" viewBox="0 0 340 132" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrative map preview" style="display: block">
+            <rect width="340" height="132" fill="#0A1018"></rect>
+            <path d="M-10 108C60 96 110 116 170 100S280 74 350 86" stroke="#0D1D2E" stroke-width="16" fill="none"></path>
+            <path d="M-10 66H350" stroke="#1A2735" stroke-width="7"></path>
+            <path d="M190 -10V140" stroke="#152130" stroke-width="5"></path>
+            <path d="M88 -10L120 140" stroke="#152130" stroke-width="4"></path>
+            <path d="M262 -10L240 140" stroke="#131D2A" stroke-width="3"></path>
+            <path d="M-10 30H350" stroke="#111A25" stroke-width="2"></path>
+            <circle cx="170" cy="66" r="32" fill="#268CFF" fill-opacity=".10" stroke="#268CFF" stroke-opacity=".35"></circle>
+            <circle cx="170" cy="66" r="6.5" fill="#268CFF" stroke="#F5F7FB" stroke-width="2"></circle>
+          </svg>
+          <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,9,13,0) 55%, rgba(11,16,23,.85) 100%)"></span>
+          <span style="position: absolute; left: 12px; bottom: 10px; font-size: 10px; line-height: 14px; letter-spacing: .12em; font-weight: 600; color: #8594A7">ILLUSTRATIVE PREVIEW</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 12px 10px 14px 16px">
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+            <span style="font-size: 15px; line-height: 20px; font-weight: 500">14.5547° N, 121.0244° E</span>
+            <span style="font-size: 12px; line-height: 16px; color: #8594A7">Accuracy ±100 m · {{locNote}}</span>
+          </span>
+          <button onClick="{{updateLoc}}" aria-label="Update location" style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.03); color: #F5F7FB; display: flex; align-items: center; gap: 6px; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.locate}}"></path></svg>
+            Update
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 10px 14px 16px; border-radius: 18px; border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(20,29,40,.55) 0%, rgba(11,16,23,.55) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px)">
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <h2 style="margin: 0; font-size: 15px; line-height: 20px; font-weight: 500">People affected</h2>
+        <span style="font-size: 12px; line-height: 16px; color: #8594A7">Include yourself</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 4px">
+        <button onClick="{{decPeople}}" aria-label="Decrease people count" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.03); color: #F5F7FB; opacity: {{decOp}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{ic.minus}}"></path></svg>
+        </button>
+        <span aria-live="polite" style="min-width: 44px; text-align: center; font-size: 22px; line-height: 26px; font-weight: 500">{{people}}</span>
+        <button onClick="{{incPeople}}" aria-label="Increase people count" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.03); color: #F5F7FB; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>
+        </button>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <label for="m03-msg" style="font-size: 11px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">ADDITIONAL DETAILS · OPTIONAL</label>
+      <textarea id="m03-msg" value="{{msg}}" onChange="{{onMsg}}" placeholder="Landmarks, injuries, hazards. Anything that helps responders." style="min-height: 100px; resize: none; box-sizing: border-box; border-radius: 16px; border: 1px solid {{msgBorder}}; background: rgba(14,21,30,.6); color: #F5F7FB; font: 400 15px/22px Inter, system-ui, sans-serif; padding: 14px 16px; outline-color: #268CFF; scrollbar-width: none"></textarea>
+      <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; line-height: 16px">
+        <span style="color: {{msgHintColor}}">{{msgHint}}</span>
+        <span style="color: {{msgCountColor}}; white-space: nowrap">{{msgLen}} / 250</span>
+      </div>
+    </section>
+  </div>
+  <div style="flex: none; padding: 12px 20px {{footPad}}px; background: linear-gradient(180deg, rgba(7,9,13,.0) 0%, rgba(7,9,13,.88) 40%)">
+    <button onClick="{{continueM03}}" style="width: 100%; height: 54px; border-radius: 14px; border: 1px solid rgba(120,170,255,.28); background: linear-gradient(180deg, #2367C6 0%, #1A55A8 100%); color: #FFFFFF; opacity: {{contOp}}; font: 600 15px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 26px rgba(12,40,90,.35)">
+      Continue to review
+    </button>
+  </div>
+  <sc-if value="{{showKeyboard}}" hint-placeholder-val="{{false}}">
+    <div aria-hidden="true" style="flex: none; height: 268px; background: #161B22; border-top: 1px solid rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; font-size: 10px; letter-spacing: .16em; font-weight: 600; color: #5F6E81">SYSTEM KEYBOARD AREA · ILLUSTRATIVE</div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- ================= M04 · REVIEW ================= -->
+<sc-if value="{{isM04}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="height: 28px; flex: none"></div>
+  <div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 6px">
+    <button onClick="{{goM03}}" aria-label="Go back" style="width: 48px; height: 48px; border: 0; background: transparent; color: #F5F7FB; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.back}}"></path></svg>
+    </button>
+    <span style="font-size: 11px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">STEP 3 OF 3</span>
+  </div>
+  <div style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 0 20px"><span style="height: 2px; border-radius: 1px; background: #268CFF"></span><span style="height: 2px; border-radius: 1px; background: #268CFF"></span><span style="height: 2px; border-radius: 1px; background: #268CFF"></span></div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 22px 20px 16px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em">Review &amp; send</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: #B6C1D0">This is what operations will receive.</p>
+    </div>
+    <div style="border-radius: 18px; border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(20,29,40,.58) 0%, rgba(11,16,23,.58) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,.04)">
+      <div style="display: flex; align-items: center; gap: 14px; padding: 18px 18px 16px">
+        <span style="width: 48px; height: 48px; border-radius: 24px; border: 1px solid {{selCat.ring}}; background: radial-gradient(circle at 50% 30%, {{selCat.tintHi}} 0%, {{selCat.tint}} 100%); color: {{selCat.accent}}; display: flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 8px 22px {{selCat.glow}}">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{selCat.d}}"></path></svg>
+        </span>
+        <span style="display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 19px; line-height: 24px; font-weight: 600; letter-spacing: -.01em">{{selCat.label}}</span>
+          <span style="font-size: 14px; line-height: 20px; color: #B6C1D0">{{peopleText}}</span>
+        </span>
+      </div>
+      <div style="padding: 0 18px 6px">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06)">
+          <span style="font-size: 10px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">LOCATION</span>
+          <span style="font-size: 15px; line-height: 22px">14.5547° N, 121.0244° E <span style="color: #8594A7">· ±100 m · demo</span></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06)">
+          <span style="font-size: 10px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">DETAILS</span>
+          <span style="font-size: 15px; line-height: 22px; color: {{msgReviewColor}}">{{msgReview}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06)">
+          <span style="font-size: 10px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">REPORT TIME</span>
+          <span style="font-size: 15px; line-height: 22px">{{nowLabel}}</span>
+        </div>
+      </div>
+    </div>
+    <div role="status" style="display: flex; gap: 12px; align-items: flex-start; padding: 0 4px">
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: {{banColor}}; box-shadow: 0 0 0 4px {{banHalo}}; margin-top: 6px; flex: none"></span>
+      <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; line-height: 20px; color: #F5F7FB; font-weight: 500">{{banTitle}}</span><span style="font-size: 13px; line-height: 19px; color: #B6C1D0">{{banSub}}</span></span>
+    </div>
+  </div>
+  <div style="flex: none; padding: 12px 20px 26px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(180deg, rgba(7,9,13,0) 0%, rgba(7,9,13,.88) 30%)">
+    <button onClick="{{send}}" style="height: 58px; border-radius: 14px; border: 1px solid rgba(255,130,138,.30); background: linear-gradient(180deg, #D7303D 0%, #B51B29 100%); color: #FFFFFF; font: 600 16px/22px Inter, system-ui, sans-serif; letter-spacing: .01em; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 12px 30px rgba(203,32,48,.30)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.send}}"></path></svg>
+      Send SOS
+    </button>
+    <button onClick="{{goM03}}" style="height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #F5F7FB; font: 500 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Edit report</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= M05 · PROGRESS / TRANSMISSION ================= -->
+<sc-if value="{{isM05}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; box-sizing: border-box; padding-bottom: 80px; display: flex; flex-direction: column">
+  <div style="height: 28px; flex: none"></div>
+  <div style="height: 52px; flex: none; display: grid; grid-template-columns: 54px minmax(0, 1fr) 54px; align-items: center; padding: 0 6px">
+    <button onClick="{{goHome}}" aria-label="Return home" style="width: 48px; height: 48px; border: 0; background: transparent; color: #F5F7FB; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.back}}"></path></svg>
+    </button>
+    <span style="text-align: center; font-size: 11px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">REPORT PROGRESS</span>
+    <span></span>
+  </div>
+
+  <sc-if value="{{m5Empty}}" hint-placeholder-val="{{false}}">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 36px; text-align: center">
+      <span style="width: 88px; height: 88px; border-radius: 44px; border: 1px solid rgba(255,255,255,.08); background: radial-gradient(circle at 50% 24%, #172433 0%, #0C121A 70%); color: #DCE6F2; display: flex; align-items: center; justify-content: center">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.cloud}}"></path></svg>
+      </span>
+      <h1 style="margin: 8px 0 0; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.01em">No report in progress</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: #B6C1D0">After you send an SOS, this shows whether it reached operations.</p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{m5Has}}" hint-placeholder-val="{{true}}">
+  <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 20px 20px; display: flex; flex-direction: column; gap: 16px">
+    <div role="img" aria-label="{{pathAria}}" style="position: relative; height: 176px; flex: none; display: flex; align-items: center; justify-content: center">
+      <span aria-hidden="true" style="position: absolute; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle, {{hero.glow}} 0%, rgba(7,9,13,0) 66%)"></span>
+      <span aria-hidden="true" style="position: absolute; width: 176px; height: 176px; border-radius: 50%; border: 1px solid {{hero.r3}}"></span>
+      <span aria-hidden="true" style="position: absolute; width: 138px; height: 138px; border-radius: 50%; border: 1px solid {{hero.r2}}"></span>
+      <span aria-hidden="true" style="position: absolute; width: 100px; height: 100px; border-radius: 50%; border: 1px solid {{hero.r1}}; background: radial-gradient(circle at 50% 22%, #182636 0%, #0C121A 62%, #090D13 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 18px 46px rgba(0,0,0,.55)"></span>
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#DCE6F2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="{{ic.cloud}}"></path></svg>
+      <span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; margin-left: 14px; margin-top: 10px; width: 34px; height: 34px; border-radius: 17px; box-sizing: border-box; border: 3px solid #0B1017; background: {{hero.tone}}; color: #07090D; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,0,0,.5)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{hero.glyph}}"></path></svg>
+      </span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center" role="status" aria-live="polite">
+      <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 11px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: {{tp.tone}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{tp.tone}}; box-shadow: 0 0 0 3px {{hero.r2}}"></span>{{tp.pill}}</span>
+      <h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -.02em">{{tp.title}}</h1>
+      <p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 22px; color: #B6C1D0">{{tp.sub}}</p>
+    </div>
+
+    <div style="border-radius: 18px; border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(20,29,40,.55) 0%, rgba(11,16,23,.55) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 4px 16px">
+      <sc-for list="{{trows}}" as="t" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: {{t.sep}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8594A7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{t.d}}"></path></svg>
+          <span style="flex: 1; font-size: 14px; line-height: 20px; color: #B6C1D0">{{t.name}}</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 500; color: #F5F7FB">{{t.value}}<span style="width: 6px; height: 6px; border-radius: 3px; background: {{t.color}}"></span></span>
+        </div>
+      </sc-for>
+      <sc-for list="{{facts}}" as="f" hint-placeholder-count="2">
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.06)">
+          <span style="font-size: 13px; line-height: 18px; color: #8594A7">{{f.k}}</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; text-align: right; color: #DCE3EC">{{f.v}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <sc-if value="{{tp.showRetry}}" hint-placeholder-val="{{false}}">
+        <button onClick="{{retryCur}}" aria-disabled="{{tp.retryDisabledStr}}" style="height: 54px; border-radius: 14px; border: 1px solid rgba(120,170,255,.28); background: linear-gradient(180deg, #2367C6 0%, #1A55A8 100%); color: #FFFFFF; opacity: {{tp.retryOp}}; font: 600 15px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 26px rgba(12,40,90,.32)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.refresh}}"></path></svg>
+          {{tp.retryLabel}}
+        </button>
+        <sc-if value="{{tp.retryDisabled}}" hint-placeholder-val="{{false}}">
+          <span style="text-align: center; font-size: 12px; line-height: 16px; color: #8594A7">Available once you're back online</span>
+        </sc-if>
+      </sc-if>
+      <sc-if value="{{tp.showStatus}}" hint-placeholder-val="{{false}}">
+        <button onClick="{{viewStatus}}" style="height: 54px; border-radius: 14px; border: 1px solid rgba(120,170,255,.28); background: linear-gradient(180deg, #2367C6 0%, #1A55A8 100%); color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 26px rgba(12,40,90,.32)">
+          View report status
+        </button>
+      </sc-if>
+      <sc-if value="{{tp.busy}}" hint-placeholder-val="{{false}}">
+        <span style="text-align: center; font-size: 13px; line-height: 18px; color: #8594A7">Keep the app open. This takes a moment.</span>
+      </sc-if>
+      <sc-if value="{{tp.idle}}" hint-placeholder-val="{{true}}">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <button onClick="{{newReport}}" style="height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #F5F7FB; font: 500 15px/20px Inter, system-ui, sans-serif; cursor: pointer">New report</button>
+          <button onClick="{{goHome}}" style="height: 48px; border-radius: 14px; border: 0; background: transparent; color: #B6C1D0; font: 500 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Return home</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- ================= M06 · SAVED REPORTS ================= -->
+<sc-if value="{{isM06}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; box-sizing: border-box; padding-bottom: 80px; display: flex; flex-direction: column">
+  <div style="height: 28px; flex: none"></div>
+  <header style="flex: none; display: flex; flex-direction: column; gap: 6px; padding: 22px 20px 16px">
+    <span style="font-size: 11px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">{{m6Sub}}</span>
+    <h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -.02em">Saved reports</h1>
+  </header>
+
+  <sc-if value="{{m6Empty}}" hint-placeholder-val="{{false}}">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 36px 40px; text-align: center">
+      <span style="width: 88px; height: 88px; border-radius: 44px; border: 1px solid rgba(255,255,255,.08); background: radial-gradient(circle at 50% 24%, #172433 0%, #0C121A 70%); color: #DCE6F2; display: flex; align-items: center; justify-content: center">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.reports}}"></path></svg>
+      </span>
+      <h2 style="margin: 8px 0 0; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.01em">No saved reports yet</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: #B6C1D0">Every SOS is saved here first, so nothing is lost if the network drops.</p>
+      <button onClick="{{startSOS}}" style="margin-top: 10px; height: 52px; padding: 0 26px; border-radius: 14px; border: 1px solid rgba(255,130,138,.30); background: linear-gradient(180deg, #D7303D 0%, #B51B29 100%); color: #fff; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 26px rgba(203,32,48,.26)">Start an SOS</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{m6Has}}" hint-placeholder-val="{{true}}">
+  <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 20px; display: flex; flex-direction: column; gap: 12px">
+    <sc-if value="{{showRetryAll}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 16px; border: 1px solid rgba(217,163,74,.22); background: rgba(217,163,74,.06)">
+        <span style="width: 7px; height: 7px; border-radius: 4px; background: #D9A34A; box-shadow: 0 0 0 4px rgba(217,163,74,.16); flex: none"></span>
+        <span style="flex: 1; font-size: 14px; line-height: 20px; font-weight: 500">{{retryAllText}}</span>
+        <button onClick="{{retryAll}}" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(120,170,255,.28); background: linear-gradient(180deg, #2367C6 0%, #1A55A8 100%); color: #fff; font: 600 14px/20px Inter, system-ui, sans-serif; cursor: pointer">Retry all</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{offlineNote}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: 16px; border: 1px solid rgba(217,163,74,.22); background: rgba(217,163,74,.06); font-size: 13px; line-height: 19px; color: #DCE3EC">
+        <span style="width: 7px; height: 7px; border-radius: 4px; background: #D9A34A; margin-top: 6px; flex: none"></span>
+        Offline. Waiting reports send automatically when you reconnect.
+      </div>
+    </sc-if>
+    <div style="border-radius: 18px; border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(20,29,40,.55) 0%, rgba(11,16,23,.55) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); overflow: hidden">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 4px; padding-right: 10px; border-top: {{r.sep}}">
+          <button onClick="{{r.open}}" aria-label="{{r.aria}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 78px; padding: 12px 4px 12px 16px; border: 0; background: transparent; color: #F5F7FB; text-align: left; cursor: pointer; font-family: inherit">
+            <span style="width: 40px; height: 40px; border-radius: 20px; flex: none; border: 1px solid {{r.ring}}; background: {{r.tint}}; color: {{r.accent}}; display: flex; align-items: center; justify-content: center">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg>
+            </span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+              <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+                <span style="font-size: 15px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.label}}</span>
+                <span style="font-size: 12px; line-height: 16px; color: #8594A7; white-space: nowrap">{{r.time}}</span>
+              </span>
+              <span style="display: flex; align-items: center; gap: 10px">
+                <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; line-height: 14px; letter-spacing: .14em; font-weight: 600; color: {{r.tc}}; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{r.tc}}"></span>{{r.tt}}</span>
+                <span style="font-size: 12px; line-height: 16px; color: #8594A7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.meta}}</span>
+              </span>
+            </span>
+          </button>
+          <sc-if value="{{r.canRetry}}" hint-placeholder-val="{{false}}">
+            <button onClick="{{r.retry}}" aria-label="{{r.retryAria}}" style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: #F5F7FB; opacity: {{r.retryOp}}; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer; flex: none">Retry</button>
+          </sc-if>
+          <sc-if value="{{r.chev}}" hint-placeholder-val="{{true}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6E81" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-right: 4px"><path d="{{ic.chevR}}"></path></svg>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin: 4px 4px 0; font-size: 12px; line-height: 17px; color: #8594A7">Stored only on this device. Open a sent report to see its confirmed status.</p>
+  </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- ================= M07 · REPORT DETAIL / STATUS ================= -->
+<sc-if value="{{isM07}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; box-sizing: border-box; padding-bottom: 80px; display: flex; flex-direction: column">
+  <div style="height: 28px; flex: none"></div>
+  <div style="height: 52px; flex: none; display: grid; grid-template-columns: 54px minmax(0, 1fr) 54px; align-items: center; padding: 0 6px">
+    <button onClick="{{goHome}}" aria-label="Return home" style="width: 48px; height: 48px; border: 0; background: transparent; color: #F5F7FB; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.back}}"></path></svg>
+    </button>
+    <span style="text-align: center; font-size: 11px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">{{m7Title}}</span>
+    <span></span>
+  </div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 11px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: {{m7.tone}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{m7.tone}}; box-shadow: 0 0 0 3px {{m7.halo}}"></span>{{m7.tag}}</span>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <span style="width: 48px; height: 48px; border-radius: 24px; border: 1px solid {{rc.ring}}; background: radial-gradient(circle at 50% 30%, {{rc.tintHi}} 0%, {{rc.tint}} 100%); color: {{rc.accent}}; display: flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 8px 22px {{rc.glow}}">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{rc.d}}"></path></svg>
+        </span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -.02em">{{rc.label}}</span>
+          <span style="font-size: 12px; line-height: 16px; color: #8594A7; letter-spacing: .03em">{{rc.refShort}}</span>
+        </span>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: #B6C1D0">{{m7.line}}</p>
+      <span style="font-size: 12px; line-height: 16px; color: #8594A7">Last successful check {{rc.checked}}. Updates while open.</span>
+    </div>
+
+    <section style="border-radius: 18px; border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(20,29,40,.55) 0%, rgba(11,16,23,.55) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 18px 18px 6px">
+      <h2 style="margin: 0 0 16px; font-size: 10px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">STATUS</h2>
+      <ol style="list-style: none; margin: 0; padding: 0">
+        <sc-for list="{{stages}}" as="g" hint-placeholder-count="6">
+          <li style="display: flex; gap: 14px">
+            <div style="width: 16px; flex: none; display: flex; flex-direction: column; align-items: center; padding-top: 3px">
+              <span style="width: 14px; height: 14px; border-radius: 7px; box-sizing: border-box; border: 1.5px {{g.ringStyle}} {{g.ring}}; background: {{g.bg}}; box-shadow: {{g.halo}}; flex: none"></span>
+              <sc-if value="{{g.hasLine}}" hint-placeholder-val="{{true}}">
+                <span style="flex: 1; min-height: 16px; border-left: 1px {{g.lineStyle}} {{g.lineColor}}; margin: 4px 0"></span>
+              </sc-if>
+            </div>
+            <div style="flex: 1; min-width: 0; padding: 0 0 18px; display: flex; flex-direction: column; gap: 2px">
+              <span style="display: flex; justify-content: space-between; gap: 10px">
+                <span style="font-size: 15px; line-height: 20px; font-weight: {{g.weight}}; color: {{g.nameColor}}">{{g.name}}</span>
+                <span style="font-size: 12px; line-height: 20px; color: #B6C1D0; white-space: nowrap">{{g.time}}</span>
+              </span>
+              <span style="font-size: 13px; line-height: 18px; color: {{g.noteColor}}">{{g.note}}</span>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+    <p style="margin: -8px 4px 0; font-size: 12px; line-height: 18px; color: #8594A7">Later stages appear only after operations confirm them. Your report stays on record either way.</p>
+
+    <section style="border-radius: 18px; border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(20,29,40,.55) 0%, rgba(11,16,23,.55) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 4px 18px">
+      <sc-for list="{{details}}" as="f" hint-placeholder-count="5">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: {{f.sep}}">
+          <span style="font-size: 10px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #8594A7">{{f.k}}</span>
+          <span style="font-size: 14px; line-height: 20px; color: #F5F7FB; word-break: break-all">{{f.v}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button onClick="{{newReport}}" style="height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #F5F7FB; font: 500 15px/20px Inter, system-ui, sans-serif; cursor: pointer">New report</button>
+      <button onClick="{{goHome}}" style="height: 48px; border-radius: 14px; border: 0; background: transparent; color: #B6C1D0; font: 500 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Return home</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= BOTTOM NAV (SOS · Progress · Reports) ================= -->
+<sc-if value="{{showNav}}" hint-placeholder-val="{{false}}">
+  <nav aria-label="Primary navigation" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 10px 20px; border-top: 1px solid rgba(255,255,255,.06); background: rgba(8,11,16,.72); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px)">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+      <button onClick="{{t.go}}" aria-label="{{t.aria}}" aria-current="{{t.current}}" style="position: relative; height: 52px; border: 0; background: transparent; color: {{t.color}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: 500 11px/14px Inter, system-ui, sans-serif; letter-spacing: .02em; cursor: pointer">
+        <span style="position: relative; display: flex">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>
+          <sc-if value="{{t.badge}}" hint-placeholder-val="{{false}}">
+            <span style="position: absolute; top: -1px; right: -3px; width: 7px; height: 7px; border-radius: 4px; background: #D9A34A; box-shadow: 0 0 0 2px #0A0D12"></span>
+          </sc-if>
+        </span>
+        {{t.label}}
+        <span style="width: 4px; height: 4px; border-radius: 2px; background: {{t.bar}}"></span>
+      </button>
+    </sc-for>
+  </nav>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","options":["welcome","signin","m01","m02","m03","m04","m05","m06","m07"],"default":"welcome"},"scenario":{"editor":"enum","options":["online","offline","pending","sent","verified","error","empty","multiple","saving","sending","offlineQueued","received","keyboard","invalid"],"default":"online"},"vw":{"editor":"int","default":393},"vh":{"editor":"int","default":852},"reviewKey":{"editor":null},"net":{"editor":null},"failNext":{"editor":null},"onScreen":{"editor":null},"$preview":{"width":393,"height":852}}'>
+const IC = {
+  back: 'M15 18l-6-6 6-6',
+  chevR: 'M9 18l6-6-6-6',
+  arrowR: 'M5 12h14 M13 6l6 6-6 6',
+  arrowUp: 'M12 19V5 M6 11l6-6 6 6',
+  check: 'M20 6L9 17l-5-5',
+  bang: 'M12 7v6 M12 17h.01',
+  pause: 'M10 7v10 M14 7v10',
+  plus: 'M12 5v14 M5 12h14',
+  minus: 'M5 12h14',
+  core: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  cloud: 'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z',
+  device: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M12 18h.01',
+  signal: 'M2 20h.01 M7 20v-4 M12 20v-8 M17 20V8 M22 4v16',
+  signalOff: 'M2 20h.01 M7 20v-4 M12 20v-8 M17 20v-3 M2 2l20 20',
+  ops: 'M3 21h18 M5 21V9l7-5 7 5v12 M9 21v-6h6v6',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2',
+  reports: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z M14 2v4a2 2 0 0 0 2 2h4 M10 13H8 M16 13h-4 M16 17H8',
+  refresh: 'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16 M8 16H3v5',
+  locate: 'M2 12h3 M19 12h3 M12 2v3 M12 19v3 M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  send: 'M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.94l7.93 3.18a2 2 0 0 1 1.11 1.11z M21.85 2.15L10.91 13.09',
+  speaker: 'M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z M16 9a5 5 0 0 1 0 6 M19.4 18.4a9 9 0 0 0 0-12.8',
+  mute: 'M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z M22 9l-6 6 M16 9l6 6',
+  eye: 'M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0 M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  eyeOff: 'M10.73 5.08A10.43 10.43 0 0 1 12 5c4.97 0 8.68 3.08 9.94 6.65a1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49 M14.08 14.16a3 3 0 0 1-4.24-4.24 M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14 M2 2l20 20'
+};
+const CATS = [
+  { key: 'MEDICAL', label: 'Medical Emergency', desc: 'Injury or urgent health concern', d: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27' },
+  { key: 'FIRE', label: 'Fire & Smoke', desc: 'Smoke, flames, or a burning building', d: 'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z' },
+  { key: 'POLICE', label: 'Police / Crime', desc: 'Safety threat or crime in progress', d: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z M9 12l2 2 4-4' },
+  { key: 'TRAFFIC', label: 'Traffic Accident', desc: 'Collision or dangerous road condition', d: 'M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2 M9 17h6 M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z' },
+  { key: 'NATURAL_DISASTER', label: 'Natural Disaster', desc: 'Flooding or severe weather event', d: 'M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1' },
+  { key: 'HAZARD', label: 'Hazard / Utility', desc: 'Unsafe situation or person trapped', d: 'M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3 M12 9v4 M12 17h.01' },
+  { key: 'UTILITY_OUTAGE', label: 'Utility Outage', desc: 'Power, water, or public utility disruption', d: 'M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z' },
+  { key: 'OTHER', label: 'Other Emergency', desc: 'Another emergency needing attention', d: 'M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z M19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z M5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z' }
+];
+const ACC = { MEDICAL: [255, 77, 94], FIRE: [255, 122, 69], POLICE: [61, 165, 255], TRAFFIC: [246, 178, 64], NATURAL_DISASTER: [44, 203, 205], HAZARD: [155, 123, 255], UTILITY_OUTAGE: [54, 194, 234], OTHER: [169, 184, 200] };
+const CAT = {};
+CATS.forEach((c) => {
+  const a = ACC[c.key]; const r = (o) => 'rgba(' + a[0] + ',' + a[1] + ',' + a[2] + ',' + o + ')';
+  c.accent = 'rgb(' + a.join(',') + ')'; c.tint = r(.10); c.tintHi = r(.20); c.ring = r(.32); c.glow = r(.12);
+  CAT[c.key] = c;
+});
+
+const R = {
+  verified: { id: 'r1', cat: 'FIRE', status: 'SENT', progress: 'VERIFIED', ref: 'SOS-5EEF9F6D5051B6AE063020013AC1E9F', no: 685, time: 'Today, 7:32 PM', recAt: '7:32 PM', verAt: '7:35 PM', checked: '7:41 PM', people: 3, msg: 'Smoke from the second floor, beside the corner store.', retries: 0 },
+  received: { id: 'r2', cat: 'MEDICAL', status: 'SENT', progress: 'RECEIVED', ref: 'SOS-8A41C2E07D93B6AE063020013B27F10', no: 702, time: 'Today, 8:42 PM', recAt: '8:42 PM', checked: '8:43 PM', people: 2, msg: 'Elderly man collapsed outside the pharmacy. Breathing, not responsive.', retries: 0 },
+  pending: { id: 'r3', cat: 'TRAFFIC', status: 'PENDING', time: 'Today, 8:15 PM', people: 2, msg: '', retries: 2 },
+  error: { id: 'r4', cat: 'NATURAL_DISASTER', status: 'ERROR', time: 'Today, 6:58 PM', people: 4, msg: 'Water rising fast on the side street.', retries: 1 },
+  offline: { id: 'r5', cat: 'MEDICAL', status: 'PENDING', time: 'Today, 8:47 PM', people: 1, msg: '', retries: 0, queuedOffline: true },
+  saving: { id: 'r6', cat: 'MEDICAL', status: 'PENDING', time: 'Today, 8:47 PM', people: 2, msg: '', retries: 0, saving: true },
+  sending: { id: 'r7', cat: 'MEDICAL', status: 'PENDING', time: 'Today, 8:47 PM', people: 2, msg: '', retries: 0, sending: true }
+};
+const SC = {
+  online: { net: 'online', recs: ['verified'], screen: 'm01' },
+  offline: { net: 'offline', recs: ['offline', 'verified'], screen: 'm01' },
+  pending: { net: 'online', recs: ['pending', 'verified'], cur: 'r3', screen: 'm05' },
+  sent: { net: 'online', recs: ['received', 'verified'], cur: 'r2', screen: 'm05' },
+  verified: { net: 'online', recs: ['verified'], cur: 'r1', screen: 'm07' },
+  received: { net: 'online', recs: ['received', 'verified'], cur: 'r2', screen: 'm07' },
+  error: { net: 'online', recs: ['error', 'verified'], cur: 'r4', screen: 'm05' },
+  empty: { net: 'online', recs: [], screen: 'm06' },
+  multiple: { net: 'online', recs: ['pending', 'error', 'received', 'verified'], screen: 'm06' },
+  saving: { net: 'online', recs: ['saving', 'verified'], cur: 'r6', screen: 'm05' },
+  sending: { net: 'online', recs: ['sending', 'verified'], cur: 'r7', screen: 'm05' },
+  offlineQueued: { net: 'offline', recs: ['offline', 'verified'], cur: 'r5', screen: 'm05' },
+  keyboard: { net: 'online', recs: ['verified'], screen: 'm03', keyboard: true },
+  invalid: { net: 'online', recs: ['verified'], screen: 'm03', invalid: true }
+};
+const LONG_MSG = 'Two cars collided at the intersection near the school gate. One driver is trapped and bleeding from the head, the other is walking but dazed. Traffic is backed up in both directions, there is fuel on the road and a crowd is gathering. Please send help quickly.';
+const STATE_C = { done: '#55B896', active: '#5AA9FF', warn: '#D9A34A', error: '#FF6A72', idle: '#3A4A5E' };
+const TAG = { sent: ['SENT', '#55B896'], waiting: ['WAITING', '#D9A34A'], error: ['NEEDS ATTENTION', '#FF6A72'], sending: ['SENDING', '#5AA9FF'], saving: ['SAVING', '#5AA9FF'] };
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function shortRef(r) { return r ? r.slice(0, 10) + '…' + r.slice(-6) : ''; }
+function nowT() { const d = new Date(); let h = d.getHours(); const m = String(d.getMinutes()).padStart(2, '0'); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + m + ' ' + ap; }
+function genRef() { const hex = '0123456789ABCDEF'; let s = 'SOS-'; for (let i = 0; i < 31; i++) s += hex[Math.floor(Math.random() * 16)]; return s; }
+function sendState(r, net) {
+  if (!r) return null;
+  if (r.saving) return 'saving';
+  if (r.sending) return 'sending';
+  if (r.status === 'SENT') return 'sent';
+  if (r.status === 'ERROR') return 'error';
+  return net === 'offline' ? 'offline' : 'retry';
+}
+
+class Component extends DCLogic {
+  seed(scName, start, netProp) {
+    const sc = SC[scName] || SC.online;
+    const st = start || sc.screen;
+    const records = sc.recs.map((k) => clone(R[k]));
+    const deep = ['m03', 'm04'].indexOf(st) >= 0;
+    return {
+      screen: st, net: netProp || sc.net, records, curId: sc.cur || null,
+      cat: (deep || st === 'm02') ? 'MEDICAL' : null,
+      people: deep ? 2 : 1,
+      msg: sc.invalid ? LONG_MSG : (deep ? 'Elderly man collapsed outside the pharmacy. Breathing, not responsive.' : ''),
+      keyboard: !!sc.keyboard, quiet: false, pw: false, signinNote: false, locUpdated: false,
+      navTab: st === 'm06' ? 'reports' : (st === 'm05' || st === 'm07') ? 'progress' : 'sos'
+    };
+  }
+  componentDidMount() {
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    const p = this.props;
+    this._timers = [];
+    this.setState(Object.assign(this.seed(p.scenario, p.startScreen, p.net), { ready: true, entered: reduce }));
+    if (!reduce) this.later(() => this.setState({ entered: true }), 80);
+  }
+  componentWillUnmount() { (this._timers || []).forEach((t) => clearTimeout(t)); }
+  later(fn, ms) { const t = setTimeout(fn, ms); (this._timers = this._timers || []).push(t); }
+  componentDidUpdate(prev) {
+    const p = this.props;
+    if (prev.reviewKey !== p.reviewKey || prev.scenario !== p.scenario || prev.startScreen !== p.startScreen) {
+      this.setState(Object.assign(this.seed(p.scenario, p.startScreen, p.net), { ready: true, entered: true }));
+      return;
+    }
+    if (p.net && prev.net !== p.net) this.setNet(p.net);
+    const scr = this.state && this.state.screen;
+    if (p.onScreen && scr && this._reported !== scr) { this._reported = scr; p.onScreen(scr); }
+  }
+  setNet(net) {
+    this.setState({ net });
+    if (net === 'online') {
+      this.later(() => {
+        const ids = (this.state.records || []).filter((r) => r.status === 'PENDING' && !r.sending && !r.saving).map((r) => r.id);
+        this.sendIds(ids);
+      }, 700);
+    }
+  }
+  sendIds(ids) {
+    if (!ids.length || this.state.net === 'offline') return;
+    this.setState((s) => ({ records: s.records.map((r) => ids.indexOf(r.id) >= 0 ? Object.assign({}, r, { sending: true }) : r) }));
+    this.later(() => {
+      const fail = !!this.props.failNext;
+      this.setState((s) => ({
+        records: s.records.map((r) => {
+          if (ids.indexOf(r.id) < 0) return r;
+          if (fail) return Object.assign({}, r, { sending: false, status: 'ERROR', retries: (r.retries || 0) + 1 });
+          return Object.assign({}, r, { sending: false, status: 'SENT', progress: 'RECEIVED', ref: r.ref || genRef(), no: r.no || (700 + Math.floor(Math.random() * 90)), recAt: nowT(), checked: nowT(), queuedOffline: false });
+        })
+      }));
+    }, 1400);
+  }
+  go(screen, tab) { const o = { screen }; if (tab) o.navTab = tab; this.setState(o); }
+
+  renderVals() {
+    const P = this.props;
+    const s = (this.state && this.state.ready) ? this.state : this.seed(P.scenario, P.startScreen, P.net);
+    const vw = parseInt(P.vw, 10) || 393;
+    const vh = parseInt(P.vh, 10) || 852;
+    const scr = s.screen;
+    const recs = s.records || [];
+    const online = s.net !== 'offline';
+    const entered = !!s.entered;
+    const waiting = recs.filter((r) => r.status !== 'SENT').length;
+    const retryable = recs.filter((r) => r.status !== 'SENT' && !r.sending && !r.saving);
+    const selCat = CAT[s.cat || 'MEDICAL'];
+    const cur = recs.find((r) => r.id === s.curId) || recs[0] || null;
+
+    // M01 sizing
+    const sosSize = vw < 380 ? 168 : 188;
+    const rimSize = sosSize + 32;
+    const sosBox = sosSize + 76;
+
+    // M02
+    const cats = CATS.map((c) => {
+      const sel = s.cat === c.key;
+      return Object.assign({}, c, {
+        sel, pressed: String(sel),
+        border: sel ? 'rgba(38,140,255,.75)' : 'rgba(255,255,255,.07)',
+        bg: sel ? 'linear-gradient(180deg, rgba(24,52,88,.55) 0%, rgba(14,28,46,.55) 100%)' : 'linear-gradient(180deg, rgba(20,29,40,.50) 0%, rgba(11,16,23,.50) 100%)',
+        shadow: sel ? '0 0 0 3px rgba(38,140,255,.12), inset 0 1px 0 rgba(255,255,255,.05)' : 'inset 0 1px 0 rgba(255,255,255,.04)',
+        pick: () => { this.setState({ cat: c.key }); this.later(() => this.go('m03'), 240); }
+      });
+    });
+
+    // M03 validation
+    const msg = s.msg || '';
+    const tooLong = msg.length > 250;
+
+    // M05 transport
+    const st = sendState(cur, s.net);
+    const busy = st === 'saving' || st === 'sending';
+    const NODES = {
+      saving: ['active', online ? 'idle' : 'warn', 'idle'],
+      offline: ['done', 'warn', 'idle'],
+      sending: ['done', 'active', 'idle'],
+      retry: ['done', 'done', 'warn'],
+      error: ['done', 'done', 'error'],
+      sent: ['done', 'done', 'done']
+    };
+    const ns = NODES[st] || NODES.retry;
+    const vals = [
+      st === 'saving' ? 'Saving…' : 'Saved',
+      !online ? 'Offline' : st === 'sending' ? 'Sending…' : 'Online',
+      st === 'sent' ? 'Received' : st === 'error' ? 'Not accepted' : st === 'retry' ? 'Not reached' : 'Not yet'
+    ];
+    const nIcons = [IC.device, online ? IC.signal : IC.signalOff, IC.ops];
+    const nNames = ['This device', 'Connection', 'Operations'];
+    const trows = ns.map((k, i) => ({ name: nNames[i], value: vals[i], d: nIcons[i], color: STATE_C[k], sep: i ? '1px solid rgba(255,255,255,.06)' : '0' }));
+    const TP = {
+      saving: { pill: 'SAVING', tone: '#7AB8FF', title: 'Saving on this device', sub: 'Your report is secured locally before any network request.' },
+      offline: { pill: 'WAITING FOR NETWORK', tone: '#E9BD6C', title: 'Saved on this device', sub: "You're offline. It will send automatically when you reconnect." },
+      sending: { pill: 'SENDING', tone: '#7AB8FF', title: 'Sending to operations', sub: 'Your report stays safe on this device while it sends.' },
+      retry: { pill: 'RETRY AVAILABLE', tone: '#E9BD6C', title: 'Not sent yet', sub: "It's saved here. The last attempt didn't reach operations." },
+      error: { pill: 'SEND FAILED', tone: '#FF8A90', title: 'Needs attention', sub: "It's saved here, but operations could not accept it. Try again." },
+      sent: { pill: 'SENT', tone: '#55B896', title: 'Sent to operations', sub: 'Operations received your report. Confirmed updates appear in its status.' }
+    };
+    const tpBase = TP[st] || TP.retry;
+    const TONE = { saving: [38, 140, 255, '#5AA9FF', IC.arrowUp], sending: [38, 140, 255, '#5AA9FF', IC.arrowUp], offline: [217, 163, 74, '#D9A34A', IC.pause], retry: [217, 163, 74, '#D9A34A', IC.arrowUp], error: [255, 70, 80, '#FF6A72', IC.bang], sent: [85, 184, 150, '#55B896', IC.check] };
+    const tn = TONE[st] || TONE.retry;
+    const rgba = (a) => 'rgba(' + tn[0] + ',' + tn[1] + ',' + tn[2] + ',' + a + ')';
+    const hero = { tone: tn[3], glyph: tn[4], glow: rgba(busy ? .20 : .14), r1: rgba(.42), r2: rgba(.20), r3: rgba(.09) };
+    const tp = Object.assign({}, tpBase, {
+      showRetry: st === 'retry' || st === 'error' || st === 'offline',
+      retryLabel: st === 'error' ? 'Try again' : 'Retry now',
+      retryDisabled: st === 'offline', retryDisabledStr: String(st === 'offline'), retryOp: st === 'offline' ? 0.42 : 1,
+      showStatus: st === 'sent', busy, idle: !busy
+    });
+    const facts = [];
+    if (cur) {
+      facts.push({ k: 'Emergency', v: CAT[cur.cat].label });
+      if (cur.ref) facts.push({ k: 'Reference', v: shortRef(cur.ref) });
+      if (cur.retries) facts.push({ k: 'Attempts', v: cur.retries + ' previous ' + (cur.retries > 1 ? 'retries' : 'retry') });
+    }
+
+    // M06 rows
+    const rows = recs.map((r, i) => {
+      const c = CAT[r.cat];
+      const key = r.saving ? 'saving' : r.sending ? 'sending' : r.status === 'SENT' ? 'sent' : r.status === 'ERROR' ? 'error' : 'waiting';
+      const tg = TAG[key];
+      const canRetry = (key === 'waiting' || key === 'error');
+      return {
+        label: c.label, d: c.d, accent: c.accent, tint: c.tint, ring: c.ring, tt: tg[0], tc: tg[1], time: r.time.replace('Today, ', ''),
+        meta: r.ref ? '#' + r.no + ' · ' + shortRef(r.ref) : (r.retries ? r.retries + (r.retries > 1 ? ' retries' : ' retry') : 'On this device'),
+        sep: i ? '1px solid rgba(255,255,255,.06)' : '0',
+        aria: c.label + ', ' + tg[0].toLowerCase() + ', ' + r.time,
+        canRetry, chev: !canRetry, retryOp: online ? 1 : 0.42, retryAria: 'Retry ' + c.label,
+        open: () => { this.setState({ curId: r.id, screen: r.status === 'SENT' ? 'm07' : 'm05' }); },
+        retry: () => { if (online) this.sendIds([r.id]); }
+      };
+    });
+
+    // M07
+    const rc0 = (cur && cur.status === 'SENT') ? cur : (recs.find((r) => r.status === 'SENT') || clone(R.verified));
+    const conf = rc0.progress === 'VERIFIED' ? 2 : 1;
+    const rcCat = CAT[rc0.cat];
+    const rc = { label: rcCat.label, d: rcCat.d, accent: rcCat.accent, tint: rcCat.tint, tintHi: rcCat.tintHi, ring: rcCat.ring, glow: rcCat.glow, refShort: shortRef(rc0.ref), checked: rc0.checked || rc0.recAt };
+    const m7 = conf === 2
+      ? { tag: 'VERIFIED', tone: '#55B896', halo: 'rgba(85,184,150,.18)', line: 'Verified by SANGGA Command at ' + rc0.verAt + '.' }
+      : { tag: 'RECEIVED', tone: '#7AB8FF', halo: 'rgba(38,140,255,.18)', line: 'Operations received your report at ' + rc0.recAt + '. Verification is pending.' };
+    const STG = [
+      ['Received', 'Operations received your report', rc0.recAt],
+      ['Verified', 'Verified by SANGGA Command', rc0.verAt],
+      ['Dispatched'], ['En Route'], ['On Scene'], ['Resolved']
+    ];
+    const stages = STG.map((g, i) => {
+      const done = i < conf;
+      const nextDone = i + 1 < conf;
+      return {
+        name: g[0], time: done ? (g[2] || '') : '',
+        note: done ? g[1] : 'Awaiting confirmation',
+        ring: done ? '#55B896' : 'rgba(182,193,208,.38)', ringStyle: done ? 'solid' : 'dashed', bg: done ? '#55B896' : 'transparent',
+        halo: done ? '0 0 0 4px rgba(85,184,150,.14)' : 'none',
+        weight: done ? 600 : 400, nameColor: done ? '#F5F7FB' : '#B6C1D0', noteColor: done ? '#B6C1D0' : '#8594A7',
+        hasLine: i < STG.length - 1, lineStyle: nextDone ? 'solid' : 'dashed', lineColor: nextDone ? 'rgba(85,184,150,.55)' : 'rgba(182,193,208,.20)'
+      };
+    });
+    const details = [
+      { k: 'PEOPLE AFFECTED', v: String(rc0.people || 1) },
+      { k: 'LOCATION', v: '14.5547, 121.0244 · ±100 m' },
+      { k: 'REPORTED', v: rc0.time },
+      { k: 'MESSAGE', v: rc0.msg || 'None' },
+      { k: 'REFERENCE', v: rc0.ref }
+    ];
+    details.forEach((f, i) => { f.sep = i ? '1px solid rgba(255,255,255,.06)' : '0'; });
+
+    const showNav = ['m01', 'm05', 'm06', 'm07'].indexOf(scr) >= 0;
+    const tab = s.navTab || 'sos';
+    const TABS = [
+      ['sos', 'SOS', IC.core, () => this.go('m01', 'sos')],
+      ['progress', 'Progress', IC.clock, () => this.setState({ screen: 'm05', navTab: 'progress', curId: s.curId || (recs[0] && recs[0].id) || null })],
+      ['reports', 'Reports', IC.reports, () => this.go('m06', 'reports')]
+    ];
+    const tabs = TABS.map(([id, label, d, go]) => ({
+      label, d, go, current: tab === id ? 'page' : 'false',
+      color: tab === id ? '#F5F7FB' : '#6F7F93', bar: tab === id ? '#268CFF' : 'transparent',
+      badge: id === 'reports' && waiting > 0,
+      aria: label + (id === 'reports' && waiting > 0 ? ', ' + waiting + ' waiting to send' : '')
+    }));
+
+    return {
+      vw, vh, ic: IC,
+      isWelcome: scr === 'welcome', isSignin: scr === 'signin', isM01: scr === 'm01', isM02: scr === 'm02', isM03: scr === 'm03',
+      isM04: scr === 'm04', isM05: scr === 'm05', isM06: scr === 'm06', isM07: scr === 'm07',
+      wOp: entered ? 1 : 0, wTr: entered ? 'scale(1)' : 'scale(.95) translateY(6px)', wLine: entered ? 214 : 0,
+      goHome: () => this.go('m01', 'sos'), goReports: () => this.go('m06', 'reports'), goSignin: () => this.go('signin'),
+      goWelcome: () => this.go('welcome'), goM02: () => this.go('m02'), goM03: () => this.go('m03'),
+      startSOS: () => this.setState({ screen: 'm02', cat: null, people: 1, msg: '', keyboard: false, locUpdated: false }),
+      newReport: () => this.setState({ screen: 'm02', cat: null, people: 1, msg: '', keyboard: false, locUpdated: false }),
+      pwType: s.pw ? 'text' : 'password', pwAria: s.pw ? 'Hide password' : 'Show password', pwIcon: s.pw ? IC.eyeOff : IC.eye,
+      togglePw: () => this.setState({ pw: !s.pw }), trySignin: () => this.setState({ signinNote: true }), signinNote: !!s.signinNote,
+      sosSize, sosBox, rimSize, sosOff: -sosSize / 2, sosFont: vw < 380 ? 40 : 44,
+      hasWaiting: waiting > 0,
+      savedAria: 'Saved reports' + (waiting ? ', ' + waiting + ' waiting to send' : ''),
+      netColor: online ? '#55B896' : '#D9A34A', netHalo: online ? 'rgba(85,184,150,.16)' : 'rgba(217,163,74,.16)', netWord: online ? 'Online' : 'Offline, saves first', netLabel: online ? 'Online' : 'Offline', netSub: online ? 'Sends now' : 'Sends later',
+      queueDot: waiting ? '#D9A34A' : '#55B896', queueLabel: waiting ? waiting + ' waiting' : 'Clear', queueSub: waiting ? 'View reports' : 'All sent',
+      queueAria: waiting ? waiting + ' reports waiting to send. Open saved reports' : 'No reports waiting. Open saved reports',
+      toggleQuiet: () => this.setState({ quiet: !s.quiet }), quietStr: String(!!s.quiet), quietIcon: s.quiet ? IC.mute : IC.speaker,
+      quietSub: s.quiet ? 'On' : 'Off',
+      swBg: s.quiet ? '#268CFF' : 'rgba(255,255,255,.10)', swX: s.quiet ? 19 : 3,
+      cats,
+      selCat, people: s.people, decOp: s.people <= 1 ? 0.35 : 1,
+      decPeople: () => this.setState({ people: Math.max(1, s.people - 1) }),
+      incPeople: () => this.setState({ people: Math.min(99, s.people + 1) }),
+      updateLoc: () => this.setState({ locUpdated: true }), locNote: s.locUpdated ? 'updated just now' : 'fair',
+      msg, msgLen: msg.length, onMsg: (e) => this.setState({ msg: e && e.target ? e.target.value : '' }),
+      msgBorder: tooLong ? 'rgba(255,70,80,.75)' : 'rgba(255,255,255,.09)',
+      msgHint: tooLong ? 'Keep it under 250 characters to continue.' : 'You can send without it.',
+      msgHintColor: tooLong ? '#FF8A90' : '#8594A7', msgCountColor: tooLong ? '#FF8A90' : '#8594A7',
+      contOp: tooLong ? 0.45 : 1,
+      continueM03: () => { if (!tooLong) this.go('m04'); },
+      showKeyboard: !!s.keyboard, footPad: s.keyboard ? 12 : 26,
+      peopleText: s.people === 1 ? '1 person affected' : s.people + ' people affected',
+      msgReview: msg.trim() ? msg.trim() : 'No additional details', msgReviewColor: msg.trim() ? '#F5F7FB' : '#8594A7',
+      nowLabel: 'Today, ' + nowT(),
+      banColor: online ? '#5AA9FF' : '#D9A34A', banHalo: online ? 'rgba(38,140,255,.16)' : 'rgba(217,163,74,.16)',
+      banTitle: online ? 'Online.' : "You're offline.",
+      banSub: online ? 'Sends immediately, and is saved on this device first.' : 'It will be saved on this device and sent automatically when you reconnect.',
+      send: () => {
+        const id = 'n' + Date.now();
+        const rec = { id, cat: s.cat || 'MEDICAL', status: 'PENDING', time: 'Today, ' + nowT(), people: s.people, msg: msg.trim(), retries: 0, saving: true };
+        this.setState((x) => ({ records: [rec].concat(x.records), curId: id, screen: 'm05', navTab: 'progress' }));
+        this.later(() => {
+          this.setState((x) => ({ records: x.records.map((r) => r.id === id ? Object.assign({}, r, { saving: false, queuedOffline: x.net === 'offline' }) : r) }));
+          this.later(() => this.sendIds([id]), 250);
+        }, 900);
+      },
+      m5Empty: !cur, m5Has: !!cur, trows, hero, tp, facts,
+      pathAria: 'Report status: this device ' + vals[0] + ', connection ' + vals[1] + ', operations ' + vals[2],
+      retryCur: () => { if (cur && online) this.sendIds([cur.id]); },
+      viewStatus: () => this.go('m07', 'progress'),
+      m6Empty: recs.length === 0, m6Has: recs.length > 0, rows,
+      m6Sub: recs.length ? 'ON THIS DEVICE · ' + recs.length + (recs.length > 1 ? ' REPORTS' : ' REPORT') : 'ON THIS DEVICE',
+      showRetryAll: online && retryable.length > 1, retryAllText: retryable.length + ' reports waiting to send',
+      offlineNote: !online && waiting > 0,
+      retryAll: () => this.sendIds(retryable.map((r) => r.id)),
+      rc, m7, stages, details, m7Title: 'REPORT #' + (rc0.no || ''),
+      showNav, tabs
+    };
+  }
+}
+</script>
+</body>
+</html>

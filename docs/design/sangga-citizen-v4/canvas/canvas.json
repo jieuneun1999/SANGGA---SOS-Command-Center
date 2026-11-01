@@ -1,0 +1,28 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-11-01T12:40:00Z"},
+  "title": "SANGGA Citizen V4",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1360, "h": 1000, "title": "Interactive prototype · review controls", "is_interactive": true},
+    "Phone.dc.html": {"x": 1440, "y": 74, "w": 393, "h": 852, "title": "Phone component (shared source) · Welcome", "is_interactive": true},
+    "Gallery.dc.html": {"x": 0, "y": 1343, "w": 4113, "h": 1032, "title": "Gallery · Welcome, Sign-in concept, M01–M07"},
+    "TransportStates.dc.html": {"x": 0, "y": 2718, "w": 2766, "h": 1032, "title": "M05 transport states"},
+    "StateCoverage.dc.html": {"x": 2846, "y": 2718, "w": 2766, "h": 1032, "title": "State coverage · offline, keyboard, validation, empty, multiple, received"},
+    "Responsive.dc.html": {"x": 0, "y": 4093, "w": 1820, "h": 1071, "title": "Responsive · 360×740 · 393×852 · 411×891"},
+    "BeforeAfter.dc.html": {"x": 1900, "y": 4093, "w": 2768, "h": 2140, "title": "Before / after · real captures vs V4"},
+    "Audit.dc.html": {"x": 0, "y": 6576, "w": 1440, "h": 2600, "title": "Deliverable 1–2 · Audit & V4 direction"},
+    "Tokens.dc.html": {"x": 1520, "y": 6576, "w": 1440, "h": 2100, "title": "Deliverable 5 · Design system"},
+    "Handoff.dc.html": {"x": 3040, "y": 6576, "w": 1440, "h": 2100, "title": "Deliverable 6–7 · Codex handoff & open decisions"}
+  },
+  "order": ["Main.dc.html", "Phone.dc.html", "Gallery.dc.html", "TransportStates.dc.html", "StateCoverage.dc.html", "Responsive.dc.html", "BeforeAfter.dc.html", "Audit.dc.html", "Tokens.dc.html", "Handoff.dc.html"],
+  "notes": {
+    "t1": {"x": 0, "y": -300, "text": "SANGGA Citizen V4 — interactive prototype", "kind": "title1", "maxW": 1840},
+    "t2": {"x": 0, "y": 1100, "text": "Gallery — every proposed screen", "kind": "title1", "maxW": 4113},
+    "t3": {"x": 0, "y": 2475, "text": "Transport states and state coverage", "kind": "title1", "maxW": 5612},
+    "t4": {"x": 0, "y": 3850, "text": "Responsive viewports and before / after", "kind": "title1", "maxW": 4668},
+    "t5": {"x": 0, "y": 6333, "text": "Audit, design system, handoff", "kind": "title1", "maxW": 4480}
+  },
+  "designSystems": []
+}

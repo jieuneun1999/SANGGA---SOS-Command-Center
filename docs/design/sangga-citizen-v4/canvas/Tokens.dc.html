@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SANGGA V4 design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2100px; box-sizing: border-box; padding: 72px 80px; background: #07090D; font-family: Inter, system-ui, sans-serif; color: #F5F7FB; display: flex; flex-direction: column; gap: 44px; font-variant-numeric: tabular-nums">
+  <header style="display: flex; align-items: center; gap: 22px">
+    <img src="/_blob/7129752343570c5a11875c7342e9541b" alt="SANGGA Guardian Core mark" style="width: 64px; height: 70px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #5AA9FF">DELIVERABLE 5 · DESIGN SYSTEM SUMMARY</span>
+      <h1 style="margin: 0; font-size: 44px; line-height: 52px; font-weight: 700">SANGGA Citizen V4 tokens</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: #B6C1D0">Values in dp, ready for React Native StyleSheet. Contrast ratios are computed against canvas #07090D, or against the fill for button text. Font: the system stack (Roboto / SF Pro). Inter is used here as a stand-in.</p>
+    </div>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font-size: 22px; font-weight: 700">Color</h2>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{colors}}" as="c" hint-placeholder-count="18">
+        <div style="border-radius: 14px; border: 1px solid #152334; overflow: hidden; background: #0B1017">
+          <div style="height: 64px; background: {{c.hex}}; border-bottom: 1px solid #152334"></div>
+          <div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 13px; font-weight: 700">{{c.name}}</span>
+            <span style="font-size: 12px; color: #B6C1D0">{{c.hex}}</span>
+            <span style="font-size: 12px; line-height: 16px; color: #8594A7">{{c.role}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">Typography</h2>
+      <div style="border-radius: 16px; border: 1px solid #152334; background: #0B1017; padding: 6px 20px">
+        <sc-for list="{{type}}" as="t" hint-placeholder-count="8">
+          <div style="display: flex; align-items: baseline; gap: 20px; padding: 12px 0; border-top: {{t.sep}}">
+            <span style="width: 130px; flex: none; font-size: 12px; color: #8594A7">{{t.token}} · {{t.spec}}</span>
+            <span style="font-size: {{t.size}}px; line-height: {{t.lh}}px; font-weight: {{t.w}}; letter-spacing: {{t.ls}}">{{t.sample}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">Spacing · radii · touch</h2>
+      <div style="border-radius: 16px; border: 1px solid #152334; background: #0B1017; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{space}}" as="sp" hint-placeholder-count="8">
+          <div style="display: flex; align-items: center; gap: 14px">
+            <span style="width: 70px; font-size: 12px; color: #8594A7">{{sp.k}}</span>
+            <span style="height: 12px; width: {{sp.v}}px; background: #1C5DB8; border-radius: 2px"></span>
+            <span style="font-size: 13px; color: #B6C1D0">{{sp.v}}</span>
+          </div>
+        </sc-for>
+        <div style="height: 1px; background: #152334; margin: 6px 0"></div>
+        <div style="display: flex; gap: 14px; align-items: flex-end">
+          <sc-for list="{{radii}}" as="r" hint-placeholder-count="5">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+              <span style="width: 52px; height: 52px; border: 1.5px solid #268CFF; border-radius: {{r.v}}px; background: #101B28"></span>
+              <span style="font-size: 12px; color: #B6C1D0">{{r.k}} {{r.label}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 13px; line-height: 19px; color: #B6C1D0">Minimum touch target 48 dp. Primary actions 52–54 dp. Emergency actions 58 dp. SOS core 196 dp (172 dp below 380 dp width). Screen gutter 20 dp. Top safe area plus 56 dp header. Bottom nav 54 dp plus the safe inset.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">Buttons</h2>
+      <button style="height: 58px; border-radius: 14px; border: 1px solid rgba(255,130,138,.30); background: linear-gradient(180deg, #D7303D 0%, #B51B29 100%); color: #fff; font: 600 16px/22px Inter, system-ui, sans-serif; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 12px 30px rgba(203,32,48,.30)">Send SOS · emergency</button>
+      <span style="font-size: 12px; color: #8594A7">#D7303D→#B51B29 gradient · white text ≥5.5:1 · only for SOS entry and Send</span>
+      <button style="height: 54px; border-radius: 14px; border: 1px solid rgba(120,170,255,.28); background: linear-gradient(180deg, #2367C6 0%, #1A55A8 100%); color: #fff; font: 600 15px/20px Inter, system-ui, sans-serif; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 26px rgba(12,40,90,.35)">Continue · primary</button>
+      <span style="font-size: 12px; color: #8594A7">#2367C6→#1A55A8 darkened cobalt · white ≥5.8:1 · per the owner's button correction</span>
+      <button style="height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #F5F7FB; font: 500 15px/20px Inter, system-ui, sans-serif">Edit report · secondary</button>
+      <button style="height: 48px; border-radius: 14px; border: 0; background: transparent; color: #B6C1D0; font: 600 15px/20px Inter, system-ui, sans-serif">Return home · text</button>
+      <button disabled style="height: 54px; border-radius: 14px; border: 1px solid #2C6FCC; background: #1C5DB8; color: #fff; opacity: .45; font: 600 16px/22px Inter, system-ui, sans-serif">Retry now · disabled</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">Status indicators</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <sc-for list="{{pills}}" as="p" hint-placeholder-count="8">
+          <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: {{p.c}}; padding: 4px 2px"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{p.c}}; box-shadow: 0 0 0 3px {{p.bg}}"></span>{{p.t}}</span>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 19px; color: #B6C1D0">Green means confirmed or sent. Amber means waiting or offline. Red means failed or needs attention. Blue means in progress. Status tags are a dot plus uppercase text, never filled pills, so meaning never depends on color alone.</p>
+      <h3 style="margin: 10px 0 0; font-size: 16px; font-weight: 700">Timeline nodes</h3>
+      <div style="display: flex; gap: 24px; align-items: center">
+        <span style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="width: 28px; height: 28px; border-radius: 14px; background: #55B896"></span>Confirmed</span>
+        <span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #B6C1D0"><span style="width: 28px; height: 28px; border-radius: 14px; border: 1.5px dashed #2B3F55; box-sizing: border-box"></span>Awaiting confirmation</span>
+      </div>
+      <h3 style="margin: 10px 0 0; font-size: 16px; font-weight: 700">Status dots</h3>
+      <div style="display: flex; gap: 12px">
+        <sc-for list="{{nodes}}" as="n" hint-placeholder-count="5">
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: #B6C1D0">
+            <span style="width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; border: 1.5px {{n.st}} {{n.ring}}; background: {{n.bg}}"></span>{{n.k}}
+          </span>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">Input states</h2>
+      <sc-for list="{{inputs}}" as="f" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; font-weight: 600; color: #DDE3EC">{{f.k}}</span>
+          <span style="height: 52px; box-sizing: border-box; border-radius: 12px; border: {{f.bw}} solid {{f.b}}; background: #0B1017; color: {{f.c}}; font-size: 15px; display: flex; align-items: center; padding: 0 14px; opacity: {{f.op}}">{{f.v}}</span>
+          <sc-if value="{{f.hasHelp}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: {{f.hc}}">{{f.help}}</span></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">Icons · 24 grid · 1.7 stroke · category colour</h2>
+      <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{icons}}" as="i" hint-placeholder-count="16">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 12px; border: 1px solid #152334; background: #0B1017">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{i.c}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{i.d}}"></path></svg>
+            <span style="font-size: 11px; color: #8594A7; text-align: center">{{i.k}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 19px; color: #B6C1D0">One line-icon set (Lucide-style, available as lucide-react-native) at 1.7 stroke. Categories keep their existing hues, refined for dark UI: Medical #FF4D5E, Fire #FF7A45, Police #3DA5FF, Traffic #F6B240, Disaster #2CCBCD, Hazard #9B7BFF, Outage #36C2EA, Other #A9B8C8. Each sits on a 10% tint disc with a 32% ring. Interface chrome stays neutral.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">Navigation</h2>
+      <div style="border-radius: 18px; border: 1px solid #152334; overflow: hidden">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 8px 14px; background: #080B10">
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+            <span style="position: relative; height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: {{t.c}}">
+              <span style="position: absolute; top: -6px; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: {{t.bar}}"></span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>
+              {{t.k}}
+            </span>
+          </sc-for>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 19px; color: #B6C1D0">There are exactly three roots: SOS · Progress · Reports. The active tab is white with a small blue dot, not red. Reports carries an amber dot when reports are waiting. The bar is translucent over the atmosphere. The nav is hidden during M02–M04 so the reporting flow stays focused, as it is today.</p>
+      <h3 style="margin: 8px 0 0; font-size: 16px; font-weight: 700">Atmosphere</h3>
+      <div style="height: 120px; border-radius: 16px; border: 1px solid #152334; background: radial-gradient(ellipse 88% 60% at 50% 44%, rgba(16,38,66,.42) 0%, rgba(8,18,32,.18) 50%, rgba(7,9,13,0) 78%), #07090D; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #B6C1D0">The original RC_ATMOSPHERE blurred navy blend, kept unchanged. Panels sit on it as translucent graphite.</div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const colors = [
+      ['canvas', '#07090D', 'App background'], ['deep', '#090D13', 'Nav, recessed'], ['surface', '#0B1017', 'Cards, inputs'],
+      ['raised', '#0E151E', 'Secondary buttons'], ['selected', '#101B28', 'Selected tile'], ['edge', '#152334', 'Hairline borders'],
+      ['edgeFocus', '#1B324A', 'Outline buttons, focus'], ['blue', '#268CFF', 'Selection, indicators'], ['blueText', '#8CC4FF', 'Links on dark · 9.9:1'],
+      ['action', '#1C5DB8', 'Primary button fill'], ['sos', '#CB2030', 'SOS / Send fill'], ['red', '#E23842', 'Emergency accent · 4.6:1'],
+      ['critical', '#FF4650', 'Error borders'], ['success', '#55B896', 'Sent / confirmed · 8.2:1'], ['amber', '#D9A34A', 'Waiting / offline · 8.8:1'],
+      ['text', '#F5F7FB', 'Primary · 18.9:1'], ['text2', '#B6C1D0', 'Secondary · 11.2:1'], ['muted', '#8594A7', 'Metadata · 6.4:1']
+    ].map(([name, hex, role]) => ({ name, hex, role }));
+    const type = [
+      ['sos', '44/1 · 700', 44, 44, 700, '.08em', 'SOS'],
+      ['display', '30/36 · 600', 30, 36, 600, '-.02em', 'Saved reports'],
+      ['title', '28/34 · 600', 28, 34, 600, '-.02em', "What's the emergency?"],
+      ['section', '17/24 · 600', 17, 24, 600, '0', 'Your location'],
+      ['action', '16/22 · 600', 16, 22, 600, '0', 'Continue to review'],
+      ['body', '15/22 · 400', 15, 22, 400, '0', "It's saved here. The last attempt didn't reach operations."],
+      ['meta', '13/18 · 400', 13, 18, 400, '0', 'Today, 8:42 PM · ±100 m'],
+      ['eyebrow', '11/14 · 600', 11, 14, 600, '.16em', 'STEP 2 OF 3 · EYEBROW']
+    ].map(([token, spec, size, lh, w, ls, sample], i) => ({ token, spec, size, lh, w, ls, sample, sep: i ? '1px solid #121C28' : '0' }));
+    const space = [['xxs', 4], ['xs', 8], ['sm', 12], ['md', 16], ['gutter', 20], ['xl', 24], ['xxl', 32], ['xxxl', 40]].map(([k, v]) => ({ k, v }));
+    const radii = [['sm', 8, 'chips'], ['md', 12, 'inputs'], ['lg', 14, 'buttons'], ['xl', 18, 'cards'], ['device', 34, 'frame']].map(([k, v, label]) => ({ k, v, label }));
+    const pills = [
+      ['Sent', '#55B896', '#0D2B22', '0'], ['Verified', '#55B896', '#0D2B22', '0'], ['Waiting to send', '#D9A34A', '#2A200E', '0'], ['Offline', '#E9BD6C', '#2A200E', '0'],
+      ['Needs attention', '#FF7A82', '#2A1218', '0'], ['Sending…', '#7AB8FF', '#0D1A2A', '0'], ['Received', '#7AB8FF', '#0D1A2A', '0'], ['Demo · not live GPS', '#D9A34A', '#2A200E', '0']
+    ].map(([t, c, bg, ls]) => ({ t, c, bg, ls }));
+    const nodes = [['Done', 'solid', '#2A7A60', '#0D2B22'], ['Active', 'solid', '#268CFF', '#0D1A2A'], ['Warn', 'solid', '#7A5D22', '#2A200E'], ['Error', 'solid', '#8A2F3A', '#2A1218'], ['Idle', 'dashed', '#2B3F55', '#0B1017']].map(([k, st, ring, bg]) => ({ k, st, ring, bg }));
+    const inputs = [
+      { k: 'Default', v: '09XX XXX XXXX', b: '#1B324A', bw: '1px', c: '#8594A7', op: 1, hasHelp: false },
+      { k: 'Focused', v: 'Near the school gate', b: '#268CFF', bw: '1.5px', c: '#F5F7FB', op: 1, hasHelp: false },
+      { k: 'Error', v: 'Two cars collided at the…', b: '#FF4650', bw: '1.5px', c: '#F5F7FB', op: 1, hasHelp: true, help: 'Keep it under 250 characters to continue.', hc: '#FF8A90' },
+      { k: 'Disabled', v: 'Unavailable offline', b: '#152334', bw: '1px', c: '#8594A7', op: 0.5, hasHelp: false }
+    ];
+    const I = {
+      back: 'M15 5l-7 7 7 7', check: 'M5 12.5l4.5 4.5L19 7.5',
+      core: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z',
+      clock: 'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
+      reports: 'M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3v5h5 M9 13h6 M9 17h6'
+    };
+    const icons = [
+      ['SOS tab', I.core, '#F5F7FB'], ['Progress', I.clock, '#F5F7FB'], ['Reports', I.reports, '#F5F7FB'], ['Back', I.back, '#F5F7FB'],
+      ['Location', 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M14.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z', '#5AA9FF'],
+      ['Network', 'M4 19v-2 M9 19v-5 M14 19v-8 M19 19V6', '#55B896'],
+      ['Device', 'M8 2.5h8A1.5 1.5 0 0 1 17.5 4v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5z M11 18.5h2', '#F5F7FB'],
+      ['Operations', 'M3 21h18 M5 21V10l7-6 7 6v11 M10 21v-5h4v5', '#F5F7FB'],
+      ['Medical', 'M12 20s-7.5-4.6-9-9.5C2 7 4.3 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 2.9 0 5.2 2.5 4.2 6-1.5 4.9-9 9.5-9 9.5z M6.5 12H9l1.5-2.5 2.5 5 1.5-2.5h3', '#FF4D5E'],
+      ['Fire', 'M12 21c-3.9 0-7-2.8-7-6.6 0-3.4 2.4-5.4 3.8-7.4.3 1.8 1.2 3 2.4 3.6C11 7 12.4 4.6 14.5 3c.2 3 1.7 4.6 3 6.4 1 1.4 1.5 3 1.5 5C19 18.2 15.9 21 12 21z', '#FF7A45'],
+      ['Police', 'M12 2.8l7.5 3v6c0 4.4-3.1 8.1-7.5 9.4-4.4-1.3-7.5-5-7.5-9.4v-6z', '#3DA5FF'],
+      ['Traffic', 'M5 16.5V12l1.8-4.7A2 2 0 0 1 8.7 6h6.6a2 2 0 0 1 1.9 1.3L19 12v4.5z M5 12h14', '#F6B240'],
+      ['Disaster', 'M2 9c2 0 2-1.5 4-1.5S8 9 10 9s2-1.5 4-1.5S16 9 18 9s2-1.5 4-1.5 M2 14c2 0 2-1.5 4-1.5S8 14 10 14s2-1.5 4-1.5S16 14 18 14s2-1.5 4-1.5', '#2CCBCD'],
+      ['Hazard', 'M12 3.5l9.5 16.5h-19z M12 10v4 M12 17.2v.1', '#9B7BFF'],
+      ['Outage', 'M13 2.5L5 13.5h6l-1 8 8-11h-6z', '#36C2EA'],
+      ['Confirmed', I.check, '#55B896']
+    ].map(([k, d, c]) => ({ k, d, c }));
+    const tabs = [['SOS', I.core, '#F5F7FB', '#268CFF'], ['Progress', I.clock, '#8594A7', 'transparent'], ['Reports', I.reports, '#8594A7', 'transparent']].map(([k, d, c, bar]) => ({ k, d, c, bar }));
+    return { colors, type, space, radii, pills, nodes, inputs, icons, tabs };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audit and V4 direction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2600px; box-sizing: border-box; padding: 72px 80px; background: #07090D; font-family: Inter, system-ui, sans-serif; color: #F5F7FB; display: flex; flex-direction: column; gap: 40px">
+  <header style="display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #5AA9FF">DELIVERABLE 1 · CURRENT UI/UX ASSESSMENT</span>
+    <h1 style="margin: 0; font-size: 44px; line-height: 52px; font-weight: 700; letter-spacing: -.01em">SANGGA Citizen: M01–M07 audit</h1>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+      <div style="padding: 16px 18px; border-radius: 14px; border: 1px solid #152334; background: #0B1017; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #8594A7">COMMIT INSPECTED</span>
+        <span style="font-size: 15px; line-height: 22px; font-weight: 600">codex/m6-m8-functional-e2e @ 67e538a</span>
+        <span style="font-size: 13px; line-height: 18px; color: #B6C1D0">67e538ae9dbb… "docs(mobile): add complete M01-M07 screenshot gallery". Matches the expected HEAD, so the branch had not advanced.</span>
+      </div>
+      <div style="padding: 16px 18px; border-radius: 14px; border: 1px solid #152334; background: #0B1017; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #8594A7">SOURCE READ</span>
+        <span style="font-size: 13px; line-height: 19px; color: #B6C1D0">apps/mobile/App.tsx (AppHeader, HomeScreen, CategoryScreen, DetailsScreen, ReviewScreen, TransmissionScreen, ResultScreen, ReportsScreen), theme/resqcity-theme.ts, category-options.ts, screen-copy.ts, sos/types.ts and validation.ts, the brand SVGs and SOURCE.md, and the Blackened Navy Visual Direction v1.</span>
+      </div>
+      <div style="padding: 16px 18px; border-radius: 14px; border: 1px solid #152334; background: #0B1017; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #8594A7">SCREENSHOTS USED</span>
+        <span style="font-size: 13px; line-height: 19px; color: #B6C1D0">The MOBILE_UI_REFERENCE.md gallery: m01, m02, m04 and m06 (Android 2026-10-26, redacted) and m03, m05 and m07 (web 2026-10-29, synthetic). Additional-state captures were listed but not individually reviewed.</span>
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 14px; line-height: 21px; color: #8594A7">Labels: <span style="color: #8CC4FF; font-weight: 600">Source</span> = a finding visible in the code or captures. <span style="color: #55B896; font-weight: 600">Change</span> and <span style="color: #55B896; font-weight: 600">Keep</span> = design recommendations. Not verified in this pass: the visual direction doc says the approved reference images are not in Git, so V4 is compared only against the shipped captures.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700">Cross-screen findings</h2>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{global}}" as="g" hint-placeholder-count="6">
+        <div style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid #152334; background: #0B1017; font-size: 14px; line-height: 21px; color: #DDE3EC">
+          <span style="font-size: 12px; font-weight: 700; color: #8CC4FF; flex: none; width: 54px">SOURCE</span>
+          <span>{{g}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+    <sc-for list="{{screens}}" as="s" hint-placeholder-count="7">
+      <article style="padding: 22px 24px; border-radius: 18px; border: 1px solid #152334; background: #0A0E14; display: flex; flex-direction: column; gap: 14px">
+        <header style="display: flex; align-items: baseline; gap: 12px">
+          <span style="font-size: 14px; font-weight: 700; letter-spacing: .06em; color: #5AA9FF">{{s.code}}</span>
+          <span style="font-size: 20px; line-height: 26px; font-weight: 700">{{s.name}}</span>
+          <span style="margin-left: auto; font-size: 12px; color: #8594A7">{{s.src}}</span>
+        </header>
+        <sc-for list="{{s.parts}}" as="p" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; color: {{p.color}}">{{p.k}}</span>
+            <span style="font-size: 14px; line-height: 21px; color: #DDE3EC">{{p.v}}</span>
+          </div>
+        </sc-for>
+      </article>
+    </sc-for>
+    <article style="padding: 22px 24px; border-radius: 18px; border: 1px solid #1B324A; background: #0D1622; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #5AA9FF">PRIORITY BY USER BENEFIT</span>
+      <sc-for list="{{priority}}" as="p" hint-placeholder-count="6">
+        <div style="display: flex; gap: 12px; font-size: 14px; line-height: 21px; color: #DDE3EC">
+          <span style="width: 22px; height: 22px; border-radius: 11px; background: #1C5DB8; color: #fff; font-size: 12px; line-height: 22px; font-weight: 700; text-align: center; flex: none">{{p.i}}</span>
+          <span>{{p.t}}</span>
+        </div>
+      </sc-for>
+    </article>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <span style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #5AA9FF">DELIVERABLE 2 · RECOMMENDED SANGGA V4 DIRECTION</span>
+    <h2 style="margin: 0; font-size: 30px; line-height: 38px; font-weight: 700">Same architecture, calmer hierarchy, one brand</h2>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+      <sc-for list="{{direction}}" as="d" hint-placeholder-count="5">
+        <div style="padding: 18px; border-radius: 14px; border: 1px solid #152334; background: #0B1017; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 15px; font-weight: 700; color: {{d.color}}">{{d.k}}</span>
+          <sc-for list="{{d.items}}" as="t" hint-placeholder-count="3">
+            <span style="font-size: 13px; line-height: 19px; color: #DDE3EC">{{t}}</span>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+const W = ['WHAT WORKS TODAY', '#55B896'], X = ['WEAK OR INCONSISTENT', '#E9BD6C'], C = ['WHAT SHOULD CHANGE', '#8CC4FF'], K = ['KEEP UNCHANGED', '#B6C1D0'];
+const S = [
+  ['M01', 'SOS Home', 'Android 10-26', [
+    'The circular red SOS is clearly the focal point and the target is very large. Location, network, queue state and Quiet are all present. The three-tab navigation works.',
+    'Brand is still ResQCity with a red medical-cross shield, which conflicts with the SANGGA rule. The header bell opens Saved reports, but a bell suggests alerts. The two status cards take about 12% of the screen and repeat "Location / Location available". The active SOS tab is red, which dilutes red. Nothing says that tapping SOS does not send immediately.',
+    'Use the SANGGA header. Make the SOS a crafted core in a graphite housing with a brand rim. Merge the cards into one translucent readiness panel. Add a "review before sending" hint, a Saved-reports icon with a waiting count, and a blue active tab.',
+    'The centred circle, its red, its size and its tap target, plus the Quiet feedback mode and the local-first message.'
+  ]],
+  ['M02', 'Emergency Category', 'Android 10-26', [
+    'All eight approved categories in a two-column grid. "1 of 3" progress. Tap-to-continue is fast, and a check badge confirms the choice.',
+    'The selected state uses a red border, so red competes with SOS. Icons are a saturated rainbow, including the purple that the visual direction asks to avoid. "Hazard / Utility" and "Utility Outage" are ambiguous by label alone, although descriptions already exist in category-options.ts. The bottom third is empty.',
+    'Show the existing descriptions. Keep each category colour on a tinted icon disc, with neutral translucent tiles, a blue selected state and a local-save footnote.',
+    'The labels, their order, the apiType mapping (no new enums) and tap-to-advance.'
+  ]],
+  ['M03', 'Location & Details', 'Web 10-29', [
+    'Clear sections. An honest "Demo location · not live GPS" label. A map preview with attribution. A people counter and a 250-character counter. The Continue is a darkened navy slab, as the visual direction requires.',
+    'There are two titles: the header ("Report Emergency") and a two-line H1. The emergency type looks like a disabled input with an unexplained check. The location card nests a map card inside a card, and "Accuracy unknown" is separated from the coordinates.',
+    'Use one title. Add an emergency chip with Change. Flatten the location module so coordinates, accuracy and Update sit on one row. Make Continue sticky above the keyboard, with inline validation.',
+    'The demo disclosure, Update Location, the counter (minimum 1), the optional message and the validation rules.'
+  ]],
+  ['M04', 'Review SOS', 'Android 10-26', [
+    'Every payload field is listed. "Online · sends now" states the implication, and the local-first sentence is present. Send is the only red element.',
+    'Seven equal-weight rows read like a settings list. GPS accuracy reuses the Location crosshair. About 25% of the screen is dead space. Edit report is as large as Send SOS.',
+    'Use a summary card that leads with the emergency and people. Add a network implication banner that changes when offline. Make Send SOS 58 dp and put Edit second.',
+    'A single review step, all payload fields, and the red Send SOS.'
+  ]],
+  ['M05', 'Progress / Transmission', 'Web 10-29 outage', [
+    'Honest transport rows (Report / Connection / Retry), the retry count, and Retry, New report and Return home.',
+    '"Report progress" appears three times (header, H1 and tag). The rings and the cloud imply activity while idle. "Retry: Manual" is jargon. The headline does not answer "was it sent?".',
+    'Keep the cloud and rings but add a state badge. Use This device / Connection / Operations rows, a plain headline per state, only the valid controls, and no idle animation.',
+    'The getTransmissionPresentation semantics, auto-retry on reconnect, and the ban on duplicating the M07 timeline.'
+  ]],
+  ['M06', 'Saved Reports', 'Android 10-26', [
+    'Each row shows the type, a Sent pill, the time, the reference and a chevron.',
+    'The full 32-character reference dominates the row. The support sentence repeats in every row. A floating "Return home" link duplicates the SOS tab. The medical-cross shield brand appears again.',
+    'Use register rows with a truncated reference, inline Retry, a Retry all banner only when more than one report can be retried, and a better empty state.',
+    'Local-only scope, the status pills, and the open-row behaviour.'
+  ]],
+  ['M07', 'Report Detail / Status', 'Web 10-29 verified', [
+    'A truthful timeline: Received and Verified are confirmed with times, and later stages show AWAITING. It shows the last successful check, and ResultScreen is reused.',
+    'Report details fall below the fold. Right-aligned AWAITING in capitals competes with the stage names. Copy such as "Awaiting unit assignment" implies a unit exists. The reference is shown twice.',
+    'Add a status summary card, show the last check above the fold, use calm "Awaiting confirmation" with dashed nodes, and add a compact details list.',
+    'The six stage names, the status-truth rule, and New report / Return home.'
+  ]]
+];
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      global: [
+        'The mobile app still shows ResQCity branding (screen-copy.ts appName, BrandShield in AppHeader). The SANGGA mark lives only in apps/command-center/public/brand.',
+        'Red has three jobs: SOS, the active tab and the category selection. The visual direction reserves it for emergency.',
+        'Title patterns are inconsistent: brand header (M01/M06), centred title plus H1 (M02–M04), centred title only (M05/M07).',
+        'The theme ships older surfaces (#0B0E13 / #10141A / #1A2028), not the approved #0B1017 / #0E151E / #152334 targets.',
+        'The status polling interval is 8 s and the app auto-retries on reconnect (NetInfo). Both are real capabilities the UI can state honestly.',
+        'There is no branded welcome or sign-in today. SOS opens straight to M01, which must stay possible.'
+      ],
+      screens: S.map(([code, name, src, v]) => ({ code, name, src, parts: [W, X, C, K].map((h, i) => ({ k: h[0], color: h[1], v: v[i] })) })),
+      priority: [
+        'SOS clarity on M01: one focal action, plus a hint that review comes before sending.',
+        'M05 transport truth: status rows show where the report is.',
+        'M04 send confidence: summary first, with the offline implication.',
+        'SANGGA brand unification across the header and Welcome.',
+        'M07 status above the fold, with calm awaiting stages.',
+        'M02 and M06 density and scan improvements.'
+      ].map((t, i) => ({ i: String(i + 1), t })),
+      direction: [
+        { k: 'Stays', color: '#B6C1D0', items: ['Three tabs, seven screens, ResultScreen reuse.', 'Circular red SOS. Offline-first queue and auto-retry.', 'Blackened navy canvas and the category mapping.'] },
+        { k: 'Improves', color: '#8CC4FF', items: ['Hierarchy: one title per screen, summary first.', 'State language: plain headlines and the transport path.', 'Touch: 48–58 dp controls, sticky footers.'] },
+        { k: 'Simplified', color: '#55B896', items: ['Two status cards become one panel.', 'Seven review rows become one summary card.', 'Repeated M05 titles and M06 sentences are removed.'] },
+        { k: 'New treatment', color: '#E9BD6C', items: ['A crafted SOS core with a blue-to-white brand rim.', 'The cloud-and-rings status hero, refined.', 'Category-coloured line icons and translucent panels over the original blurred atmosphere.'] },
+        { k: 'Brand effect', color: '#FF8A90', items: ['A SANGGA CITIZEN lockup that mirrors SANGGA COMMAND.', 'The Filipino tagline on Welcome.', 'Red means "emergency" only. Blue means "you are in control".'] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
