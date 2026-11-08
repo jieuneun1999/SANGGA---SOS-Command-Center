@@ -22,7 +22,8 @@ export type CategoryOption = {
 };
 
 /**
- * The presentation vocabulary follows the supplied citizen reference. The
+ * The presentation vocabulary follows the supplied citizen reference. Icons and
+ * accents follow SANGGA Citizen V4 and are shared with Command V4. The
  * API taxonomy is intentionally kept separate so unsupported labels cannot
  * silently become new Oracle enum values.
  */
@@ -32,7 +33,7 @@ export const CATEGORY_OPTIONS: readonly CategoryOption[] = [
     label: 'Medical Emergency',
     description: 'Injury or urgent health concern',
     icon: 'heart-pulse',
-    accent: '#FF3544',
+    accent: '#FF4D5E',
     apiType: 'MEDICAL',
   },
   {
@@ -40,22 +41,22 @@ export const CATEGORY_OPTIONS: readonly CategoryOption[] = [
     label: 'Fire & Smoke',
     description: 'Smoke, flames, or a burning building',
     icon: 'fire',
-    accent: '#FF3B42',
+    accent: '#FF7A45',
     apiType: 'FIRE',
   },
   {
     key: 'POLICE',
     label: 'Police / Crime',
     description: 'Safety threat or crime in progress',
-    icon: 'shield-star',
-    accent: '#159BFF',
+    icon: 'shield-check-outline',
+    accent: '#3DA5FF',
     apiType: 'OTHER',
   },
   {
     key: 'TRAFFIC',
     label: 'Traffic Accident',
     description: 'Collision or dangerous road condition',
-    icon: 'car',
+    icon: 'car-outline',
     accent: '#F6B240',
     apiType: 'OTHER',
   },
@@ -63,24 +64,24 @@ export const CATEGORY_OPTIONS: readonly CategoryOption[] = [
     key: 'NATURAL_DISASTER',
     label: 'Natural Disaster',
     description: 'Flooding or severe weather event',
-    icon: 'tsunami',
-    accent: '#25C6C8',
+    icon: 'waves',
+    accent: '#2CCBCD',
     apiType: 'FLOOD',
   },
   {
     key: 'HAZARD',
     label: 'Hazard / Utility',
     description: 'Unsafe situation or person trapped',
-    icon: 'alert',
-    accent: '#8358E8',
+    icon: 'alert-outline',
+    accent: '#9B7BFF',
     apiType: 'TRAPPED',
   },
   {
     key: 'UTILITY_OUTAGE',
     label: 'Utility Outage',
     description: 'Power, water, or public utility disruption',
-    icon: 'flash',
-    accent: '#2CB8E1',
+    icon: 'flash-outline',
+    accent: '#36C2EA',
     apiType: 'OTHER',
   },
   {
@@ -88,7 +89,7 @@ export const CATEGORY_OPTIONS: readonly CategoryOption[] = [
     label: 'Other Emergency',
     description: 'Another emergency needing attention',
     icon: 'dots-horizontal',
-    accent: '#9EB1C1',
+    accent: '#A9B8C8',
     apiType: 'OTHER',
   },
 ];

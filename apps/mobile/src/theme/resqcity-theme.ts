@@ -83,9 +83,47 @@ export const RC_TYPOGRAPHY = {
   caption: { fontSize: 12, lineHeight: 16 },
 } as const;
 
+/** SANGGA Citizen V4 (docs/design/sangga-citizen-v4/README.md, Design tokens). Shared with Command V4. */
+export const RC_V4 = {
+  panel: 'linear-gradient(180deg, rgba(20, 29, 40, 0.55) 0%, rgba(11, 16, 23, 0.55) 100%)',
+  panelFallback: '#0E151E',
+  panelBorder: 'rgba(255, 255, 255, 0.07)',
+  panelHighlight: 'rgba(255, 255, 255, 0.04)',
+  tile: 'rgba(255, 255, 255, 0.025)',
+  tileBorder: 'rgba(255, 255, 255, 0.07)',
+  hairline: 'rgba(255, 255, 255, 0.06)',
+  primary: 'linear-gradient(180deg, #2367C6 0%, #1A55A8 100%)',
+  primaryFallback: '#1F5EB7',
+  primaryBorder: 'rgba(120, 170, 255, 0.30)',
+  emergency: 'linear-gradient(180deg, #D7303D 0%, #B51B29 100%)',
+  emergencyFallback: '#C6252F',
+  emergencyBorder: 'rgba(255, 120, 130, 0.35)',
+  secondary: 'rgba(255, 255, 255, 0.03)',
+  secondaryBorder: 'rgba(255, 255, 255, 0.10)',
+  selection: '#268CFF',
+  selectionFill: 'rgba(38, 140, 255, 0.10)',
+  selectionBorder: 'rgba(38, 140, 255, 0.55)',
+  linkBlue: '#7AB8FF',
+  sent: '#55B896',
+  waiting: '#D9A34A',
+  failed: '#FF6A72',
+  inProgress: '#5AA9FF',
+  sosDome: 'radial-gradient(circle at 50% 30%, #F0525D 0%, #DC2F3C 42%, #B81C2A 78%, #8F1220 100%)',
+  sosDomeFallback: '#D02A37',
+  sosHousing: 'radial-gradient(circle at 50% 45%, #141B24 0%, #0C1118 70%, #090D12 100%)',
+  sosRim: 'conic-gradient(from 200deg, rgba(38, 140, 255, 0.85), rgba(225, 236, 250, 0.9), rgba(38, 140, 255, 0.35), rgba(225, 236, 250, 0.75), rgba(38, 140, 255, 0.85))',
+  type: {
+    title: { fontSize: 28, lineHeight: 34, fontWeight: '600', letterSpacing: -0.56 },
+    body: { fontSize: 15, lineHeight: 22 },
+    meta: { fontSize: 13, lineHeight: 18 },
+    eyebrow: { fontSize: 11, lineHeight: 14, fontWeight: '600', letterSpacing: 1.76 },
+  },
+} as const;
+
 export const RESQCITY_THEME = {
   material: RC_MATERIAL,
   atmosphere: RC_ATMOSPHERE,
+  v4: RC_V4,
   colors: RC_COLORS,
   touch: RC_TOUCH,
   spacing: RC_SPACING,

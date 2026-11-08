@@ -7,7 +7,7 @@ describe("M3-M5 mobile SOS screen copy contract", () => {
     expect(sosScreenCopy).toBeDefined();
     const visibleCopy = JSON.stringify(sosScreenCopy);
 
-    expect(visibleCopy).toContain("ResQCity");
+    expect(visibleCopy).toContain("SANGGA");
     expect(visibleCopy).toMatch(/SOS|emergency/i);
     expect(visibleCopy).toMatch(/sent/i);
     expect(visibleCopy).toMatch(/pending|offline|queued/i);
