@@ -1,0 +1,9 @@
+.status, .priority { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; min-height: 18px; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+.bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; flex: 0 0 auto; }
+.bars > span { width: 3px; border-radius: 1px; background: rgb(255 255 255 / .14); }
+.bars > span:nth-child(1) { height: 4px; }
+.bars > span:nth-child(2) { height: 6px; }
+.bars > span:nth-child(3) { height: 8px; }
+.bars > span:nth-child(4) { height: 10px; }
+.bars > span[data-on="true"] { background: currentColor; }

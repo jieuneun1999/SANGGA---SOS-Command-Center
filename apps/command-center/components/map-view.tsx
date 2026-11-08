@@ -634,9 +634,9 @@ export default function MapView({
           "line-join": "round",
         },
         paint: {
-          "line-color": "#216B9B",
-          "line-opacity": 0.5,
-          "line-dasharray": [2, 1.5],
+          "line-color": "#5AA9FF",
+          "line-opacity": 0.32,
+          "line-dasharray": [6, 5],
           "line-width": [
             "interpolate",
             ["linear"],
@@ -667,7 +667,7 @@ export default function MapView({
           "line-join": "round",
         },
         paint: {
-          "line-color": "#06111B",
+          "line-color": "#07090D",
           "line-opacity": 0.9,
           "line-blur": 1.1,
           "line-width": ["interpolate", ["linear"], ["zoom"], 10, 4.5, 16, 6.2],
@@ -682,8 +682,8 @@ export default function MapView({
           "line-join": "round",
         },
         paint: {
-          "line-color": "#216B9B",
-          "line-opacity": 0.68,
+          "line-color": "#268CFF",
+          "line-opacity": 0.55,
           "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.7, 16, 2.15],
         },
       });

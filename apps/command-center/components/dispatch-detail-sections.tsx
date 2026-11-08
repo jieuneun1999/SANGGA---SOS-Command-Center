@@ -6,6 +6,7 @@ import { formatIncidentTimestamp, humanizeIncidentCode } from "../lib/incidents-
 import { MOBILE_INCIDENT_ICONS, mobileIncidentIcon } from "../lib/mobile-incident-icons";
 import { WorkspaceLink as Link } from "./workspace-motion";
 import styles from "./dispatches-workspace.module.css";
+import { PriorityGlyph, StatusTag } from "./v4-tags";
 
 export function DispatchCategory({ type, large = false }: { type: string; large?: boolean }) {
   const icon = mobileIncidentIcon(type);
@@ -18,7 +19,7 @@ export function dispatchTypeLabel(type: string) {
 }
 
 export function DispatchBadge({ code }: { code: string }) {
-  return <span className={styles.badge} data-code={code.toUpperCase()}>{humanizeDispatchCode(code)}</span>;
+  return <StatusTag className={styles.badge} code={code} label={humanizeDispatchCode(code)} />;
 }
 
 export function DispatchTime({ value }: { value: string | null }) {
@@ -62,7 +63,7 @@ export function DispatchAllocations({ detail, snapshot }: { detail: OperationalD
 export function DispatchContext({ detail, incident }: { detail: OperationalDispatchDetail; incident?: OperationalIncident }) {
   const events = detail.timeline.filter(event => event.occurredAt).sort((a, b) => Date.parse(b.occurredAt!) - Date.parse(a.occurredAt!));
   return <div className={styles.context}>
-    <DispatchSection title="Linked Incident" icon={<LinkSimple size={21} />}><div className={styles.linkedIncident}><DispatchCategory type={incident?.incidentTypeCode || "OTHER"} /><div><small>{detail.incidentReference}</small><strong>{incident?.title || "Incident context unavailable"}</strong>{incident && <p>{dispatchTypeLabel(incident.incidentTypeCode)}</p>}</div>{incident && <span className={styles.priority} data-code={incident.priorityCode.toUpperCase()}>{humanizeIncidentCode(incident.priorityCode)}</span>}</div><Link className={styles.secondaryButton} href="/incidents">Open incident in C03 <ArrowRight size={15} aria-hidden="true" /></Link></DispatchSection>
+    <DispatchSection title="Linked Incident" icon={<LinkSimple size={21} />}><div className={styles.linkedIncident}><DispatchCategory type={incident?.incidentTypeCode || "OTHER"} /><div><small>{detail.incidentReference}</small><strong>{incident?.title || "Incident context unavailable"}</strong>{incident && <p>{dispatchTypeLabel(incident.incidentTypeCode)}</p>}</div>{incident && <PriorityGlyph code={incident.priorityCode} label={humanizeIncidentCode(incident.priorityCode)} />}</div><Link className={styles.secondaryButton} href="/incidents">Open incident in C03 <ArrowRight size={15} aria-hidden="true" /></Link></DispatchSection>
     <DispatchSection title="Dispatch Activity" icon={<FileText size={21} />}><div className={styles.activity}>{events[0] ? <><strong>{humanizeDispatchCode(events[0].actionType)}</strong><p>{events[0].reason?.trim() || "Recorded dispatch event. No additional note supplied."}</p><DispatchTime value={events[0].occurredAt} /></> : <p>No dispatch event history returned.</p>}</div></DispatchSection>
   </div>;
 }

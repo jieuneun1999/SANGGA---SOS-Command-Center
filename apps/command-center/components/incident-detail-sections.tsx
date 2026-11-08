@@ -5,6 +5,7 @@ import { buildIncidentDetailPeopleAffected, formatIncidentTimestamp, humanizeInc
 import { MOBILE_INCIDENT_ICONS, mobileIncidentIcon } from "../lib/mobile-incident-icons";
 import { IncidentMapPreview } from "./incident-map-preview";
 import styles from "./incidents-workspace.module.css";
+import { PriorityGlyph, StatusTag } from "./v4-tags";
 
 export function incidentTypeLabel(type: string) {
   const icon = mobileIncidentIcon(type);
@@ -19,7 +20,9 @@ export function IncidentCategoryMark({ type, large = false }: { type: string; la
 }
 
 export function IncidentBadge({ value, priority = false }: { value: string | null; priority?: boolean }) {
-  return <span className={styles.badge} data-kind={priority ? "priority" : "status"} data-code={value?.toUpperCase()}>{humanizeIncidentCode(value)}</span>;
+  return priority
+    ? <PriorityGlyph className={styles.badge} code={value} label={humanizeIncidentCode(value)} />
+    : <StatusTag className={styles.badge} code={value} label={humanizeIncidentCode(value)} />;
 }
 
 export function IncidentRecordTime({ value }: { value: string | null }) {

@@ -4,6 +4,7 @@ import type { OperationalSnapshot } from "../lib/operational-types";
 import { getAuditTimelineEntries, orderHistoryTimeline, formatHistoryTimestamp, type HistoryDetailInput, type HistoryDispatchRecord, type HistoryIncidentRecord, type HistoryRecord, type HistoryTimelineEntry } from "../lib/history-workspace-model";
 import { MOBILE_INCIDENT_ICONS, mobileIncidentIcon } from "../lib/mobile-incident-icons";
 import styles from "./history-workspace.module.css";
+import { StatusTag } from "./v4-tags";
 
 export function historyHumanize(value: string | null | undefined): string {
   return value?.trim().toLowerCase().replace(/_/g, " ").replace(/\b\w/g, character => character.toUpperCase()) || "Not recorded";
@@ -37,7 +38,7 @@ export function HistoryCategoryMark({ type, audit = false, large = false }: { ty
 export function HistoryBadge({ value }: { value: string | null }) {
   const code = value?.toUpperCase();
   const tone = ["CLOSED", "RESOLVED", "COMPLETED", "VERIFIED"].includes(code || "") ? "success" : code === "CANCELLED" ? "muted" : "info";
-  return <span className={styles.badge} data-tone={tone}>{historyHumanize(value)}</span>;
+  return <StatusTag className={styles.badge} code={value} tone={tone} label={historyHumanize(value)} />;
 }
 export function HistoryTime({ value }: { value: string | null }) {
   return <time className={styles.time} dateTime={value && Number.isFinite(Date.parse(value)) ? value : undefined} title={formatHistoryTimestamp(value)}>

@@ -74,7 +74,7 @@ test("C02 matches the approved composition across desktop sizes", async ({ page 
   await expect(page.getByRole("meter").nth(0)).toHaveAttribute("max", "8");
   const medicalIcon = page.locator('[data-category="MEDICAL"]').first();
   expect(await medicalIcon.evaluate(el=>getComputedStyle(el.firstElementChild!).maskImage)).toContain("heart-pulse.svg");
-  await expect(medicalIcon).toHaveCSS("color","rgb(255, 53, 68)");
+  await expect(medicalIcon).toHaveCSS("color","rgb(255, 77, 94)");
   await expect(page.getByText(/^ETA$/)).toHaveCount(0);
   await expect(page.getByText(/Equipment Sets|Facilities \(Primary\)/)).toHaveCount(0);
   const out = process.env.RESQCITY_C02_EVIDENCE_DIR ?? info.outputPath("c02");

@@ -66,7 +66,7 @@ export function TopStatusBar() {
     <header className={styles.topStatusBar} data-testid="top-status-bar">
       <div className={styles.shellIdentity}>
         <SanggaBrand className={styles.shellBrand} />
-        <p className={styles.shellContext}>Command Center <span>{workspace?.name ?? "Operations"}</span></p>
+        <p className={styles.shellContext}>Command Center <i aria-hidden="true">/</i> <span>{workspace?.name ?? "Operations"}</span>{workspace?.subtitle ? <small>{workspace.subtitle}</small> : null}</p>
       </div>
 
       <div className={styles.topStatusBarMeta}>

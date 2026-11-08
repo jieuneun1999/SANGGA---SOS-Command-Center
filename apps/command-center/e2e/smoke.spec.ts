@@ -108,11 +108,12 @@ test.describe("Live Operations desktop acceptance", () => {
       });
 
       expect(metrics.queueWidth, JSON.stringify(metrics)).toBeGreaterThanOrEqual(248);
-      expect(metrics.queueWidth, JSON.stringify(metrics)).toBeLessThanOrEqual(288);
-      expect(metrics.inspectorWidth, JSON.stringify(metrics)).toBeLessThanOrEqual(320);
+      // SANGGA Command V4 table: queue 340 and inspector 380 at content widths of 1600 px or more.
+      expect(metrics.queueWidth, JSON.stringify(metrics)).toBeLessThanOrEqual(340);
+      expect(metrics.inspectorWidth, JSON.stringify(metrics)).toBeLessThanOrEqual(380);
       expect(metrics.topChromeHeight, JSON.stringify(metrics)).toBeLessThanOrEqual(64);
       expect(metrics.mapCoveredByInspector, JSON.stringify(metrics)).toBe(false);
-      expect(metrics.mapRatio, JSON.stringify(metrics)).toBeGreaterThanOrEqual(0.58);
+      expect(metrics.mapRatio, JSON.stringify(metrics)).toBeGreaterThanOrEqual(0.52);
       expect(metrics.documentWidth, JSON.stringify(metrics)).toBeLessThanOrEqual(metrics.viewport.width);
       expect(metrics.bodyWidth, JSON.stringify(metrics)).toBeLessThanOrEqual(metrics.viewport.width);
 

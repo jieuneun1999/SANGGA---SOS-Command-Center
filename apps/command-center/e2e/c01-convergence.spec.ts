@@ -195,8 +195,10 @@ test("C01 preserves real-map interactions and fits the review viewports", async 
   await expect(inspector).toContainText("SOS-E2E-7002");
 
   const normalWidth = (await map.boundingBox())!.width;
+  const inspectorWidth = (await inspector.boundingBox())!.width;
   await page.getByRole("button", { name: "Focus map", exact: true }).click();
-  await expect.poll(async () => (await map.boundingBox())!.width).toBe(normalWidth + 320);
+  // The map absorbs the inspector column and its 12 px V4 gutter.
+  await expect.poll(async () => (await map.boundingBox())!.width).toBe(normalWidth + inspectorWidth + 12);
   await expect(inspector).toBeHidden();
   await expect(camera).toHaveAttribute("data-camera-latitude", "14.650900");
 
@@ -246,10 +248,11 @@ test("C01 preserves real-map interactions and fits the review viewports", async 
   await expect(camera).toHaveAttribute("data-camera-latitude", "14.676000");
 
   const measurements = [];
-  for (const [width, height, mapWidth] of [[1920, 1080, 1256], [1680, 945, 1016], [1440, 900, 836], [1024, 768, 700]]) {
+  // SANGGA Command V4: content width minus 12 px padding each side, the queue and inspector columns (340/380, 304/332, 256/stacked) and 12 px gutters.
+  for (const [width, height, mapWidth, mapHeight] of [[1920, 1080, 1076, 948], [1680, 945, 836, 813], [1440, 900, 680, 768], [1024, 768, 656, 656]]) {
     await page.setViewportSize({ width, height });
     await expect.poll(async () => (await map.boundingBox())!.width).toBe(mapWidth);
-    await expect.poll(async () => (await map.boundingBox())!.height).toBe(height - 112);
+    await expect.poll(async () => (await map.boundingBox())!.height).toBe(mapHeight);
     await expect(idleMap).toBeVisible({ timeout: 60_000 });
     await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     measurements.push(await page.evaluate(() => {

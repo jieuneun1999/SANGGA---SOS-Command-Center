@@ -29,7 +29,7 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
     {
       id: "background",
       type: "background",
-      paint: { "background-color": "#070e15" },
+      paint: { "background-color": "#080c12" },
     },
     {
       id: "landcover",
@@ -37,7 +37,7 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
       source: "openmaptiles",
       "source-layer": "landcover",
       filter: ["in", ["get", "class"], ["literal", ["wood", "grass", "scrub"]]],
-      paint: { "fill-color": "#0e1d1b", "fill-opacity": 0.65 },
+      paint: { "fill-color": "#0c1714", "fill-opacity": 0.55 },
     },
     {
       id: "landuse-residential",
@@ -46,7 +46,7 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
       "source-layer": "landuse",
       minzoom: 8,
       filter: ["in", ["get", "class"], ["literal", ["residential", "commercial", "industrial"]]],
-      paint: { "fill-color": "#0d1720", "fill-opacity": 0.6 },
+      paint: { "fill-color": "#0b121b", "fill-opacity": 0.6 },
     },
     {
       id: "landuse-park",
@@ -54,14 +54,14 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
       source: "openmaptiles",
       "source-layer": "landuse",
       filter: ["in", ["get", "class"], ["literal", ["park", "recreation_ground", "garden", "cemetery"]]],
-      paint: { "fill-color": "#11241f", "fill-opacity": 0.72 },
+      paint: { "fill-color": "#0c1714", "fill-opacity": 0.7 },
     },
     {
       id: "water",
       type: "fill",
       source: "openmaptiles",
       "source-layer": "water",
-      paint: { "fill-color": "#071925", "fill-opacity": 1 },
+      paint: { "fill-color": "#0b1826", "fill-opacity": 1 },
     },
     {
       id: "waterway",
@@ -69,7 +69,7 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
       source: "openmaptiles",
       "source-layer": "waterway",
       paint: {
-        "line-color": "#28536b",
+        "line-color": "#1d3a52",
         "line-opacity": 0.7,
         "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.5, 16, 2.5],
       },
@@ -81,8 +81,8 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
       "source-layer": "building",
       minzoom: 13,
       paint: {
-        "fill-color": "#162433",
-        "fill-outline-color": "#22394a",
+        "fill-color": "#111a25",
+        "fill-outline-color": "#1a2635",
         "fill-opacity": ["interpolate", ["linear"], ["zoom"], 13, 0.34, 17, 0.72],
       },
     },
@@ -94,7 +94,7 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
       minzoom: 9,
       filter: ["in", ["get", "class"], ["literal", ["motorway", "trunk", "primary", "secondary", "tertiary"]]],
       paint: {
-        "line-color": "#0a121b",
+        "line-color": "#070a0f",
         "line-opacity": 0.96,
         "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.2, 13, 3, 18, 13],
       },
@@ -112,12 +112,12 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
           "match",
           ["get", "class"],
           ["motorway", "trunk"],
-          "#658197",
+          "#3e5670",
           ["primary", "secondary"],
-          "#456176",
+          "#2e4560",
           ["tertiary"],
-          "#304c60",
-          "#20394c",
+          "#21324a",
+          "#1a2838",
         ],
         "line-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.74, 13, 0.88, 18, 0.94],
         "line-width": [
@@ -141,7 +141,7 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
       minzoom: 12,
       filter: ["==", ["get", "class"], "rail"],
       paint: {
-        "line-color": "#465360",
+        "line-color": "#2e3845",
         "line-opacity": 0.7,
         "line-dasharray": [2, 2],
         "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1, 18, 3],
@@ -153,7 +153,7 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
       source: "openmaptiles",
       "source-layer": "boundary",
       paint: {
-        "line-color": "#36556c",
+        "line-color": "#2a3c50",
         "line-opacity": 0.4,
         "line-dasharray": [2, 2],
         "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.7, 14, 1.4, 18, 2.2],
@@ -171,8 +171,8 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
         "symbol-placement": "line",
       },
       paint: {
-        "text-color": "#74a1bc",
-        "text-halo-color": "#070e15",
+        "text-color": "#5f86a6",
+        "text-halo-color": "#080c12",
         "text-halo-width": 1.2,
       },
     },
@@ -190,8 +190,8 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
         "symbol-spacing": 320,
       },
       paint: {
-        "text-color": "#92a8ba",
-        "text-halo-color": "#070e15",
+        "text-color": "#7f8fa2",
+        "text-halo-color": "#080c12",
         "text-halo-width": 1.2,
       },
     },
@@ -207,8 +207,8 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
         "text-allow-overlap": false,
       },
       paint: {
-        "text-color": "#afc4d5",
-        "text-halo-color": "#070e15",
+        "text-color": "#9aa9ba",
+        "text-halo-color": "#080c12",
         "text-halo-width": 1.8,
       },
     },

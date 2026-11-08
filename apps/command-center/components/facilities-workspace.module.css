@@ -27,7 +27,7 @@
 .mapPanel { margin:0; min-height:0; min-width:0; position:relative; }
 .mapPanel > div { height:100%; border-radius:0; border:0; }
 .mapContext { z-index:7; position:absolute; left:16px; top:18px; display:flex; align-items:center; gap:9px; padding:12px 14px; background:rgb(9 15 23 / .94); border:1px solid var(--dashboard-border); border-radius:5px; color:var(--rc-text); font-size:12px; pointer-events:none; }
-.mapContext small { display:block; color:var(--rc-text-muted); font-size:10px; margin-top:4px; }
+.mapContext small { display:block; color:var(--rc-text-muted); font-size: 10.5px; margin-top:4px; }
 .inspector { padding:25px 20px 20px; border-left:1px solid var(--dashboard-border); overflow:auto; scrollbar-width:thin; scrollbar-color:#344a60 transparent; }
 .inspector > h2 { text-transform:uppercase; font-size:17px; margin:0; padding-bottom:16px; border-bottom:1px solid var(--dashboard-border); }
 .identity { display:flex; gap:15px; padding:20px 0 24px; align-items:flex-start; }
@@ -52,7 +52,7 @@
 .notice { display:flex; align-items:flex-start; gap:12px; font-size:12px; color:var(--rc-text-muted); line-height:1.7; margin:12px 0 0; padding:14px; border:1px solid var(--dashboard-border); border-radius:6px; background:rgb(16 30 43 / .45); }
 .notice svg { flex:none; color:#a8c6e1; margin-top:2px; }
 .capacity { border:1px solid var(--dashboard-border); border-radius:6px; padding:14px; margin-bottom:12px; background:rgb(15 28 31 / .45); }
-.synthetic { display:block; color:#edc783; font-size:10px; letter-spacing:.035em; margin-bottom:14px; }
+.synthetic { display:block; color:#edc783; font-size: 10.5px; letter-spacing:.035em; margin-bottom:14px; }
 .capacity dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; }
 .capacity dl > div { padding:0 10px; border-left:1px solid var(--dashboard-border); }
 .capacity dl > div:first-child { padding-left:0; border-left:0; }
@@ -79,3 +79,27 @@
 
 .field a { color:var(--rc-accent-bright); text-underline-offset:3px; }
 .field a:focus-visible { outline:2px solid var(--dashboard-focus); outline-offset:2px; }
+
+/* SANGGA Command V4 (docs/design/sangga-command-v4/README.md): shared panel material, register row,
+   category disc, buttons and focus. Appended last so it takes precedence over the earlier rules. */
+.register, .inspector { border: 1px solid var(--dashboard-border); border-radius: 12px; box-shadow: var(--dashboard-panel-highlight); }
+.tabs button { border-radius: 8px; }
+.tabs button[aria-selected="true"] { background: var(--dashboard-selected); border-color: var(--dashboard-selected-border); }
+.row { border-radius: 10px; transition: background 140ms ease-out, border-color 140ms ease-out; }
+.row:hover { background: var(--dashboard-hover); }
+.row[aria-pressed="true"], .row[aria-pressed="true"]:hover { background: var(--dashboard-selected); border-color: var(--dashboard-selected-border); box-shadow: none; }
+.workspace button:focus-visible, .listRegion:focus-visible, .inspector:focus-visible { outline: none; box-shadow: var(--dashboard-focus-ring); }
+@media (prefers-reduced-motion: reduce) { .row { transition: none; } }
+.workspace { padding: 12px; gap: 12px; }
+.register { border-right: 1px solid var(--dashboard-border); padding-top: 18px; }
+.mapPanel { border: 1px solid var(--dashboard-border); border-radius: 12px; overflow: hidden; }
+.header h1 { text-transform: none; font-weight: 600; font-size: 18px; }
+.inspector > h2 { font-size: 10.5px; letter-spacing: .14em; color: var(--rc-text-subtle); font-weight: 600; }
+@media (max-width: 760px) { .workspace { padding: 0; gap: 0; } .mapPanel { border-radius: 0; } }
+.inspector { padding: 16px 18px 14px; }
+.inspector > h2 { padding-bottom: 12px; }
+.identity { padding: 14px 0 16px; }
+.field { background: none; border: 0; border-bottom: 1px solid var(--dashboard-border); border-radius: 0; padding: 11px 2px; min-height: 0; }
+.field + .field { margin-top: 0; }
+.field dt, .field dd { font-size: 12.5px; }
+.notice { border-radius: 10px; }

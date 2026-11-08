@@ -162,3 +162,12 @@
 @media (prefers-reduced-motion: reduce) {
   .attentionRow, .responseRow { transition: none; }
 }
+
+/* SANGGA Command V4 (docs/design/sangga-command-v4/README.md): shared panel material, register row,
+   category disc, buttons and focus. Appended last so it takes precedence over the earlier rules. */
+.summary, .panel { border-color: var(--dashboard-border); border-radius: 12px; box-shadow: var(--dashboard-panel-highlight); }
+.attentionRow, .responseRow { border-radius: 10px; transition: background 140ms ease-out; }
+.attentionRow:hover, .responseRow:hover { background: var(--dashboard-hover); }
+.attentionRow:focus-visible, .responseRow:focus-visible { outline: none; box-shadow: var(--dashboard-focus-ring); }
+@media (prefers-reduced-motion: reduce) { .attentionRow, .responseRow { transition: none; } }
+.status, .status[data-tone] { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 5px; background: none; border: 0; padding: 0; }
