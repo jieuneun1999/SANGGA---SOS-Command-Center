@@ -6,6 +6,8 @@
 
 Mobile design proposal, 2026-11-01: [SANGGA Citizen V4 UI/UX revamp](sangga-citizen-v4/README.md) records the owner-preferred next visual direction for M01–M07, plus an optional Welcome and an unconnected sign-in concept. It includes the audit, tokens, synthetic renders, canvas source and implementation handoff. It is design only: no mobile source changed, the 2026-10-26 mobile checkpoint and canonical state are unchanged, and implementation needs a separate authorized pass.
 
+Command Center design reference, 2026-11-08: [SANGGA Command V4 UI/UX revamp](sangga-command-v4/README.md) carries the Citizen V4 language into C01–C07 without changing workspaces, controls or behaviour. It includes the audit, tokens, per-workspace spec, MapLibre colour-only basemap values (MapLibre is kept), synthetic renders, canvas source and the implementation sequence. It is design only: no Command Center source changed, the 2026-10-28 visual checkpoint and canonical state are unchanged, and implementation needs a separate authorized pass.
+
 [Mobile UI screenshot gallery, M01 to M07](MOBILE_UI_REFERENCE.md) collects the latest available committed phone and web captures, including SOS Home, all reporting steps, transmission, saved reports and status. Capture dates, platform and redactions are labeled.
 
 Owner-approved checkpoint, 2026-10-28: [SANGGA C01–C07 visual convergence](../evidence/uxp02-2/command-center-checkpoint/README.md) records all seven implemented workspaces, approved shared identity/materials, current bounded validation and curated synthetic renders. Full functional end-to-end audit and production readiness remain pending. Canonical state remains `M6_M8_ACTIVE_WIP_VALIDATION`. The current Command Center branch is `codex/uxp02-2-command-center-blackened`.

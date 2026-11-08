@@ -1,0 +1,239 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-08T03:05:00Z"
+  },
+  "title": "SANGGA Command V4",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 2380,
+      "h": 1160,
+      "title": "Interactive prototype · seven workspaces · review controls",
+      "is_interactive": true
+    },
+    "App.dc.html": {
+      "x": 2460,
+      "y": 40,
+      "w": 1920,
+      "h": 1080,
+      "title": "Shared shell (App component)",
+      "is_interactive": true
+    },
+    "C01-LiveOperations.dc.html": {
+      "x": 0,
+      "y": 1503,
+      "w": 1920,
+      "h": 1080,
+      "title": "C01 Live Operations",
+      "is_interactive": true
+    },
+    "C02-Overview.dc.html": {
+      "x": 2000,
+      "y": 1503,
+      "w": 1920,
+      "h": 1080,
+      "title": "C02 Overview",
+      "is_interactive": true
+    },
+    "C03-Incidents.dc.html": {
+      "x": 4000,
+      "y": 1503,
+      "w": 1920,
+      "h": 1080,
+      "title": "C03 Incidents · Overview tab",
+      "is_interactive": true
+    },
+    "C04-Dispatches.dc.html": {
+      "x": 6000,
+      "y": 1503,
+      "w": 1920,
+      "h": 1080,
+      "title": "C04 Dispatches · APPROVED",
+      "is_interactive": true
+    },
+    "C05-Resources.dc.html": {
+      "x": 8000,
+      "y": 1503,
+      "w": 1920,
+      "h": 1080,
+      "title": "C05 Resources · Response Teams",
+      "is_interactive": true
+    },
+    "C06-Facilities.dc.html": {
+      "x": 10000,
+      "y": 1503,
+      "w": 1920,
+      "h": 1080,
+      "title": "C06 Facilities · Hospitals",
+      "is_interactive": true
+    },
+    "C07-History.dc.html": {
+      "x": 12000,
+      "y": 1503,
+      "w": 1920,
+      "h": 1080,
+      "title": "C07 History · Incident Archive",
+      "is_interactive": true
+    },
+    "Responsive.dc.html": {
+      "x": 0,
+      "y": 2926,
+      "w": 4400,
+      "h": 1100,
+      "title": "Responsive · 1680×945 · 1440×900 · 1024×768",
+      "is_interactive": true
+    },
+    "BeforeAfter.dc.html": {
+      "x": 0,
+      "y": 4369,
+      "w": 2400,
+      "h": 4400,
+      "title": "Before / after · real C01–C07 captures vs V4"
+    },
+    "System.dc.html": {
+      "x": 2480,
+      "y": 4369,
+      "w": 1600,
+      "h": 2100,
+      "title": "SANGGA V4 cross-platform design system"
+    },
+    "Analysis.dc.html": {
+      "x": 4160,
+      "y": 4369,
+      "w": 1600,
+      "h": 2100,
+      "title": "Mobile-to-desktop analysis · audit · final review"
+    },
+    "Handoff.dc.html": {
+      "x": 5840,
+      "y": 4369,
+      "w": 1600,
+      "h": 2950,
+      "title": "Design-to-Codex handoff"
+    },
+    "W01.dc.html": {
+      "x": 0,
+      "y": 9123,
+      "w": 1816,
+      "h": 996,
+      "title": "W01 content component",
+      "is_interactive": true
+    },
+    "W02.dc.html": {
+      "x": 1896,
+      "y": 9123,
+      "w": 1816,
+      "h": 996,
+      "title": "W02 content component",
+      "is_interactive": true
+    },
+    "W03.dc.html": {
+      "x": 3792,
+      "y": 9123,
+      "w": 1816,
+      "h": 996,
+      "title": "W03 content component",
+      "is_interactive": true
+    },
+    "W04.dc.html": {
+      "x": 5688,
+      "y": 9123,
+      "w": 1816,
+      "h": 996,
+      "title": "W04 content component",
+      "is_interactive": true
+    },
+    "W05.dc.html": {
+      "x": 7584,
+      "y": 9123,
+      "w": 1816,
+      "h": 996,
+      "title": "W05 content component",
+      "is_interactive": true
+    },
+    "W06.dc.html": {
+      "x": 9480,
+      "y": 9123,
+      "w": 1816,
+      "h": 996,
+      "title": "W06 content component",
+      "is_interactive": true
+    },
+    "W07.dc.html": {
+      "x": 11376,
+      "y": 9123,
+      "w": 1816,
+      "h": 996,
+      "title": "W07 content component",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "App.dc.html",
+    "C01-LiveOperations.dc.html",
+    "C02-Overview.dc.html",
+    "C03-Incidents.dc.html",
+    "C04-Dispatches.dc.html",
+    "C05-Resources.dc.html",
+    "C06-Facilities.dc.html",
+    "C07-History.dc.html",
+    "Responsive.dc.html",
+    "BeforeAfter.dc.html",
+    "System.dc.html",
+    "Analysis.dc.html",
+    "Handoff.dc.html",
+    "W01.dc.html",
+    "W02.dc.html",
+    "W03.dc.html",
+    "W04.dc.html",
+    "W05.dc.html",
+    "W06.dc.html",
+    "W07.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -300,
+      "text": "SANGGA Command V4 — interactive desktop prototype",
+      "kind": "title1",
+      "maxW": 4380
+    },
+    "t2": {
+      "x": 0,
+      "y": 1280,
+      "text": "C01–C07 at 1920 × 1080",
+      "kind": "title1",
+      "maxW": 13920
+    },
+    "t3": {
+      "x": 0,
+      "y": 2703,
+      "text": "Desktop viewports",
+      "kind": "title1",
+      "maxW": 4400
+    },
+    "t4": {
+      "x": 0,
+      "y": 4146,
+      "text": "Before / after, design system, analysis and handoff",
+      "kind": "title1",
+      "maxW": 7440
+    },
+    "t5": {
+      "x": 0,
+      "y": 8900,
+      "text": "Workspace content components (rendered inside the shell)",
+      "kind": "title1",
+      "maxW": 13192
+    }
+  },
+  "designSystems": []
+}

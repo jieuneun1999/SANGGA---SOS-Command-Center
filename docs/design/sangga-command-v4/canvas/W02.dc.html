@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C02 Overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{cw}}px; height: {{ch}}px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #F5F7FB; font-variant-numeric: tabular-nums; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #1E2A38 transparent">
+
+  <header style="flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 6px 4px 2px">
+    <div>
+      <h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -.01em">Citywide situation overview</h1>
+      <p style="margin: 3px 0 0; font-size: 12.5px; line-height: 18px; color: #8594A7">Operational status of reports, incidents, responses and resources across Quezon City.</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; flex: none">
+      <span style="font-size: 12px; color: #8594A7">Operations feed · {{refreshed}}</span>
+      <button onClick="{{refresh}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #DCE3EC; font: 500 12.5px/16px Inter, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 7px; cursor: pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16 M8 16H3v5"></path></svg>Refresh
+      </button>
+    </div>
+  </header>
+
+  <section aria-label="Situation summary" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+    <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+      <div style="padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; border-left: {{k.sep}}">
+        <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: #B6C1D0"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{k.c}}"></span>{{k.label}}</span>
+        <span style="display: flex; align-items: baseline; gap: 14px">
+          <span style="font-size: 32px; line-height: 34px; font-weight: 500; letter-spacing: -.02em; color: {{k.vc}}">{{k.v}}</span>
+          <sc-if value="{{k.hasV2}}" hint-placeholder-val="{{false}}">
+            <span style="font-size: 12px; color: #8594A7; margin-left: -8px">teams</span>
+            <span style="font-size: 32px; line-height: 34px; font-weight: 500; letter-spacing: -.02em; color: #F5F7FB; margin-left: 10px">{{k.v2}}</span>
+            <span style="font-size: 12px; color: #8594A7; margin-left: -8px">responders</span>
+          </sc-if>
+        </span>
+        <span style="font-size: 12px; line-height: 16px; color: #8594A7">{{k.sub}}</span>
+      </div>
+    </sc-for>
+  </section>
+
+  <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 12px">
+    <section aria-label="Needs attention" style="display: flex; flex-direction: column; min-height: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+      <header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 12px; border-bottom: 1px solid rgba(255,255,255,.05)">
+        <div>
+          <h2 style="margin: 0; font-size: 14.5px; line-height: 20px; font-weight: 600">Needs attention</h2>
+          <p style="margin: 2px 0 0; font-size: 12px; color: #8594A7">Reports and incidents that require operator review or assignment</p>
+        </div>
+        <button onClick="{{goReports}}" style="height: 30px; padding: 0 4px; border: 0; background: transparent; color: #8CC4FF; font: 500 12.5px/16px Inter, system-ui, sans-serif; cursor: pointer">View reports</button>
+      </header>
+      <div role="list" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 6px 8px">
+        <sc-for list="{{attention}}" as="r" hint-placeholder-count="5">
+          <div role="listitem">
+            <button onClick="{{r.go}}" aria-label="{{r.aria}}" style="width: 100%; display: grid; grid-template-columns: 34px 132px minmax(0, 1fr) 184px; align-items: center; gap: 14px; padding: 11px 10px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: #F5F7FB; text-align: left; cursor: pointer; font-family: inherit; border-bottom: 1px solid rgba(255,255,255,.04)">
+              <span style="width: 34px; height: 34px; border-radius: 17px; border: 1px solid {{r.ring}}; background: {{r.tint}}; color: {{r.accent}}; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                <span style="font-size: 11px; color: #8594A7">{{r.kind}}</span>
+                <span style="font-size: 12.5px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.ref}}</span>
+              </span>
+              <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                <span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span>
+                <span style="font-size: 12px; color: #B6C1D0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.note}}</span>
+              </span>
+              <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0">
+                <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{r.tc}}; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{r.tc}}"></span>{{r.st}}</span>
+                <span style="font-size: 11.5px; color: #8594A7">{{r.time}}</span>
+              </span>
+            </button>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="Active responses" style="display: flex; flex-direction: column; min-height: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+      <header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 12px; border-bottom: 1px solid rgba(255,255,255,.05)">
+        <div>
+          <h2 style="margin: 0; font-size: 14.5px; line-height: 20px; font-weight: 600">Active responses</h2>
+          <p style="margin: 2px 0 0; font-size: 12px; color: #8594A7">Current dispatches and their confirmed assignment status</p>
+        </div>
+        <button onClick="{{goDispatches}}" style="height: 30px; padding: 0 4px; border: 0; background: transparent; color: #8CC4FF; font: 500 12.5px/16px Inter, system-ui, sans-serif; cursor: pointer">View all</button>
+      </header>
+      <div role="list" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 6px 8px">
+        <sc-for list="{{active}}" as="r" hint-placeholder-count="3">
+          <div role="listitem">
+            <button onClick="{{r.go}}" aria-label="{{r.aria}}" style="width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 11px 10px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: #F5F7FB; text-align: left; cursor: pointer; font-family: inherit; border-bottom: 1px solid rgba(255,255,255,.04)">
+              <span style="width: 34px; height: 34px; border-radius: 17px; border: 1px solid {{r.ring}}; background: {{r.tint}}; color: {{r.accent}}; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                <span style="display: flex; gap: 10px; align-items: baseline"><span style="font-size: 12.5px; font-weight: 600; letter-spacing: .01em">{{r.id}}</span><span style="font-size: 11.5px; color: #8594A7">{{r.inc}}</span></span>
+                <span style="font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span>
+                <span style="font-size: 12px; color: #B6C1D0">{{r.team}}</span>
+              </span>
+              <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+                <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{r.tc}}; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{r.tc}}"></span>{{r.st}}</span>
+                <span style="font-size: 11.5px; color: #8594A7">Updated {{r.time}}</span>
+              </span>
+            </button>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+
+  <section aria-label="Operational readiness" style="flex: none; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035); padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div>
+        <h2 style="margin: 0; font-size: 14.5px; line-height: 20px; font-weight: 600">Operational readiness</h2>
+        <p style="margin: 2px 0 0; font-size: 12px; color: #8594A7">Current availability within the returned response resources</p>
+      </div>
+      <button onClick="{{goResources}}" style="height: 30px; padding: 0 4px; border: 0; background: transparent; color: #8CC4FF; font: 500 12.5px/16px Inter, system-ui, sans-serif; cursor: pointer">View resources</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+      <sc-for list="{{ready}}" as="r" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="display: flex; justify-content: space-between; align-items: baseline">
+            <span style="font-size: 13px; font-weight: 500">{{r.label}}</span>
+            <span style="font-size: 13px"><strong style="font-weight: 600; font-size: 15px">{{r.v}}</strong><span style="color: #8594A7; margin-left: 4px">{{r.of}}</span></span>
+          </span>
+          <span aria-hidden="true" style="height: 4px; border-radius: 2px; background: rgba(255,255,255,.06); overflow: hidden"><span style="display: block; height: 4px; width: {{r.pct}}%; border-radius: 2px; background: {{r.c}}"></span></span>
+          <span style="font-size: 11.5px; color: #8594A7">{{r.note}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cw":{"editor":"int","default":1816},"ch":{"editor":"int","default":996},"nav":{"editor":null},"toast":{"editor":null},"rkey":{"editor":null},"$preview":{"width":1816,"height":996}}'>
+const A = { MEDICAL: [255, 77, 94], FIRE: [255, 122, 69], TRAFFIC: [246, 178, 64], NATURAL_DISASTER: [44, 203, 205], HAZARD: [155, 123, 255] };
+const D = {
+  MEDICAL: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27',
+  FIRE: 'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z',
+  TRAFFIC: 'M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2 M9 17h6 M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  NATURAL_DISASTER: 'M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1',
+  HAZARD: 'M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3 M12 9v4 M12 17h.01'
+};
+function cat(k) { const a = A[k]; const r = (o) => 'rgba(' + a.join(',') + ',' + o + ')'; return { accent: 'rgb(' + a.join(',') + ')', tint: r(.10), ring: r(.34), d: D[k] }; }
+const ATT = [
+  ['Incident', 'SIM-INC-013', 'MEDICAL', 'Medical emergency in Batasan', 'Recommendation awaiting review · no active dispatch', 'CRITICAL · ACKNOWLEDGED', '#FF6A72', '6:39 PM', 'c03'],
+  ['Incident', 'SIM-INC-012', 'HAZARD', 'Hazard on Commonwealth Ave', 'Recommendation awaiting review · no active dispatch', 'MEDIUM · ACKNOWLEDGED', '#E9BD6C', '5:54 PM', 'c03'],
+  ['Report', 'SIM-SOS-7021', 'MEDICAL', 'Medical Emergency', 'Batasan Hills · received SOS report', 'RECEIVED', '#E9BD6C', '6:02 PM', 'c01'],
+  ['Report', 'SIM-SOS-7022', 'NATURAL_DISASTER', 'Natural Disaster', 'Pasong Tamo · received SOS report', 'RECEIVED', '#E9BD6C', '5:58 PM', 'c01'],
+  ['Report', 'SIM-SOS-7024', 'HAZARD', 'Hazard / Utility', 'Commonwealth Avenue · received SOS report', 'RECEIVED', '#E9BD6C', '5:55 PM', 'c01']
+];
+const ACT = [
+  ['SIM-DSP-004', 'SIM-INC-014', 'FIRE', 'Residential fire in Project 6', 'SIM-TEAM-01 · Fire Suppression – District 1', 'APPROVED', '#7AB8FF', '7:02 PM'],
+  ['SIM-DSP-008', 'SIM-INC-010', 'NATURAL_DISASTER', 'Flooding at Pasong Tamo', 'SIM-TEAM-08 · Rescue Support', 'EN ROUTE', '#5AA9FF', '6:02 PM'],
+  ['SIM-DSP-009', 'SIM-INC-011', 'TRAFFIC', 'Vehicle collision at Elliptical Road', 'SIM-TEAM-02 · Medical Response – District 2', 'ARRIVED', '#2CCBCD', '5:47 PM']
+];
+class Component extends DCLogic {
+  renderVals() {
+    const P = this.props; const s = this.state || {};
+    const nav = (ws, id) => () => { if (P.nav) P.nav(ws, id); };
+    return {
+      cw: parseInt(P.cw, 10) || 1816, ch: parseInt(P.ch, 10) || 996,
+      refreshed: s.refreshed || 'updated 7:34 PM',
+      refresh: () => { this.setState({ refreshed: 'refreshed just now (simulated)' }); if (P.toast) P.toast('Simulated refresh. The real Refresh reloads the operational snapshot.'); },
+      kpis: [
+        { label: 'Needs attention', v: '5', vc: '#FF8A90', c: '#FF6A72', sub: '3 reports · 2 incidents', sep: '0' },
+        { label: 'Responding', v: '3', vc: '#F5F7FB', c: '#5AA9FF', sub: 'Active dispatches', sep: '1px solid rgba(255,255,255,.06)' },
+        { label: 'Available response capacity', v: '5', v2: '4', hasV2: true, vc: '#F5F7FB', c: '#55B896', sub: 'Ready teams and available responders', sep: '1px solid rgba(255,255,255,.06)' },
+        { label: 'Critical incidents', v: '1', vc: '#FF8A90', c: '#FF4D5E', sub: 'Active critical incident', sep: '1px solid rgba(255,255,255,.06)' }
+      ],
+      attention: ATT.map(([kind, ref, k, title, note, st, tc, time, ws]) => Object.assign(cat(k), { kind, ref, title, note, st, tc, time, aria: kind + ' ' + ref + ', ' + title + ', ' + st, go: nav(ws, ref) })),
+      active: ACT.map(([id, inc, k, title, team, st, tc, time]) => Object.assign(cat(k), { id, inc, title, team, st, tc, time, aria: 'Dispatch ' + id + ', ' + st, go: nav('c04', id) })),
+      ready: [
+        { label: 'Response teams', v: 5, of: '/ 9 listed', pct: 56, c: '#55B896', note: '5 ready · available for assignment' },
+        { label: 'Responders', v: 4, of: 'available', pct: 100, c: '#5AA9FF', note: 'Available-only snapshot, not the full roster' },
+        { label: 'Vehicles', v: 1, of: '/ 6 listed', pct: 17, c: '#E9BD6C', note: '1 available · 5 assigned, en route or out of service' }
+      ],
+      goReports: nav('c01'), goDispatches: nav('c04'), goResources: nav('c05')
+    };
+  }
+}
+</script>
+</body>
+</html>

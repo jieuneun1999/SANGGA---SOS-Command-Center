@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SANGGA Command shell</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{w}}px; height: {{h}}px; position: relative; overflow: hidden; display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: 56px minmax(0, 1fr); background: radial-gradient(ellipse 72% 58% at 12% 6%, rgba(18,62,108,.22) 0%, rgba(7,9,13,0) 72%), radial-gradient(ellipse 58% 52% at 52% 58%, rgba(12,42,78,.08) 0%, rgba(7,9,13,0) 76%), radial-gradient(ellipse 62% 46% at 94% 98%, rgba(14,44,79,.09) 0%, rgba(7,9,13,0) 78%), #07090D; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; color: #F5F7FB; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased">
+
+  <header style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 18px 0 20px; border-bottom: 1px solid rgba(255,255,255,.06); background: rgba(7,9,13,.72); min-width: 0">
+    <div style="display: flex; align-items: center; gap: 18px; min-width: 0">
+      <div role="img" aria-label="SANGGA Command Center" style="display: flex; align-items: center; gap: 10px; flex: none">
+        <img src="/_blob/010310a9b04ab3d4253c72f9c21eacca" alt="" style="width: 26px; height: 28px">
+        <span style="display: flex; flex-direction: column">
+          <img src="/_blob/f952ceb23aa111b2a9e4b87edbd9c460" alt="" style="width: 102px; height: 32px; margin: -9px 0 -9px -3px">
+          <span style="font-size: 8px; line-height: 11px; letter-spacing: .42em; font-weight: 500; color: #8594A7; margin-top: 1px">COMMAND CENTER</span>
+        </span>
+      </div>
+      <span aria-hidden="true" style="width: 1px; height: 22px; background: rgba(255,255,255,.08); flex: none"></span>
+      <nav aria-label="Breadcrumb" style="display: flex; align-items: baseline; gap: 10px; min-width: 0; white-space: nowrap">
+        <span style="font-size: 12px; color: #8594A7">Command Center</span>
+        <span aria-hidden="true" style="color: #3A4A5E">/</span>
+        <span aria-current="page" style="font-size: 13px; font-weight: 600; color: #F5F7FB">{{cur.name}}</span>
+        <sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
+          <span style="font-size: 12px; color: #8594A7; overflow: hidden; text-overflow: ellipsis">{{cur.sub}}</span>
+        </sc-if>
+      </nav>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px; flex: none">
+      <span role="status" style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #B6C1D0; white-space: nowrap">
+        <span style="width: 7px; height: 7px; border-radius: 4px; background: {{rtc}}; box-shadow: 0 0 0 3px {{rth}}"></span>{{rtl}}
+      </span>
+      <span aria-hidden="true" style="width: 1px; height: 22px; background: rgba(255,255,255,.08)"></span>
+      <span style="display: flex; flex-direction: column; line-height: 1.15">
+        <span style="font-size: 10.5px; color: #8594A7">Oct 27, 2026 · PHT</span>
+        <span style="font-size: 13px; font-weight: 600">19:34:18</span>
+      </span>
+      <span aria-hidden="true" style="width: 1px; height: 22px; background: rgba(255,255,255,.08)"></span>
+      <span style="display: flex; align-items: center; gap: 9px">
+        <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 14px; background: rgba(38,140,255,.14); border: 1px solid rgba(38,140,255,.28); color: #8CC4FF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">DO</span>
+        <sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
+          <span style="display: flex; flex-direction: column; line-height: 1.15">
+            <span style="font-size: 12.5px; font-weight: 600">Demo Operator</span>
+            <span style="font-size: 10.5px; color: #8594A7">Operator</span>
+          </span>
+        </sc-if>
+      </span>
+      <button onClick="{{signOut}}" style="height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #DCE3EC; font: 500 12px/16px Inter, system-ui, sans-serif; cursor: pointer">Sign out</button>
+    </div>
+  </header>
+
+  <nav aria-label="Operator workspaces" style="grid-row: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 0; border-right: 1px solid rgba(255,255,255,.05); background: rgba(7,9,13,.55)">
+    <sc-for list="{{rail}}" as="r" hint-placeholder-count="7">
+      <button onClick="{{r.go}}" aria-label="{{r.name}}" aria-current="{{r.current}}" title="{{r.title}}" style="width: 62px; min-height: 60px; padding: 8px 2px 7px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.color}}; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; font-family: inherit">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{r.sw}}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg>
+        <span style="font-size: 9.5px; line-height: 11px; font-weight: 500; text-align: center">{{r.short}}</span>
+      </button>
+    </sc-for>
+  </nav>
+
+  <main style="grid-row: 2; grid-column: 2; position: relative; min-width: 0; min-height: 0; padding: 12px; overflow: hidden">
+    <sc-if value="{{is.c01}}" hint-placeholder-val="{{true}}"><dc-import name="W01" cw="{{cw}}" ch="{{ch}}" nav="{{nav}}" toast="{{toast}}" focus="{{focus.c01}}" rkey="{{rkey}}" hint-size="{{hint}}"></dc-import></sc-if>
+    <sc-if value="{{is.c02}}" hint-placeholder-val="{{false}}"><dc-import name="W02" cw="{{cw}}" ch="{{ch}}" nav="{{nav}}" toast="{{toast}}" rkey="{{rkey}}" hint-size="{{hint}}"></dc-import></sc-if>
+    <sc-if value="{{is.c03}}" hint-placeholder-val="{{false}}"><dc-import name="W03" cw="{{cw}}" ch="{{ch}}" nav="{{nav}}" toast="{{toast}}" focus="{{focus.c03}}" rkey="{{rkey}}" hint-size="{{hint}}"></dc-import></sc-if>
+    <sc-if value="{{is.c04}}" hint-placeholder-val="{{false}}"><dc-import name="W04" cw="{{cw}}" ch="{{ch}}" nav="{{nav}}" toast="{{toast}}" focus="{{focus.c04}}" rkey="{{rkey}}" hint-size="{{hint}}"></dc-import></sc-if>
+    <sc-if value="{{is.c05}}" hint-placeholder-val="{{false}}"><dc-import name="W05" cw="{{cw}}" ch="{{ch}}" nav="{{nav}}" toast="{{toast}}" rkey="{{rkey}}" hint-size="{{hint}}"></dc-import></sc-if>
+    <sc-if value="{{is.c06}}" hint-placeholder-val="{{false}}"><dc-import name="W06" cw="{{cw}}" ch="{{ch}}" nav="{{nav}}" toast="{{toast}}" tab="{{c06tab}}" rkey="{{rkey}}" hint-size="{{hint}}"></dc-import></sc-if>
+    <sc-if value="{{is.c07}}" hint-placeholder-val="{{false}}"><dc-import name="W07" cw="{{cw}}" ch="{{ch}}" nav="{{nav}}" toast="{{toast}}" tab="{{c07tab}}" rkey="{{rkey}}" hint-size="{{hint}}"></dc-import></sc-if>
+
+    <sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+      <div role="status" aria-live="polite" style="position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: 560px; padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.10); background: rgba(14,21,30,.96); box-shadow: 0 16px 40px rgba(0,0,0,.5); font-size: 12.5px; line-height: 18px; color: #DCE3EC; z-index: 40">
+        <span style="width: 7px; height: 7px; border-radius: 4px; background: #D9A34A; flex: none"></span>
+        <span>{{toastMsg}}</span>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ws":{"editor":"enum","options":["c01","c02","c03","c04","c05","c06","c07"],"default":"c01"},"w":{"editor":"int","default":1920},"h":{"editor":"int","default":1080},"rt":{"editor":"enum","options":["ok","attn"],"default":"ok"},"c06tab":{"editor":"enum","options":["hospitals","evac"],"default":"hospitals"},"c07tab":{"editor":"enum","options":["event","incident","dispatch","audit"],"default":"incident"},"rkey":{"editor":null},"onWs":{"editor":null},"$preview":{"width":1920,"height":1080}}'>
+const RAIL = [
+  { id: 'c01', name: 'Live Operations', short: 'Live Operations', sub: 'Active response', d: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z M9 4v14 M15 6v14' },
+  { id: 'c02', name: 'Overview', short: 'Overview', sub: 'Situation summary', d: 'M3 3v18h18 M7 15l4-4 3 3 6-6 M15 8h5v5' },
+  { id: 'c03', name: 'Incidents', short: 'Incidents', sub: 'Incident register', d: 'M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z' },
+  { id: 'c04', name: 'Dispatches', short: 'Dispatches', sub: 'Response assignments', d: 'M2 6.5h11v9.5H2z M13 9.5h4.2l3.8 3.6V16h-8z M6 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M17 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z' },
+  { id: 'c05', name: 'Resources', short: 'Resources', sub: 'People and stock', d: 'M9 2.5h6v3H9z M8.5 4H6a1 1 0 0 0-1 1v15.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2.5 M9 11h6 M9 15h6' },
+  { id: 'c06', name: 'Facilities', short: 'Facilities', sub: 'Service locations', d: 'M3 21h18 M5 21V7l7-4v18 M12 9h7v12 M8 10h1 M8 14h1 M15 13h1 M15 17h1' },
+  { id: 'c07', name: 'History', short: 'History', sub: 'Recorded activity', d: 'M3 4h18v4H3z M5 8v12h14V8 M10 12h4' }
+];
+class Component extends DCLogic {
+  componentDidUpdate(prev) {
+    const p = this.props;
+    if (prev.ws !== p.ws || prev.rkey !== p.rkey) this.setState({ ws: p.ws, focus: {}, toast: null });
+  }
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); }
+  renderVals() {
+    const P = this.props;
+    const s = this.state || {};
+    const ws = s.ws || P.ws || 'c01';
+    const w = parseInt(P.w, 10) || 1920;
+    const h = parseInt(P.h, 10) || 1080;
+    const cw = w - 76 - 24;
+    const ch = h - 56 - 24;
+    const focus = s.focus || {};
+    const go = (id, fid) => {
+      const f = Object.assign({}, focus); if (fid) f[id] = fid + '#' + Date.now();
+      this.setState({ ws: id, focus: f });
+      if (P.onWs) P.onWs(id);
+    };
+    const toast = (msg) => {
+      this.setState({ toast: msg });
+      if (this._t) clearTimeout(this._t);
+      this._t = setTimeout(() => this.setState({ toast: null }), 3400);
+    };
+    const cur = RAIL.find((r) => r.id === ws) || RAIL[0];
+    const is = {}; RAIL.forEach((r) => { is[r.id] = r.id === ws; });
+    const attn = P.rt === 'attn';
+    return {
+      w, h, cw, ch, hint: cw + 'px,' + ch + 'px', wide: w >= 1300, cur, is, focus, nav: go, toast,
+      rkey: P.rkey || '0', c06tab: P.c06tab || 'hospitals', c07tab: P.c07tab || 'incident',
+      rtc: attn ? '#D9A34A' : '#55B896', rth: attn ? 'rgba(217,163,74,.16)' : 'rgba(85,184,150,.16)',
+      rtl: attn ? 'Attention · Realtime issue' : 'Realtime connected',
+      rail: RAIL.map((r) => {
+        const on = r.id === ws;
+        return Object.assign({}, r, {
+          go: () => go(r.id), current: on ? 'page' : 'false', title: r.name + ': ' + r.sub, sw: on ? 2 : 1.7,
+          border: on ? 'rgba(38,140,255,.32)' : 'transparent', bg: on ? 'rgba(38,140,255,.10)' : 'transparent', color: on ? '#F5F7FB' : '#8594A7'
+        });
+      }),
+      signOut: () => toast('Sign-out keeps its existing behaviour. It is not simulated in this prototype.'),
+      hasToast: !!s.toast, toastMsg: s.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

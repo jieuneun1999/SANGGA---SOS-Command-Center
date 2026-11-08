@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C01 Live Operations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{cw}}px; height: {{ch}}px; position: relative; display: grid; grid-template-columns: {{cols}}; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #F5F7FB; font-variant-numeric: tabular-nums">
+
+  <!-- ===== LIVE SOS QUEUE ===== -->
+  <section aria-label="Live SOS queue" style="display: flex; flex-direction: column; min-height: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+    <header style="padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+        <div>
+          <h1 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: -.01em">Live Operations</h1>
+          <p style="margin: 2px 0 0; font-size: 12px; line-height: 16px; color: #8594A7">Incoming citizen SOS reports</p>
+        </div>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1">
+          <span style="font-size: 22px; font-weight: 500">{{total}}</span>
+          <span style="font-size: 10.5px; color: #8594A7; margin-top: 4px">in snapshot</span>
+        </span>
+      </div>
+      <div role="group" aria-label="Filter reports by status" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: 9px; border: 1px solid rgba(255,255,255,.07); background: rgba(7,9,13,.45)">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+          <button onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="height: 28px; border-radius: 6px; border: 0; background: {{f.bg}}; color: {{f.color}}; font: 500 12px/16px Inter, system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px">{{f.label}}<span style="font-size: 11px; color: {{f.countColor}}">{{f.count}}</span></button>
+        </sc-for>
+      </div>
+      <label style="position: relative; display: block">
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search reports or location</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8594A7" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 11px; top: 10px"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M21 21l-5-5"></path></svg>
+        <input type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Search reports or location…" style="width: 100%; height: 34px; box-sizing: border-box; padding: 0 12px 0 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.08); background: rgba(7,9,13,.5); color: #F5F7FB; font: 400 12.5px/16px Inter, system-ui, sans-serif; outline-color: #268CFF">
+      </label>
+    </header>
+    <div role="list" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #1E2A38 transparent; padding: 0 8px 8px; display: flex; flex-direction: column; gap: 4px">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+        <div role="listitem">
+          <button onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" aria-label="{{r.aria}}" style="width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 11px; padding: 11px 11px 10px; border-radius: 10px; border: 1px solid {{r.border}}; background: {{r.bg}}; box-shadow: {{r.shadow}}; color: #F5F7FB; text-align: left; cursor: pointer; font-family: inherit">
+            <span style="width: 34px; height: 34px; border-radius: 17px; border: 1px solid {{r.ring}}; background: {{r.tint}}; color: {{r.accent}}; display: flex; align-items: center; justify-content: center">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg>
+            </span>
+            <span style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
+              <span style="font-size: 13.5px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.label}}</span>
+              <span style="font-size: 11.5px; line-height: 15px; color: #8594A7; letter-spacing: .02em">{{r.id}}</span>
+              <span style="display: flex; align-items: center; gap: 5px; font-size: 12px; line-height: 16px; color: #B6C1D0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8594A7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M14.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"></path></svg>
+                <span title="{{r.place}} · {{r.district}}" style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{r.place}}</span>
+              </span>
+            </span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 6px">
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; line-height: 14px; letter-spacing: .12em; font-weight: 600; color: {{r.tc}}; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{r.tc}}"></span>{{r.st}}</span>
+              <span style="font-size: 12px; color: #B6C1D0">{{r.time}}</span>
+              <span style="font-size: 11px; color: #8594A7; white-space: nowrap">{{r.peopleShort}}</span>
+            </span>
+          </button>
+        </div>
+      </sc-for>
+      <sc-if value="{{noRows}}" hint-placeholder-val="{{false}}">
+        <p style="margin: 24px 12px; font-size: 12.5px; line-height: 18px; color: #8594A7; text-align: center">No reports match this filter.</p>
+      </sc-if>
+    </div>
+    <footer style="padding: 10px 16px; border-top: 1px solid rgba(255,255,255,.05); display: flex; justify-content: space-between; font-size: 11.5px; color: #8594A7">
+      <span>{{shown}}</span><span>Newest first</span>
+    </footer>
+  </section>
+
+  <!-- ===== MAP ===== -->
+  <section aria-label="Quezon City operations map" style="position: relative; min-width: 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.065); background: #080C12">
+    <div style="position: absolute; inset: 0; transform: scale({{zoom}}); transform-origin: {{ox}}% {{oy}}%; transition: transform 360ms cubic-bezier(.2,.8,.2,1)">
+      <svg width="100%" height="100%" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; display: block">
+        <rect width="1000" height="1000" fill="#080C12"></rect>
+        <polygon points="300,30 520,20 640,90 700,200 760,300 800,420 820,560 800,700 760,820 700,930 600,985 520,965 470,890 400,830 330,770 280,670 250,560 270,440 260,320 240,200 260,100" fill="#0B121B" stroke="rgba(90,169,255,.30)" stroke-width="1.2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"></polygon>
+        <path d="M430 50C470 30 560 40 600 80C620 120 590 160 540 160C500 165 450 140 430 110Z" fill="#0B1826"></path>
+        <ellipse cx="600" cy="760" rx="70" ry="45" fill="#0C1714"></ellipse>
+        <circle cx="540" cy="800" r="26" fill="#0C1714"></circle>
+        <path d="M830 280C850 450 835 600 860 820" stroke="#0D1B2A" stroke-width="9" fill="none" vector-effect="non-scaling-stroke"></path>
+        <g stroke="#101A25" stroke-width="1" fill="none" vector-effect="non-scaling-stroke">
+          <path d="M260 250L740 245" vector-effect="non-scaling-stroke"></path><path d="M270 330L760 320" vector-effect="non-scaling-stroke"></path><path d="M265 400L790 390" vector-effect="non-scaling-stroke"></path>
+          <path d="M260 600L815 590" vector-effect="non-scaling-stroke"></path><path d="M285 680L805 670" vector-effect="non-scaling-stroke"></path><path d="M330 860L740 850" vector-effect="non-scaling-stroke"></path>
+          <path d="M420 80L410 900" vector-effect="non-scaling-stroke"></path><path d="M480 40L470 950" vector-effect="non-scaling-stroke"></path><path d="M560 60L580 960" vector-effect="non-scaling-stroke"></path>
+          <path d="M620 110L640 930" vector-effect="non-scaling-stroke"></path><path d="M300 120L300 700" vector-effect="non-scaling-stroke"></path><path d="M680 230L700 880" vector-effect="non-scaling-stroke"></path>
+          <path d="M330 560C400 590 470 610 560 640" vector-effect="non-scaling-stroke"></path><path d="M600 300C650 330 720 360 780 400" vector-effect="non-scaling-stroke"></path>
+        </g>
+        <g stroke="#21324A" stroke-width="3.2" fill="none" stroke-linecap="round">
+          <path d="M240 690C330 770 420 860 520 905S700 960 780 1000" vector-effect="non-scaling-stroke"></path>
+          <path d="M540 820C600 700 650 560 700 420S760 250 790 150" vector-effect="non-scaling-stroke"></path>
+          <path d="M300 1000L540 800" vector-effect="non-scaling-stroke"></path>
+          <path d="M360 110L350 500L330 720" vector-effect="non-scaling-stroke"></path>
+          <path d="M300 150C420 165 520 205 640 235" vector-effect="non-scaling-stroke"></path>
+          <path d="M700 1000C690 830 720 700 770 600" vector-effect="non-scaling-stroke"></path>
+        </g>
+        <g stroke="#1A2838" stroke-width="2" fill="none" stroke-linecap="round">
+          <path d="M420 520L480 770" vector-effect="non-scaling-stroke"></path>
+          <path d="M360 760L560 770" vector-effect="non-scaling-stroke"></path>
+          <path d="M300 520C420 500 520 485 650 470" vector-effect="non-scaling-stroke"></path>
+          <path d="M650 470L800 420" vector-effect="non-scaling-stroke"></path>
+          <ellipse cx="540" cy="800" rx="40" ry="40" vector-effect="non-scaling-stroke"></ellipse>
+        </g>
+      </svg>
+      <sc-for list="{{areas}}" as="a" hint-placeholder-count="12">
+        <span aria-hidden="true" style="position: absolute; left: {{a.x}}%; top: {{a.y}}%; transform: translate(-50%, -50%); font-size: 11px; letter-spacing: .02em; color: #5D6C7E; white-space: nowrap; pointer-events: none">{{a.n}}</span>
+      </sc-for>
+      <sc-if value="{{layers.assets}}" hint-placeholder-val="{{true}}">
+        <sc-for list="{{assets}}" as="m" hint-placeholder-count="4">
+          <span aria-hidden="true" style="position: absolute; left: {{m.x}}%; top: {{m.y}}%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 1.5px solid #B6C1D0; background: rgba(7,9,13,.85); box-sizing: border-box"></span>
+        </sc-for>
+      </sc-if>
+      <sc-if value="{{layers.hosp}}" hint-placeholder-val="{{true}}">
+        <sc-for list="{{hosp}}" as="m" hint-placeholder-count="8">
+          <span title="{{m.n}}" aria-hidden="true" style="position: absolute; left: {{m.x}}%; top: {{m.y}}%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 6px; background: #103036; border: 1px solid rgba(67,198,200,.45); display: flex; align-items: center; justify-content: center">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#43C6C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V3h10v18M3 21V9h4m10 0h4v12M2 21h20M10 21v-5h4v5M10 7h4m-2-2v4"></path></svg>
+          </span>
+        </sc-for>
+      </sc-if>
+      <sc-if value="{{layers.evac}}" hint-placeholder-val="{{true}}">
+        <sc-for list="{{evac}}" as="m" hint-placeholder-count="8">
+          <span title="{{m.n}}" aria-hidden="true" style="position: absolute; left: {{m.x}}%; top: {{m.y}}%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 6px; background: #173329; border: 1px solid rgba(123,203,165,.45); display: flex; align-items: center; justify-content: center">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7BCBA5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 12 3l10 7M4 9v12h16V9M2 21h20 M9 11a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM6.5 19v-1.5a2.5 2.5 0 0 1 5 0V19m1 0v-1.5a2.5 2.5 0 0 1 5 0V19"></path></svg>
+          </span>
+        </sc-for>
+      </sc-if>
+      <sc-for list="{{markers}}" as="m" hint-placeholder-count="7">
+        <button onClick="{{m.pick}}" aria-label="{{m.aria}}" aria-pressed="{{m.pressed}}" style="position: absolute; left: {{m.x}}%; top: {{m.y}}%; width: {{m.size}}px; height: {{m.size}}px; margin-left: {{m.off}}px; margin-top: {{m.off}}px; border-radius: 50%; border: 1.5px solid {{m.accent}}; background: #0B1017; color: {{m.accent}}; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: {{m.shadow}}; z-index: {{m.z}}">
+          <svg width="{{m.icon}}" height="{{m.icon}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.d}}"></path></svg>
+          <sc-if value="{{m.isNew}}" hint-placeholder-val="{{false}}">
+            <span aria-hidden="true" style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 4px; background: #D9A34A; box-shadow: 0 0 0 2px #0B1017"></span>
+          </sc-if>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.08); background: rgba(9,13,19,.86)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8CC4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z M9 4v14 M15 6v14"></path></svg>
+      <span style="display: flex; flex-direction: column">
+        <span style="font-size: 12.5px; line-height: 16px; font-weight: 600; white-space: nowrap">{{mapTitle}}</span>
+        <sc-if value="{{wide}}" hint-placeholder-val="{{true}}"><span style="font-size: 10.5px; line-height: 14px; color: #8594A7">Illustrative base layer · positions approximate</span></sc-if>
+      </span>
+    </div>
+
+    <div role="group" aria-label="Map controls" style="position: absolute; right: 14px; top: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-end">
+      <button onClick="{{focusMap}}" aria-label="Focus map" style="height: 32px; padding: 0 {{focusPad}}px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(9,13,19,.86); color: #DCE3EC; font: 500 12px/16px Inter, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 7px; cursor: pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0z"></path></svg><sc-if value="{{wide}}" hint-placeholder-val="{{true}}">Focus map</sc-if>
+      </button>
+      <div style="display: flex; flex-direction: column; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(9,13,19,.86); overflow: hidden">
+        <button onClick="{{zoomIn}}" aria-label="Zoom in" style="width: 32px; height: 32px; border: 0; background: transparent; color: #DCE3EC; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg></button>
+        <span aria-hidden="true" style="height: 1px; background: rgba(255,255,255,.08)"></span>
+        <button onClick="{{zoomOut}}" aria-label="Zoom out" style="width: 32px; height: 32px; border: 0; background: transparent; color: #DCE3EC; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+      </div>
+    </div>
+
+    <details open="{{wide}}" style="position: absolute; left: 14px; bottom: 58px; min-width: 176px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.08); background: rgba(9,13,19,.88); font-size: 11.5px; color: #B6C1D0">
+      <summary style="cursor: pointer; font-size: 11.5px; font-weight: 600; color: #DCE3EC">Map legend</summary>
+      <div style="display: flex; flex-direction: column; gap: 7px; margin-top: 9px">
+        <span style="display: flex; align-items: center; gap: 9px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #268CFF; box-sizing: border-box"></span>Selected report</span>
+        <span style="display: flex; align-items: center; gap: 9px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #F2A33A; background: #0B1017; box-sizing: border-box"></span>Report, coloured by category</span>
+        <span style="display: flex; align-items: center; gap: 9px"><span style="width: 10px; height: 10px; margin: 0 1px; border-radius: 50%; border: 1.5px solid #B6C1D0; box-sizing: border-box"></span>Response asset</span>
+        <span style="display: flex; align-items: center; gap: 9px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #173329; border: 1px solid #7BCBA5; box-sizing: border-box"></span>Evacuation center</span>
+        <span style="display: flex; align-items: center; gap: 9px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #103036; border: 1px solid #43C6C8; box-sizing: border-box"></span>Hospital</span>
+      </div>
+    </details>
+
+    <div role="group" aria-label="Map layers" style="position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-top: 1px solid rgba(255,255,255,.06); background: rgba(8,11,16,.9)">
+      <sc-if value="{{wide}}" hint-placeholder-val="{{true}}"><span style="font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7; margin-right: 8px">MAP LAYERS</span></sc-if>
+      <sc-for list="{{layerList}}" as="l" hint-placeholder-count="3">
+        <label style="display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px; border-radius: 7px; border: 1px solid rgba(255,255,255,.08); font-size: 12px; color: #DCE3EC; white-space: nowrap; cursor: pointer">
+          <input type="checkbox" checked="{{l.on}}" onChange="{{l.toggle}}" style="accent-color: #268CFF; margin: 0">{{l.label}}
+        </label>
+      </sc-for>
+      <sc-if value="{{wide}}" hint-placeholder-val="{{true}}"><span style="margin-left: auto; font-size: 10.5px; color: #5D6C7E">Design prototype layer, not MapLibre or OpenStreetMap data</span></sc-if>
+    </div>
+  </section>
+
+  <!-- ===== SELECTED REPORT INSPECTOR ===== -->
+  <aside aria-label="Selected report" style="display: flex; flex-direction: column; min-height: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+    <header style="display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 16px; border-bottom: 1px solid rgba(255,255,255,.05)">
+      <h2 style="margin: 0; font-size: 10.5px; line-height: 14px; letter-spacing: .14em; font-weight: 600; color: #8594A7">SELECTED REPORT</h2>
+      <sc-if value="{{has}}" hint-placeholder-val="{{true}}">
+        <button onClick="{{clear}}" aria-label="Clear selected report" style="width: 30px; height: 30px; border-radius: 8px; border: 0; background: transparent; color: #8594A7; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6 6 18"></path></svg></button>
+      </sc-if>
+    </header>
+    <sc-if value="{{has}}" hint-placeholder-val="{{true}}">
+      <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #1E2A38 transparent; padding: 16px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: flex-start; gap: 12px">
+          <span style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{sel.ring}}; background: radial-gradient(circle at 50% 30%, {{sel.tintHi}} 0%, {{sel.tint}} 100%); color: {{sel.accent}}; display: flex; align-items: center; justify-content: center; flex: none">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sel.d}}"></path></svg>
+          </span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+            <span style="font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -.01em">{{sel.label}}</span>
+            <span style="font-size: 12px; color: #8CC4FF; letter-spacing: .02em">{{sel.id}}</span>
+          </span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; line-height: 14px; letter-spacing: .12em; font-weight: 600; color: {{sel.tc}}; margin-top: 5px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{sel.tc}}; box-shadow: 0 0 0 3px {{sel.th}}"></span>{{sel.st}}</span>
+        </div>
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #B6C1D0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8594A7" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2"></path></svg>Reported Oct 27, 2026 · {{sel.time}} PHT</span>
+        <dl style="margin: 0; display: flex; flex-direction: column">
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.06)">
+            <dt style="font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">LOCATION</dt>
+            <dd style="margin: 0; font-size: 13.5px; line-height: 19px">{{sel.coords}}</dd>
+            <dd style="margin: 0; font-size: 12px; line-height: 17px; color: #B6C1D0">{{sel.place}} · {{sel.district}} · Accuracy {{sel.acc}}</dd>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.06)">
+            <dt style="font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">PEOPLE AFFECTED</dt>
+            <dd style="margin: 0; font-size: 13.5px; line-height: 19px">{{sel.peopleLong}}</dd>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.06)">
+            <dt style="font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">REPORT DESCRIPTION</dt>
+            <dd style="margin: 0; font-size: 13px; line-height: 19px; color: #DCE3EC">{{sel.desc}}</dd>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.06)">
+            <dt style="font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">LINKED INCIDENT</dt>
+            <sc-if value="{{sel.linked}}" hint-placeholder-val="{{true}}">
+              <dd style="margin: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.07); background: rgba(7,9,13,.35)">
+                <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px"><span style="color: #8CC4FF; letter-spacing: .02em">{{sel.inc.id}}</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: #5AA9FF"><span style="width: 6px; height: 6px; border-radius: 3px; background: #5AA9FF"></span>{{sel.inc.st}}</span></span>
+                <span style="font-size: 13px; line-height: 18px; font-weight: 600">{{sel.inc.title}}</span>
+                <span style="font-size: 12px; line-height: 16px; color: #8594A7">Assigned {{sel.inc.team}}</span>
+              </dd>
+            </sc-if>
+            <sc-if value="{{sel.unlinked}}" hint-placeholder-val="{{false}}">
+              <dd style="margin: 0; font-size: 12.5px; line-height: 18px; color: #B6C1D0">No linked incident. This report stays a report until an operator links or creates an incident.</dd>
+            </sc-if>
+          </div>
+        </dl>
+      </div>
+      <footer style="padding: 14px 16px 16px; border-top: 1px solid rgba(255,255,255,.06); display: flex; flex-direction: column; gap: 8px">
+        <sc-if value="{{sel.received}}" hint-placeholder-val="{{false}}">
+          <button onClick="{{ack}}" style="height: 36px; border-radius: 8px; border: 1px solid rgba(120,170,255,.30); background: linear-gradient(180deg, #2468C8 0%, #1A55A8 100%); color: #FFFFFF; font: 600 13px/18px Inter, system-ui, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 8px 20px rgba(12,40,90,.32)">Acknowledge report</button>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <button onClick="{{openOps}}" style="height: 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #F5F7FB; font: 500 12.5px/16px Inter, system-ui, sans-serif; cursor: pointer">Open operations</button>
+            <button onClick="{{focusMap}}" style="height: 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #F5F7FB; font: 500 12.5px/16px Inter, system-ui, sans-serif; cursor: pointer">View on map</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{sel.verified}}" hint-placeholder-val="{{true}}">
+          <button onClick="{{openOps}}" style="height: 36px; border-radius: 8px; border: 1px solid rgba(120,170,255,.30); background: linear-gradient(180deg, #2468C8 0%, #1A55A8 100%); color: #FFFFFF; font: 600 13px/18px Inter, system-ui, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 8px 20px rgba(12,40,90,.32)">Open operations</button>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #55B896; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Report acknowledged</span>
+            <button onClick="{{focusMap}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #F5F7FB; font: 500 12.5px/16px Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap">View on map</button>
+          </div>
+        </sc-if>
+      </footer>
+    </sc-if>
+    <sc-if value="{{none}}" hint-placeholder-val="{{false}}">
+      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center">
+        <span style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,.08); color: #8594A7; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M14.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"></path></svg></span>
+        <span style="font-size: 13px; font-weight: 600">Select a report to inspect details</span>
+        <span style="font-size: 12px; line-height: 17px; color: #8594A7">Choose a row in the queue or a marker on the map.</span>
+      </div>
+    </sc-if>
+  </aside>
+
+  <!-- ===== OPERATIONS DRAWER (closed by default) ===== -->
+  <sc-if value="{{drawer}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; background: rgba(3,5,8,.55); border-radius: 12px; z-index: 30">
+      <div role="dialog" aria-modal="true" aria-label="Operations" style="position: absolute; top: 0; right: 0; bottom: 0; width: 520px; max-width: 70%; display: flex; flex-direction: column; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, #0F1720 0%, #0B1017 100%); box-shadow: -24px 0 60px rgba(0,0,0,.5)">
+        <header style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 18px 14px 20px; border-bottom: 1px solid rgba(255,255,255,.06)">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">COMMAND AUTHORITY</span>
+            <h2 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Operations</h2>
+            <p style="margin: 0; font-size: 12.5px; line-height: 18px; color: #B6C1D0">Committed incident, dispatch, resource and spatial controls for {{sel.id}}.</p>
+          </div>
+          <button onClick="{{closeOps}}" aria-label="Close operations drawer" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: transparent; color: #DCE3EC; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6 6 18"></path></svg></button>
+        </header>
+        <div style="flex: 1; overflow-y: auto; scrollbar-width: thin; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{drawerSections}}" as="d" hint-placeholder-count="4">
+            <div style="padding: 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.07); background: rgba(7,9,13,.35); display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 13px; font-weight: 600">{{d.t}}</span>
+              <span style="font-size: 12px; line-height: 17px; color: #8594A7">{{d.s}}</span>
+            </div>
+          </sc-for>
+          <p style="margin: 6px 0 0; display: flex; gap: 8px; font-size: 12px; line-height: 17px; color: #E9BD6C"><span style="width: 6px; height: 6px; border-radius: 3px; background: #D9A34A; margin-top: 6px; flex: none"></span>Representation only. The drawer keeps its existing controls, focus trap and Escape behaviour. Its form fields aren't simulated in this prototype.</p>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cw":{"editor":"int","default":1816},"ch":{"editor":"int","default":996},"nav":{"editor":null},"toast":{"editor":null},"focus":{"editor":null},"rkey":{"editor":null},"$preview":{"width":1816,"height":996}}'>
+const A = { MEDICAL: [255, 77, 94], FIRE: [255, 122, 69], POLICE: [61, 165, 255], TRAFFIC: [246, 178, 64], NATURAL_DISASTER: [44, 203, 205], HAZARD: [155, 123, 255], UTILITY_OUTAGE: [54, 194, 234], OTHER: [169, 184, 200] };
+const D = {
+  MEDICAL: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27',
+  FIRE: 'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z',
+  POLICE: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z M9 12l2 2 4-4',
+  TRAFFIC: 'M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2 M9 17h6 M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  NATURAL_DISASTER: 'M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1',
+  HAZARD: 'M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3 M12 9v4 M12 17h.01',
+  UTILITY_OUTAGE: 'M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z',
+  OTHER: 'M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z M19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z M5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z'
+};
+const L = { MEDICAL: 'Medical Emergency', FIRE: 'Fire & Smoke', POLICE: 'Police / Crime', TRAFFIC: 'Traffic Accident', NATURAL_DISASTER: 'Natural Disaster', HAZARD: 'Hazard / Utility', UTILITY_OUTAGE: 'Utility Outage', OTHER: 'Other Emergency' };
+function cat(k) { const a = A[k]; const r = (o) => 'rgba(' + a.join(',') + ',' + o + ')'; return { accent: 'rgb(' + a.join(',') + ')', tint: r(.10), tintHi: r(.22), ring: r(.34), d: D[k], label: L[k] }; }
+const REPORTS = [
+  { id: 'SIM-SOS-7021', cat: 'MEDICAL', st: 'RECEIVED', place: 'Batasan Hills', district: 'District 2', people: 1, time: '6:02 PM', coords: '14.68210, 121.10450', acc: '±18 m', desc: 'Elderly resident collapsed at home. Conscious but very weak.', x: 68, y: 46, link: null },
+  { id: 'SIM-SOS-7022', cat: 'NATURAL_DISASTER', st: 'RECEIVED', place: 'Pasong Tamo', district: 'District 6', people: 4, time: '5:58 PM', coords: '14.67680, 121.05640', acc: '±25 m', desc: 'Water rising quickly on the street, knee-deep near the creek.', x: 40, y: 38, link: null },
+  { id: 'SIM-SOS-7024', cat: 'HAZARD', st: 'RECEIVED', place: 'Commonwealth Avenue', district: 'District 2', people: 2, time: '5:55 PM', coords: '14.67020, 121.08310', acc: '±30 m', desc: 'Fallen billboard partially blocking the service road.', x: 61, y: 43, link: null },
+  { id: 'SIM-SOS-7015', cat: 'FIRE', st: 'VERIFIED', place: 'Project 6', district: 'District 1', people: 7, time: '5:41 PM', coords: '14.65810, 121.04390', acc: '±10 m', desc: 'Neighbours report heavy smoke from the second floor.', x: 36, y: 62, link: 'SIM-INC-014' },
+  { id: 'SIM-SOS-7014', cat: 'FIRE', st: 'VERIFIED', place: 'Project 6', district: 'District 1', people: 5, time: '5:37 PM', coords: '14.65780, 121.04320', acc: '±12 m', desc: 'Two-storey house on fire. Residents are evacuating.', x: 33, y: 65, link: 'SIM-INC-014' },
+  { id: 'SIM-SOS-7023', cat: 'TRAFFIC', st: 'VERIFIED', place: 'Elliptical Road, Diliman', district: 'District 4', people: 3, time: '5:20 PM', coords: '14.65160, 121.04930', acc: '±15 m', desc: 'Two-car collision at the rotunda entry.', x: 52, y: 78, link: 'SIM-INC-011' },
+  { id: 'SIM-SOS-7025', cat: 'UTILITY_OUTAGE', st: 'VERIFIED', place: 'Fairview', district: 'District 5', people: 2, time: '5:12 PM', coords: '14.71420, 121.06270', acc: '±20 m', desc: 'Power is out on the block, and a line on a post is sparking.', x: 58, y: 22, link: null }
+];
+const INC = {
+  'SIM-INC-014': { id: 'SIM-INC-014', title: 'Residential fire in Project 6', st: 'IN PROGRESS', team: 'SIM-TEAM-01 · dispatch SIM-DSP-004' },
+  'SIM-INC-011': { id: 'SIM-INC-011', title: 'Vehicle collision at Elliptical Road', st: 'IN PROGRESS', team: 'SIM-TEAM-02 · dispatch SIM-DSP-009' }
+};
+const AREAS = [['Novaliches', 30, 9], ['La Mesa', 52, 6], ['Fairview', 64, 17], ['Batasan Hills', 74, 50], ['Commonwealth', 54, 35], ['Pasong Tamo', 38, 32], ['Tandang Sora', 46, 47], ['Bago Bantay', 28, 54], ['Project 6', 27, 70], ['Project 8', 31, 43], ['Diliman', 60, 72], ['Loyola Heights', 73, 80], ['Cubao', 62, 93], ['Santa Mesa Heights', 40, 88]];
+const HOSP = [['Quezon City General Hospital', 38, 67], ['East Avenue Medical Center', 55, 83], ['Lung Center of the Philippines', 58, 81], ['National Kidney and Transplant Institute', 61, 83], ['Philippine Heart Center', 57.5, 86], ['Philippine Children’s Medical Center', 54, 79.5], ['Novaliches District Hospital', 33, 15], ['Rosario Maclang Bautista General Hospital', 63, 54]];
+const EVAC = [['Bahay Toro Covered Court', 39, 57], ['Commonwealth Community Shelter', 63, 39], ['District Eight Shelter', 45, 29], ['Fairview Evacuation Center', 55, 25], ['Pansol Evacuation Center', 71, 76], ['Payatas Covered Court', 70, 33], ['Project 6 Community Center', 31, 62], ['Synthetic School Evacuation Site', 48, 52]];
+const ASSETS = [[44, 60], [64, 50], [50, 74], [37, 70]];
+const ST = { RECEIVED: ['#E9BD6C', 'rgba(217,163,74,.16)'], VERIFIED: ['#55B896', 'rgba(85,184,150,.16)'] };
+class Component extends DCLogic {
+  componentDidUpdate(prev) {
+    if (prev.rkey !== this.props.rkey) this.setState({ acked: {}, sel: undefined, filter: 'ALL', q: '', zoom: 1, drawer: false, layers: undefined });
+    if (prev.focus !== this.props.focus && this.props.focus) this.setState({ sel: String(this.props.focus).split('#')[0] });
+  }
+  renderVals() {
+    const P = this.props;
+    const s = this.state || {};
+    const cw = parseInt(P.cw, 10) || 1816;
+    const ch = parseInt(P.ch, 10) || 996;
+    const q = s.cols;
+    const qW = cw >= 1600 ? 340 : cw >= 1200 ? 304 : 256;
+    const iW = cw >= 1600 ? 380 : cw >= 1200 ? 332 : 284;
+    const acked = s.acked || {};
+    const reports = REPORTS.map((r) => Object.assign({}, r, { st: acked[r.id] ? 'VERIFIED' : r.st }));
+    const filter = s.filter || 'ALL';
+    const query = (s.q || '').toLowerCase();
+    const selId = s.sel === undefined ? 'SIM-SOS-7014' : s.sel;
+    const counts = { ALL: reports.length, RECEIVED: reports.filter((r) => r.st === 'RECEIVED').length, VERIFIED: reports.filter((r) => r.st === 'VERIFIED').length };
+    const visible = reports.filter((r) => (filter === 'ALL' || r.st === filter) && (!query || (r.id + ' ' + L[r.cat] + ' ' + r.place + ' ' + r.district).toLowerCase().indexOf(query) >= 0));
+    const pick = (id) => () => this.setState({ sel: id });
+    const rows = visible.map((r) => {
+      const c = cat(r.cat); const on = r.id === selId;
+      return Object.assign({}, c, {
+        id: r.id, place: r.place, district: r.district, time: r.time, st: r.st, tc: ST[r.st][0],
+        peopleShort: r.people + (r.people === 1 ? ' person' : ' people'),
+        pick: pick(r.id), pressed: String(on), aria: c.label + ', ' + r.id + ', ' + r.st.toLowerCase() + ', ' + r.place,
+        border: on ? 'rgba(38,140,255,.48)' : 'transparent', bg: on ? 'rgba(38,140,255,.09)' : 'transparent',
+        shadow: on ? 'inset 0 1px 0 rgba(255,255,255,.04)' : 'none'
+      });
+    });
+    const markers = reports.map((r) => {
+      const c = cat(r.cat); const on = r.id === selId; const size = on ? 40 : 30;
+      return {
+        x: r.x, y: r.y, d: c.d, accent: c.accent, size, off: -size / 2, icon: on ? 19 : 15, z: on ? 5 : 2,
+        isNew: r.st === 'RECEIVED', pick: pick(r.id), pressed: String(on), aria: c.label + ' report ' + r.id,
+        shadow: on ? '0 0 0 3px #07090D, 0 0 0 5px #268CFF, 0 0 22px rgba(38,140,255,.45)' : '0 2px 10px rgba(0,0,0,.6)'
+      };
+    });
+    const selR = reports.find((r) => r.id === selId);
+    let sel = {};
+    if (selR) {
+      const c = cat(selR.cat);
+      sel = Object.assign({}, c, selR, {
+        tc: ST[selR.st][0], th: ST[selR.st][1], peopleLong: selR.people + (selR.people === 1 ? ' person' : ' people'),
+        linked: !!selR.link, unlinked: !selR.link, inc: selR.link ? INC[selR.link] : {},
+        received: selR.st === 'RECEIVED', verified: selR.st === 'VERIFIED'
+      });
+    }
+    const layers = s.layers || { assets: true, evac: true, hosp: true };
+    const zoom = s.zoom || 1;
+    const setLayer = (k) => () => { const n = Object.assign({}, layers); n[k] = !n[k]; this.setState({ layers: n }); };
+    return {
+      cw, ch, cols: qW + 'px minmax(0, 1fr) ' + iW + 'px',
+      total: reports.length, q: s.q || '', onQ: (e) => this.setState({ q: e.target.value }),
+      filters: [['ALL', 'All'], ['RECEIVED', 'Received'], ['VERIFIED', 'Verified']].map(([k, label]) => ({
+        label, count: counts[k], pressed: String(filter === k), pick: () => this.setState({ filter: k }),
+        bg: filter === k ? 'rgba(38,140,255,.16)' : 'transparent', color: filter === k ? '#F5F7FB' : '#B6C1D0', countColor: filter === k ? '#8CC4FF' : '#8594A7'
+      })),
+      rows, noRows: rows.length === 0, shown: rows.length + ' of ' + reports.length + ' reports',
+      areas: AREAS.map(([n, x, y]) => ({ n, x, y })), assets: ASSETS.map(([x, y]) => ({ x, y })),
+      hosp: HOSP.map(([n, x, y]) => ({ n, x, y })), evac: EVAC.map(([n, x, y]) => ({ n, x, y })),
+      markers, layers,
+      wide: cw >= 1200, mapTitle: cw >= 1200 ? 'Quezon City operations map' : 'Illustrative QC map', focusPad: cw >= 1200 ? 12 : 9,
+      layerList: [['assets', 'Response assets', 'Assets'], ['evac', 'Evacuation sites', 'Evacuation'], ['hosp', 'Hospitals', 'Hospitals']].map(([k, long, short]) => ({ label: cw >= 1200 ? long : short, on: !!layers[k], toggle: setLayer(k) })),
+      zoom, ox: selR && zoom > 1 ? selR.x : 50, oy: selR && zoom > 1 ? selR.y : 50,
+      zoomIn: () => this.setState({ zoom: Math.min(2, zoom + 0.25) }), zoomOut: () => this.setState({ zoom: Math.max(1, zoom - 0.25) }),
+      focusMap: () => this.setState({ zoom: 1.6 }),
+      has: !!selR, none: !selR, sel, clear: () => this.setState({ sel: null, zoom: 1 }),
+      ack: () => { if (!selR) return; const n = Object.assign({}, acked); n[selR.id] = true; this.setState({ acked: n }); if (P.toast) P.toast('Simulated acknowledgement of ' + selR.id + '. Nothing was recorded.'); },
+      drawer: !!s.drawer && !!selR, openOps: () => this.setState({ drawer: true }), closeOps: () => this.setState({ drawer: false }),
+      drawerSections: [
+        { t: 'Incident linkage', s: 'Create an incident from this report or link it to an existing incident.' },
+        { t: 'Oracle Spatial context', s: 'Barangay match and suitable teams, resolved from the report coordinates.' },
+        { t: 'Dispatch recommendation and approval', s: 'Human-controlled recommendation and approval of a response assignment.' },
+        { t: 'Resource reservation', s: 'Reserve and issue allocated stock for the approved dispatch.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

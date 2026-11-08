@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before and after</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 2400px; height: 4400px; box-sizing: border-box; padding: 40px 20px; display: flex; flex-direction: column; gap: 40px; background: #04060A; font-family: Inter, system-ui, sans-serif; color: #F5F7FB">
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; padding: 0 4px">
+    <div><div style="font-size: 12px; letter-spacing: .16em; font-weight: 600; color: #8594A7">BEFORE / AFTER</div><h1 style="margin: 8px 0 0; font-size: 40px; line-height: 46px; font-weight: 600; letter-spacing: -.02em">Current Command Center vs Command V4</h1>
+    <p style="margin: 10px 0 0; font-size: 16px; color: #8594A7; max-width: 1300px">Left: real 1920 × 1080 renders from the UXP02-2 checkpoint. Middle: the V4 prototype at the same size. Structure, controls and per-screen functionality are unchanged. Only the visual system moves.</p></div>
+    <span style="font-size: 13px; color: #8594A7; padding: 8px 14px; border-radius: 999px; border: 1px dashed rgba(255,255,255,.18)">Design review only · no source changes</span>
+  </header>
+  <section style="display: grid; grid-template-columns: 940px 940px minmax(0, 1fr); gap: 20px; align-items: start">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C01 Live Operations · current build</span><span>c01-live-operations.png</span></figcaption>
+      <img src="/_blob/ae6ce87632466aa082e61852dcb1f9bc" alt="Current C01 Live Operations render at 1920 by 1080" style="display: block; width: 940px; height: 529px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.08)">
+    </figure>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C01 Live Operations · V4</span><span>Interactive · synthetic records</span></figcaption>
+      <div style="width: 940px; height: 529px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px rgba(38,140,255,.35)">
+        <div style="width: 1920px; height: 1080px; transform: scale(.48958); transform-origin: 0 0">
+          <dc-import name="App" ws="c01" w="1920" h="1080" rt="ok" hint-size="1920px,1080px"></dc-import>
+        </div>
+      </div>
+    </figure>
+    <ul style="list-style: none; margin: 30px 0 0; padding: 0"><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">SELECTION</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">The queue row, map marker ring and inspector header share one blue selection treatment, so the current report is unambiguous across all three columns.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">ACTION HIERARCHY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Acknowledge report is primary only while a report is Received. After that, Open operations leads and Report acknowledged becomes a quiet confirmation.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">MAP PROMINENCE</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Map chrome collapses into one title chip, one control stack, a collapsible legend and one layer bar, giving the map more uninterrupted area.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">TYPOGRAPHY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Queue text moves from about 9–10px to a 12–13.5px scale, with category labels in title case and references in muted tabular figures.</span></li></ul>
+  </section>
+  <section style="display: grid; grid-template-columns: 940px 940px minmax(0, 1fr); gap: 20px; align-items: start">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C02 Overview · current build</span><span>c02-overview.png</span></figcaption>
+      <img src="/_blob/c200282773685db372c499bd6c553e22" alt="Current C02 Overview render at 1920 by 1080" style="display: block; width: 940px; height: 529px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.08)">
+    </figure>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C02 Overview · V4</span><span>Interactive · synthetic records</span></figcaption>
+      <div style="width: 940px; height: 529px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px rgba(38,140,255,.35)">
+        <div style="width: 1920px; height: 1080px; transform: scale(.48958); transform-origin: 0 0">
+          <dc-import name="App" ws="c02" w="1920" h="1080" rt="ok" hint-size="1920px,1080px"></dc-import>
+        </div>
+      </div>
+    </figure>
+    <ul style="list-style: none; margin: 30px 0 0; padding: 0"><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">DENSITY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Four KPI tiles become one translucent strip with tabular numerals. The tinted icon tiles are removed, so numbers lead.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">HIERARCHY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Needs attention and Active responses reuse the register row used everywhere else, so the overview reads as a summary of the other workspaces.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">CLARITY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Readiness bars are thinner, and each row states its ratio, for example 5 / 9 listed, instead of an unlabeled pair of numbers.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">MATERIALS</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Panels use the shared translucent graphite material over the atmosphere instead of opaque navy cards.</span></li></ul>
+  </section>
+  <section style="display: grid; grid-template-columns: 940px 940px minmax(0, 1fr); gap: 20px; align-items: start">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C03 Incidents · current build</span><span>c03-incidents.png</span></figcaption>
+      <img src="/_blob/be694dc4d96dc26f1dbf6e0aa5aae065" alt="Current C03 Incidents render at 1920 by 1080" style="display: block; width: 940px; height: 529px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.08)">
+    </figure>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C03 Incidents · V4</span><span>Interactive · synthetic records</span></figcaption>
+      <div style="width: 940px; height: 529px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px rgba(38,140,255,.35)">
+        <div style="width: 1920px; height: 1080px; transform: scale(.48958); transform-origin: 0 0">
+          <dc-import name="App" ws="c03" w="1920" h="1080" rt="ok" hint-size="1920px,1080px"></dc-import>
+        </div>
+      </div>
+    </figure>
+    <ul style="list-style: none; margin: 30px 0 0; padding: 0"><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">STATUS VS PRIORITY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Priority becomes a four-bar glyph and status a dot tag. They no longer share the same filled-pill shape and compete for attention.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">GEOMETRY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Header, tabs and Overview panels sit on one material with fewer nested bordered cards.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">ACTION HIERARCHY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Incident Controls remain a fixed footer with Update Status as the only primary button. Set Priority stays secondary.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">CATEGORY COLOUR</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Category icons keep their mobile accent colours on tinted discs, matching SANGGA Citizen V4.</span></li></ul>
+  </section>
+  <section style="display: grid; grid-template-columns: 940px 940px minmax(0, 1fr); gap: 20px; align-items: start">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C04 Dispatches · current build</span><span>c04-dispatches.png</span></figcaption>
+      <img src="/_blob/54b4781e993759c557dd40d17661af39" alt="Current C04 Dispatches render at 1920 by 1080" style="display: block; width: 940px; height: 529px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.08)">
+    </figure>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C04 Dispatches · V4</span><span>Interactive · synthetic records</span></figcaption>
+      <div style="width: 940px; height: 529px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px rgba(38,140,255,.35)">
+        <div style="width: 1920px; height: 1080px; transform: scale(.48958); transform-origin: 0 0">
+          <dc-import name="App" ws="c04" w="1920" h="1080" rt="ok" hint-size="1920px,1080px"></dc-import>
+        </div>
+      </div>
+    </figure>
+    <ul style="list-style: none; margin: 30px 0 0; padding: 0"><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">HIERARCHY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">The dispatch identity and lifecycle status lead the header. The incident title moves to a secondary line with a link to the incident.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">LIFECYCLE</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">RECOMMENDED → APPROVED → EN_ROUTE → ARRIVED → COMPLETED reads as one stepper. CANCELLED stays separate.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">ACTION HIERARCHY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">One Next authorized action panel switches between Mark En Route, Mark Arrived and Mark Complete. Recommended dispatches point to Live Operations.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">DENSITY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Pending, active and terminal groups use the same compact register rows.</span></li></ul>
+  </section>
+  <section style="display: grid; grid-template-columns: 940px 940px minmax(0, 1fr); gap: 20px; align-items: start">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C05 Resources · current build</span><span>c05-teams.png</span></figcaption>
+      <img src="/_blob/b2fd7235ddb1005ae116d0fd0c090449" alt="Current C05 Resources render at 1920 by 1080" style="display: block; width: 940px; height: 529px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.08)">
+    </figure>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C05 Resources · V4</span><span>Interactive · synthetic records</span></figcaption>
+      <div style="width: 940px; height: 529px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px rgba(38,140,255,.35)">
+        <div style="width: 1920px; height: 1080px; transform: scale(.48958); transform-origin: 0 0">
+          <dc-import name="App" ws="c05" w="1920" h="1080" rt="ok" hint-size="1920px,1080px"></dc-import>
+        </div>
+      </div>
+    </figure>
+    <ul style="list-style: none; margin: 30px 0 0; padding: 0"><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">DENSITY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Summary metrics become a slim strip, giving the register more height.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">ALIGNMENT</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Numeric columns align on tabular baselines, and team states use dot tags instead of filled boxes.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">INSPECTOR</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">The inspector keeps every current field and groups them under hairline sections, including the available-only responder note.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">CONSISTENCY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Teams, Vehicles and Equipment &amp; Supplies share one table component with per-tab columns.</span></li></ul>
+  </section>
+  <section style="display: grid; grid-template-columns: 940px 940px minmax(0, 1fr); gap: 20px; align-items: start">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C06 Facilities · current build</span><span>c06-hospitals.png</span></figcaption>
+      <img src="/_blob/f085bbbc86dc338230e1e6cab29bc9d3" alt="Current C06 Facilities render at 1920 by 1080" style="display: block; width: 940px; height: 529px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.08)">
+    </figure>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C06 Facilities · V4</span><span>Interactive · synthetic records</span></figcaption>
+      <div style="width: 940px; height: 529px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px rgba(38,140,255,.35)">
+        <div style="width: 1920px; height: 1080px; transform: scale(.48958); transform-origin: 0 0">
+          <dc-import name="App" ws="c06" w="1920" h="1080" rt="ok" c06tab="hospitals" hint-size="1920px,1080px"></dc-import>
+        </div>
+      </div>
+    </figure>
+    <ul style="list-style: none; margin: 30px 0 0; padding: 0"><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">SYMBOLS</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">The canonical hospital (muted teal) and evacuation shelter (sage) symbols are kept and rendered as one consistent tile.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">SELECTION</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Register row, map marker and inspector stay in sync, with the selected marker given the shared blue ring.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">HONESTY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Live bed availability is explicitly not provided. Evacuation capacity is shown inside a block labelled synthetic operational values.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">MAP PROMINENCE</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">The scoped map shows facility markers only, with a compact legend and an illustrative-positions label.</span></li></ul>
+  </section>
+  <section style="display: grid; grid-template-columns: 940px 940px minmax(0, 1fr); gap: 20px; align-items: start">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C07 History · current build</span><span>c07-incident-archive.png</span></figcaption>
+      <img src="/_blob/857279d7ed92a1f935af97006dbd9845" alt="Current C07 History render at 1920 by 1080" style="display: block; width: 940px; height: 529px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.08)">
+    </figure>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #8594A7"><span style="color: #F5F7FB; font-weight: 600">C07 History · V4</span><span>Interactive · synthetic records</span></figcaption>
+      <div style="width: 940px; height: 529px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px rgba(38,140,255,.35)">
+        <div style="width: 1920px; height: 1080px; transform: scale(.48958); transform-origin: 0 0">
+          <dc-import name="App" ws="c07" w="1920" h="1080" rt="ok" c07tab="incident" hint-size="1920px,1080px"></dc-import>
+        </div>
+      </div>
+    </figure>
+    <ul style="list-style: none; margin: 30px 0 0; padding: 0"><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">READ ONLY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Read-only status is stated once, in the header, rather than repeated through the panels.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">TIMELINE</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Timeline entries use dot nodes coloured by resulting status, with the action, from → to change and actor on separate lines.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">SCOPE</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Operator Audit is tied to the selected source record and says it is not a global audit ledger.</span></li><li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">TYPOGRAPHY</span><span style="font-size: 14px; line-height: 21px; color: #DCE3EC">Register dates, references and status tags align on a fixed grid with tabular figures.</span></li></ul>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2400,"height":4400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

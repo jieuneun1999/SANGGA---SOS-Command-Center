@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C07 History</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{cw}}px; height: {{ch}}px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #F5F7FB; font-variant-numeric: tabular-nums">
+  <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 2px 4px 0">
+    <div>
+      <h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -.015em">History</h1>
+      <p style="margin: 3px 0 0; font-size: 12.5px; line-height: 18px; color: #8594A7">Review recorded SOS events, terminal incidents, completed dispatches and available audit evidence.</p>
+    </div>
+    <span style="display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.08); font-size: 11.5px; color: #B6C1D0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8594A7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V7a5 5 0 0 1 10 0v4 M5 11h14v10H5z"></path></svg>Operational records · Read only</span>
+  </header>
+
+  <div role="tablist" aria-label="History scope" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: rgba(11,16,23,.62)">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+      <button role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; border-radius: 8px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.color}}; font: 500 13px/16px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 9px">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{t.ic}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{t.d}}"></path></svg>{{t.label}}<span style="font-size: 11.5px; color: #8594A7">{{t.count}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) {{iW}}px; gap: 12px">
+    <section role="tabpanel" aria-label="{{tabLabel}}" style="display: flex; flex-direction: column; min-height: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+      <div style="padding: 14px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,.05)">
+        <label style="position: relative; flex: 1; max-width: 520px">
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search history records</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8594A7" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 11px; top: 10px"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M21 21l-5-5"></path></svg>
+          <input type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Search reference, type, location or actor…" style="width: 100%; height: 34px; box-sizing: border-box; padding: 0 12px 0 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.08); background: rgba(7,9,13,.5); color: #F5F7FB; font: 400 12.5px/16px Inter, system-ui, sans-serif; outline-color: #268CFF">
+        </label>
+        <button onClick="{{reset}}" disabled="{{noQ}}" style="height: 34px; padding: 0 13px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: {{resetColor}}; font: 500 12.5px/16px Inter, system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8 M3 3v5h5"></path></svg>Reset</button>
+        <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #B6C1D0; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{scopeIc}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{scopeD}}"></path></svg>{{scopeText}}</span>
+      </div>
+      <div aria-hidden="true" style="display: grid; grid-template-columns: {{gtc}}; gap: 16px; padding: 10px 22px 8px; font-size: 10.5px; letter-spacing: .12em; font-weight: 600; color: #6F7E91">
+        <span>DATE &amp; TIME</span><span>REFERENCE</span><span>{{col3}}</span><span>STATUS</span><span>{{col5}}</span><span></span>
+      </div>
+      <ul aria-label="History records" style="list-style: none; margin: 0; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #1E2A38 transparent; padding: 0 8px 8px; display: flex; flex-direction: column; gap: 3px">
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+          <li>
+            <button onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="width: 100%; display: grid; grid-template-columns: {{gtc}}; gap: 16px; align-items: center; padding: 10px 14px; border-radius: 10px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: #F5F7FB; text-align: left; cursor: pointer; font-family: inherit">
+              <span style="display: flex; align-items: center; gap: 11px; min-width: 0">
+                <span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: {{r.tint}}; border: 1px solid {{r.ring}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{r.accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span>
+                <span style="display: flex; flex-direction: column"><span style="font-size: 12.5px">{{r.date}}</span><span style="font-size: 11.5px; color: #8594A7">{{r.time}}</span></span>
+              </span>
+              <span style="font-size: 12px; color: #B6C1D0; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.ref}}</span>
+              <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span><span style="font-size: 11.5px; color: #8594A7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.sub}}</span></span>
+              <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; letter-spacing: .12em; font-weight: 600; color: {{r.sc}}; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{r.sc}}; flex: none"></span>{{r.stl}}</span>
+              <span style="display: inline-flex; align-items: center; gap: 7px; min-width: 0; font-size: 12px; color: {{r.c5c}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">
+                <sc-if value="{{r.hasBars}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="display: inline-flex; align-items: flex-end; gap: 1.5px; height: 10px; flex: none"><sc-for list="{{r.bars}}" as="b" hint-placeholder-count="4"><span style="width: 3px; height: {{b.h}}px; border-radius: 1px; background: {{b.c}}"></span></sc-for></span></sc-if>{{r.c5}}
+              </span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5D6C7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </li>
+        </sc-for>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+          <li style="padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><span style="font-size: 14px; font-weight: 600">{{emptyTitle}}</span><span style="font-size: 12.5px; color: #8594A7; max-width: 380px">{{emptyMsg}}</span></li>
+        </sc-if>
+      </ul>
+      <footer style="padding: 10px 18px; border-top: 1px solid rgba(255,255,255,.05); display: flex; justify-content: space-between; font-size: 11.5px; color: #8594A7"><span>{{shown}}</span><span>Times in PHT · Newest first</span></footer>
+    </section>
+
+    <aside aria-label="Selected record" style="display: flex; flex-direction: column; min-height: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+      <header style="padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.05); display: flex; justify-content: space-between; align-items: center">
+        <h2 style="margin: 0; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">SELECTED RECORD</h2>
+        <span style="font-size: 11.5px; color: #8594A7">{{tabLabel}}</span>
+      </header>
+      <sc-if value="{{hasSel}}" hint-placeholder-val="{{true}}">
+        <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 16px; display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; gap: 14px; align-items: center">
+            <span style="width: 50px; height: 50px; flex: none; border-radius: 50%; background: {{sel.tint}}; border: 1px solid {{sel.ring}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{sel.accent}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sel.d}}"></path></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+              <span style="font-size: 11.5px; color: #8594A7; letter-spacing: .02em">{{sel.ref}}</span>
+              <span style="font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -.01em">{{sel.title}}</span>
+              <span style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #B6C1D0">{{sel.kindLine}}<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{sel.sc}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{sel.sc}}"></span>{{sel.stl}}</span></span>
+            </span>
+          </div>
+
+          <section>
+            <h3 style="margin: 0 0 6px; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">{{infoTitle}}</h3>
+            <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px">
+              <sc-for list="{{facts}}" as="f" hint-placeholder-count="8">
+                <div style="padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.05); min-width: 0"><dt style="font-size: 11px; color: #8594A7">{{f.k}}</dt><dd style="margin: 2px 0 0; font-size: 12.5px; overflow-wrap: anywhere">{{f.v}}</dd></div>
+              </sc-for>
+            </dl>
+            <p style="margin: 12px 0 0; font-size: 12.5px; line-height: 19px; color: #B6C1D0">{{desc}}</p>
+          </section>
+
+          <sc-if value="{{hasRelated}}" hint-placeholder-val="{{true}}">
+            <section>
+              <h3 style="margin: 0 0 8px; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">RELATED RECORDS</h3>
+              <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+                <sc-for list="{{related}}" as="x" hint-placeholder-count="2">
+                  <li style="display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 11px; align-items: center; padding: 9px 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,.06); background: rgba(7,9,13,.35)">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8594A7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.d}}"></path></svg>
+                    <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12.5px; font-weight: 600">{{x.ref}}</span><span style="font-size: 11.5px; color: #8594A7">{{x.sub}}</span></span>
+                    <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{x.sc}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{x.sc}}"></span>{{x.stl}}</span>
+                  </li>
+                </sc-for>
+              </ul>
+            </section>
+          </sc-if>
+
+          <section>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px"><h3 style="margin: 0; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">{{tlTitle}}</h3><span style="font-size: 11px; color: #6F7E91">Oldest first · PHT</span></div>
+            <ol style="list-style: none; margin: 0; padding: 0">
+              <sc-for list="{{timeline}}" as="e" hint-placeholder-count="4">
+                <li style="display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 12px">
+                  <span style="display: flex; flex-direction: column; align-items: center"><span style="width: 9px; height: 9px; margin-top: 4px; border-radius: 50%; background: {{e.c}}; box-shadow: 0 0 0 3px {{e.halo}}; flex: none"></span><span style="flex: 1; width: 1px; background: {{e.line}}; margin: 5px 0 0"></span></span>
+                  <span style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 14px; min-width: 0">
+                    <span style="font-size: 12.5px; font-weight: 600">{{e.action}}</span>
+                    <span style="font-size: 11.5px; color: #8594A7">{{e.meta}}</span>
+                    <sc-if value="{{e.hasReason}}" hint-placeholder-val="{{false}}"><span style="font-size: 11.5px; color: #B6C1D0; padding: 6px 9px; margin-top: 4px; border-radius: 7px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.05)">{{e.reason}}</span></sc-if>
+                  </span>
+                  <span style="font-size: 11.5px; color: #B6C1D0; white-space: nowrap">{{e.t}}</span>
+                </li>
+              </sc-for>
+            </ol>
+          </section>
+
+          <p style="margin: 0; display: flex; gap: 9px; padding: 11px 12px; border-radius: 9px; border: 1px dashed rgba(255,255,255,.09); font-size: 11.5px; line-height: 17px; color: #8594A7"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8594A7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>{{prov}}</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{noSel}}" hint-placeholder-val="{{false}}">
+        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 32px; text-align: center"><span style="font-size: 14px; font-weight: 600">No record selected</span><span style="font-size: 12.5px; color: #8594A7">Select a returned record to inspect its facts and recorded timeline.</span></div>
+      </sc-if>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cw":{"editor":"int","default":1816},"ch":{"editor":"int","default":996},"tab":{"editor":"enum","options":["event","incident","dispatch","audit"],"default":"incident"},"nav":{"editor":null},"toast":{"editor":null},"rkey":{"editor":null},"$preview":{"width":1816,"height":996}}'>
+const A = { MEDICAL: [255, 77, 94], FIRE: [255, 122, 69], POLICE: [61, 165, 255], TRAFFIC: [246, 178, 64], NATURAL_DISASTER: [44, 203, 205], HAZARD: [155, 123, 255], UTILITY_OUTAGE: [54, 194, 234], OTHER: [169, 184, 200], AUDIT: [133, 148, 167] };
+const D = {
+  MEDICAL: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27',
+  FIRE: 'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z',
+  TRAFFIC: 'M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2 M9 17h6 M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  NATURAL_DISASTER: 'M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1',
+  HAZARD: 'M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3 M12 9v4 M12 17h.01',
+  UTILITY_OUTAGE: 'M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z',
+  AUDIT: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4'
+};
+const TL = { MEDICAL: 'Medical Emergency', FIRE: 'Fire & Smoke', TRAFFIC: 'Traffic Accident', NATURAL_DISASTER: 'Natural Disaster', HAZARD: 'Hazard / Utility', UTILITY_OUTAGE: 'Utility Outage' };
+function cat(k) { const a = A[k]; const r = (o) => 'rgba(' + a.join(',') + ',' + o + ')'; return { accent: 'rgb(' + a.join(',') + ')', tint: r(.10), ring: r(.34), d: D[k] }; }
+const SC = { RECEIVED: '#E9BD6C', VERIFIED: '#55B896', RESOLVED: '#55B896', CLOSED: '#8594A7', COMPLETED: '#55B896', CANCELLED: '#8594A7', OPEN: '#FF6A72', ACKNOWLEDGED: '#E9BD6C', IN_PROGRESS: '#5AA9FF', RECOMMENDED: '#E9BD6C', APPROVED: '#7AB8FF', EN_ROUTE: '#5AA9FF', ARRIVED: '#2CCBCD' };
+const hum = (v) => v ? v.toLowerCase().replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : 'Not recorded';
+const PRS = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']; const PRC = { LOW: '#8594A7', MEDIUM: '#B6C1D0', HIGH: '#F2A33A', CRITICAL: '#FF4D5E' };
+function bars(p) { const n = PRS.indexOf(p) + 1; return [4, 6, 8, 10].map((h, i) => ({ h, c: i < n ? PRC[p] : 'rgba(255,255,255,.14)' })); }
+const DAY = 'Oct 27, 2026';
+function earlier(t) { const m = t.match(/(\d+):(\d+) (AM|PM)/); let h = +m[1] - 1; let ap = m[3]; if (h === 11) ap = ap === 'PM' ? 'AM' : 'PM'; if (h === 0) h = 12; return h + ':' + m[2] + ' ' + ap; }
+const EVENTS = [
+  ['SIM-SOS-7021', 'MEDICAL', 'RECEIVED', 'Batasan Hills', 2, 1, '6:02 PM', '6:02 PM', 'Elderly resident collapsed at home. Conscious but very weak.'],
+  ['SIM-SOS-7022', 'NATURAL_DISASTER', 'RECEIVED', 'Pasong Tamo', 6, 4, '5:58 PM', '5:58 PM', 'Water rising quickly on the street, knee-deep near the creek.'],
+  ['SIM-SOS-7024', 'HAZARD', 'RECEIVED', 'Commonwealth', 2, 2, '5:55 PM', '5:55 PM', 'Fallen billboard partially blocking the service road.'],
+  ['SIM-SOS-7015', 'FIRE', 'VERIFIED', 'Project 6', 1, 7, '5:41 PM', '5:41 PM', 'Neighbours report heavy smoke from the second floor.'],
+  ['SIM-SOS-7014', 'FIRE', 'VERIFIED', 'Project 6', 1, 5, '5:37 PM', '5:37 PM', 'Two-storey house on fire. Residents are evacuating.'],
+  ['SIM-SOS-7023', 'TRAFFIC', 'VERIFIED', 'Diliman', 4, 3, '5:20 PM', '5:20 PM', 'Two-car collision at the rotunda entry.'],
+  ['SIM-SOS-7025', 'UTILITY_OUTAGE', 'VERIFIED', 'Fairview', 5, 2, '5:12 PM', '5:12 PM', 'Power is out on the block, and a line on a post is sparking.']
+].map((e) => ({ kind: 'event', key: 'event:' + e[0], ref: e[0], cat: e[1], st: e[2], brgy: e[3], dist: e[4], people: e[5], time: e[6], recv: e[7], desc: e[8], title: TL[e[1]], sub: hum(e[1]), ctx: e[3] + ' · District ' + e[4] }));
+const INCS = [
+  { ref: 'SIM-INC-009', title: 'Grass fire near La Mesa', cat: 'FIRE', pr: 'LOW', st: 'RESOLVED', time: '4:51 PM', place: 'Novaliches · District 5', reports: [['SIM-SOS-7008', 'Primary report · La Mesa', 'VERIFIED']], dsp: [['SIM-DSP-002', 'SIM-TEAM-04 · Returned dispatch', 'COMPLETED']], summary: 'Small grass fire near the watershed fence. Extinguished.',
+    t: [['Incident created', 'OPEN', null, '3:39 PM', 'SIM-OPR-02'], ['Status updated', 'ACKNOWLEDGED', 'OPEN', '3:44 PM', 'SIM-OPR-02'], ['Status updated', 'IN_PROGRESS', 'ACKNOWLEDGED', '3:58 PM', 'SIM-OPR-02'], ['Status updated', 'RESOLVED', 'IN_PROGRESS', '4:51 PM', 'SIM-OPR-03', 'Fire extinguished; area cleared by team.']] },
+  { ref: 'SIM-INC-008', title: 'Person in distress at Katipunan', cat: 'MEDICAL', pr: 'MEDIUM', st: 'CLOSED', time: '4:02 PM', place: 'Loyola Heights · District 3', reports: [['SIM-SOS-7004', 'Primary report · Katipunan', 'VERIFIED']], dsp: [], summary: 'Resolved by a barangay health worker on site. No dispatch recorded.',
+    t: [['Incident created', 'OPEN', null, '2:54 PM', 'SIM-OPR-01'], ['Status updated', 'ACKNOWLEDGED', 'OPEN', '2:58 PM', 'SIM-OPR-01'], ['Status updated', 'IN_PROGRESS', 'ACKNOWLEDGED', '3:05 PM', 'SIM-OPR-01'], ['Status updated', 'RESOLVED', 'IN_PROGRESS', '3:40 PM', 'SIM-OPR-01'], ['Status updated', 'CLOSED', 'RESOLVED', '4:02 PM', null]] },
+  { ref: 'SIM-INC-007', title: 'Downed electric post in Fairview', cat: 'HAZARD', pr: 'MEDIUM', st: 'RESOLVED', time: '3:31 PM', place: 'Fairview · District 5', reports: [['SIM-SOS-7002', 'Primary report · Fairview', 'VERIFIED']], dsp: [['SIM-DSP-003', 'SIM-TEAM-06 · Returned dispatch', 'CANCELLED']], summary: 'Utility crew secured the post. Dispatch cancelled before departure.',
+    t: [['Incident created', 'OPEN', null, '2:09 PM', 'SIM-OPR-02'], ['Status updated', 'ACKNOWLEDGED', 'OPEN', '2:15 PM', 'SIM-OPR-02'], ['Status updated', 'IN_PROGRESS', 'ACKNOWLEDGED', '2:20 PM', 'SIM-OPR-02'], ['Status updated', 'RESOLVED', 'IN_PROGRESS', '3:31 PM', 'SIM-OPR-02']] },
+  { ref: 'SIM-INC-006', title: 'Multiple vehicle collision', cat: 'TRAFFIC', pr: 'HIGH', st: 'CLOSED', time: '3:10 PM', place: 'Cubao · District 3', reports: [['SIM-SOS-7001', 'Primary report · Cubao', 'VERIFIED']], dsp: [], summary: 'Three-vehicle collision. Handled by traffic enforcement; archived.',
+    t: [['Incident created', 'OPEN', null, '1:24 PM', 'SIM-OPR-01'], ['Status updated', 'ACKNOWLEDGED', 'OPEN', '1:27 PM', 'SIM-OPR-01'], ['Status updated', 'IN_PROGRESS', 'ACKNOWLEDGED', '1:36 PM', 'SIM-OPR-01'], ['Status updated', 'RESOLVED', 'IN_PROGRESS', '2:48 PM', 'SIM-OPR-01'], ['Status updated', 'CLOSED', 'RESOLVED', '3:10 PM', 'SIM-OPR-03']] }
+].concat([  ['SIM-INC-005', 'Flood response along Tullahan', 'NATURAL_DISASTER', 'HIGH', 'CLOSED', 'Oct 26, 2026', '9:14 PM', 'Novaliches · District 5', 'Residents moved to higher ground. Water receded overnight.'],
+  ['SIM-INC-004', 'Road traffic accident on EDSA', 'TRAFFIC', 'MEDIUM', 'RESOLVED', 'Oct 25, 2026', '7:42 AM', 'Cubao · District 3', 'Single-vehicle crash. Lane cleared by traffic enforcement.'],
+  ['SIM-INC-003', 'Medical emergency at a market', 'MEDICAL', 'MEDIUM', 'CLOSED', 'Oct 24, 2026', '11:05 AM', 'Commonwealth · District 2', 'Vendor treated on site and transported by family.'],
+  ['SIM-INC-002', 'Power interruption with sparking line', 'UTILITY_OUTAGE', 'HIGH', 'RESOLVED', 'Oct 22, 2026', '8:30 PM', 'Fairview · District 5', 'Utility crew isolated the line. Power restored.'],
+  ['SIM-INC-001', 'Kitchen fire in a residence', 'FIRE', 'LOW', 'CLOSED', 'Oct 20, 2026', '1:18 PM', 'Project 8 · District 1', 'Contained by residents before arrival. Archived.']
+].map((r, n) => ({ ref: r[0], title: r[1], cat: r[2], pr: r[3], st: r[4], day: r[5], time: r[6], place: r[7], summary: r[8], reports: [['SIM-SOS-60' + (n + 1) + '0', 'Primary report', 'VERIFIED']], dsp: [],
+    t: [['Incident created', 'OPEN', null, earlier(r[6]), 'SIM-OPR-01'], ['Status updated', r[4] === 'CLOSED' ? 'CLOSED' : 'RESOLVED', 'IN_PROGRESS', r[6], 'SIM-OPR-01']] }))).map((i) => Object.assign(i, { kind: 'incident', key: 'incident:' + i.ref, sub: hum(i.cat), ctx: i.pr }));
+const DSPS = [
+  { ref: 'SIM-DSP-002', inc: 'SIM-INC-009', incTitle: 'Grass fire near La Mesa', cat: 'FIRE', st: 'COMPLETED', team: 'SIM-TEAM-04', resp: 'SIM-RESP-4', veh: 'Unassigned', req: '3:45 PM', time: '4:51 PM', alloc: 0,
+    t: [['Dispatch recommended', 'RECOMMENDED', null, '3:45 PM', 'System recommendation'], ['Dispatch approved', 'APPROVED', 'RECOMMENDED', '3:47 PM', 'SIM-OPR-02'], ['Marked en route', 'EN_ROUTE', 'APPROVED', '3:50 PM', 'SIM-OPR-02'], ['Marked arrived', 'ARRIVED', 'EN_ROUTE', '4:05 PM', 'SIM-OPR-02'], ['Marked complete', 'COMPLETED', 'ARRIVED', '4:51 PM', 'SIM-OPR-03']] },
+  { ref: 'SIM-DSP-003', inc: 'SIM-INC-007', incTitle: 'Downed electric post in Fairview', cat: 'HAZARD', st: 'CANCELLED', team: 'SIM-TEAM-06', resp: 'Unassigned', veh: 'Unassigned', req: '2:16 PM', time: '2:44 PM', alloc: 0,
+    t: [['Dispatch recommended', 'RECOMMENDED', null, '2:16 PM', 'System recommendation'], ['Dispatch approved', 'APPROVED', 'RECOMMENDED', '2:18 PM', 'SIM-OPR-02'], ['Dispatch cancelled', 'CANCELLED', 'APPROVED', '2:44 PM', 'SIM-OPR-02', 'Utility crew secured the site before departure.']] }
+].map((d) => Object.assign(d, { kind: 'dispatch', key: 'dispatch:' + d.ref, title: d.inc, sub: d.incTitle, ctx: d.team }));
+const TABS = [
+  ['event', 'Event History', 'M22 12h-4l-3 9L9 3l-3 9H2'],
+  ['incident', 'Incident Archive', 'M21 8v13H3V8 M1 3h22v5H1z M10 12h4'],
+  ['dispatch', 'Dispatch History', 'M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2 M15 18H9 M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14 M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+  ['audit', 'Operator Audit', D.AUDIT]
+];
+const REL = { report: 'M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', dispatch: TABS[2][2], incident: 'M12 22s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z' };
+function auditRows(src) {
+  return src.t.map((e, i) => ({ kind: 'audit', day: src.day, key: 'audit:' + src.ref + ':' + i, eid: (src.kind === 'incident' ? 4100 : 5200) + parseInt(src.ref.slice(-3), 10) * 10 + i, src: src.ref, cat: 'AUDIT', st: e[1], prior: e[2], time: e[3], actor: e[4], reason: e[5], action: e[0], corr: 'SIM-CORR-' + src.ref.slice(-3) + '-' + (i + 1) }));
+}
+class Component extends DCLogic {
+  componentDidUpdate(prev) {
+    if (prev.rkey !== this.props.rkey) this.setState({ tab: undefined, sel: {}, q: '', source: undefined });
+    if (prev.tab !== this.props.tab) this.setState({ tab: this.props.tab });
+  }
+  renderVals() {
+    const P = this.props; const s = this.state || {};
+    const cw = parseInt(P.cw, 10) || 1816; const ch = parseInt(P.ch, 10) || 996;
+    const iW = cw >= 1600 ? 460 : cw >= 1200 ? 400 : 330;
+    const tab = s.tab || P.tab || 'incident'; const selMap = s.sel || {}; const q = (s.q || '').toLowerCase();
+    const sourceRef = s.source || 'SIM-INC-009';
+    const source = INCS.concat(DSPS).find((r) => r.ref === sourceRef);
+    const all = { event: EVENTS, incident: INCS, dispatch: DSPS, audit: auditRows(source).slice().reverse() }[tab];
+    const vis = all.filter((r) => !q || [r.ref, r.title, r.sub, r.ctx, r.actor, r.action, r.src, r.desc].join(' ').toLowerCase().indexOf(q) >= 0);
+    const selKey = selMap[tab] !== undefined ? selMap[tab] : (all[0] && all[0].key);
+    const cur = vis.find((r) => r.key === selKey) || null;
+    const pick = (r) => () => { const n = Object.assign({}, selMap); n[tab] = r.key; const u = { sel: n }; if (r.kind === 'incident' || r.kind === 'dispatch') u.source = r.ref; this.setState(u); };
+    const rows = vis.map((r) => {
+      const on = cur && r.key === cur.key; const c = cat(r.cat);
+      const base = { pick: pick(r), pressed: String(!!on), border: on ? 'rgba(38,140,255,.48)' : 'transparent', bg: on ? 'rgba(38,140,255,.09)' : 'transparent', tint: c.tint, ring: c.ring, accent: c.accent, d: c.d, date: r.day || DAY, time: r.time, sc: SC[r.st], stl: hum(r.st).toUpperCase(), c5c: '#B6C1D0' };
+      if (r.kind === 'audit') return Object.assign(base, { ref: 'Event #' + r.eid, title: r.action, sub: r.src, c5: r.actor || 'Actor not recorded', c5c: r.actor ? '#B6C1D0' : '#8594A7' });
+      if (r.kind === 'incident') return Object.assign(base, { ref: r.ref, title: r.title, sub: r.sub, c5: hum(r.pr), c5c: PRC[r.pr], hasBars: true, bars: bars(r.pr) });
+      if (r.kind === 'dispatch') return Object.assign(base, { ref: r.ref, title: r.inc, sub: r.incTitle, c5: r.team });
+      return Object.assign(base, { ref: r.ref, title: r.title, sub: r.desc, c5: r.ctx });
+    });
+    const tabLabel = TABS.find((t) => t[0] === tab)[1];
+    const counts = { event: EVENTS.length, incident: INCS.length, dispatch: DSPS.length, audit: source.t.length };
+    let facts = [], desc = '', related = [], tl = [], infoTitle = '', kindLine = '', title = '', ref = '', prov = '';
+    if (cur) {
+      ref = cur.ref;
+      if (cur.kind === 'event') {
+        infoTitle = 'EVENT INFORMATION'; kindLine = 'Returned SOS event'; title = cur.title;
+        facts = [['Reference', cur.ref], ['Emergency type', cur.title], ['People reported', cur.people], ['Reported at', DAY + ', ' + cur.time], ['Received at', DAY + ', ' + cur.recv], ['Barangay', cur.brgy], ['District', cur.dist], ['Coordinates', 'From report record']];
+        desc = cur.desc;
+        tl = [['Report submitted', 'RECEIVED', null, cur.time, 'Citizen app'], ['Report received', 'RECEIVED', null, cur.recv, 'System']].concat(cur.st === 'VERIFIED' ? [['Report acknowledged', 'VERIFIED', 'RECEIVED', cur.recv, 'SIM-OPR-02']] : []);
+        prov = 'Event History uses the current public SOS snapshot. A verified report is not automatically an incident.';
+      } else if (cur.kind === 'incident') {
+        infoTitle = 'INCIDENT INFORMATION'; kindLine = TL[cur.cat]; title = cur.title;
+        facts = [['Reference', cur.ref], ['Incident type', TL[cur.cat]], ['Terminal status', hum(cur.st)], ['Priority', hum(cur.pr)], ['Linked SOS reports', cur.reports.length], ['Last status change', (cur.day || DAY) + ', ' + cur.time], ['Location', cur.place], ['Coordinates', 'From incident record']];
+        desc = cur.summary;
+        related = cur.reports.map((x) => ({ d: REL.report, ref: x[0], sub: x[1], sc: SC[x[2]], stl: x[2] })).concat(cur.dsp.map((x) => ({ d: REL.dispatch, ref: x[0], sub: x[1], sc: SC[x[2]], stl: x[2] })));
+        tl = cur.t; prov = 'Terminal incident from the authenticated operational snapshot. Read only.';
+      } else if (cur.kind === 'dispatch') {
+        infoTitle = 'DISPATCH INFORMATION'; kindLine = 'Terminal dispatch'; title = cur.incTitle;
+        facts = [['Reference', cur.ref], ['Linked incident', cur.inc], ['Terminal status', hum(cur.st)], ['Assigned team', cur.team], ['Responder / unit', cur.resp], ['Vehicle', cur.veh], ['Requested', DAY + ', ' + cur.req], ['Updated', DAY + ', ' + cur.time], ['Returned allocations', cur.alloc]];
+        desc = 'Terminal dispatch for ' + cur.inc + '. This record is read only.';
+        related = [{ d: REL.incident, ref: cur.inc, sub: cur.incTitle, sc: '#8594A7', stl: 'INCIDENT' }];
+        tl = cur.t; prov = 'Completed or cancelled dispatch from the authenticated operational snapshot. Read only.';
+      } else {
+        infoTitle = 'AUDIT INFORMATION'; kindLine = 'Audit event #' + cur.eid; title = cur.action; ref = cur.src;
+        facts = [['Source record', cur.src], ['Recorded action', cur.action], ['Recorded actor', cur.actor || 'Actor not recorded'], ['Occurred at', (cur.day || DAY) + ', ' + cur.time], ['Prior status', cur.prior ? hum(cur.prior) : 'Not recorded'], ['Resulting status', hum(cur.st)], ['Correlation ID', cur.corr]];
+        desc = cur.reason || 'No reason recorded.';
+        tl = source.t; prov = 'Audit rows returned for ' + source.ref + ' only. This is not a global audit ledger.';
+      }
+    }
+    const timeline = tl.map((e, i) => ({ action: e[0], t: e[3], meta: (e[2] ? hum(e[2]) + ' → ' : '') + hum(e[1]) + ' · ' + (e[4] || 'Actor not recorded'), c: SC[e[1]], halo: SC[e[1]] + '22', line: i === tl.length - 1 ? 'transparent' : 'rgba(255,255,255,.08)', hasReason: !!e[5], reason: e[5] }));
+    const cc = cur ? cat(cur.cat) : cat('OTHER');
+    const scopeTab = TABS.find((t) => t[0] === tab);
+    return {
+      cw, ch, iW, tabLabel,
+      tabs: TABS.map(([k, label, d]) => ({ label, d, count: String(counts[k]), selected: String(tab === k), pick: () => this.setState({ tab: k, q: '' }), bg: tab === k ? 'rgba(38,140,255,.12)' : 'transparent', border: tab === k ? 'rgba(38,140,255,.36)' : 'transparent', color: tab === k ? '#F5F7FB' : '#B6C1D0', ic: tab === k ? '#8CC4FF' : '#8594A7' })),
+      q: s.q || '', onQ: (e) => this.setState({ q: e.target.value }), reset: () => this.setState({ q: '' }), noQ: !s.q, resetColor: s.q ? '#DCE3EC' : '#5D6C7E',
+      scopeD: scopeTab[2], scopeIc: '#8594A7', scopeText: tab === 'audit' ? 'Audit source: ' + source.ref : tabLabel,
+      gtc: cw >= 1600 ? '200px 140px minmax(0, 1fr) 150px 190px 16px' : cw >= 1200 ? '176px 124px minmax(0, 1fr) 132px 140px 16px' : '150px 112px minmax(0, 1fr) 120px 0px 16px',
+      col3: tab === 'audit' ? 'RECORDED ACTION' : tab === 'dispatch' ? 'LINKED INCIDENT' : 'TYPE / DESCRIPTION',
+      col5: tab === 'incident' ? 'PRIORITY' : tab === 'dispatch' ? 'TEAM' : tab === 'audit' ? 'RECORDED ACTOR' : 'LOCATION',
+      rows, empty: rows.length === 0, emptyTitle: q ? 'No matching records' : 'No records to display', emptyMsg: q ? 'No records match the current search.' : 'No records were returned in this scope.',
+      shown: rows.length + ' shown · ' + all.length + ' returned in scope',
+      hasSel: !!cur, noSel: !cur,
+      sel: { ref, title, kindLine, sc: cur ? SC[cur.st] : '#8594A7', stl: cur ? hum(cur.st).toUpperCase() : '', tint: cc.tint, ring: cc.ring, accent: cc.accent, d: cc.d },
+      infoTitle, facts: facts.map(([k, v]) => ({ k, v: String(v) })), desc, related, hasRelated: related.length > 0,
+      tlTitle: cur && cur.kind === 'audit' ? 'RETURNED AUDIT TIMELINE' : 'EVENT TIMELINE', timeline, prov
+    };
+  }
+}
+</script>
+</body>
+</html>

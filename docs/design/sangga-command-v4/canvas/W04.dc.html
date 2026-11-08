@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C04 Dispatches</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{cw}}px; height: {{ch}}px; display: grid; grid-template-columns: {{cols}}; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #F5F7FB; font-variant-numeric: tabular-nums">
+
+  <section aria-label="Dispatch register" style="display: flex; flex-direction: column; min-height: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+    <header style="padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.05)">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start">
+        <div>
+          <h1 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: -.01em">Dispatches</h1>
+          <p style="margin: 2px 0 0; font-size: 12px; color: #8594A7">Response assignments and their lifecycle</p>
+        </div>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1"><span style="font-size: 22px; font-weight: 500">{{total}}</span><span style="font-size: 10.5px; color: #8594A7; margin-top: 4px">total</span></span>
+      </div>
+      <label style="position: relative; display: block">
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search dispatches</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8594A7" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 11px; top: 10px"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M21 21l-5-5"></path></svg>
+        <input type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Search dispatch, incident, team or unit…" style="width: 100%; height: 34px; box-sizing: border-box; padding: 0 12px 0 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.08); background: rgba(7,9,13,.5); color: #F5F7FB; font: 400 12.5px/16px Inter, system-ui, sans-serif; outline-color: #268CFF">
+      </label>
+      <div style="display: flex; gap: 8px; align-items: flex-end">
+        <label style="flex: 1; display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: #8594A7">Status
+          <select value="{{fSt}}" onChange="{{onFSt}}" style="height: 32px; padding: 0 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: #0B1017; color: #F5F7FB; font: 400 12.5px/16px Inter, system-ui, sans-serif; outline-color: #268CFF">
+            <sc-for list="{{stOptions}}" as="o" hint-placeholder-count="7"><option value="{{o.v}}">{{o.t}}</option></sc-for>
+          </select>
+        </label>
+        <button onClick="{{refresh}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #DCE3EC; font: 500 12.5px/16px Inter, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 7px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16 M8 16H3v5"></path></svg>Refresh</button>
+      </div>
+    </header>
+    <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #1E2A38 transparent; padding: 6px 8px 10px">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <div style="margin-top: 8px">
+          <div style="display: flex; align-items: baseline; gap: 8px; padding: 6px 8px 8px">
+            <h2 style="margin: 0; font-size: 12.5px; font-weight: 600">{{g.title}}</h2>
+            <span style="font-size: 11.5px; color: #8594A7">{{g.count}}</span>
+            <span style="margin-left: auto; font-size: 11px; color: #8594A7">{{g.sub}}</span>
+          </div>
+          <div role="list" style="display: flex; flex-direction: column; gap: 3px">
+            <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2">
+              <div role="listitem">
+                <button onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" aria-label="{{r.aria}}" style="width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 11px; border-radius: 10px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: #F5F7FB; text-align: left; cursor: pointer; font-family: inherit">
+                  <span style="width: 34px; height: 34px; border-radius: 17px; border: 1px solid {{r.ring}}; background: {{r.tint}}; color: {{r.accent}}; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span>
+                  <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 13px; font-weight: 600; letter-spacing: .01em">{{r.id}}</span>
+                    <span style="font-size: 12.5px; color: #DCE3EC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span>
+                    <span style="font-size: 11.5px; color: #8594A7">{{r.inc}} · {{r.team}}</span>
+                  </span>
+                  <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+                    <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{r.tc}}; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{r.tc}}"></span>{{r.stl}}</span>
+                    <span style="font-size: 11.5px; color: #8594A7">{{r.time}}</span>
+                  </span>
+                </button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <footer style="padding: 10px 16px; border-top: 1px solid rgba(255,255,255,.05); display: flex; justify-content: space-between; font-size: 11.5px; color: #8594A7"><span>{{refreshed}}</span><span>Times in PHT</span></footer>
+  </section>
+
+  <div style="display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #1E2A38 transparent">
+    <section aria-label="Selected dispatch" style="flex: none; display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+      <span style="width: 52px; height: 52px; border-radius: 26px; border: 1px solid {{sel.ring}}; background: radial-gradient(circle at 50% 30%, {{sel.tintHi}} 0%, {{sel.tint}} 100%); color: {{sel.accent}}; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sel.d}}"></path></svg></span>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.01em">{{sel.id}}</h2>
+          <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 11px; letter-spacing: .12em; font-weight: 600; color: {{sel.tc}}"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{sel.tc}}; box-shadow: 0 0 0 3px {{sel.th}}"></span>{{sel.stl}}</span>
+        </div>
+        <span style="font-size: 13px; color: #B6C1D0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">For {{sel.title}} · {{sel.inc}} · {{sel.typeLabel}}</span>
+      </div>
+      <div style="display: flex; gap: 0; flex: none">
+        <span style="display: flex; flex-direction: column; gap: 2px; padding: 0 18px; border-left: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; color: #8594A7">Requested</span><span style="font-size: 13px">{{sel.req}}</span></span>
+        <span style="display: flex; flex-direction: column; gap: 2px; padding: 0 18px; border-left: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; color: #8594A7">Last updated</span><span style="font-size: 13px">{{sel.upd}}</span></span>
+        <span style="display: flex; flex-direction: column; gap: 2px; padding: 0 0 0 18px; border-left: 1px solid rgba(255,255,255,.07)"><span style="font-size: 11px; color: #8594A7">Linked incident</span><button onClick="{{openIncident}}" style="height: 18px; padding: 0; border: 0; background: transparent; color: #8CC4FF; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer; text-align: left">{{sel.inc}}</button></span>
+      </div>
+    </section>
+
+    <div style="flex: none; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <section aria-label="Assigned response" style="border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.62) 0%, rgba(11,16,23,.58) 100%); padding: 16px 18px">
+          <h3 style="margin: 0 0 4px; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">ASSIGNED RESPONSE</h3>
+          <dl style="margin: 0">
+            <sc-for list="{{assigned}}" as="a" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: {{a.sep}}">
+                <dt style="font-size: 12.5px; color: #8594A7">{{a.k}}</dt>
+                <dd style="margin: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13.5px; font-weight: 600; color: {{a.c}}">{{a.v}}</span><span style="font-size: 12px; color: #8594A7">{{a.s}}</span></dd>
+              </div>
+            </sc-for>
+          </dl>
+        </section>
+        <section aria-label="Dispatch lifecycle" style="border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.62) 0%, rgba(11,16,23,.58) 100%); padding: 16px 18px 18px">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px">
+            <h3 style="margin: 0; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">DISPATCH LIFECYCLE</h3>
+            <sc-if value="{{cancelled}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: #8594A7"><span style="width: 6px; height: 6px; border-radius: 3px; background: #8594A7"></span>CANCELLED · SEPARATE TERMINAL STATE</span></sc-if>
+          </div>
+          <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+            <sc-for list="{{life}}" as="l" hint-placeholder-count="5">
+              <li style="display: flex; flex-direction: column; gap: 8px">
+                <span style="display: flex; align-items: center">
+                  <span style="width: 14px; height: 14px; border-radius: 7px; box-sizing: border-box; border: 1.5px {{l.ringStyle}} {{l.ring}}; background: {{l.bg}}; box-shadow: {{l.halo}}; flex: none"></span>
+                  <sc-if value="{{l.hasLine}}" hint-placeholder-val="{{true}}"><span style="flex: 1; height: 0; border-top: 1px {{l.lineStyle}} {{l.lineColor}}; margin: 0 6px"></span></sc-if>
+                </span>
+                <span style="font-size: 12.5px; font-weight: {{l.w}}; color: {{l.color}}">{{l.label}}</span>
+                <span style="font-size: 11.5px; color: #8594A7">{{l.time}}</span>
+              </li>
+            </sc-for>
+          </ol>
+        </section>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <section aria-label="Next authorized action" style="border-radius: 12px; border: 1px solid {{act.border}}; background: {{act.bg}}; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+          <h3 style="margin: 0; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8CC4FF">NEXT AUTHORIZED ACTION</h3>
+          <p style="margin: 0; font-size: 13px; line-height: 19px; color: #DCE3EC">{{act.text}}</p>
+          <sc-if value="{{act.hasButton}}" hint-placeholder-val="{{true}}">
+            <button onClick="{{progress}}" style="height: 38px; border-radius: 8px; border: 1px solid rgba(120,170,255,.30); background: linear-gradient(180deg, #2468C8 0%, #1A55A8 100%); color: #FFFFFF; font: 600 13.5px/18px Inter, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 8px 20px rgba(12,40,90,.32)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5h11v9.5H2z M13 9.5h4.2l3.8 3.6V16h-8z M6 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M17 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>{{act.label}}
+            </button>
+            <span style="font-size: 11.5px; color: #8594A7">{{act.note}}</span>
+          </sc-if>
+          <sc-if value="{{act.hasLink}}" hint-placeholder-val="{{false}}">
+            <button onClick="{{openLive}}" style="height: 34px; align-self: flex-start; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: #F5F7FB; font: 500 12.5px/16px Inter, system-ui, sans-serif; cursor: pointer">Open Live Operations</button>
+          </sc-if>
+        </section>
+        <section aria-label="Linked incident" style="border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.62) 0%, rgba(11,16,23,.58) 100%); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+          <h3 style="margin: 0; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">LINKED INCIDENT</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 11.5px; color: #8594A7">{{sel.inc}} · {{sel.typeLabel}}</span><span style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sel.title}}</span></span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{sel.pc}}; flex: none">{{sel.pr}}</span>
+          </div>
+          <button onClick="{{openIncident}}" style="height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); color: #DCE3EC; font: 500 12.5px/16px Inter, system-ui, sans-serif; cursor: pointer">Open incident in Incidents</button>
+        </section>
+        <section aria-label="Dispatch activity" style="border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.62) 0%, rgba(11,16,23,.58) 100%); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <h3 style="margin: 0 0 4px; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">DISPATCH ACTIVITY</h3>
+          <span style="font-size: 13px; font-weight: 600">{{activity.title}}</span>
+          <span style="font-size: 12px; color: #8594A7">{{activity.sub}}</span>
+        </section>
+      </div>
+    </div>
+
+    <section aria-label="Resource allocations" style="flex: none; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.62) 0%, rgba(11,16,23,.58) 100%); padding: 16px 18px">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px">
+        <h3 style="margin: 0; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">RESOURCE ALLOCATIONS · {{allocCount}}</h3>
+        <button onClick="{{openResources}}" style="height: 26px; padding: 0; border: 0; background: transparent; color: #8CC4FF; font: 500 12px/16px Inter, system-ui, sans-serif; cursor: pointer">View resources</button>
+      </div>
+      <sc-if value="{{hasAlloc}}" hint-placeholder-val="{{true}}">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{allocs}}" as="a" hint-placeholder-count="2">
+            <div style="padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.07); background: rgba(7,9,13,.35); display: flex; flex-direction: column; gap: 4px">
+              <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 13px; font-weight: 600">{{a.name}}</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{a.c}}; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{a.c}}"></span>{{a.st}}</span></span>
+              <span style="font-size: 11.5px; color: #8594A7">{{a.ref}}</span>
+              <span style="font-size: 12.5px; color: #DCE3EC">{{a.q}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{noAlloc}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 12.5px; color: #8594A7">No reserved or issued resources are recorded for this dispatch.</p></sc-if>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cw":{"editor":"int","default":1816},"ch":{"editor":"int","default":996},"nav":{"editor":null},"toast":{"editor":null},"focus":{"editor":null},"rkey":{"editor":null},"$preview":{"width":1816,"height":996}}'>
+const A = { MEDICAL: [255, 77, 94], FIRE: [255, 122, 69], TRAFFIC: [246, 178, 64], NATURAL_DISASTER: [44, 203, 205], HAZARD: [155, 123, 255] };
+const D = {
+  MEDICAL: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27',
+  FIRE: 'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z',
+  TRAFFIC: 'M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2 M9 17h6 M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  NATURAL_DISASTER: 'M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1',
+  HAZARD: 'M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3 M12 9v4 M12 17h.01'
+};
+const TL = { MEDICAL: 'Medical Emergency', FIRE: 'Fire & Smoke', TRAFFIC: 'Traffic Accident', NATURAL_DISASTER: 'Natural Disaster', HAZARD: 'Hazard / Utility' };
+function cat(k) { const a = A[k]; const r = (o) => 'rgba(' + a.join(',') + ',' + o + ')'; return { accent: 'rgb(' + a.join(',') + ')', tint: r(.10), tintHi: r(.22), ring: r(.34), d: D[k], typeLabel: TL[k] }; }
+const LIFE = ['RECOMMENDED', 'APPROVED', 'EN_ROUTE', 'ARRIVED', 'COMPLETED'];
+const LBL = { RECOMMENDED: 'Recommended', APPROVED: 'Approved', EN_ROUTE: 'En route', ARRIVED: 'Arrived', COMPLETED: 'Completed', CANCELLED: 'Cancelled' };
+const SC = { RECOMMENDED: ['#E9BD6C', 'rgba(217,163,74,.16)'], APPROVED: ['#7AB8FF', 'rgba(38,140,255,.18)'], EN_ROUTE: ['#5AA9FF', 'rgba(38,140,255,.18)'], ARRIVED: ['#2CCBCD', 'rgba(44,203,205,.16)'], COMPLETED: ['#55B896', 'rgba(85,184,150,.16)'], CANCELLED: ['#8594A7', 'rgba(133,148,167,.16)'] };
+const NEXT = { APPROVED: ['Mark En Route', 'EN_ROUTE'], EN_ROUTE: ['Mark Arrived', 'ARRIVED'], ARRIVED: ['Mark Complete', 'COMPLETED'] };
+const PRC = { LOW: '#8594A7', MEDIUM: '#B6C1D0', HIGH: '#F2A33A', CRITICAL: '#FF4D5E' };
+const DSP = [
+  { id: 'SIM-DSP-005', st: 'RECOMMENDED', inc: 'SIM-INC-013', cat: 'MEDICAL', pr: 'CRITICAL', title: 'Medical emergency in Batasan', team: ['SIM-TEAM-07', 'Medical Response – District 1'], resp: ['Not assigned', 'Assigned at approval'], veh: ['Not assigned', 'Assigned at approval'], t: { RECOMMENDED: '6:47 PM' }, alloc: [] },
+  { id: 'SIM-DSP-006', st: 'RECOMMENDED', inc: 'SIM-INC-012', cat: 'HAZARD', pr: 'MEDIUM', title: 'Hazard on Commonwealth Ave', team: ['SIM-TEAM-06', 'HazMat Response'], resp: ['Not assigned', 'Assigned at approval'], veh: ['Not assigned', 'Assigned at approval'], t: { RECOMMENDED: '6:32 PM' }, alloc: [] },
+  { id: 'SIM-DSP-004', st: 'APPROVED', inc: 'SIM-INC-014', cat: 'FIRE', pr: 'HIGH', title: 'Residential fire in Project 6', team: ['SIM-TEAM-01', 'Fire Suppression – District 1'], resp: ['Synthetic Responder 1', 'SIM-RESP-1'], veh: ['SIM-VEH-1', 'Fire engine'], t: { RECOMMENDED: '5:12 PM', APPROVED: '7:02 PM' }, alloc: [['Emergency medical kit', 'SIM-STOCK-1 · KIT', '2 reserved · 0 issued', 'RESERVED', '#7AB8FF'], ['Drinking water', 'SIM-STOCK-3 · LITER', '4 reserved · 1 issued', 'PARTIALLY ISSUED', '#E9BD6C']] },
+  { id: 'SIM-DSP-008', st: 'EN_ROUTE', inc: 'SIM-INC-010', cat: 'NATURAL_DISASTER', pr: 'MEDIUM', title: 'Flooding at Pasong Tamo', team: ['SIM-TEAM-08', 'Rescue Support'], resp: ['Synthetic Responder 3', 'SIM-RESP-3'], veh: ['SIM-VEH-3', 'Rescue truck'], t: { RECOMMENDED: '4:40 PM', APPROVED: '5:10 PM', EN_ROUTE: '6:02 PM' }, alloc: [['Shelter set', 'SIM-STOCK-4 · SET', '2 reserved · 2 issued', 'ISSUED', '#55B896']] },
+  { id: 'SIM-DSP-009', st: 'ARRIVED', inc: 'SIM-INC-011', cat: 'TRAFFIC', pr: 'HIGH', title: 'Vehicle collision at Elliptical Road', team: ['SIM-TEAM-02', 'Medical Response – District 2'], resp: ['Synthetic Responder 2', 'SIM-RESP-2'], veh: ['SIM-VEH-2', 'Ambulance'], t: { RECOMMENDED: '5:28 PM', APPROVED: '5:31 PM', EN_ROUTE: '5:33 PM', ARRIVED: '5:47 PM' }, alloc: [['Emergency medical kit', 'SIM-STOCK-1 · KIT', '1 reserved · 1 issued', 'ISSUED', '#55B896']] },
+  { id: 'SIM-DSP-002', st: 'COMPLETED', inc: 'SIM-INC-009', cat: 'FIRE', pr: 'LOW', title: 'Grass fire near La Mesa', team: ['SIM-TEAM-04', 'Fire Suppression – District 4'], resp: ['Synthetic Responder 4', 'SIM-RESP-4'], veh: ['Not recorded', ''], t: { RECOMMENDED: '3:45 PM', APPROVED: '3:47 PM', EN_ROUTE: '3:50 PM', ARRIVED: '4:05 PM', COMPLETED: '4:51 PM' }, alloc: [] },
+  { id: 'SIM-DSP-003', st: 'CANCELLED', inc: 'SIM-INC-007', cat: 'HAZARD', pr: 'MEDIUM', title: 'Downed electric post in Fairview', team: ['SIM-TEAM-06', 'HazMat Response'], resp: ['Not recorded', ''], veh: ['Not recorded', ''], t: { RECOMMENDED: '2:16 PM', APPROVED: '2:18 PM', CANCELLED: '2:44 PM' }, alloc: [] }
+];
+class Component extends DCLogic {
+  componentDidUpdate(prev) {
+    if (prev.rkey !== this.props.rkey) this.setState({ sel: undefined, over: {}, q: '', fSt: 'ALL', refreshed: null });
+    if (prev.focus !== this.props.focus && this.props.focus) this.setState({ sel: String(this.props.focus).split('#')[0], q: '', fSt: 'ALL' });
+  }
+  renderVals() {
+    const P = this.props; const s = this.state || {};
+    const cw = parseInt(P.cw, 10) || 1816; const ch = parseInt(P.ch, 10) || 996;
+    const regW = cw >= 1600 ? 560 : cw >= 1200 ? 440 : 360;
+    const over = s.over || {};
+    const all = DSP.map((d) => Object.assign({}, d, over[d.id] || {}));
+    const fSt = s.fSt || 'ALL'; const q = (s.q || '').toLowerCase();
+    const vis = all.filter((d) => (fSt === 'ALL' || d.st === fSt) && (!q || (d.id + ' ' + d.inc + ' ' + d.title + ' ' + d.team.join(' ') + ' ' + d.veh.join(' ')).toLowerCase().indexOf(q) >= 0));
+    const focusId = P.focus ? String(P.focus).split('#')[0] : null;
+    const selId = s.sel || focusId || 'SIM-DSP-004';
+    const cur = all.find((d) => d.id === selId) || all[2];
+    const row = (d) => {
+      const on = d.id === cur.id; const last = d.t[d.st];
+      return Object.assign(cat(d.cat), {
+        id: d.id, title: d.title, inc: d.inc, team: d.team[0], stl: LBL[d.st].toUpperCase(), tc: SC[d.st][0], time: last,
+        pick: () => this.setState({ sel: d.id }), pressed: String(on), aria: d.id + ', ' + LBL[d.st] + ', ' + d.title,
+        border: on ? 'rgba(38,140,255,.48)' : 'transparent', bg: on ? 'rgba(38,140,255,.09)' : 'transparent'
+      });
+    };
+    const g1 = vis.filter((d) => d.st === 'RECOMMENDED'), g2 = vis.filter((d) => ['APPROVED', 'EN_ROUTE', 'ARRIVED'].indexOf(d.st) >= 0), g3 = vis.filter((d) => ['COMPLETED', 'CANCELLED'].indexOf(d.st) >= 0);
+    const groups = [
+      { title: 'Pending / Recommended', sub: 'Awaiting operator review', list: g1 },
+      { title: 'Active assignments', sub: 'Approved and in progress', list: g2 },
+      { title: 'Completed / Cancelled', sub: 'Terminal, read-only here', list: g3 }
+    ].filter((g) => g.list.length).map((g) => ({ title: g.title, sub: g.sub, count: String(g.list.length), rows: g.list.map(row) }));
+    const cancelled = cur.st === 'CANCELLED';
+    const reached = cancelled ? LIFE.indexOf('APPROVED') : LIFE.indexOf(cur.st);
+    const life = LIFE.map((k, i) => {
+      const done = i <= reached; const isCur = !cancelled && i === reached && k !== 'COMPLETED';
+      return {
+        label: LBL[k], time: cur.t[k] ? cur.t[k] + ' · Oct 27' : 'Awaiting', w: isCur ? 600 : 500, color: done ? '#F5F7FB' : '#8594A7',
+        ring: isCur ? '#268CFF' : done ? '#55B896' : 'rgba(182,193,208,.35)', ringStyle: done ? 'solid' : 'dashed',
+        bg: isCur ? 'rgba(38,140,255,.25)' : done ? '#55B896' : 'transparent', halo: isCur ? '0 0 0 4px rgba(38,140,255,.18)' : 'none',
+        hasLine: i < LIFE.length - 1, lineStyle: i < reached ? 'solid' : 'dashed', lineColor: i < reached ? 'rgba(85,184,150,.55)' : 'rgba(182,193,208,.22)'
+      };
+    });
+    const nx = NEXT[cur.st];
+    let act;
+    if (nx) act = { hasButton: true, hasLink: false, label: nx[0], note: 'Records ' + LBL[nx[1]].toUpperCase() + ' in the dispatch lifecycle. Simulated in this prototype.', text: 'Confirm the team’s actual progress before updating this dispatch.', border: 'rgba(38,140,255,.32)', bg: 'linear-gradient(180deg, rgba(20,40,66,.55) 0%, rgba(12,22,36,.55) 100%)' };
+    else if (cur.st === 'RECOMMENDED') act = { hasButton: false, hasLink: true, text: 'Approval and resource reservation are managed in the Live Operations deep controls.', border: 'rgba(255,255,255,.08)', bg: 'linear-gradient(180deg, rgba(18,26,36,.62) 0%, rgba(11,16,23,.58) 100%)' };
+    else act = { hasButton: false, hasLink: false, text: 'This dispatch is terminal and read-only here.', border: 'rgba(255,255,255,.08)', bg: 'linear-gradient(180deg, rgba(18,26,36,.62) 0%, rgba(11,16,23,.58) 100%)' };
+    const lastKey = cur.st; const lastT = cur.t[lastKey];
+    const nav = (ws, id) => () => { if (P.nav) P.nav(ws, id); };
+    return {
+      cw, ch, cols: regW + 'px minmax(0, 1fr)', total: all.length, q: s.q || '', onQ: (e) => this.setState({ q: e.target.value }),
+      fSt, onFSt: (e) => this.setState({ fSt: e.target.value }),
+      stOptions: ['ALL'].concat(LIFE, ['CANCELLED']).map((k) => ({ v: k, t: k === 'ALL' ? 'All statuses' : LBL[k] })),
+      refresh: () => { this.setState({ refreshed: 'Refreshed just now (simulated)' }); },
+      refreshed: s.refreshed || 'Snapshot 7:34 PM',
+      groups,
+      sel: Object.assign(cat(cur.cat), { id: cur.id, title: cur.title, inc: cur.inc, stl: LBL[cur.st].toUpperCase(), tc: SC[cur.st][0], th: SC[cur.st][1], req: cur.t.RECOMMENDED + ' · Oct 27', upd: lastT + ' · Oct 27', pr: cur.pr, pc: PRC[cur.pr] }),
+      assigned: [
+        { k: 'Team', v: cur.team[0], s: cur.team[1], c: '#F5F7FB' },
+        { k: 'Responder / unit', v: cur.resp[0], s: cur.resp[1], c: cur.resp[0].indexOf('Not') === 0 ? '#8594A7' : '#F5F7FB' },
+        { k: 'Vehicle', v: cur.veh[0], s: cur.veh[1], c: cur.veh[0].indexOf('Not') === 0 ? '#8594A7' : '#F5F7FB' },
+        { k: 'Dispatch type', v: TL[cur.cat], s: '', c: '#F5F7FB' }
+      ].map((a, i) => Object.assign(a, { sep: i < 3 ? '1px solid rgba(255,255,255,.05)' : '0' })),
+      life, cancelled, act,
+      activity: { title: 'Status changed to ' + LBL[lastKey], sub: lastT + ' · Oct 27 · ' + (over[cur.id] ? 'Demo Operator · simulated' : 'synthetic-operator') },
+      allocs: cur.alloc.map(([name, ref, qq, st, c]) => ({ name, ref, q: qq, st, c })), allocCount: String(cur.alloc.length), hasAlloc: cur.alloc.length > 0, noAlloc: cur.alloc.length === 0,
+      progress: () => {
+        if (!nx) return;
+        const t = Object.assign({}, cur.t); t[nx[1]] = '7:35 PM';
+        const o = Object.assign({}, over); o[cur.id] = { st: nx[1], t };
+        this.setState({ over: o });
+        if (P.toast) P.toast('Simulated: ' + cur.id + ' marked ' + LBL[nx[1]] + '. No dispatch update was sent.');
+      },
+      openIncident: nav('c03', cur.inc), openLive: nav('c01'), openResources: nav('c05')
+    };
+  }
+}
+</script>
+</body>
+</html>

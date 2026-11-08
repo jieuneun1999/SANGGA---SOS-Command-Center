@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C05 Resources</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{cw}}px; height: {{ch}}px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #F5F7FB; font-variant-numeric: tabular-nums">
+
+  <section aria-label="Readiness summary" style="flex: none; display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); align-items: center; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+    <div style="padding: 16px 20px">
+      <h1 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -.01em">Resources</h1>
+      <p style="margin: 2px 0 0; font-size: 12px; line-height: 17px; color: #8594A7">Operational availability of response teams, vehicles, equipment and supplies</p>
+    </div>
+    <sc-for list="{{metrics}}" as="m" hint-placeholder-count="4">
+      <div style="padding: 14px 20px; border-left: 1px solid rgba(255,255,255,.06); display: flex; flex-direction: column; gap: 3px">
+        <span style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: -.02em">{{m.v}}</span><span style="font-size: 12.5px; font-weight: 500; color: #DCE3EC">{{m.label}}</span></span>
+        <span style="font-size: 11.5px; color: #8594A7">{{m.sub}}</span>
+      </div>
+    </sc-for>
+  </section>
+
+  <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: {{cols}}; gap: 12px">
+    <section aria-label="Resource register" style="display: flex; flex-direction: column; min-height: 0; min-width: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+      <div role="tablist" aria-label="Resource category" style="flex: none; display: flex; gap: 4px; padding: 0 12px; border-bottom: 1px solid rgba(255,255,255,.06)">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+          <button role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 46px; padding: 0 14px; border: 0; border-bottom: 2px solid {{t.line}}; margin-bottom: -1px; background: transparent; color: {{t.color}}; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}<span style="font-size: 11px; color: #8594A7">{{t.count}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="flex: none; display: flex; gap: 8px; padding: 12px 14px; align-items: flex-end">
+        <label style="position: relative; flex: 1; display: block">
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search {{tabLabel}}</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8594A7" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 11px; top: 9px"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M21 21l-5-5"></path></svg>
+          <input type="search" value="{{q}}" onChange="{{onQ}}" placeholder="{{placeholder}}" style="width: 100%; height: 32px; box-sizing: border-box; padding: 0 12px 0 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.08); background: rgba(7,9,13,.5); color: #F5F7FB; font: 400 12.5px/16px Inter, system-ui, sans-serif; outline-color: #268CFF">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #8594A7; width: 180px">{{filterLabel}}
+          <select value="{{f}}" onChange="{{onF}}" style="height: 32px; padding: 0 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: #0B1017; color: #F5F7FB; font: 400 12.5px/16px Inter, system-ui, sans-serif; outline-color: #268CFF">
+            <sc-for list="{{fOptions}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.t}}</option></sc-for>
+          </select>
+        </label>
+        <button onClick="{{reset}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: transparent; color: {{resetColor}}; font: 500 12.5px/16px Inter, system-ui, sans-serif; cursor: pointer">Reset</button>
+      </div>
+      <div role="table" aria-label="{{tabLabel}}" style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+        <div role="row" style="flex: none; display: grid; grid-template-columns: {{gtc}}; gap: 24px; padding: 0 30px 9px 16px; border-bottom: 1px solid rgba(255,255,255,.06)">
+          <sc-for list="{{heads}}" as="h" hint-placeholder-count="5"><span role="columnheader" style="font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7; text-align: {{h.align}}">{{h.t}}</span></sc-for>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #1E2A38 transparent; padding: 6px 8px">
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+            <button role="row" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" aria-label="{{r.aria}}" style="width: 100%; display: grid; grid-template-columns: {{gtc}}; gap: 24px; align-items: center; padding: 10px 22px 10px 8px; margin-bottom: 2px; border-radius: 10px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: #F5F7FB; text-align: left; cursor: pointer; font-family: inherit">
+              <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5">
+                <span role="cell" style="min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: {{c.items}}">
+                  <sc-if value="{{c.first}}" hint-placeholder-val="{{false}}">
+                    <span style="display: flex; align-items: center; gap: 11px; min-width: 0">
+                      <span style="width: 32px; height: 32px; border-radius: 16px; border: 1px solid rgba(90,169,255,.28); background: rgba(38,140,255,.08); color: #8CC4FF; display: flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg></span>
+                      <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 13px; font-weight: 600">{{c.v}}</span><span style="font-size: 12px; color: #B6C1D0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.s}}</span></span>
+                    </span>
+                  </sc-if>
+                  <sc-if value="{{c.tag}}" hint-placeholder-val="{{false}}">
+                    <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{c.color}}; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{c.color}}"></span>{{c.v}}</span>
+                  </sc-if>
+                  <sc-if value="{{c.text}}" hint-placeholder-val="{{true}}">
+                    <span style="font-size: {{c.size}}; font-weight: {{c.weight}}; color: {{c.color}}">{{c.v}}</span>
+                    <sc-if value="{{c.hasSub}}" hint-placeholder-val="{{false}}"><span style="font-size: 11.5px; color: #8594A7">{{c.s}}</span></sc-if>
+                  </sc-if>
+                </span>
+              </sc-for>
+            </button>
+          </sc-for>
+          <sc-if value="{{noRows}}" hint-placeholder-val="{{false}}"><p style="margin: 24px 12px; font-size: 12.5px; color: #8594A7; text-align: center">No records match this search.</p></sc-if>
+        </div>
+      </div>
+      <footer style="flex: none; padding: 10px 16px; border-top: 1px solid rgba(255,255,255,.05); display: flex; justify-content: space-between; font-size: 11.5px; color: #8594A7"><span>{{shown}}</span><span>Read-only snapshot</span></footer>
+    </section>
+
+    <aside aria-label="Selected asset" style="display: flex; flex-direction: column; min-height: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.065); background: linear-gradient(180deg, rgba(18,26,36,.66) 0%, rgba(11,16,23,.62) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.035)">
+      <header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.05)">
+        <h2 style="margin: 0; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">SELECTED ASSET</h2>
+        <span style="font-size: 11.5px; color: #8594A7">{{insp.kind}}</span>
+      </header>
+      <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 16px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="width: 46px; height: 46px; border-radius: 23px; border: 1px solid rgba(90,169,255,.30); background: radial-gradient(circle at 50% 30%, rgba(38,140,255,.22) 0%, rgba(38,140,255,.08) 100%); color: #8CC4FF; display: flex; align-items: center; justify-content: center; flex: none"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{iconD}}"></path></svg></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; line-height: 22px; font-weight: 600">{{insp.ref}}</span><span style="font-size: 12.5px; color: #B6C1D0">{{insp.name}}</span></span>
+          <sc-if value="{{insp.hasTag}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{insp.tc}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{insp.tc}}; box-shadow: 0 0 0 3px {{insp.th}}"></span>{{insp.tag}}</span></sc-if>
+        </div>
+        <div>
+          <h3 style="margin: 0 0 4px; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">{{insp.detailTitle}}</h3>
+          <dl style="margin: 0">
+            <sc-for list="{{insp.rows}}" as="d" hint-placeholder-count="6">
+              <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.05)"><dt style="font-size: 12px; color: #8594A7">{{d.k}}</dt><dd style="margin: 0; font-size: 12.5px">{{d.v}}</dd></div>
+            </sc-for>
+          </dl>
+        </div>
+        <sc-if value="{{isTeams}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h3 style="margin: 0 0 4px; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">ASSIGNMENT READINESS</h3>
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: {{insp.readyColor}}"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{insp.readyColor}}"></span>{{insp.ready}}</span>
+            <span style="font-size: 12px; color: #8594A7">{{insp.readySub}}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h3 style="margin: 0; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">RETURNED RESPONDERS</h3>
+            <sc-for list="{{insp.responders}}" as="p" hint-placeholder-count="4">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0"><span style="display: flex; flex-direction: column"><span style="font-size: 12.5px; font-weight: 500">{{p.n}}</span><span style="font-size: 11.5px; color: #8594A7">{{p.id}}</span></span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: #55B896"><span style="width: 6px; height: 6px; border-radius: 3px; background: #55B896"></span>AVAILABLE</span></div>
+            </sc-for>
+            <span style="font-size: 11.5px; color: #8594A7">{{insp.respNote}}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{isVehicles}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h3 style="margin: 0 0 4px; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">TEAM ASSOCIATION</h3>
+            <span style="font-size: 13px; font-weight: 600">{{insp.team}}</span>
+            <span style="font-size: 12px; color: #8594A7">{{insp.teamName}}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{isStock}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <h3 style="margin: 0; font-size: 10.5px; letter-spacing: .14em; font-weight: 600; color: #8594A7">RECORDED STOCK</h3>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 10px; border: 1px solid rgba(255,255,255,.07); background: rgba(7,9,13,.35)">
+              <sc-for list="{{insp.stock}}" as="q" hint-placeholder-count="3">
+                <div style="padding: 12px 14px; border-left: {{q.sep}}; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #8594A7">{{q.k}}</span><span style="font-size: 22px; line-height: 26px; font-weight: 500; color: {{q.c}}">{{q.v}}</span><span style="font-size: 11px; color: #8594A7">{{q.u}}</span></div>
+              </sc-for>
+            </div>
+            <span style="font-size: 11.5px; line-height: 17px; color: #8594A7">Read-only inventory. Reservations and issuance stay in the controlled dispatch workflow.</span>
+          </div>
+        </sc-if>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cw":{"editor":"int","default":1816},"ch":{"editor":"int","default":996},"nav":{"editor":null},"toast":{"editor":null},"rkey":{"editor":null},"$preview":{"width":1816,"height":996}}'>
+const IC = {
+  teams: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
+  vehicles: 'M2 6.5h11v9.5H2z M13 9.5h4.2l3.8 3.6V16h-8z M6 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M17 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  stock: 'M21 8 12 3 3 8v8l9 5 9-5z M3 8l9 5 9-5 M12 13v8'
+};
+const STC = { ACTIVE: '#55B896', AVAILABLE: '#55B896', DEPLOYED: '#5AA9FF', ASSIGNED: '#7AB8FF', 'EN ROUTE': '#5AA9FF', UNAVAILABLE: '#FF6A72', 'OUT OF SERVICE': '#FF6A72', INSPECTION: '#E9BD6C', MAINTENANCE: '#E9BD6C' };
+function halo(c) { const m = { '#55B896': 'rgba(85,184,150,.16)', '#5AA9FF': 'rgba(38,140,255,.18)', '#7AB8FF': 'rgba(38,140,255,.18)', '#FF6A72': 'rgba(255,106,114,.16)', '#E9BD6C': 'rgba(217,163,74,.16)' }; return m[c] || 'rgba(255,255,255,.1)'; }
+const TEAMS = [
+  ['SIM-TEAM-01', 'Fire Suppression – District 1', 'ACTIVE', 4, 1, '14.64892, 121.03241'], ['SIM-TEAM-02', 'Medical Response – District 2', 'DEPLOYED', 2, 1, '14.65192, 121.03641'],
+  ['SIM-TEAM-03', 'Urban Search & Rescue', 'ACTIVE', 6, 0, '14.65492, 121.04041'], ['SIM-TEAM-04', 'Fire Suppression – District 4', 'ACTIVE', 4, 0, '14.65792, 121.04441'],
+  ['SIM-TEAM-05', 'Flood Response – District 5', 'UNAVAILABLE', 0, 0, '14.66092, 121.04841'], ['SIM-TEAM-06', 'HazMat Response', 'ACTIVE', 4, 0, '14.66392, 121.05241'],
+  ['SIM-TEAM-07', 'Medical Response – District 1', 'ACTIVE', 3, 0, '14.66692, 121.05641'], ['SIM-TEAM-08', 'Rescue Support', 'DEPLOYED', 1, 1, '14.66992, 121.06041'],
+  ['SIM-TEAM-09', 'Community Response', 'INSPECTION', 0, 0, '14.67292, 121.06441']
+];
+const TEAMNAME = {}; TEAMS.forEach((t) => { TEAMNAME[t[0]] = t[1]; });
+const VEH = [
+  ['SIM-VEH-1', 'Fire engine', 'SIM-TEAM-01', 'ASSIGNED'], ['SIM-VEH-2', 'Ambulance', 'SIM-TEAM-02', 'ASSIGNED'], ['SIM-VEH-3', 'Rescue truck', 'SIM-TEAM-08', 'EN ROUTE'],
+  ['SIM-VEH-4', 'Utility vehicle', 'SIM-TEAM-04', 'AVAILABLE'], ['SIM-VEH-5', 'Water tanker', null, 'OUT OF SERVICE'], ['SIM-VEH-6', 'Support vehicle', null, 'INSPECTION']
+];
+const STOCK = [
+  ['SIM-STOCK-1', 'Emergency medical kit', 'Medical', 'KIT', 'SIM-TEAM-01', 40, 3], ['SIM-STOCK-2', 'Family food pack', 'Food', 'PACK', 'SIM-TEAM-01', 41, 0],
+  ['SIM-STOCK-3', 'Drinking water', 'Water', 'LITER', 'SIM-TEAM-01', 42, 4], ['SIM-STOCK-4', 'Shelter set', 'Shelter', 'SET', 'SIM-TEAM-08', 43, 2],
+  ['SIM-STOCK-5', 'Portable radio', 'Equipment', 'UNIT', 'SIM-TEAM-03', 44, 0], ['SIM-STOCK-6', 'General supplies', 'Other', 'BOX', 'SIM-TEAM-07', 45, 0],
+  ['SIM-STOCK-7', 'Unclassified stock', null, null, null, 46, 0]
+];
+const DEF = {
+  teams: { label: 'Response teams', kind: 'Response team', ph: 'Search team reference, name or status…', fl: 'Status', fo: ['ACTIVE', 'DEPLOYED', 'UNAVAILABLE', 'INSPECTION'], gtc: 'minmax(0, 2fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.2fr)',
+    heads: [['TEAM / REFERENCE', 'left'], ['CURRENT STATE', 'left'], ['AVAILABLE RESPONDERS', 'right'], ['ACTIVE DISPATCHES', 'right'], ['BASE LOCATION', 'left']] },
+  vehicles: { label: 'Vehicles', kind: 'Vehicle', ph: 'Search vehicle reference, type, team or status…', fl: 'Status', fo: ['AVAILABLE', 'ASSIGNED', 'EN ROUTE', 'OUT OF SERVICE', 'INSPECTION'], gtc: 'minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr)',
+    heads: [['VEHICLE / REFERENCE', 'left'], ['VEHICLE TYPE', 'left'], ['ASSOCIATED TEAM', 'left'], ['CURRENT STATE', 'left']] },
+  stock: { label: 'Equipment & supplies', kind: 'Equipment & supplies', ph: 'Search resource, category, holder or unit…', fl: 'Category', fo: ['Medical', 'Food', 'Water', 'Shelter', 'Equipment', 'Other'], gtc: 'minmax(0, 1.7fr) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, .7fr) minmax(0, .7fr) minmax(0, .8fr)',
+    heads: [['RESOURCE / REFERENCE', 'left'], ['CATEGORY / UNIT', 'left'], ['HOLDER', 'left'], ['ON HAND', 'right'], ['RESERVED', 'right'], ['AVAILABLE', 'right']] }
+};
+function txt(v, opts) { return Object.assign({ first: false, tag: false, text: true, v: String(v), s: '', hasSub: false, size: '13px', weight: 400, color: '#F5F7FB', items: 'flex-start' }, opts || {}); }
+class Component extends DCLogic {
+  componentDidUpdate(prev) { if (prev.rkey !== this.props.rkey) this.setState({ tab: 'teams', sel: {}, q: '', f: 'ALL' }); }
+  renderVals() {
+    const P = this.props; const s = this.state || {};
+    const cw = parseInt(P.cw, 10) || 1816; const ch = parseInt(P.ch, 10) || 996;
+    const iW = cw >= 1600 ? 400 : cw >= 1200 ? 340 : 290;
+    const tab = s.tab || 'teams'; const def = DEF[tab];
+    const q = (s.q || '').toLowerCase(); const f = s.f || 'ALL';
+    const sel = s.sel || {};
+    let recs, rows, insp;
+    if (tab === 'teams') {
+      recs = TEAMS.filter((t) => (f === 'ALL' || t[2] === f) && (!q || t.join(' ').toLowerCase().indexOf(q) >= 0));
+      const cur = TEAMS.find((t) => t[0] === (sel.teams || 'SIM-TEAM-01')) || TEAMS[0];
+      rows = recs.map((t) => ({ id: t[0], aria: t[0] + ', ' + t[1] + ', ' + t[2], cells: [
+        Object.assign(txt(t[0]), { first: true, text: false, s: t[1] }), Object.assign(txt(t[2]), { text: false, tag: true, color: STC[t[2]] }),
+        txt(t[3], { items: 'flex-end', size: '13.5px', weight: 500 }), txt(t[4], { items: 'flex-end', size: '13.5px', weight: 500, color: t[4] ? '#8CC4FF' : '#8594A7' }), txt(t[5], { size: '12.5px', color: '#B6C1D0' })
+      ] }));
+      const ready = cur[2] === 'ACTIVE' && cur[3] > 0;
+      insp = { kind: def.kind, ref: cur[0], name: cur[1], tag: cur[2], hasTag: true, tc: STC[cur[2]], th: halo(STC[cur[2]]), detailTitle: 'TEAM DETAILS',
+        rows: [{ k: 'Team reference', v: cur[0] }, { k: 'Team name', v: cur[1] }, { k: 'Current state', v: cur[2].charAt(0) + cur[2].slice(1).toLowerCase() }, { k: 'Available responders', v: String(cur[3]) }, { k: 'Active dispatches', v: String(cur[4]) }, { k: 'Base coordinates', v: cur[5] }],
+        ready: ready ? 'Ready for assignment' : 'Not ready for assignment', readyColor: ready ? '#55B896' : '#E9BD6C',
+        readySub: cur[3] + ' available responder' + (cur[3] === 1 ? '' : 's') + ' · ' + cur[4] + ' active dispatch' + (cur[4] === 1 ? '' : 'es') + '. Readiness considers team state, available responders and active dispatches.',
+        responders: Array.from({ length: Math.min(cur[3], 4) }, (_, i) => ({ n: 'Synthetic Responder ' + (i + 5), id: 'SIM-RESP-' + (i + 5) })),
+        respNote: cur[3] ? 'Available-only snapshot. This is not the complete team roster.' : 'No available responders returned for this team.' };
+    } else if (tab === 'vehicles') {
+      recs = VEH.filter((v) => (f === 'ALL' || v[3] === f) && (!q || v.join(' ').toLowerCase().indexOf(q) >= 0));
+      const cur = VEH.find((v) => v[0] === (sel.vehicles || 'SIM-VEH-1')) || VEH[0];
+      rows = recs.map((v) => ({ id: v[0], aria: v[0] + ', ' + v[1] + ', ' + v[3], cells: [
+        Object.assign(txt(v[0]), { first: true, text: false, s: 'Vehicle record' }), txt(v[1]),
+        v[2] ? txt(v[2], { weight: 600, hasSub: true, s: TEAMNAME[v[2]] }) : txt(v[3] === 'INSPECTION' ? 'Team unavailable' : 'Team unassigned', { color: '#8594A7' }),
+        Object.assign(txt(v[3]), { text: false, tag: true, color: STC[v[3]] })
+      ] }));
+      insp = { kind: def.kind, ref: cur[0], name: cur[1], tag: cur[3], hasTag: true, tc: STC[cur[3]], th: halo(STC[cur[3]]), detailTitle: 'VEHICLE DETAILS',
+        rows: [{ k: 'Vehicle reference', v: cur[0] }, { k: 'Vehicle type', v: cur[1] }, { k: 'Current state', v: cur[3].charAt(0) + cur[3].slice(1).toLowerCase() }, { k: 'Associated team', v: cur[2] || 'Not recorded' }],
+        team: cur[2] || 'No team association returned', teamName: cur[2] ? TEAMNAME[cur[2]] : 'The vehicle record has no associated team.' };
+    } else {
+      recs = STOCK.filter((x) => (f === 'ALL' || x[2] === f) && (!q || x.join(' ').toLowerCase().indexOf(q) >= 0));
+      const cur = STOCK.find((x) => x[0] === (sel.stock || 'SIM-STOCK-1')) || STOCK[0];
+      rows = recs.map((x) => ({ id: x[0], aria: x[0] + ', ' + x[1], cells: [
+        Object.assign(txt(x[0]), { first: true, text: false, s: x[1] }),
+        txt(x[2] || 'Classification unavailable', { hasSub: true, s: x[3] || 'Unit unavailable', color: x[2] ? '#F5F7FB' : '#8594A7' }),
+        txt(x[4] || 'Responder team', { weight: 600, hasSub: true, s: x[4] ? TEAMNAME[x[4]] : 'Holder name unavailable' }),
+        txt(x[5], { items: 'flex-end', size: '13.5px', weight: 500 }), txt(x[6], { items: 'flex-end', size: '13.5px', weight: 500, color: x[6] ? '#E9BD6C' : '#8594A7' }),
+        txt(x[5] - x[6], { items: 'flex-end', size: '13.5px', weight: 600, hasSub: true, s: x[3] || 'unit n/a' })
+      ] }));
+      const u = cur[3] || 'Unit unavailable';
+      insp = { kind: def.kind, ref: cur[0], name: cur[1], hasTag: false, detailTitle: 'STOCK DETAILS',
+        rows: [{ k: 'Resource reference', v: cur[0] }, { k: 'Resource name', v: cur[1] }, { k: 'Category', v: cur[2] || 'Classification unavailable' }, { k: 'Unit of measure', v: u }, { k: 'Holder', v: cur[4] || 'Not recorded' }, { k: 'Holder name', v: cur[4] ? TEAMNAME[cur[4]] : 'Not recorded' }, { k: 'Holder type', v: 'Responder team' }, { k: 'Last recorded update', v: 'Oct 27, 2026 · 7:42 PM PHT' }],
+        stock: [{ k: 'On hand', v: cur[5], u, c: '#F5F7FB', sep: '0' }, { k: 'Reserved', v: cur[6], u, c: cur[6] ? '#E9BD6C' : '#F5F7FB', sep: '1px solid rgba(255,255,255,.07)' }, { k: 'Available', v: cur[5] - cur[6], u, c: '#55B896', sep: '1px solid rgba(255,255,255,.07)' }] };
+    }
+    const selId = tab === 'teams' ? (sel.teams || 'SIM-TEAM-01') : tab === 'vehicles' ? (sel.vehicles || 'SIM-VEH-1') : (sel.stock || 'SIM-STOCK-1');
+    rows.forEach((r) => {
+      const on = r.id === selId; r.pressed = String(on);
+      r.border = on ? 'rgba(38,140,255,.48)' : 'transparent'; r.bg = on ? 'rgba(38,140,255,.09)' : 'transparent';
+      r.pick = () => { const n = Object.assign({}, sel); n[tab] = r.id; this.setState({ sel: n }); };
+      r.cells.forEach((c) => { c.icon = IC[tab]; });
+    });
+    const total = tab === 'teams' ? TEAMS.length : tab === 'vehicles' ? VEH.length : STOCK.length;
+    return {
+      cw, ch, cols: 'minmax(0, 1fr) ' + iW + 'px',
+      metrics: [{ v: 5, label: 'Ready response teams', sub: 'Within returned teams' }, { v: 4, label: 'Available responders', sub: 'Available records returned' }, { v: 1, label: 'Available vehicle', sub: 'Of 6 returned vehicles' }, { v: 7, label: 'Inventory records', sub: 'Across returned categories' }],
+      tabs: [['teams', 'Response Teams', TEAMS.length], ['vehicles', 'Vehicles', VEH.length], ['stock', 'Equipment & Supplies', STOCK.length]].map(([k, label, n]) => ({
+        label, count: String(n), d: IC[k], selected: String(tab === k), pick: () => this.setState({ tab: k, q: '', f: 'ALL' }), line: tab === k ? '#268CFF' : 'transparent', color: tab === k ? '#F5F7FB' : '#8594A7'
+      })),
+      tabLabel: def.label, placeholder: def.ph, filterLabel: def.fl, f, onF: (e) => this.setState({ f: e.target.value }),
+      fOptions: [{ v: 'ALL', t: tab === 'stock' ? 'All categories' : 'All statuses' }].concat(def.fo.map((o) => ({ v: o, t: o.charAt(0) + o.slice(1).toLowerCase() }))),
+      q: s.q || '', onQ: (e) => this.setState({ q: e.target.value }), reset: () => this.setState({ q: '', f: 'ALL' }), resetColor: (s.q || f !== 'ALL') ? '#DCE3EC' : '#5D6C7E',
+      gtc: def.gtc, heads: def.heads.map(([t, align]) => ({ t, align })), rows, noRows: rows.length === 0, iconD: IC[tab],
+      shown: 'Showing ' + rows.length + ' of ' + total + ' returned ' + def.label.toLowerCase(), insp,
+      isTeams: tab === 'teams', isVehicles: tab === 'vehicles', isStock: tab === 'stock'
+    };
+  }
+}
+</script>
+</body>
+</html>

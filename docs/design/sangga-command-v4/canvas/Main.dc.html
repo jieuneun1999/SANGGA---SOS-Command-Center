@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SANGGA Command V4 prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8CC4FF}a:hover{color:#B9DBFF}
+</style>
+</helmet>
+<div style="width: 2380px; height: 1160px; box-sizing: border-box; padding: 40px; display: flex; gap: 40px; background: #04060A; font-family: Inter, system-ui, sans-serif; color: #F5F7FB; -webkit-font-smoothing: antialiased">
+  <aside aria-label="Design review controls" style="width: 340px; flex: none; display: flex; flex-direction: column; gap: 22px; padding: 22px; box-sizing: border-box; border: 1px dashed rgba(255,255,255,.14); border-radius: 14px; background: #080B10; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; font-size: 10px; line-height: 14px; letter-spacing: .16em; font-weight: 600; color: #D9A34A"><span style="width: 6px; height: 6px; border-radius: 3px; background: #D9A34A"></span>DESIGN REVIEW ONLY</span>
+      <h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -.01em">SANGGA Command V4</h1>
+      <p style="margin: 0; font-size: 13px; line-height: 19px; color: #8594A7">This panel isn't part of the Command Center. The prototype uses synthetic fixtures modelled on the repo's SIM-* records. It has no live API, Oracle, Socket.IO or dispatch connection. Every action is simulated and nothing is recorded.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 11px; line-height: 14px; letter-spacing: .14em; font-weight: 600; color: #8594A7">WORKSPACE</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{jumps}}" as="j" hint-placeholder-count="7">
+          <button onClick="{{j.pick}}" aria-pressed="{{j.pressed}}" style="min-height: 38px; padding: 0 10px; border-radius: 8px; border: 1px solid {{j.border}}; background: {{j.bg}}; color: {{j.color}}; font: 500 12px/16px Inter, system-ui, sans-serif; text-align: left; cursor: pointer">{{j.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 11px; line-height: 14px; letter-spacing: .14em; font-weight: 600; color: #8594A7">VIEWPORT</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{vps}}" as="v" hint-placeholder-count="4">
+          <button onClick="{{v.pick}}" aria-pressed="{{v.pressed}}" style="min-height: 34px; border-radius: 8px; border: 1px solid {{v.border}}; background: {{v.bg}}; color: {{v.color}}; font: 500 12px/16px Inter, system-ui, sans-serif; cursor: pointer">{{v.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 11px; line-height: 14px; letter-spacing: .14em; font-weight: 600; color: #8594A7">REALTIME STATE (HEADER)</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{rts}}" as="r" hint-placeholder-count="2">
+          <button onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="min-height: 34px; border-radius: 8px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.color}}; font: 500 12px/16px Inter, system-ui, sans-serif; cursor: pointer">{{r.label}}</button>
+        </sc-for>
+      </div>
+      <button onClick="{{reset}}" style="min-height: 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: transparent; color: #B6C1D0; font: 500 12px/16px Inter, system-ui, sans-serif; cursor: pointer">Reset all simulated changes</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(255,255,255,.07); padding-top: 18px">
+      <span style="font-size: 11px; line-height: 14px; letter-spacing: .14em; font-weight: 600; color: #5AA9FF">{{note.code}} · CURRENT BUILD</span>
+      <div style="height: 158px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); background: #000">
+        <img src="{{note.img}}" alt="{{note.alt}}" style="width: 100%; height: 158px; object-fit: cover; object-position: top left">
+      </div>
+      <span style="font-size: 11px; line-height: 15px; color: #8594A7">Committed checkpoint render, codex/uxp02-2 evidence</span>
+      <span style="font-size: 11px; line-height: 14px; letter-spacing: .14em; font-weight: 600; color: #8594A7; margin-top: 6px">WHAT V4 CHANGES HERE</span>
+      <sc-for list="{{note.bullets}}" as="b" hint-placeholder-count="3">
+        <div style="display: flex; gap: 10px; font-size: 13px; line-height: 19px; color: #DCE3EC">
+          <span style="width: 5px; height: 5px; border-radius: 3px; background: #268CFF; margin-top: 7px; flex: none"></span>
+          <span>{{b}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </aside>
+  <main style="flex: 1; min-width: 0; display: flex; align-items: flex-start; justify-content: flex-start">
+    <dc-import name="App" ws="{{ws}}" w="{{w}}" h="{{h}}" rt="{{rt}}" rkey="{{rkey}}" on-ws="{{onWs}}" hint-size="1920px,1080px"></dc-import>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2380,"height":1160}}'>
+const WS = [
+  ['c01', 'C01 Live Operations'], ['c02', 'C02 Overview'], ['c03', 'C03 Incidents'], ['c04', 'C04 Dispatches'],
+  ['c05', 'C05 Resources'], ['c06', 'C06 Facilities'], ['c07', 'C07 History']
+];
+const VPS = [['1920', '1920 × 1080', 1920, 1080], ['1680', '1680 × 945', 1680, 945], ['1440', '1440 × 900', 1440, 900], ['1024', '1024 × 768', 1024, 768]];
+const IMG = {
+  c01: '/_blob/ae6ce87632466aa082e61852dcb1f9bc', c02: '/_blob/c200282773685db372c499bd6c553e22', c03: '/_blob/be694dc4d96dc26f1dbf6e0aa5aae065',
+  c04: '/_blob/54b4781e993759c557dd40d17661af39', c05: '/_blob/b2fd7235ddb1005ae116d0fd0c090449', c06: '/_blob/f085bbbc86dc338230e1e6cab29bc9d3', c07: '/_blob/857279d7ed92a1f935af97006dbd9845'
+};
+const NOTES = {
+  c01: ['The queue, map and inspector share one selection. The selected row, the map marker ring and the inspector header all use the same blue.', 'The inspector groups facts under quiet labels. Acknowledge report becomes the primary action only while a report is Received.', 'Map chrome is consolidated: one title chip, a compact control stack, a collapsible legend and one layer bar.'],
+  c02: ['The four KPIs share one translucent strip with tabular numerals and no tinted icon tiles.', 'Needs Attention and Active Responses use the same register row as the other workspaces.', 'Readiness bars are thinner, and each row explains its ratio.'],
+  c03: ['The register row carries a priority glyph and a status tag, which no longer look the same.', 'Selected-incident header, tabs and Overview panels sit on one material with less card nesting.', 'Incident Controls stay a fixed footer within the detail column.'],
+  c04: ['The selected dispatch identity leads, and the incident title moves to a secondary line.', 'Lifecycle steps and the single Next authorized action sit together.', 'Recommended, active and terminal groups use the same compact rows.'],
+  c05: ['The summary metrics become a slim strip, so the register gets the height.', 'Table columns align on numeric baselines, and states use dot tags.', 'The inspector keeps the same fields, grouped under hairline sections.'],
+  c06: ['The canonical hospital and shelter symbols are kept, sharper and quieter.', 'Register, marker and inspector selection all correspond.', 'Synthetic evacuation capacity stays clearly labelled.'],
+  c07: ['Read-only status is stated once, in the register header.', 'The timeline uses dot nodes, with actor and status change on separate lines.', 'Audit scope is tied to the selected source record.']
+};
+function chip(on) { return on ? { border: 'rgba(38,140,255,.6)', bg: 'rgba(38,140,255,.10)', color: '#F5F7FB' } : { border: 'rgba(255,255,255,.08)', bg: '#0B1017', color: '#B6C1D0' }; }
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const ws = s.ws || 'c01';
+    const vp = s.vp || '1920';
+    const rt = s.rt || 'ok';
+    const k = s.k || 0;
+    const v = VPS.find((x) => x[0] === vp) || VPS[0];
+    return {
+      ws, w: v[2], h: v[3], rt, rkey: String(k),
+      jumps: WS.map(([id, label]) => Object.assign({ label, pressed: String(ws === id), pick: () => this.setState({ ws: id }) }, chip(ws === id))),
+      vps: VPS.map(([id, label]) => Object.assign({ label, pressed: String(vp === id), pick: () => this.setState({ vp: id }) }, chip(vp === id))),
+      rts: [['ok', 'Connected'], ['attn', 'Attention']].map(([id, label]) => Object.assign({ label, pressed: String(rt === id), pick: () => this.setState({ rt: id }) }, chip(rt === id))),
+      reset: () => this.setState({ k: k + 1, ws: 'c01' }),
+      onWs: (id) => { if ((this.state || {}).ws !== id) this.setState({ ws: id }); },
+      note: { code: ws.toUpperCase(), img: IMG[ws], alt: 'Current ' + ws.toUpperCase() + ' render', bullets: NOTES[ws] }
+    };
+  }
+}
+</script>
+</body>
+</html>
