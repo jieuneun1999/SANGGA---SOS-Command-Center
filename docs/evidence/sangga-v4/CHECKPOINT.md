@@ -22,8 +22,8 @@
 ## Current State
 - Goal: implement Citizen M01–M07 and Command C01–C07 V4 references without functional change.
 - Active milestone: none promoted; lifecycle `M6_M8_ACTIVE_WIP_VALIDATION` unchanged.
-- Status: implemented, committed and pushed for owner review.
-- Current result state: ready for owner visual review; branch pushed and PR #1 open, not merged.
+- Status: DONE. PR #1 merged by owner authorization into design/sangga-command-v4-desktop-revamp at 1167c49 (2026-11-08T14:31Z).
+- Current result state: merged into the design branch; merged tree 0ee40f1 equals the tested head tree; main unchanged at 336d679.
 
 ## Verified Truth
 - Completed: Mobile V4 presentation, brand rasters, first-launch-only Welcome; Command V4 tokens, shell, shared tags, C01–C07 materials, basemap paint and markers; before/after/reference boards.
@@ -34,10 +34,10 @@
 - Exercised source snapshot, command times/exits and evidence hashes: final recheck on the committed Command source; ignored logs `tmp/v4-evidence/cc-e2e-1680-after.txt` (sha256 prefix c79a1731a73da67b), `cc-e2e-1680-before.txt` (7cb1478d2792a6cf), `cc-e2e-final-recheck.txt` (105458240c0ef582), `mobile-test-after.txt` (229aa29eb54ce300).
 
 ## Boundaries
-- Protected gates still closed: PR, merge, deployment, M9, schema, API contract, citizen authentication.
+- Protected gates still closed: merge to main, deployment, M9, schema, API contract, citizen authentication.
 - Mocked / inactive / sandboxed / unavailable / unverified: Mobile is web rendering only (no native Android, SQLite or keyboard); Command data is E2E fixtures; e2e full suite run only for project 1680; seven screenshot-baseline goldens not updated; no Oracle run.
 - Credentials / secrets status: none used.
-- Forge / PR / push / merge authority: owner authorized push and PR only. PR https://github.com/jieuneun1999/ResQCity/pull/1 into design/sangga-command-v4-desktop-revamp, read back open and mergeable at 53f860a. No merge.
+- Forge / PR / push / merge authority: owner authorized push, PR #1 and its merge into design/sangga-command-v4-desktop-revamp (merge commit 1167c49). No authority to merge into main.
 
 ## Progress and Recovery
 - Changes since last checkpoint: three commits (Mobile, Command, evidence and state).
@@ -48,10 +48,10 @@
 - Verification-skill drift warning: repo Playwright config launches `pnpm exec next dev`, unavailable here; `command/playwright.repo-suite.config.ts` reuses it against a running build.
 
 ## Exact Next Action
-Owner reviews the boards in `mobile/` and `command/boards/`.
+None in this packet. Promotion of the design branch to main is a separate owner decision.
 
 ## Resume Inputs
 `state.md`, this checkpoint, `README.md`, the V4 design READMEs under `docs/design/`, and `git log f95543c..HEAD`.
 
 ## Owner Decision Needed
-Merge authorization for PR #1.
+None for this packet.
