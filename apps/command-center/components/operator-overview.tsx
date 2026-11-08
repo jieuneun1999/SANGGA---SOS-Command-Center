@@ -12,6 +12,7 @@ import { deriveOperatorOverview, type OverviewAccess, type OverviewMetricKey } f
 import { mobileIncidentIcon } from "@/lib/mobile-incident-icons";
 import { useOperations } from "./operations-provider";
 import styles from "./operator-overview.module.css";
+import { PriorityGlyph, StatusTag } from "./v4-tags";
 
 function timestamp(value: string | null): { time: string; date: string } {
   if (!value || !Number.isFinite(Date.parse(value))) return { time: "Time unavailable", date: "" };
@@ -118,7 +119,10 @@ export function OperatorOverview() {
               <div className={styles.recordIdentity}><small>{item.source === "public" ? "Report" : "Incident"}</small><span title={item.reference}>{item.reference}</span></div>
               <div className={styles.recordContent}><strong>{item.source === "public" ? mobileIncidentIcon(item.category).label : item.title}</strong><span className={styles.location}><MapPin size={13} aria-hidden="true" />{item.location}</span><span className={styles.attentionReason}>{item.reason}</span></div>
               <RecordTime value={item.timestamp} />
-              <span className={styles.status} data-tone={item.source === "public" ? "received" : item.priority.toLowerCase()}>{item.source === "public" ? item.status : `${item.priority} · ${item.status}`}</span>
+              <span className={styles.status} data-tone={item.source === "public" ? "received" : item.priority.toLowerCase()}>
+                {item.source === "public" ? null : <PriorityGlyph code={item.priority} label={item.priority.replaceAll("_", " ")} />}
+                <StatusTag code={item.status} label={item.status.replaceAll("_", " ")} />
+              </span>
               <CaretRight className={styles.rowArrow} size={17} aria-hidden="true" />
             </Link>
           </li>)}

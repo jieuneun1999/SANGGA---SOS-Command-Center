@@ -41,12 +41,7 @@
 .categoryMark > span { display: block; width: 27px; height: 27px; background: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain; }
 .categoryMarkLarge { width: 82px; height: 86px; border-radius: 9px; }
 .categoryMarkLarge > span { width: 48px; height: 48px; }
-.badge { display: inline-flex; justify-content: center; align-items: center; flex: 0 0 auto; min-height: 25px; padding: 4px 8px; border: 1px solid #33495e; border-radius: 4px; background: #111d28; color: #c4d4e4; font-size: 11px; font-weight: 600; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
-.badge[data-code="HIGH"], .badge[data-code="MEDIUM"] { border-color: #8f6722; background: #2a210d; color: #f7c452; }
-.badge[data-code="CRITICAL"] { border-color: #853340; background: #2b1720; color: #ff8190; }
-.badge[data-code="LOW"], .badge[data-code="ACKNOWLEDGED"], .badge[data-code="VERIFIED"] { border-color: #21604b; background: #09241e; color: #68d5ac; }
-.badge[data-code="IN_PROGRESS"], .badge[data-code="EN_ROUTE"], .badge[data-code="ON_SCENE"] { border-color: #1c5788; background: #082236; color: #72c1ff; }
-.badge[data-code="OPEN"], .badge[data-code="RECEIVED"] { border-color: #803445; background: #28151e; color: #ff8591; }
+.badge { background: none; border: 0; border-radius: 0; padding: 0; min-height: 18px; min-width: 0; justify-content: flex-start; }
 .recordTime { display: flex; flex-direction: column; gap: 5px; color: #b6c1d0; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
 .recordTime small { color: #8594a7; font-size: 11px; }
 .detail { display: flex; flex-direction: column; min-width: 0; min-height: 0; container-type: size; }
@@ -208,7 +203,7 @@
 @media (max-width: 800px) {
   .page { grid-template-columns: 1fr; grid-template-rows: minmax(240px,40%) minmax(0,1fr); padding: 10px; }
   .pageUnavailable { grid-template-rows: 1fr; } .registerHeader { flex-wrap: nowrap; } .registerHeader > div:nth-child(2) { flex-basis: auto; }
-  .registerHeader p { display: none; } .count { padding: 0; flex-direction: column; gap: 0; } .count small { font-size: 10px; }
+  .registerHeader p { display: none; } .count { padding: 0; flex-direction: column; gap: 0; } .count small { font-size: 10.5px; }
   .registerRow { min-height: 80px; } .detailHeader { padding: 12px; gap: 12px; } .detailIdentity h2 { font-size: 20px; }
   .updated { display: none; } .detailBadges { margin-left: 0; } .tabs { padding-top: 4px; } .tab { padding: 8px 10px; }
   .detailScroll { padding-top: 10px; } .detailLoading { grid-template-columns: 1fr; }
@@ -216,3 +211,29 @@
   .reports summary { flex-wrap: wrap; gap: 10px; } .reportIdentity { flex-basis: calc(100% - 65px); } .reportDetails { padding-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tabPanel:not([hidden]) { animation: none; } }
+
+/* SANGGA Command V4 (docs/design/sangga-command-v4/README.md): shared panel material, register row,
+   category disc, buttons and focus. Appended last so it takes precedence over the earlier rules. */
+.register, .section, .detailHeader, .controls { border-color: var(--dashboard-border); border-radius: 12px; box-shadow: var(--dashboard-panel-highlight); }
+.section { background: transparent; border: 0; box-shadow: none; border-radius: 0; }
+.registerRow { border: 1px solid transparent; border-radius: 10px; transition: background 140ms ease-out, border-color 140ms ease-out; }
+.registerRow:hover { background: var(--dashboard-hover); }
+.registerRow[aria-current="true"], .registerRow[aria-current="true"]:hover { background: var(--dashboard-selected); border-color: var(--dashboard-selected-border); box-shadow: none; }
+.categoryMark { width: 36px; height: 36px; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 34%, transparent); background: color-mix(in srgb, currentColor 10%, transparent); }
+.categoryMark > span { width: 18px; height: 18px; }
+.categoryMarkLarge, .detailHeader .categoryMarkLarge { width: 50px; height: 50px; }
+.categoryMarkLarge > span { width: 24px; height: 24px; }
+.tabs { border-bottom-color: var(--dashboard-border); }
+.tab:hover { background: var(--dashboard-hover); }
+.primaryButton { border-radius: 8px; border-color: var(--dashboard-action-border); background: var(--dashboard-action); }
+.primaryButton:hover:not(:disabled) { background: var(--dashboard-action); border-color: var(--dashboard-action-border); filter: brightness(1.1); }
+.secondaryButton { border-radius: 8px; border-color: var(--dashboard-secondary-border); background: var(--dashboard-secondary); }
+.secondaryButton:hover:not(:disabled) { background: rgb(255 255 255 / .06); border-color: var(--dashboard-secondary-border); }
+.unitsTable th, .unitsTable td { border-bottom-color: var(--dashboard-border); }
+:is(.registerRow, .tab, .primaryButton, .secondaryButton, .textButton):focus-visible { outline: none; box-shadow: var(--dashboard-focus-ring); }
+@media (prefers-reduced-motion: reduce) { .registerRow { transition: none; } }
+.rowBadges, .registerRow .rowBadges { grid-template-columns: 94px 130px; gap: 8px; }
+.facts .badge { letter-spacing: 0; font-weight: 500; font-size: 13px; }
+@media (max-width: 1675px) { .rowBadges, .registerRow .rowBadges { grid-template-columns: minmax(0, 1fr); row-gap: 5px; } }
+@media (min-width: 1676px) { .registerRow { grid-template-columns: 36px minmax(0,1fr) 232px 64px 12px; } }
+@media (max-width: 1675px) { .registerRow { grid-template-columns: 36px minmax(0,1fr) 130px 56px 10px; } }

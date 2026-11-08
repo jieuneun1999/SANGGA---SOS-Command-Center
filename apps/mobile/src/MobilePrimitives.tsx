@@ -2,56 +2,71 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { PropsWithChildren } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type ViewProps } from 'react-native';
 
-import { RC_COLORS, RC_MATERIAL, RC_RADII, RC_TYPOGRAPHY } from './theme/resqcity-theme';
+import { RC_MATERIAL, RC_TYPOGRAPHY, RC_V4 } from './theme/resqcity-theme';
+import { gradient } from './theme/v4-material';
 
 type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
 
-export function MobileButton({ label, icon, onPress, tone = 'ordinary', loading = false, disabled = false }: {
+const PANEL = gradient(RC_V4.panel, RC_V4.panelFallback);
+const FILL = {
+  ordinary: gradient(RC_V4.primary, RC_V4.primaryFallback),
+  emergency: gradient(RC_V4.emergency, RC_V4.emergencyFallback),
+} as const;
+
+export function MobileButton({ label, icon, onPress, tone = 'ordinary', loading = false, disabled = false, tall = false }: {
   label: string;
   icon?: IconName;
   onPress: () => void;
   tone?: 'ordinary' | 'emergency' | 'quiet' | 'link';
   loading?: boolean;
   disabled?: boolean;
+  tall?: boolean;
 }) {
   const blocked = loading || disabled;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label}
       accessibilityState={{ busy: loading, disabled: blocked }} disabled={blocked} onPress={onPress}
-      style={({ pressed }) => [styles.button, tone === 'emergency' && styles.emergency,
-        tone === 'quiet' && styles.quiet, tone === 'link' && styles.link,
-        pressed && styles.pressed, blocked && styles.disabled]}>
-      {icon || loading ? <View style={styles.iconSpacer} /> : null}
-      <Text style={[styles.buttonLabel, tone === 'link' && styles.linkLabel]}>{loading ? 'Working…' : label}</Text>
+      style={({ pressed }) => [styles.button, (tone === 'ordinary' || tone === 'emergency') && FILL[tone],
+        tone === 'emergency' && styles.emergency, tone === 'quiet' && styles.quiet, tone === 'link' && styles.link,
+        tall && styles.tall, pressed && styles.pressed, blocked && styles.disabled]}>
       {loading ? <ActivityIndicator color={RC_MATERIAL.text} size="small" />
-        : icon ? <MaterialCommunityIcons name={icon} size={21} color={RC_MATERIAL.text} /> : null}
+        : icon ? <MaterialCommunityIcons name={icon} size={20} color={tone === 'link' ? RC_MATERIAL.secondary : RC_MATERIAL.text} /> : null}
+      <Text style={[styles.buttonLabel, tone === 'link' && styles.linkLabel]}>{loading ? 'Working…' : label}</Text>
     </Pressable>
   );
 }
 
+/** Translucent V4 graphite panel. The opaque fallback colour is the base layer on every platform. */
 export function MobileSurface({ children, style, ...props }: PropsWithChildren<ViewProps>) {
-  return <View {...props} style={[styles.surface, style]}>{children}</View>;
+  return <View {...props} style={[styles.surface, PANEL, style]}>{children}</View>;
 }
 
+/** Dot-and-text state tag. Colour is never the only signal: the label carries the state. */
 export function StatusTag({ label, color }: { label: string; color: string }) {
-  return <View style={styles.statusTag}><Text style={[styles.statusText, { color }]}>{label}</Text></View>;
+  return (
+    <View style={styles.statusTag}>
+      <View style={[styles.statusDot, { backgroundColor: color }]} />
+      <Text style={[styles.statusText, { color }]}>{label.toUpperCase()}</Text>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 52, paddingHorizontal: 18, borderRadius: RC_RADII.medium,
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12,
-    backgroundColor: RC_COLORS.accentAction, borderWidth: 1, borderColor: RC_COLORS.actionBorder,
+    minHeight: 54, paddingHorizontal: 18, borderRadius: 14,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10,
+    backgroundColor: RC_V4.primaryFallback, borderWidth: 1, borderColor: RC_V4.primaryBorder,
   },
-  buttonLabel: { color: RC_MATERIAL.text, ...RC_TYPOGRAPHY.action, fontWeight: '600', flex: 1, textAlign: 'center' },
-  iconSpacer: { width: 21 },
-  emergency: { backgroundColor: RC_MATERIAL.sosSurface, borderColor: RC_MATERIAL.red },
-  quiet: { backgroundColor: RC_MATERIAL.surface, borderColor: RC_MATERIAL.edge },
+  tall: { minHeight: 58 },
+  buttonLabel: { color: RC_MATERIAL.text, fontSize: 16, lineHeight: 22, fontWeight: '600', textAlign: 'center', flexShrink: 1 },
+  emergency: { backgroundColor: RC_V4.emergencyFallback, borderColor: RC_V4.emergencyBorder },
+  quiet: { backgroundColor: RC_MATERIAL.surface, borderColor: RC_V4.secondaryBorder },
   link: { minHeight: 48, backgroundColor: 'transparent', borderWidth: 0 },
   linkLabel: { color: RC_MATERIAL.secondary, fontSize: 14, lineHeight: 20, fontWeight: '500' },
   pressed: { opacity: 0.88 },
   disabled: { opacity: 0.5 },
-  surface: { backgroundColor: RC_MATERIAL.surface, borderWidth: 1, borderColor: RC_MATERIAL.edge, borderRadius: RC_RADII.medium },
-  statusTag: { alignSelf: 'flex-start', maxWidth: '100%', paddingHorizontal: 7, paddingVertical: 3, borderRadius: RC_RADII.small, backgroundColor: RC_MATERIAL.raised },
-  statusText: { ...RC_TYPOGRAPHY.caption, fontWeight: '600', flexShrink: 1 },
+  surface: { backgroundColor: RC_V4.panelFallback, borderWidth: 1, borderColor: RC_V4.panelBorder, borderTopColor: 'rgba(255, 255, 255, 0.10)', borderRadius: 16 },
+  statusTag: { alignSelf: 'flex-start', maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 6 },
+  statusDot: { width: 6, height: 6, borderRadius: 3 },
+  statusText: { ...RC_TYPOGRAPHY.caption, fontWeight: '600', letterSpacing: 1.3, flexShrink: 1 },
 });

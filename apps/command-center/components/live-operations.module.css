@@ -22,8 +22,8 @@
 .panelDescription { color: var(--rc-text-muted); font-size: 12px; line-height: 18px; margin-top: 4px; }
 .countBadge { color: var(--rc-accent-bright); font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .filterBar { display: flex; gap: 5px; padding: 0 14px 14px; }
-.filterButton { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 1; min-height: 36px; padding: 7px 5px; border: 1px solid var(--rc-border); border-radius: 5px; background: transparent; color: var(--rc-text-muted); font-size: 10px; white-space: nowrap; cursor: pointer; }
-.filterButton small { font-size: 10px; border-radius: 3px; padding: 1px 4px; background: var(--rc-surface-2); color: var(--rc-text); }
+.filterButton { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 1; min-height: 36px; padding: 7px 5px; border: 1px solid var(--rc-border); border-radius: 5px; background: transparent; color: var(--rc-text-muted); font-size: 10.5px; white-space: nowrap; cursor: pointer; }
+.filterButton small { font-size: 10.5px; border-radius: 3px; padding: 1px 4px; background: var(--rc-surface-2); color: var(--rc-text); }
 .filterButton:hover { background: var(--rc-surface-2); }
 .filterButtonActive { border-color: var(--rc-border-strong); background: var(--rc-surface-interactive); color: var(--rc-text); }
 .filterButtonActive small { color: var(--rc-accent-bright); }
@@ -45,10 +45,10 @@
 .alertRowTopline { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
 .alertRowTopline > strong { font-size: 13px; line-height: 18px; font-weight: 600; }
 .alertRowState { display: inline-flex; flex-wrap: wrap; gap: 3px; align-items: center; justify-content: flex-end; }
-.alertRowStatus { font-size: 9px; line-height: 14px; font-weight: 600; text-transform: uppercase; border-radius: 3px; padding: 1px 4px; }
+.alertRowStatus { font-size: 10.5px; line-height: 14px; font-weight: 600; text-transform: uppercase; border-radius: 3px; padding: 1px 4px; }
 .alertRowStatusReceived { color: #b2c9e3; background: #142131; }
 .alertRowStatusVerified { color: #75d0b4; background: #102821; }
-.newSignal { color: var(--rc-warning); font-size: 9px; }
+.newSignal { color: var(--rc-warning); font-size: 10.5px; }
 .alertReference { color: var(--rc-text-muted); font-size: 11px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .alertRowLocation { display: flex; gap: 4px; align-items: flex-start; color: var(--rc-text-muted); font-size: 11px; line-height: 16px; }
 .alertRowLocation svg { flex: 0 0 auto; margin-top: 1px; }
@@ -67,7 +67,7 @@
 .narrowDetailsLink { display: none; }
 .mapFooter { grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: 12px; padding: 8px 12px; z-index: 5; background: var(--rc-canvas-elevated); border-top: 1px solid var(--rc-border); min-width: 0; }
 .layerControl { display: flex; gap: 10px; align-items: center; overflow-x: auto; min-width: 0; scrollbar-width: thin; }
-.layerHeading { display: inline-flex; align-items: center; gap: 7px; color: var(--rc-text-muted); font-size: 10px; font-weight: 600; white-space: nowrap; padding-right: 6px; }
+.layerHeading { display: inline-flex; align-items: center; gap: 7px; color: var(--rc-text-muted); font-size: 10.5px; font-weight: 600; white-space: nowrap; padding-right: 6px; }
 .layerToggle { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--rc-border); border-radius: 5px; padding: 6px 8px; min-height: 32px; color: var(--rc-text-muted); font-size: 11px; cursor: pointer; white-space: nowrap; }
 .layerToggle input { accent-color: var(--rc-accent); width: 13px; height: 13px; }
 .layerToggle:has(input:checked) { background: var(--rc-surface-2); color: var(--rc-text); }
@@ -79,7 +79,7 @@
 .inspectorHeading h3 { font-size: 15px; line-height: 21px; font-weight: 600; color: var(--rc-text); }
 .reference { grid-column: 2 / -1; color: #86b6e7; font-size: 11px; line-height: 17px; overflow-wrap: anywhere; }
 .reportTiming { display: flex; align-items: center; gap: 6px; color: var(--rc-text-muted); font-size: 11px; padding-bottom: 18px; border-bottom: 1px solid var(--rc-border); }
-.statusTag { font-size: 9px; font-weight: 600; text-transform: uppercase; padding: 4px 5px; border: 1px solid var(--rc-border); border-radius: 4px; }
+.statusTag { font-size: 10.5px; font-weight: 600; text-transform: uppercase; padding: 4px 5px; border: 1px solid var(--rc-border); border-radius: 4px; }
 .statusVerified { color: #75d0b4; background: #102821; border-color: #21483d; }
 .statusReceived { color: #b2c9e3; background: #142131; border-color: #29415a; }
 .propertyGroup { padding: 18px 0; border-bottom: 1px solid var(--rc-border); }
@@ -115,7 +115,7 @@
 @media (max-width: 1199px) {
   .liveOperations { --queue-width: 260px; --inspector-width: 290px; }
   .panelTitle { font-size: 14px; }
-  .filterButton { font-size: 10px; }
+  .filterButton { font-size: 10.5px; }
   .inspectorContent { padding-inline: 14px; }
 }
 .mapFocused { --inspector-width: 0px; }
@@ -140,3 +140,60 @@
   .errorBanner { left: 12px; right: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .filterButton, .alertRow, .openOperationsButton { transition: none; } }
+
+/* SANGGA Command V4 (docs/design/sangga-command-v4/README.md) materials on 12px gutters. Owner decision
+   2026-11-08: the queue and inspector keep their pre-V4 widths above so the map keeps its original share. */
+.liveOperations { padding: 12px; column-gap: 12px; }
+.liveOperations.mapFocused { --inspector-width: 0px; padding-right: 0; }
+.queuePanel, .inspectorPanel { border: 1px solid var(--dashboard-border); border-radius: 12px; box-shadow: var(--dashboard-panel-highlight); }
+.mapPanel { border: 1px solid var(--dashboard-border); border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; background: #080c12; }
+.mapFooter { border: 1px solid var(--dashboard-border); border-radius: 0 0 12px 12px; background: var(--dashboard-panel); }
+.panelHeader { padding: 18px 16px 14px; }
+.panelTitle { font-size: 17px; font-weight: 600; letter-spacing: 0; }
+.panelDescription { font-size: 12px; color: var(--rc-text-subtle); }
+.countBadge { color: var(--rc-text); font-size: 22px; font-weight: 500; }
+.filterBar { gap: 4px; margin: 0 16px 12px; padding: 3px; border: 1px solid var(--dashboard-border); border-radius: 10px; background: rgb(255 255 255 / .015); }
+.filterButton { min-height: 32px; border: 1px solid transparent; border-radius: 8px; font-size: 12.5px; color: var(--rc-text-muted); }
+.filterButton small { background: none; color: var(--rc-text-subtle); font-size: 11.5px; }
+.filterButton:hover { background: var(--dashboard-hover); }
+.filterButtonActive, .filterButtonActive:hover { border-color: var(--dashboard-selected-border); background: var(--dashboard-selected); color: var(--rc-text); }
+.filterButtonActive small { color: #7ab8ff; }
+.queueSearch { margin: 0 16px 12px; min-height: 36px; border-color: var(--dashboard-border); border-radius: 8px; background: rgb(255 255 255 / .02); }
+.queueSearch input { font-size: 13px; }
+.queueList { padding: 0 8px 12px; }
+.alertRow { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 11px 10px; border: 1px solid transparent; border-radius: 10px; transition: background 140ms ease-out, border-color 140ms ease-out; }
+.alertRow:hover { background: var(--dashboard-hover); }
+.alertRowSelected, .alertRowSelected:hover { background: var(--dashboard-selected); border-color: var(--dashboard-selected-border); box-shadow: none; }
+.alertIcon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 34%, transparent); background: color-mix(in srgb, currentColor 10%, transparent); }
+.alertIconLarge { width: 50px; height: 50px; }
+.alertGlyph { width: 18px; height: 18px; background: currentColor; mask-size: contain; mask-repeat: no-repeat; mask-position: center; }
+.alertIconLarge .alertGlyph { width: 24px; height: 24px; }
+.alertRowTopline > strong { font-size: 13.5px; }
+.alertReference { font-size: 11.5px; color: var(--rc-text-subtle); letter-spacing: .02em; }
+.alertRowLocation, .alertRowMeta { font-size: 12px; }
+.mapContext { border-color: var(--dashboard-border); border-radius: 10px; background: rgb(11 16 23 / .88); backdrop-filter: blur(12px); }
+.focusPanelButton { border-color: var(--dashboard-secondary-border); border-radius: 8px; background: rgb(11 16 23 / .88); color: var(--rc-text); font-size: 12px; }
+.layerHeading { letter-spacing: .14em; text-transform: uppercase; color: var(--rc-text-subtle); }
+.layerToggle { border-color: var(--dashboard-border); border-radius: 8px; font-size: 12.5px; }
+.layerToggle:has(input:checked) { background: rgb(255 255 255 / .03); }
+.inspectorContent { padding: 0 18px 18px; }
+.inspectorHeading { grid-template-columns: 50px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.inspectorHeading h3 { font-size: 18px; line-height: 24px; }
+.reference { color: #7ab8ff; font-size: 12px; letter-spacing: .03em; }
+.reportTiming { font-size: 12px; border-bottom-color: var(--dashboard-border); }
+.propertyGroup { border-bottom-color: var(--dashboard-border); }
+.propertyHeading { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rc-text-subtle); }
+.propertyHeading svg { display: none; }
+.propertyValue, .propertySupport, .reportDescription, .incidentLink { padding-left: 0; }
+.openOperationsButton, .acknowledgeButton { min-height: 38px; border-radius: 8px; border-color: var(--dashboard-action-border); background: var(--dashboard-action); font-size: 13px; transition: filter 140ms ease-out; }
+.openOperationsButton:hover, .acknowledgeButton:hover { background: var(--dashboard-action); filter: brightness(1.1); }
+.viewOnMap { min-height: 36px; border-radius: 8px; border-color: var(--dashboard-secondary-border); background: var(--dashboard-secondary); color: var(--rc-text); font-size: 13px; }
+:is(.filterButton, .alertRow, .focusPanelButton, .layerToggle, .openOperationsButton, .acknowledgeButton, .viewOnMap, .inspectorClose):focus-visible { outline: none; box-shadow: var(--dashboard-focus-ring); }
+@media (max-width: 1050px) { .inspectorPanel { border-radius: 12px; margin-top: 12px; } }
+@media (max-width: 760px) { .liveOperations { padding: 0; column-gap: 0; } .mapPanel, .mapFooter { border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .alertRow, .filterButton, .openOperationsButton, .acknowledgeButton { transition: none; } }
+.openOperationsButton[data-emphasis="secondary"], .openOperationsButton[data-emphasis="secondary"]:hover { border-color: var(--dashboard-secondary-border); background: var(--dashboard-secondary); filter: none; }
+.openOperationsButton[data-emphasis="secondary"]:hover { background: rgb(255 255 255 / .06); }
+.inspectorPanel .panelTitle { font-size: 10.5px; line-height: 16px; letter-spacing: .14em; color: var(--rc-text-subtle); font-weight: 600; }
+.verifiedNotice { font-size: 12.5px; }
+@media (max-width: 1550px) { .filterBar { margin: 0 12px 12px; gap: 2px; } .filterButton { font-size: 11.5px; padding: 6px 3px; gap: 3px; } .filterButton small { font-size: 11px; padding: 1px 2px; } .queueSearch { margin: 0 12px 12px; } }

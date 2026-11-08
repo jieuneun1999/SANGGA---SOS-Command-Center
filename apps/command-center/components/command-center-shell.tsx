@@ -6,9 +6,6 @@ import {
   CheckCircle,
   Clock,
   Crosshair,
-  Drop,
-  Fire,
-  Heartbeat,
   Hospital,
   HouseLine,
   MapPin,
@@ -16,10 +13,8 @@ import {
   MagnifyingGlass,
   LinkSimple,
   TextAlignLeft,
-  Package,
   ShieldCheck,
   Truck,
-  Triangle,
   UsersThree,
   WarningCircle,
   X,
@@ -40,6 +35,8 @@ import { buildIncidentSurfaceModel } from "./live-operations-model";
 import { OperationsDrawer } from "./operations-drawer";
 import { OperationalWorkspace } from "./operational-workspace";
 import styles from "./live-operations.module.css";
+import { StatusTag } from "./v4-tags";
+import { mobileIncidentIcon } from "../lib/mobile-incident-icons";
 
 function emergencyLabel(type: string): string {
   const labels: Record<string, string> = {
@@ -49,21 +46,13 @@ function emergencyLabel(type: string): string {
   return labels[type.toUpperCase()] ?? type;
 }
 
-function EmergencyIcon({ type, size = 17 }: { type: string; size?: number }) {
-  switch (type.toUpperCase()) {
-    case "FIRE":
-      return <Fire size={size} weight="bold" aria-hidden="true" />;
-    case "FLOOD":
-      return <Drop size={size} weight="bold" aria-hidden="true" />;
-    case "MEDICAL":
-      return <Heartbeat size={size} weight="bold" aria-hidden="true" />;
-    case "TRAPPED":
-      return <Triangle size={size} weight="bold" aria-hidden="true" />;
-    case "SUPPLIES":
-      return <Package size={size} weight="bold" aria-hidden="true" />;
-    default:
-      return <WarningCircle size={size} weight="bold" aria-hidden="true" />;
-  }
+function CategoryDisc({ type, large = false }: { type: string; large?: boolean }) {
+  const icon = mobileIncidentIcon(type);
+  return (
+    <span className={`${styles.alertIcon} ${large ? styles.alertIconLarge : ""}`} style={{ color: icon.accent }} aria-hidden="true">
+      <span className={styles.alertGlyph} style={{ maskImage: `url(/icons/mobile-incidents/${icon.glyph}.svg)` }} />
+    </span>
+  );
 }
 
 function formatTime(value?: string | null): string {
@@ -251,17 +240,13 @@ export function CommandCenterShell() {
                     aria-pressed={selected}
                     onClick={() => selectAlert(alert.id)}
                   >
-                    <span className={`${styles.alertIcon} ${styles[`alertIcon${alert.emergencyType}`]}`}>
-                      <EmergencyIcon type={alert.emergencyType} />
-                    </span>
+                    <CategoryDisc type={alert.emergencyType} />
                     <span className={styles.alertRowBody}>
                       <span className={styles.alertRowTopline}>
                         <strong>{emergencyLabel(alert.emergencyType)}</strong>
                         <span className={styles.alertRowState}>
                           {isNew ? <span className={styles.newSignal}>{COMMAND_CENTER_COPY.newAlert}</span> : null}
-                          <span className={`${styles.alertRowStatus} ${alert.status === "VERIFIED" ? styles.alertRowStatusVerified : styles.alertRowStatusReceived}`}>
-                            {statusLabel(alert.status)}
-                          </span>
+                          <StatusTag code={alert.status} label={statusLabel(alert.status)} />
                         </span>
                       </span>
                       <span className={styles.alertReference} title={alert.reference}>{alert.reference}</span>
@@ -337,15 +322,11 @@ export function CommandCenterShell() {
           ) : (
             <div className={styles.inspectorContent}>
               <div className={styles.inspectorHeading}>
-                <span className={`${styles.alertIcon} ${styles[`alertIcon${selectedAlert.emergencyType}`]}`}>
-                  <EmergencyIcon type={selectedAlert.emergencyType} size={20} />
-                </span>
+                <CategoryDisc type={selectedAlert.emergencyType} large />
                 <div>
                   <h3>{emergencyLabel(selectedAlert.emergencyType)}</h3>
                 </div>
-                <span className={`${styles.statusTag} ${selectedAlert.status === "VERIFIED" ? styles.statusVerified : styles.statusReceived}`}>
-                  {statusLabel(selectedAlert.status)}
-                </span>
+                <StatusTag code={selectedAlert.status} label={statusLabel(selectedAlert.status)} />
                 <p className={styles.reference}>{wrapReportReference(inspectorModel.reference)}</p>
               </div>
 
@@ -376,7 +357,7 @@ export function CommandCenterShell() {
                 </p> : <p className={styles.propertySupport}>Report receipt and verification do not create an incident or dispatch.</p>}
               </section>
               <div className={styles.inspectorActions}>
-              <button className={styles.openOperationsButton} type="button" onClick={() => setOperationsOpen(true)}>
+              <button className={styles.openOperationsButton} data-emphasis={selectedAlert.status === "RECEIVED" ? "secondary" : "primary"} type="button" onClick={() => setOperationsOpen(true)}>
                 <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
                 {inspectorModel.primaryAction}
               </button>

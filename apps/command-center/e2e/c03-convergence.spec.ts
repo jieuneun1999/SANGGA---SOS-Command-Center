@@ -232,7 +232,7 @@ test("universal compact rail retains geometry and selection across all seven wor
     await rail.getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${pathname === "/" ? "/" : pathname}$`));
     await expect(rail.getByRole("link", { name, exact: true })).toHaveAttribute("aria-current", "page");
-    expect((await rail.boundingBox())!.width).toBe(64);
+    expect((await rail.boundingBox())!.width).toBe(76);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
   }
 });

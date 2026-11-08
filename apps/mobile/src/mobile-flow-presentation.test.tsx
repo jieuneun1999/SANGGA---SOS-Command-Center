@@ -55,9 +55,9 @@ const button = (html: string, label: string) => html.match(new RegExp(`<button[^
 describe('transmission presentation boundaries', () => {
   it('keeps offline reports saved with a cloud and disables network retry', () => {
     const html = renderToStaticMarkup(<TransmissionScreen {...transmissionProps} record={record('PENDING')} isOnline={false} />);
-    expect(html).toContain('Report saved offline');
+    expect(html).toContain('Saved on this device');
     expect(html).toContain('data-icon="cloud"');
-    expect(html).toContain('Automatic on reconnection');
+    expect(html).toContain('send automatically when you reconnect');
     expect(button(html, 'Retry now')).toContain(' disabled=""');
     expect(html).not.toContain('Verified');
   });
@@ -89,9 +89,9 @@ describe('saved report history states', () => {
     const sent = record('SENT');
     const one = [sent, record('PENDING')];
     const multiple = [...one, record('ERROR', 'synthetic-two')];
-    expect(button(renderToStaticMarkup(<ReportsScreen {...reportsProps} records={one} />), 'Retry pending')).toBeUndefined();
-    expect(button(renderToStaticMarkup(<ReportsScreen {...reportsProps} records={multiple} />), 'Retry pending')).toBeDefined();
-    expect(button(renderToStaticMarkup(<ReportsScreen {...reportsProps} records={multiple} isOnline={false} />), 'Retry pending')).toContain(' disabled=""');
+    expect(button(renderToStaticMarkup(<ReportsScreen {...reportsProps} records={one} />), 'Retry all')).toBeUndefined();
+    expect(button(renderToStaticMarkup(<ReportsScreen {...reportsProps} records={multiple} />), 'Retry all')).toBeDefined();
+    expect(button(renderToStaticMarkup(<ReportsScreen {...reportsProps} records={multiple} isOnline={false} />), 'Retry all')).toContain(' disabled=""');
     const sentOnly = renderToStaticMarkup(<ReportsScreen {...reportsProps} records={[sent]} />);
     expect(sentOnly).toContain('TEST-ONLY-101');
     expect(sentOnly).not.toContain('Try again');
@@ -102,7 +102,7 @@ describe('single selected-report status surface', () => {
   it('routes PENDING and ERROR to transmission without a lifecycle timeline', () => {
     for (const status of ['PENDING', 'ERROR'] as const) {
       const html = renderToStaticMarkup(<ResultScreen {...resultProps} record={record(status)} />);
-      expect(html).toContain('Saved locally');
+      expect(html).toContain('This device: Saved');
       expect(html).not.toContain('Dispatched');
     }
   });
@@ -121,7 +121,7 @@ describe('single selected-report status surface', () => {
     const html = renderToStaticMarkup(<ResultScreen {...resultProps} record={record('SENT')} observedReport={confirmed} statusCheckedAt="2026-10-26T10:05:00Z" />);
     expect(html).toContain('VERIFIED');
     expect(html).toContain('Last successful check');
-    expect(html.match(/AWAITING/g)).toHaveLength(4);
+    expect(html.match(/<span>Awaiting confirmation<\/span>/g)).toHaveLength(4);
     expect(html).toContain('Received by operations · time unavailable');
   });
 });
@@ -129,7 +129,7 @@ describe('single selected-report status surface', () => {
 it('keeps all root tab icons stable and exposes the selected and blocked states', () => {
   for (const active of ['sos', 'progress', 'reports'] as const) {
     const html = renderToStaticMarkup(<BottomNav active={active} disabled onHome={noop} onProgress={noop} onReports={noop} />);
-    for (const icon of ['home', 'clock-outline', 'file-document-outline']) expect(html).toContain(`data-icon="${icon}"`);
+    for (const icon of ['radiobox-marked', 'clock-outline', 'file-document-outline']) expect(html).toContain(`data-icon="${icon}"`);
     expect(html.match(/aria-selected="true"/g)).toHaveLength(1);
     expect(html.match(/disabled=""/g)).toHaveLength(3);
   }

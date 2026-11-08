@@ -694,8 +694,21 @@ button.facilityMarker { cursor:pointer; }
 .facilityMarker:focus-visible { outline:2px solid #f5f7fb; outline-offset:3px; }
 .mapLegendPanel [data-facility-symbol] { width:24px; height:24px; border-radius:4px; }
 .mapLegendPanel [data-facility-symbol] svg { width:19px; height:19px; }
-.mapLegendPanel small { font-size:10px; line-height:1.5; color:var(--rc-text-muted); }
+.mapLegendPanel small { font-size:10.5px; line-height:1.5; color:var(--rc-text-muted); }
 
 .mapLegendPanel span[data-facility-symbol] { margin:0; }
 
 .facilitySurface .mapLegendPanel { pointer-events:auto; }
+
+/* SANGGA Command V4 marker treatment: category disc in the shared V4 accents and one
+   selection ring (3px canvas gap, 2px #268cff). Sizes, focus, pulse and motion rules above stay. */
+.alertMarker.markerMEDICAL { --marker-accent: #ff4d5e; }
+.alertMarker.markerFIRE { --marker-accent: #ff7a45; }
+.alertMarker.markerFLOOD { --marker-accent: #2ccbcd; }
+.alertMarker.markerTRAPPED { --marker-accent: #9b7bff; }
+.alertMarker.markerSUPPLIES, .alertMarker.markerOTHER { --marker-accent: #a9b8c8; }
+.alertMarker[class*="marker"] { background: color-mix(in srgb, var(--marker-accent, #a9b8c8) 22%, #0b1017); border: 1.5px solid var(--marker-accent, #a9b8c8); color: var(--marker-accent, #a9b8c8); }
+.alertMarker.markerStatusReceived { outline: 1px solid color-mix(in srgb, var(--marker-accent, #ff4d5e) 55%, transparent); }
+.markerSelected, .alertMarker.markerSelected { box-shadow: 0 0 0 3px #07090d, 0 0 0 5px #268cff, 0 4px 12px rgb(0 0 0 / .45); }
+.mapSurfacePreview .markerSelected { box-shadow: 0 0 0 3px #07090d, 0 0 0 5px #268cff; }
+.legendSelectedMarker { box-shadow: 0 0 0 2px #268cff; }

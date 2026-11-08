@@ -195,8 +195,10 @@ test("C01 preserves real-map interactions and fits the review viewports", async 
   await expect(inspector).toContainText("SOS-E2E-7002");
 
   const normalWidth = (await map.boundingBox())!.width;
+  const inspectorWidth = (await inspector.boundingBox())!.width;
   await page.getByRole("button", { name: "Focus map", exact: true }).click();
-  await expect.poll(async () => (await map.boundingBox())!.width).toBe(normalWidth + 320);
+  // The map absorbs the inspector column and its 12 px V4 gutter.
+  await expect.poll(async () => (await map.boundingBox())!.width).toBe(normalWidth + inspectorWidth + 12);
   await expect(inspector).toBeHidden();
   await expect(camera).toHaveAttribute("data-camera-latitude", "14.650900");
 
@@ -246,10 +248,11 @@ test("C01 preserves real-map interactions and fits the review viewports", async 
   await expect(camera).toHaveAttribute("data-camera-latitude", "14.676000");
 
   const measurements = [];
-  for (const [width, height, mapWidth] of [[1920, 1080, 1256], [1680, 945, 1016], [1440, 900, 836], [1024, 768, 700]]) {
+  // V4 gutters (12 px padding and gaps) around the pre-V4 queue/inspector columns (280/320, 252/288, 260/stacked).
+  for (const [width, height, mapWidth, mapHeight] of [[1920, 1080, 1196, 948], [1680, 945, 956, 813], [1440, 900, 776, 768], [1024, 768, 652, 656]]) {
     await page.setViewportSize({ width, height });
     await expect.poll(async () => (await map.boundingBox())!.width).toBe(mapWidth);
-    await expect.poll(async () => (await map.boundingBox())!.height).toBe(height - 112);
+    await expect.poll(async () => (await map.boundingBox())!.height).toBe(mapHeight);
     await expect(idleMap).toBeVisible({ timeout: 60_000 });
     await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     measurements.push(await page.evaluate(() => {

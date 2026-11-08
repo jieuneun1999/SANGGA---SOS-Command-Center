@@ -4,6 +4,7 @@ import { WorkspaceLink } from "./workspace-motion";
 import { displayHolder, type ResourceAssetProjection, type ResourceInventoryProjection, type ResourceVehicleProjection } from "../lib/resources-workspace-model";
 import type { OperationalResponder } from "../lib/operational-types";
 import styles from "./resources-workspace.module.css";
+import { StatusTag } from "./v4-tags";
 
 export function coordinates(location: { latitude: number | null; longitude: number | null }): string {
   return location.latitude !== null && location.longitude !== null && Number.isFinite(location.latitude) && Number.isFinite(location.longitude)
@@ -15,7 +16,7 @@ export function inventoryHolder(item: ResourceInventoryProjection): string { ret
 export function vehicleTeam(asset: ResourceVehicleProjection): string { return asset.teamCode ?? (asset.teamId === null ? "Team unassigned" : "Team unavailable"); }
 const STATUS_TONE: Record<string, string> = { ACTIVE: "success", AVAILABLE: "success", DEPLOYED: "info", ASSIGNED: "info", EN_ROUTE: "info", MAINTENANCE: "warning", UNAVAILABLE: "danger", OUT_OF_SERVICE: "danger" };
 export function StatusBadge({ code, label }: { code: string; label: string }) {
-  return <span className={styles.badge} data-tone={STATUS_TONE[code.toUpperCase()] ?? "neutral"}>{label}</span>;
+  return <StatusTag className={styles.badge} code={code} tone={STATUS_TONE[code.toUpperCase()] ?? "neutral"} label={label} />;
 }
 export function AssetIcon({ kind, large = false }: { kind: ResourceAssetProjection["kind"]; large?: boolean }) {
   const Icon = kind === "team" ? UsersThree : kind === "vehicle" ? Truck : Package;

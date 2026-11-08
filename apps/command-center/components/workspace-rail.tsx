@@ -32,7 +32,7 @@ export function WorkspaceRail() {
                 title={`${workspace.name}: ${workspace.subtitle}`}
               >
                 <span className={styles.workspaceRailIcon} aria-hidden="true">
-                  <Icon size={19} weight={active ? "fill" : "regular"} />
+                  <Icon size={20} weight={active ? "fill" : "regular"} />
                 </span>
                 <span className={styles.workspaceRailCopy}>
                   <strong>{workspace.name}</strong>
