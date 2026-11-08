@@ -26,7 +26,7 @@
 - Current result state: ready for owner visual review; branch pushed and PR #1 open, not merged.
 
 ## Verified Truth
-- Completed: Mobile V4 presentation, brand rasters, Welcome preview component; Command V4 tokens, shell, shared tags, C01–C07 materials, basemap paint and markers; before/after/reference boards.
+- Completed: Mobile V4 presentation, brand rasters, first-launch-only Welcome; Command V4 tokens, shell, shared tags, C01–C07 materials, basemap paint and markers; before/after/reference boards.
 - Deterministic checks (final source): Mobile typecheck, 84/84 vitest, lint 0 warnings, contrast 22/22, web and Android export; Command typecheck, lint, 132/132 vitest, `next build --webpack`.
 - Runtime or user path: Mobile flow captures from real web exports (28 before, 28 after); Command capture spec 28/28 at four viewports on production builds; repo e2e full project `live-operations-1680` on both builds, then 20/20 targeted recheck of every affected spec on the final source.
 - Side-effect readbacks: no API writes possible (fixtures reject non-GET; Mobile API answered in-browser). No database contact.
@@ -34,7 +34,7 @@
 - Exercised source snapshot, command times/exits and evidence hashes: final recheck on the committed Command source; ignored logs `tmp/v4-evidence/cc-e2e-1680-after.txt` (sha256 prefix c79a1731a73da67b), `cc-e2e-1680-before.txt` (7cb1478d2792a6cf), `cc-e2e-final-recheck.txt` (105458240c0ef582), `mobile-test-after.txt` (229aa29eb54ce300).
 
 ## Boundaries
-- Protected gates still closed: PR, merge, deployment, M9, schema, API contract, citizen authentication, Welcome launch gate.
+- Protected gates still closed: PR, merge, deployment, M9, schema, API contract, citizen authentication.
 - Mocked / inactive / sandboxed / unavailable / unverified: Mobile is web rendering only (no native Android, SQLite or keyboard); Command data is E2E fixtures; e2e full suite run only for project 1680; seven screenshot-baseline goldens not updated; no Oracle run.
 - Credentials / secrets status: none used.
 - Forge / PR / push / merge authority: owner authorized push and PR only. PR https://github.com/jieuneun1999/ResQCity/pull/1 into design/sangga-command-v4-desktop-revamp, read back open and mergeable at 53f860a. No merge.
@@ -54,4 +54,4 @@ Owner reviews the boards in `mobile/` and `command/boards/`.
 `state.md`, this checkpoint, `README.md`, the V4 design READMEs under `docs/design/`, and `git log f95543c..HEAD`.
 
 ## Owner Decision Needed
-Welcome launch policy; merge authorization for PR #1.
+Merge authorization for PR #1.

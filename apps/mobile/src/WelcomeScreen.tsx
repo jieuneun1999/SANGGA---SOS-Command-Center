@@ -10,10 +10,10 @@ const CORE = gradient('radial-gradient(circle at 50% 35%, #18222E 0%, #0B1017 78
 export type WelcomeSignal = { label: string; color: string };
 
 /**
- * SANGGA Citizen V4 Welcome (design reference a-welcome). Preview only: it is not
- * mounted by App, adds no launch gate and no delay before SOS. When it appears in
- * normal launches is an open owner decision. The reference's "Sign in" link is
- * deliberately absent because citizen sign-in is an unconnected concept.
+ * SANGGA Citizen V4 Welcome (design reference a-welcome). App shows it on first
+ * launch only (see welcome.ts); it has no timer or motion and Continue to SOS goes
+ * straight to the SOS home. The reference's "Sign in" link is deliberately absent
+ * because citizen sign-in is an unconnected concept.
  */
 export function WelcomeScreen({ signals, onContinue, onReports }: {
   signals: readonly WelcomeSignal[];

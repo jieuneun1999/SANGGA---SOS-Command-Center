@@ -28,6 +28,9 @@ import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-
 import { sosScreenCopy } from './src/screen-copy';
 import { MobileButton, MobileSurface, StatusTag } from './src/MobilePrimitives';
 import { ResQCityScreenBackground } from './src/ResQCityScreenBackground';
+import { WelcomeScreen, type WelcomeSignal } from './src/WelcomeScreen';
+import { markWelcomeSeen, shouldShowWelcome } from './src/welcome';
+import { welcomeStorage } from './src/welcome-storage';
 import { SanggaCitizenLockup } from './src/SanggaBrand';
 import { gradient } from './src/theme/v4-material';
 import { ScreenTransition } from './src/ScreenTransition';
@@ -445,6 +448,7 @@ export default function App() {
   const [formErrors, setFormErrors] = React.useState<Record<string, SosFieldError>>({});
   const [storeError, setStoreError] = React.useState('');
   const [silentMode, setSilentMode] = React.useState(false);
+  const [welcomeVisible, setWelcomeVisible] = React.useState(() => shouldShowWelcome(welcomeStorage()));
   const [operationsSnapshot, setOperationsSnapshot] = React.useState<OperationsSnapshot>({
     sosInbox: [],
     responders: [],
@@ -464,10 +468,20 @@ export default function App() {
     setScreen(screenAfterBack(screen));
   }, [screen]);
 
+  const dismissWelcome = React.useCallback((destination: 'home' | 'reports') => {
+    markWelcomeSeen(welcomeStorage(), new Date().toISOString());
+    setWelcomeVisible(false);
+    setScreen(destination);
+  }, []);
+
   React.useEffect(() => {
     if (Platform.OS !== 'android') return;
 
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (welcomeVisible) {
+        dismissWelcome('home');
+        return true;
+      }
       if (isSubmitting) return true;
       if (screen === 'home') return false;
       handleBack();
@@ -475,7 +489,7 @@ export default function App() {
     });
 
     return () => subscription.remove();
-  }, [handleBack, isSubmitting, screen]);
+  }, [dismissWelcome, handleBack, isSubmitting, screen, welcomeVisible]);
 
   const publishStatusAnnouncement = React.useCallback((message: string) => {
     if (!message) return;
@@ -641,6 +655,20 @@ export default function App() {
   }, [retryPending]);
 
   const waitingCount = queueRecords.filter((record) => record.status !== 'SENT').length;
+  const welcomeSignals: WelcomeSignal[] = [
+    location.isDemo
+      ? { label: 'Demo location', color: RC_V4.waiting }
+      : location.accuracyMeters === null
+        ? { label: 'Location accuracy unknown', color: RC_V4.waiting }
+        : location.accuracyMeters > 100
+          ? { label: 'Location limited', color: RC_V4.waiting }
+          : { label: 'Location ready', color: RC_V4.sent },
+    isOnline === null
+      ? { label: 'Checking connection', color: RC_V4.inProgress }
+      : isOnline
+        ? { label: 'Online', color: RC_V4.sent }
+        : { label: 'Offline · saves first', color: RC_V4.waiting },
+  ];
   const desktopSurface = Platform.OS === 'web' && width >= 480;
   const headerTransmissionRecord = screen === 'progress'
     ? queueReadState === 'ready' ? selectProgressRecord(queueRecords, lastRecord) : lastRecord
@@ -755,6 +783,10 @@ export default function App() {
         <View style={[styles.appFrame, desktopSurface && styles.desktopFrame, styles.homeCanvas]}>
           <View style={[styles.surface, desktopSurface && styles.desktopSurface, styles.homeCanvas]}>
             <ResQCityScreenBackground>
+              {welcomeVisible ? (
+                <WelcomeScreen signals={welcomeSignals} onContinue={() => dismissWelcome('home')} onReports={() => dismissWelcome('reports')} />
+              ) : (
+              <>
               <AppHeader
                 screen={screen}
                 waitingCount={waitingCount}
@@ -916,6 +948,8 @@ export default function App() {
                   </View>
                 )}
               </ScreenTransition>
+              </>
+              )}
             </ResQCityScreenBackground>
           </View>
         </View>

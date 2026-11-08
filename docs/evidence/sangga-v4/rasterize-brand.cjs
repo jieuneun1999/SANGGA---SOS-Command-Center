@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '../../..');
 const { chromium } = createRequire(path.join(root, 'apps/command-center/package.json'))('@playwright/test');
 const brand = path.join(root, 'apps/command-center/public/brand');
 const out = path.join(root, 'apps/mobile/src/theme/assets/brand');
-const jobs = [['sangga-mark.svg', 'sangga-mark', 28], ['sangga-wordmark.svg', 'sangga-wordmark', 22], ['sangga-mark.svg', 'sangga-mark-hero', 96]];
+const jobs = [['sangga-mark.svg', 'sangga-mark', 28], ['sangga-wordmark.svg', 'sangga-wordmark', 48], ['sangga-wordmark.svg', 'sangga-wordmark-hero', 80], ['sangga-mark.svg', 'sangga-mark-hero', 96]];
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });

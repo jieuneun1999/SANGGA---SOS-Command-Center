@@ -18,7 +18,7 @@ export function SanggaMark({ size = 28 }: { size?: number }) {
 export function SanggaWordmark({ glyphHeight = 16 }: { glyphHeight?: number }) {
   const height = glyphHeight / (GLYPH_BOTTOM - GLYPH_TOP);
   return (
-    <Image source={require('./theme/assets/brand/sangga-wordmark.png')} accessible={false} resizeMode="contain"
+    <Image source={height > 48 ? require('./theme/assets/brand/sangga-wordmark-hero.png') : require('./theme/assets/brand/sangga-wordmark.png')} accessible={false} resizeMode="contain"
       style={{ width: height * WORDMARK_RATIO, height, marginTop: -height * GLYPH_TOP, marginBottom: -height * (1 - GLYPH_BOTTOM), marginLeft: -height * 0.06 }} />
   );
 }

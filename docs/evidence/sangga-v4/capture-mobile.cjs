@@ -11,6 +11,7 @@ const root = path.resolve(__dirname, '../../..');
 const { chromium } = createRequire(path.join(root, 'apps/command-center/package.json'))('@playwright/test');
 const [exportDir, outputDir, label = 'capture'] = process.argv.slice(2).map((v, i) => (i < 2 ? path.resolve(v) : v));
 const queueKey = 'resqcity.sos.queue.v1';
+const welcomeKey = 'sangga.citizen.welcome.v1';
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json', '.ico': 'image/x-icon' };
 
 function serve() {
@@ -49,9 +50,9 @@ async function main() {
   const shots = [];
   const errors = [];
 
-  async function session({ width, height, seed = [], snapshotStatus = null, sos = 'ok', offline = false }) {
+  async function session({ width, height, seed = [], snapshotStatus = null, sos = 'ok', offline = false, firstLaunch = false }) {
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
-    await context.addInitScript(([key, value]) => { try { if (!sessionStorage.getItem('seeded')) { localStorage.setItem(key, value); sessionStorage.setItem('seeded', '1'); } } catch { /* about:blank has no storage */ } }, [queueKey, JSON.stringify(seed)]);
+    await context.addInitScript(([key, value, flag, fresh]) => { try { if (!sessionStorage.getItem('seeded')) { localStorage.setItem(key, value); if (!fresh) localStorage.setItem(flag, 'seen-before-capture'); sessionStorage.setItem('seeded', '1'); } } catch { /* about:blank has no storage */ } }, [queueKey, JSON.stringify(seed), welcomeKey, firstLaunch]);
     const state = { release: null, offline: false };
     await context.route('**/api/operations/snapshot', (route) => route.fulfill({ json: { sosInbox: snapshotStatus ? [{ id: '685', reference: SENT_FIRE.serverReference, status: snapshotStatus, receivedAt: minutesAgo(8), reportedAt: minutesAgo(9) }] : [], responders: [], evacuationCenters: [], hospitals: [] } }));
     await context.route('**/api/sos', async (route) => {
@@ -80,9 +81,22 @@ async function main() {
   }
   const tap = (page, name) => page.getByRole('button', { name, exact: false }).first().click();
 
+  const checks = [];
   for (const [width, height] of [[393, 852], [360, 740], [411, 891]]) {
     const full = width === 393;
-    let s = await session({ width, height });
+    let s = await session({ width, height, firstLaunch: true });
+    await s.page.getByRole('button', { name: 'Continue to SOS' }).waitFor();
+    await shot(s.page, 'welcome-first-launch', width, height);
+    await s.page.getByRole('button', { name: 'Continue to SOS' }).click();
+    await s.page.getByRole('button', { name: /SOS. Start an emergency report/ }).waitFor();
+    const flagWritten = await s.page.evaluate((k) => localStorage.getItem(k) !== null, welcomeKey);
+    await s.page.reload({ waitUntil: 'networkidle' });
+    await s.page.waitForTimeout(900);
+    const welcomeAfterReload = await s.page.getByRole('button', { name: 'Continue to SOS' }).count();
+    const sosAfterReload = await s.page.getByRole('button', { name: /SOS. Start an emergency report/ }).count();
+    checks.push({ width, flagWritten, welcomeAfterReload, sosAfterReload, pass: flagWritten && welcomeAfterReload === 0 && sosAfterReload === 1 });
+    await s.context.close();
+    s = await session({ width, height });
     await shot(s.page, 'm01-sos-home', width, height);
     await tap(s.page, 'SOS');
     await shot(s.page, 'm02-category', width, height);
@@ -146,8 +160,8 @@ async function main() {
   }
   await browser.close();
   server.close();
-  const receipt = { label, exportDir: path.relative(root, exportDir), capturedAt: new Date().toISOString(), method: 'Actual Expo web export in installed Chrome (Playwright channel chrome), reduced motion, deviceScaleFactor 2; synthetic SIM- API fixtures via request interception; seeded browser localStorage queue', limits: 'Web rendering only. Not native Android/iOS, not native SQLite, no software keyboard.', pageErrors: errors, shots };
+  const receipt = { label, exportDir: path.relative(root, exportDir), capturedAt: new Date().toISOString(), method: 'Actual Expo web export in installed Chrome (Playwright channel chrome), reduced motion, deviceScaleFactor 2; synthetic SIM- API fixtures via request interception; seeded browser localStorage queue', limits: 'Web rendering only. Not native Android/iOS, not native SQLite, no software keyboard.', pageErrors: errors, welcomeChecks: checks, shots };
   fs.writeFileSync(path.join(outputDir, 'receipt.json'), JSON.stringify(receipt, null, 2));
-  console.log(`${shots.length} screenshots, ${errors.length} page errors -> ${outputDir}`);
+  console.log(`${shots.length} screenshots, ${errors.length} page errors, welcome checks ${JSON.stringify(checks)} -> ${outputDir}`);
 }
 main().catch((error) => { console.error(error); process.exit(1); });

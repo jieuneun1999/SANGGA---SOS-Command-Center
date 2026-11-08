@@ -29,25 +29,48 @@ Rasterized by `docs/evidence/sangga-v4/rasterize-brand.cjs` from the committed C
   },
   {
     "output": "apps/mobile/src/theme/assets/brand/sangga-wordmark.png",
-    "width": 70,
-    "height": 22
+    "width": 154,
+    "height": 48
   },
   {
     "output": "apps/mobile/src/theme/assets/brand/sangga-wordmark@2x.png",
-    "width": 140,
-    "height": 44
+    "width": 308,
+    "height": 96
   },
   {
     "output": "apps/mobile/src/theme/assets/brand/sangga-wordmark@3x.png",
-    "width": 210,
-    "height": 66
+    "width": 462,
+    "height": 144
   },
   {
     "source": "apps/command-center/public/brand/sangga-wordmark.svg",
     "sha256": "cd47f79882e6ad75951894ce5e99bf8a0d385c6b0d07153b47886eae7e1f3d17",
     "logicalSize": [
-      70,
-      22
+      154,
+      48
+    ]
+  },
+  {
+    "output": "apps/mobile/src/theme/assets/brand/sangga-wordmark-hero.png",
+    "width": 256,
+    "height": 80
+  },
+  {
+    "output": "apps/mobile/src/theme/assets/brand/sangga-wordmark-hero@2x.png",
+    "width": 512,
+    "height": 160
+  },
+  {
+    "output": "apps/mobile/src/theme/assets/brand/sangga-wordmark-hero@3x.png",
+    "width": 768,
+    "height": 240
+  },
+  {
+    "source": "apps/command-center/public/brand/sangga-wordmark.svg",
+    "sha256": "cd47f79882e6ad75951894ce5e99bf8a0d385c6b0d07153b47886eae7e1f3d17",
+    "logicalSize": [
+      256,
+      80
     ]
   },
   {
