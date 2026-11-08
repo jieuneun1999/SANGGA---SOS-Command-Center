@@ -23,7 +23,7 @@
 - Goal: implement Citizen M01–M07 and Command C01–C07 V4 references without functional change.
 - Active milestone: none promoted; lifecycle `M6_M8_ACTIVE_WIP_VALIDATION` unchanged.
 - Status: implemented, committed and pushed for owner review.
-- Current result state: ready for owner visual review; branch pushed, no PR or merge.
+- Current result state: ready for owner visual review; branch pushed and PR #1 open, not merged.
 
 ## Verified Truth
 - Completed: Mobile V4 presentation, brand rasters, Welcome preview component; Command V4 tokens, shell, shared tags, C01–C07 materials, basemap paint and markers; before/after/reference boards.
@@ -37,7 +37,7 @@
 - Protected gates still closed: PR, merge, deployment, M9, schema, API contract, citizen authentication, Welcome launch gate.
 - Mocked / inactive / sandboxed / unavailable / unverified: Mobile is web rendering only (no native Android, SQLite or keyboard); Command data is E2E fixtures; e2e full suite run only for project 1680; seven screenshot-baseline goldens not updated; no Oracle run.
 - Credentials / secrets status: none used.
-- Forge / PR / push / merge authority: owner authorized push only; origin/claude/sangga-v4-unified-implementation read back at b083b98 (3 ahead, 0 behind the design branch). No PR or merge.
+- Forge / PR / push / merge authority: owner authorized push and PR only. PR https://github.com/jieuneun1999/ResQCity/pull/1 into design/sangga-command-v4-desktop-revamp, read back open and mergeable at 53f860a. No merge.
 
 ## Progress and Recovery
 - Changes since last checkpoint: three commits (Mobile, Command, evidence and state).
@@ -54,4 +54,4 @@ Owner reviews the boards in `mobile/` and `command/boards/`.
 `state.md`, this checkpoint, `README.md`, the V4 design READMEs under `docs/design/`, and `git log f95543c..HEAD`.
 
 ## Owner Decision Needed
-Welcome launch policy; PR and merge authorization.
+Welcome launch policy; merge authorization for PR #1.
