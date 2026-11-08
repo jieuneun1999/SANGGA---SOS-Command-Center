@@ -248,8 +248,8 @@ test("C01 preserves real-map interactions and fits the review viewports", async 
   await expect(camera).toHaveAttribute("data-camera-latitude", "14.676000");
 
   const measurements = [];
-  // SANGGA Command V4: content width minus 12 px padding each side, the queue and inspector columns (340/380, 304/332, 256/stacked) and 12 px gutters.
-  for (const [width, height, mapWidth, mapHeight] of [[1920, 1080, 1076, 948], [1680, 945, 836, 813], [1440, 900, 680, 768], [1024, 768, 656, 656]]) {
+  // V4 gutters (12 px padding and gaps) around the pre-V4 queue/inspector columns (280/320, 252/288, 260/stacked).
+  for (const [width, height, mapWidth, mapHeight] of [[1920, 1080, 1196, 948], [1680, 945, 956, 813], [1440, 900, 776, 768], [1024, 768, 652, 656]]) {
     await page.setViewportSize({ width, height });
     await expect.poll(async () => (await map.boundingBox())!.width).toBe(mapWidth);
     await expect.poll(async () => (await map.boundingBox())!.height).toBe(mapHeight);

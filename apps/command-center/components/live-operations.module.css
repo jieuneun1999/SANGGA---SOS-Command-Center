@@ -141,9 +141,9 @@
 }
 @media (prefers-reduced-motion: reduce) { .filterButton, .alertRow, .openOperationsButton { transition: none; } }
 
-/* SANGGA Command V4 (docs/design/sangga-command-v4/README.md): floating panels on 12px gutters,
-   queue 340/304/256 and inspector 380/332/284 at content widths 1600 and 1200. */
-.liveOperations { --queue-width: 340px; --inspector-width: 380px; padding: 12px; column-gap: 12px; }
+/* SANGGA Command V4 (docs/design/sangga-command-v4/README.md) materials on 12px gutters. Owner decision
+   2026-11-08: the queue and inspector keep their pre-V4 widths above so the map keeps its original share. */
+.liveOperations { padding: 12px; column-gap: 12px; }
 .liveOperations.mapFocused { --inspector-width: 0px; padding-right: 0; }
 .queuePanel, .inspectorPanel { border: 1px solid var(--dashboard-border); border-radius: 12px; box-shadow: var(--dashboard-panel-highlight); }
 .mapPanel { border: 1px solid var(--dashboard-border); border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; background: #080c12; }
@@ -189,12 +189,11 @@
 .openOperationsButton:hover, .acknowledgeButton:hover { background: var(--dashboard-action); filter: brightness(1.1); }
 .viewOnMap { min-height: 36px; border-radius: 8px; border-color: var(--dashboard-secondary-border); background: var(--dashboard-secondary); color: var(--rc-text); font-size: 13px; }
 :is(.filterButton, .alertRow, .focusPanelButton, .layerToggle, .openOperationsButton, .acknowledgeButton, .viewOnMap, .inspectorClose):focus-visible { outline: none; box-shadow: var(--dashboard-focus-ring); }
-@media (max-width: 1675px) { .liveOperations { --queue-width: 304px; --inspector-width: 332px; } }
-@media (max-width: 1275px) { .liveOperations { --queue-width: 256px; --inspector-width: 284px; } }
-@media (max-width: 1050px) { .liveOperations { --inspector-width: 0px; grid-template-columns: 256px minmax(0, 1fr); } .inspectorPanel { border-radius: 12px; margin-top: 12px; } }
+@media (max-width: 1050px) { .inspectorPanel { border-radius: 12px; margin-top: 12px; } }
 @media (max-width: 760px) { .liveOperations { padding: 0; column-gap: 0; } .mapPanel, .mapFooter { border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { .alertRow, .filterButton, .openOperationsButton, .acknowledgeButton { transition: none; } }
 .openOperationsButton[data-emphasis="secondary"], .openOperationsButton[data-emphasis="secondary"]:hover { border-color: var(--dashboard-secondary-border); background: var(--dashboard-secondary); filter: none; }
 .openOperationsButton[data-emphasis="secondary"]:hover { background: rgb(255 255 255 / .06); }
 .inspectorPanel .panelTitle { font-size: 10.5px; line-height: 16px; letter-spacing: .14em; color: var(--rc-text-subtle); font-weight: 600; }
 .verifiedNotice { font-size: 12.5px; }
+@media (max-width: 1550px) { .filterBar { margin: 0 12px 12px; gap: 2px; } .filterButton { font-size: 11.5px; padding: 6px 3px; gap: 3px; } .filterButton small { font-size: 11px; padding: 1px 2px; } .queueSearch { margin: 0 12px 12px; } }

@@ -43,15 +43,15 @@
 - Changes since last checkpoint: three commits (Mobile, Command, evidence and state).
 - Repair budget used / remaining: one correction batch per surface plus test-driven fixes; within budget.
 - Review or agent budget used / remaining: no independent review; none used.
-- Material discovery or decision: V4 column table lowers the C01 map share from the earlier 0.58 floor to 0.53; Turbopack rejects junctioned node_modules, so builds use webpack as before.
+- Material discovery or decision: the owner delegated the C01 map share; C01 keeps V4 materials with pre-V4 column widths (map share 0.657/0.605/0.579 at 1920/1680/1440); Turbopack rejects junctioned node_modules, so builds use webpack as before.
 - Repository / runtime warning: `node_modules` in this worktree are junctions into `ResQCity-uxp02-1` (registry unreachable); Windows reserves TCP 2926–3225, so previews used 4401/4402.
 - Verification-skill drift warning: repo Playwright config launches `pnpm exec next dev`, unavailable here; `command/playwright.repo-suite.config.ts` reuses it against a running build.
 
 ## Exact Next Action
-Owner reviews the boards in `mobile/` and `command/boards/` and decides the C01 map share.
+Owner reviews the boards in `mobile/` and `command/boards/`.
 
 ## Resume Inputs
 `state.md`, this checkpoint, `README.md`, the V4 design READMEs under `docs/design/`, and `git log f95543c..HEAD`.
 
 ## Owner Decision Needed
-C01 map share under the V4 column table; Welcome launch policy; PR and merge authorization.
+Welcome launch policy; PR and merge authorization.
