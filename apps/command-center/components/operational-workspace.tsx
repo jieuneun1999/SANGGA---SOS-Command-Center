@@ -14,6 +14,7 @@ import type {
   OperatorSession,
 } from "../lib/operational-types";
 
+import { IntelligencePanel } from "./intelligence-panel";
 import styles from "../app/page.module.css";
 
 type OperationalWorkspaceProps = {
@@ -23,6 +24,7 @@ type OperationalWorkspaceProps = {
   snapshot: OperationalSnapshot | null;
   loading: boolean;
   reconciliationVersion: number;
+  intelligenceVersion?: number;
   onOpenLogin: () => void;
   onRefresh: () => Promise<void>;
 };
@@ -60,6 +62,7 @@ export function OperationalWorkspace({
   snapshot,
   loading,
   reconciliationVersion,
+  intelligenceVersion = 0,
   onOpenLogin,
   onRefresh,
 }: OperationalWorkspaceProps) {
@@ -79,6 +82,7 @@ export function OperationalWorkspace({
   const [spatialContext, setSpatialContext] = useState<OperationalSpatialContext | null>(null);
   const [spatialLoading, setSpatialLoading] = useState(false);
   const [spatialError, setSpatialError] = useState<string | null>(null);
+  const [prefilledTeamNote, setPrefilledTeamNote] = useState<string | null>(null);
 
   const spatialCoordinates = incident?.coordinates ?? {
     latitude: alert.latitude,
@@ -295,6 +299,28 @@ export function OperationalWorkspace({
 
       {error ? <p className={styles.operationalError} role="alert">{error}</p> : null}
       {message ? <p className={styles.operationalSuccess} role="status">{message}</p> : null}
+
+      <IntelligencePanel
+        alert={alert}
+        dispatch={activeDispatch}
+        client={client}
+        reconciliationVersion={reconciliationVersion}
+        intelligenceVersion={intelligenceVersion}
+        selectedTeamId={teamId}
+        onSelectTeam={(candidateId, candidateName) => {
+          setTeamId(candidateId);
+          setResponderId(null);
+          setVehicleId(null);
+          setPrefilledTeamNote(
+            `Advisory candidate #${candidateId} (${candidateName}) pre-filled in Dispatch below. Review and commit manually.`,
+          );
+        }}
+      />
+      {prefilledTeamNote ? (
+        <p className={styles.operationalSuccess} role="status">
+          {prefilledTeamNote}
+        </p>
+      ) : null}
 
       <div className={styles.controlSection}>
         <div className={styles.controlSectionTitle}>

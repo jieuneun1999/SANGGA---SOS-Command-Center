@@ -16,6 +16,8 @@ type StoredRow = {
   server_id: number | null;
   server_reference: string | null;
   error_code: string | null;
+  tracking_proof: string | null;
+  tracking_token: string | null;
 };
 
 const CREATE_TABLE_SQL = `
@@ -28,14 +30,30 @@ const CREATE_TABLE_SQL = `
     updated_at TEXT NOT NULL,
     server_id INTEGER,
     server_reference TEXT,
-    error_code TEXT
+    error_code TEXT,
+    tracking_proof TEXT,
+    tracking_token TEXT
   );`;
+
+export async function ensureQueueSchema(
+  database: Pick<SQLite.SQLiteDatabase, 'execAsync' | 'getAllAsync'>,
+): Promise<void> {
+  await database.execAsync(CREATE_TABLE_SQL);
+  const columns = await database.getAllAsync<{ name: string }>('PRAGMA table_info(sos_queue)');
+  const columnNames = new Set(columns.map((column) => column.name.toLowerCase()));
+  if (!columnNames.has('tracking_proof')) {
+    await database.execAsync('ALTER TABLE sos_queue ADD COLUMN tracking_proof TEXT;');
+  }
+  if (!columnNames.has('tracking_token')) {
+    await database.execAsync('ALTER TABLE sos_queue ADD COLUMN tracking_token TEXT;');
+  }
+}
 
 let databasePromise: Promise<SQLite.SQLiteDatabase> | undefined;
 
 async function getDatabase(): Promise<SQLite.SQLiteDatabase> {
   databasePromise ??= SQLite.openDatabaseAsync(DATABASE_NAME).then(async (database) => {
-    await database.execAsync(CREATE_TABLE_SQL);
+    await ensureQueueSchema(database);
     return database;
   });
 
@@ -48,9 +66,20 @@ async function getDatabase(): Promise<SQLite.SQLiteDatabase> {
 }
 
 function rowToRecord(row: StoredRow): QueueRecord {
+  const payload = JSON.parse(row.payload_json) as QueueRecord['payload'];
+  const trackingProof =
+    typeof row.tracking_proof === 'string' && row.tracking_proof.length > 0
+      ? row.tracking_proof
+      : typeof payload.trackingProof === 'string' && payload.trackingProof.length > 0
+        ? payload.trackingProof
+        : undefined;
+  const trackingToken =
+    typeof row.tracking_token === 'string' && row.tracking_token.length > 0
+      ? row.tracking_token
+      : undefined;
   return {
     clientReportId: row.client_report_id,
-    payload: JSON.parse(row.payload_json) as QueueRecord['payload'],
+    payload,
     status: row.status,
     retryCount: Number(row.retry_count) || 0,
     createdAt: row.created_at,
@@ -60,6 +89,8 @@ function rowToRecord(row: StoredRow): QueueRecord {
       ? {}
       : { serverReference: row.server_reference }),
     ...(row.error_code === null ? {} : { errorCode: row.error_code }),
+    ...(trackingProof ? { trackingProof } : {}),
+    ...(trackingToken ? { trackingToken } : {}),
   };
 }
 
@@ -69,7 +100,8 @@ async function readNativeRecord(
 ): Promise<QueueRecord | undefined> {
   const row = await database.getFirstAsync<StoredRow>(
     `SELECT client_report_id, payload_json, status, retry_count,
-            created_at, updated_at, server_id, server_reference, error_code
+            created_at, updated_at, server_id, server_reference, error_code,
+            tracking_proof, tracking_token
        FROM sos_queue
       WHERE client_report_id = ?`,
     [clientReportId],
@@ -81,10 +113,12 @@ async function writeNativeRecord(
   database: SQLite.SQLiteDatabase,
   record: QueueRecord,
 ): Promise<void> {
+  const trackingProof = record.trackingProof ?? record.payload.trackingProof ?? null;
   await database.runAsync(
     `UPDATE sos_queue
         SET payload_json = ?, status = ?, retry_count = ?, created_at = ?,
-            updated_at = ?, server_id = ?, server_reference = ?, error_code = ?
+            updated_at = ?, server_id = ?, server_reference = ?, error_code = ?,
+            tracking_proof = ?, tracking_token = ?
       WHERE client_report_id = ?`,
     [
       JSON.stringify(record.payload),
@@ -95,6 +129,8 @@ async function writeNativeRecord(
       record.serverId ?? null,
       record.serverReference ?? null,
       record.errorCode ?? null,
+      trackingProof,
+      record.trackingToken ?? null,
       record.clientReportId,
     ],
   );
@@ -107,6 +143,24 @@ function browserStorage(): Storage | undefined {
   return globalThis.localStorage;
 }
 
+function normalizeBrowserRecord(record: QueueRecord): QueueRecord {
+  const trackingProof =
+    typeof record.trackingProof === 'string' && record.trackingProof.length > 0
+      ? record.trackingProof
+      : typeof record.payload?.trackingProof === 'string' && record.payload.trackingProof.length > 0
+        ? record.payload.trackingProof
+        : undefined;
+  const trackingToken =
+    typeof record.trackingToken === 'string' && record.trackingToken.length > 0
+      ? record.trackingToken
+      : undefined;
+  return {
+    ...record,
+    ...(trackingProof ? { trackingProof } : {}),
+    ...(trackingToken ? { trackingToken } : {}),
+  };
+}
+
 function readBrowserRecords(storage: Storage | undefined): QueueRecord[] {
   if (!storage) {
     return [];
@@ -115,7 +169,9 @@ function readBrowserRecords(storage: Storage | undefined): QueueRecord[] {
     const raw = storage.getItem(LOCAL_STORAGE_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as QueueRecord[]) : [];
+    return Array.isArray(parsed)
+      ? (parsed as QueueRecord[]).map(normalizeBrowserRecord)
+      : [];
   } catch {
     return [];
   }
@@ -177,8 +233,8 @@ function createNativeStore(): QueueStore {
       await database.runAsync(
         `INSERT OR IGNORE INTO sos_queue
           (client_report_id, payload_json, status, retry_count, created_at, updated_at,
-           server_id, server_reference, error_code)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           server_id, server_reference, error_code, tracking_proof, tracking_token)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           record.clientReportId,
           JSON.stringify(record.payload),
@@ -189,6 +245,8 @@ function createNativeStore(): QueueStore {
           record.serverId ?? null,
           record.serverReference ?? null,
           record.errorCode ?? null,
+          record.trackingProof ?? record.payload.trackingProof ?? null,
+          record.trackingToken ?? null,
         ],
       );
       const persisted = await readNativeRecord(database, record.clientReportId);
@@ -211,7 +269,8 @@ function createNativeStore(): QueueStore {
       const database = await getDatabase();
       const rows = await database.getAllAsync<StoredRow>(
         `SELECT client_report_id, payload_json, status, retry_count,
-                created_at, updated_at, server_id, server_reference, error_code
+                created_at, updated_at, server_id, server_reference, error_code,
+                tracking_proof, tracking_token
            FROM sos_queue
           WHERE status = 'PENDING'
           ORDER BY updated_at ASC`,
@@ -222,7 +281,8 @@ function createNativeStore(): QueueStore {
       const database = await getDatabase();
       const rows = await database.getAllAsync<StoredRow>(
         `SELECT client_report_id, payload_json, status, retry_count,
-                created_at, updated_at, server_id, server_reference, error_code
+                created_at, updated_at, server_id, server_reference, error_code,
+                tracking_proof, tracking_token
            FROM sos_queue
           ORDER BY updated_at DESC`,
       );

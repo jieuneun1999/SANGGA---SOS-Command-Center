@@ -73,6 +73,7 @@ export type OperationsContextValue = {
   operationalSnapshot: OperationalSnapshot | null;
   operationalLoading: boolean;
   reconciliationVersion: number;
+  intelligenceVersions: Record<number, number>;
   acknowledgingId: string | null;
   acknowledgementMessage: string | null;
   operationalMetrics: ReturnType<typeof deriveOperationalMetrics>;
@@ -89,6 +90,7 @@ export type OperationsContextValue = {
   clearSelection: () => void;
   loadSnapshot: () => Promise<void>;
   loadOperational: () => Promise<void>;
+  reconcileSession: () => Promise<OperatorSession["user"] | null>;
   retrySnapshot: () => void;
   acknowledge: () => Promise<void>;
   openLogin: () => void;
@@ -154,12 +156,67 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
   const operatorSessionRef = useRef<OperatorSession | null>(operatorSession);
   const reconciliationCursorRef = useRef(createReconciliationCursor());
   const [reconciliationVersion, setReconciliationVersion] = useState(0);
+  const [intelligenceVersions, setIntelligenceVersions] = useState<Record<number, number>>({});
 
   useEffect(() => {
     operatorSessionRef.current = operatorSession;
   }, [operatorSession]);
 
+  const expireSession = useCallback(
+    (message = "Your session has expired or was signed out. Sign in again.") => {
+      client.logout();
+      operatorSessionRef.current = null;
+      reconciliationCursorRef.current = createReconciliationCursor();
+      hydratedRef.current = false;
+      connectedOnceRef.current = false;
+      setOperatorSession(null);
+      setOperationalSnapshot(null);
+      setState(createOperationsState({}));
+      setConnection("disconnected");
+      setLoading(false);
+      setError(null);
+      setLoginError(message);
+    },
+    [client],
+  );
+
+  const reconcileSession = useCallback(async () => {
+    if (!operatorSessionRef.current) return null;
+    try {
+      const { user } = await client.fetchMe();
+      setOperatorSession((previous) => {
+        if (!previous) return null;
+        if (
+          previous.user.userId === user.userId &&
+          previous.user.username === user.username &&
+          previous.user.role === user.role &&
+          previous.user.displayName === user.displayName &&
+          previous.user.email === user.email
+        ) {
+          return previous;
+        }
+        const nextSession: OperatorSession = {
+          ...previous,
+          user: { ...previous.user, ...user },
+        };
+        operatorSessionRef.current = nextSession;
+        return nextSession;
+      });
+      return user;
+    } catch (meError) {
+      if (meError instanceof OperationsClientError && meError.status === 401) {
+        expireSession();
+        return null;
+      }
+      return operatorSessionRef.current?.user ?? null;
+    }
+  }, [client, expireSession]);
+
   const loadSnapshot = useCallback(async () => {
+    if (!operatorSessionRef.current) {
+      setLoading(false);
+      return;
+    }
     try {
       const snapshot = await client.fetchSnapshot();
       const isInitialHydration = !hydratedRef.current;
@@ -180,11 +237,15 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
       hydratedRef.current = true;
       setError(null);
     } catch (loadError) {
+      if (loadError instanceof OperationsClientError && loadError.status === 401) {
+        expireSession();
+        return;
+      }
       setError(getSafeError(loadError));
     } finally {
       setLoading(false);
     }
-  }, [client]);
+  }, [client, expireSession]);
 
   const loadOperational = useCallback(async () => {
     const session = operatorSessionRef.current;
@@ -199,18 +260,34 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
       setOperationalSnapshot(await client.fetchOperationalSnapshot());
     } catch (loadError) {
       if (loadError instanceof OperationsClientError && loadError.status === 401) {
-        client.logout();
-        operatorSessionRef.current = null;
-        setOperatorSession(null);
-        setOperationalSnapshot(null);
+        expireSession();
+        return;
+      }
+      if (loadError instanceof OperationsClientError && loadError.status === 403) {
+        void reconcileSession();
       }
       setError(getSafeError(loadError));
     } finally {
       setOperationalLoading(false);
     }
-  }, [client]);
+  }, [client, expireSession, reconcileSession]);
+
+  const sessionToken = operatorSession?.accessToken ?? null;
 
   useEffect(() => {
+    if (!sessionToken) {
+      hydratedRef.current = false;
+      connectedOnceRef.current = false;
+      const timer = window.setTimeout(() => {
+        setConnection("disconnected");
+        setLoading(false);
+        setOperationalSnapshot(null);
+      }, 0);
+      return () => window.clearTimeout(timer);
+    }
+
+    connectedOnceRef.current = false;
+    void reconcileSession();
     void loadSnapshot();
     const unsubscribe = client.subscribe(
       (event) => {
@@ -226,6 +303,23 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
         }
       },
       (event) => {
+        if (event.eventName === "intelligence.updated") {
+          const payloadId =
+            typeof event.payload?.sosReportId === "number" && event.payload.sosReportId > 0
+              ? event.payload.sosReportId
+              : 0;
+          const reportId =
+            typeof event.entityId === "number" && event.entityId > 0
+              ? event.entityId
+              : payloadId;
+          setIntelligenceVersions((previous) => ({
+            ...previous,
+            0: (previous[0] ?? 0) + 1,
+            ...(reportId > 0 ? { [reportId]: (previous[reportId] ?? 0) + 1 } : {}),
+          }));
+          return;
+        }
+
         const plan = planOperationalReconciliation(
           {
             trigger: "event",
@@ -242,14 +336,15 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
       },
     );
     return unsubscribe;
-  }, [client, loadOperational, loadSnapshot]);
+  }, [client, loadOperational, loadSnapshot, reconcileSession, sessionToken]);
 
   useEffect(() => {
+    if (!sessionToken) return undefined;
     const timer = window.setTimeout(() => {
       void loadOperational();
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [loadOperational, operatorSession]);
+  }, [loadOperational, sessionToken]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -305,8 +400,14 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
     client.logout();
     operatorSessionRef.current = null;
     reconciliationCursorRef.current = createReconciliationCursor();
+    hydratedRef.current = false;
+    connectedOnceRef.current = false;
     setOperatorSession(null);
     setOperationalSnapshot(null);
+    setState(createOperationsState({}));
+    setConnection("disconnected");
+    setLoading(false);
+    setError(null);
     setLoginError(null);
   }, [client]);
 
@@ -388,6 +489,7 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
       operationalSnapshot,
       operationalLoading,
       reconciliationVersion,
+      intelligenceVersions,
       acknowledgingId,
       acknowledgementMessage,
       operationalMetrics,
@@ -404,6 +506,7 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
       clearSelection,
       loadSnapshot,
       loadOperational,
+      reconcileSession,
       retrySnapshot: () => {
         setLoading(true);
         void loadSnapshot();
@@ -429,6 +532,7 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
       error,
       feedHealthy,
       filter,
+      intelligenceVersions,
       layers,
       loadOperational,
       loadSnapshot,
@@ -441,6 +545,7 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
       operationalMetrics,
       operationalSnapshot,
       operatorSession,
+      reconcileSession,
       sessionReady,
       resumedSession,
       openLogin,

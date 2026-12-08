@@ -53,7 +53,14 @@ function audit(page: Page) {
   const errors: string[] = [], writes: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("request", request => {
-    if (request.url().includes("/api/") && !["GET","OPTIONS"].includes(request.method())) writes.push(request.method()+" "+new URL(request.url()).pathname);
+    const url = request.url();
+    if (
+      url.includes("/api/") &&
+      !["GET", "OPTIONS"].includes(request.method()) &&
+      !url.endsWith("/api/auth/logout")
+    ) {
+      writes.push(request.method()+" "+new URL(url).pathname);
+    }
   });
   return { errors, writes };
 }

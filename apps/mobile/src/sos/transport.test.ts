@@ -52,11 +52,19 @@ describe('SOS transport deadline', () => {
     await assertion;
   });
 
-  it('retains the receipt and releases the deadline after success', async () => {
+  it('retains the receipt and tracking token and releases the deadline after success', async () => {
     vi.useFakeTimers();
-    const fetchImpl: typeof fetch = async () => new Response(JSON.stringify({ id: 42, reference: 'LOCAL-TEST-42' }), { status: 201 });
+    const fetchImpl: typeof fetch = async () =>
+      new Response(
+        JSON.stringify({
+          id: 42,
+          reference: 'LOCAL-TEST-42',
+          trackingToken: 'token-abc-42',
+        }),
+        { status: 201 },
+      );
     await expect(createHttpSosTransport(fetchImpl, 'http://local-test:3000').submit(payload))
-      .resolves.toEqual({ id: 42, reference: 'LOCAL-TEST-42' });
+      .resolves.toEqual({ id: 42, reference: 'LOCAL-TEST-42', trackingToken: 'token-abc-42' });
     expect(vi.getTimerCount()).toBe(0);
   });
 });

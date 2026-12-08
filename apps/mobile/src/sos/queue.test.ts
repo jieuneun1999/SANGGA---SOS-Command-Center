@@ -11,6 +11,7 @@ type SosPayload = {
   longitude: number;
   gpsAccuracyMeters?: number;
   description?: string;
+  trackingProof?: string;
 };
 
 type QueueStatus = "PENDING" | "SENT" | "ERROR";
@@ -25,6 +26,8 @@ type QueueRecord = {
   serverId?: number;
   serverReference?: string;
   errorCode?: string;
+  trackingProof?: string;
+  trackingToken?: string;
 };
 
 type QueueStore = {
@@ -170,7 +173,12 @@ describe("durable mobile SOS queue contract", () => {
       payload.clientReportId,
       expect.objectContaining({ status: "PENDING", retryCount: 1 }),
     );
-    expect(store.records.get(payload.clientReportId)?.payload).toEqual(payload);
+    expect(store.records.get(payload.clientReportId)?.payload).toEqual(
+      expect.objectContaining(payload),
+    );
+    expect(
+      store.records.get(payload.clientReportId)?.payload.trackingProof?.length ?? 0,
+    ).toBeGreaterThanOrEqual(16);
   });
 
   it("marks a non-retriable validation failure ERROR without losing the queue record", async () => {
@@ -193,7 +201,7 @@ describe("durable mobile SOS queue contract", () => {
     });
     expect(store.records.get(payload.clientReportId)).toEqual(
       expect.objectContaining({
-        payload,
+        payload: expect.objectContaining(payload),
         status: "ERROR",
         errorCode: "VALIDATION",
       }),
@@ -223,33 +231,44 @@ describe("durable mobile SOS queue contract", () => {
     });
   });
 
-  it("keeps duplicate submit attempts on one clientReportId for server idempotency", async () => {
+  it("keeps duplicate submit attempts on one clientReportId and trackingProof, persisting trackingToken", async () => {
     const store = makeStore();
     const transport = {
       submit: vi
         .fn()
-        .mockResolvedValue({ id: 503, reference: "SOS-20260902-000503" }),
+        .mockResolvedValue({
+          id: 503,
+          reference: "SOS-20260902-000503",
+          trackingToken: "trk-503-durable-token",
+        }),
     };
     const coordinator = makeCoordinator(store, transport);
 
-    await coordinator.submit(payload);
-    await coordinator.submit({
+    const first = await coordinator.submit(payload);
+    const second = await coordinator.submit({
       ...payload,
       description: "retry after timeout",
     });
 
     expect(store.records).toHaveProperty("size", 1);
+    const submittedProof = (transport.submit.mock.calls[0]?.[0] as SosPayload & { trackingProof?: string })?.trackingProof;
+    expect(typeof submittedProof).toBe("string");
+    expect(submittedProof!.length).toBeGreaterThanOrEqual(32);
     expect(transport.submit).toHaveBeenNthCalledWith(
       1,
       expect.objectContaining({
         clientReportId: payload.clientReportId,
+        trackingProof: submittedProof,
       }),
     );
     expect(transport.submit).toHaveBeenNthCalledWith(
       2,
       expect.objectContaining({
         clientReportId: payload.clientReportId,
+        trackingProof: submittedProof,
       }),
     );
+    expect(first.trackingToken).toBe("trk-503-durable-token");
+    expect(second.trackingToken).toBe("trk-503-durable-token");
   });
 });

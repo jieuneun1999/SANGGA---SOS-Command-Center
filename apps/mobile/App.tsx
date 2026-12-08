@@ -54,16 +54,19 @@ import { createQueueStore } from './src/sos/store';
 import { createHttpSosTransport } from './src/sos/transport';
 import {
   getReportProgress,
+  normalizeCitizenStage,
   sortQueueHistory,
 } from './src/sos/history';
 import {
-  fetchOperationsSnapshot,
-  findReportStatus,
+  CitizenStatusError,
+  fetchCitizenReportStatus,
+  mergeCitizenReportStatus,
   operationsApiBaseUrl,
-  type OperationsReport,
-  type OperationsSnapshot,
 } from './src/sos/operations';
 import {
+  CITIZEN_LIFECYCLE_STAGES,
+  type CitizenLifecycleStage,
+  type CitizenReportStatusResponse,
   type QueueRecord,
   type QueueStatus,
   type SosPayload,
@@ -79,7 +82,7 @@ import {
 
 type QueueReadState = 'checking' | 'ready' | 'unavailable';
 type RootTab = 'sos' | 'progress' | 'reports';
-export type ReportStatusReadState = 'idle' | 'available' | 'unavailable';
+export type ReportStatusReadState = 'idle' | 'available' | 'unavailable' | 'legacy_unavailable';
 
 export function screenForRootTab(tab: RootTab, isSubmitting: boolean): Screen | null {
   if (isSubmitting) return null;
@@ -108,17 +111,24 @@ export function selectProgressRecord(
   return sortQueueHistory(history)[0] ?? null;
 }
 
-export function observedStatusForRecord(
+export function confirmedReportForRecord(
   record: QueueRecord | null,
-  observedReport: OperationsReport | null,
-): string | null {
+  observedReport: CitizenReportStatusResponse | null,
+): CitizenReportStatusResponse | null {
   if (!record || record.status !== 'SENT' || !observedReport) return null;
 
   const matchesRecord =
-    (record.serverId !== undefined && observedReport.id === String(record.serverId)) ||
-    (Boolean(record.serverReference) && observedReport.reference === record.serverReference);
+    (record.serverId !== undefined && observedReport.sosReportId === record.serverId) ||
+    (Boolean(record.serverReference) && observedReport.sosReference === record.serverReference);
 
-  return matchesRecord ? observedReport.status : null;
+  return matchesRecord ? observedReport : null;
+}
+
+export function observedStatusForRecord(
+  record: QueueRecord | null,
+  observedReport: CitizenReportStatusResponse | null,
+): CitizenLifecycleStage | null {
+  return confirmedReportForRecord(record, observedReport)?.currentStage ?? null;
 }
 
 const COLORS = {
@@ -258,34 +268,71 @@ export function getTransmissionPresentation(
       };
     case 'SENT': {
       const progress = getReportProgress({ status }, observedStatus);
-      if (progress === 'RECEIVED') {
-        return {
-          title: 'Report received',
-          stateLabel: 'RECEIVED',
-          stateSupport: 'Operations received the report. Verification has not been recorded.',
-          savedValue: 'Saved locally',
-          retryValue: 'Not needed',
-          tone: 'success',
-        };
+      switch (progress) {
+        case 'RECEIVED':
+          return {
+            title: 'Report received',
+            stateLabel: 'RECEIVED',
+            stateSupport: 'Operations received the report. Verification has not been recorded.',
+            savedValue: 'Saved locally',
+            retryValue: 'Not needed',
+            tone: 'success',
+          };
+        case 'VERIFIED':
+          return {
+            title: 'Report verified',
+            stateLabel: 'VERIFIED',
+            stateSupport: 'The command center verified this report.',
+            savedValue: 'Saved locally',
+            retryValue: 'Not needed',
+            tone: 'success',
+          };
+        case 'DISPATCHED':
+          return {
+            title: 'Unit dispatched',
+            stateLabel: 'DISPATCHED',
+            stateSupport: 'A response unit has been assigned to this report.',
+            savedValue: 'Saved locally',
+            retryValue: 'Not needed',
+            tone: 'success',
+          };
+        case 'EN_ROUTE':
+          return {
+            title: 'Responders en route',
+            stateLabel: 'EN ROUTE',
+            stateSupport: 'Responders are on the way to your location.',
+            savedValue: 'Saved locally',
+            retryValue: 'Not needed',
+            tone: 'success',
+          };
+        case 'ON_SCENE':
+          return {
+            title: 'Responders on scene',
+            stateLabel: 'ON SCENE',
+            stateSupport: 'Responders have arrived on scene.',
+            savedValue: 'Saved locally',
+            retryValue: 'Not needed',
+            tone: 'success',
+          };
+        case 'RESOLVED':
+          return {
+            title: 'Report resolved',
+            stateLabel: 'RESOLVED',
+            stateSupport: 'Operations marked this incident resolved.',
+            savedValue: 'Saved locally',
+            retryValue: 'Not needed',
+            tone: 'success',
+          };
+        default:
+          return {
+            title: 'Report sent',
+            stateLabel: 'SENT TO OPERATIONS',
+            stateSupport: 'Sent to operations. Waiting for a status update.',
+            savedValue: 'Saved locally',
+            retryValue: 'Not needed',
+            tone: 'success',
+          };
       }
-      if (progress === 'VERIFIED') {
-        return {
-          title: 'Report verified',
-          stateLabel: 'VERIFIED',
-          stateSupport: 'The command center verified this report.',
-          savedValue: 'Saved locally',
-          retryValue: 'Not needed',
-          tone: 'success',
-        };
-      }
-      return {
-        title: 'Report sent',
-        stateLabel: 'SENT TO OPERATIONS',
-        stateSupport: 'Sent to operations. Waiting for a status update.',
-        savedValue: 'Saved locally',
-        retryValue: 'Not needed',
-        tone: 'success',
-      };
     }
     case 'ERROR':
       return {
@@ -313,12 +360,13 @@ export function getAppHeaderTitle(
   record: QueueRecord | null,
   isOnline: boolean | null,
   isSubmitting: boolean,
-  observedReport: OperationsReport | null,
+  observedReport: CitizenReportStatusResponse | null,
 ): string | undefined {
   if (screen === 'details') return sosScreenCopy.detailsTitle;
 
   if ((screen === 'result' || screen === 'status') && record?.status === 'SENT') {
-    const confirmedReference = observedStatusForRecord(record, observedReport) === null ? undefined : observedReport?.reference;
+    const confirmedReference =
+      confirmedReportForRecord(record, observedReport)?.sosReference;
     const reportReference = record.serverReference ?? confirmedReference ?? 'Awaiting server reference';
     return record.serverId !== undefined
       ? `SOS report #${record.serverId}`
@@ -350,14 +398,26 @@ export function reportStatusSummary(
   progress: ReturnType<typeof getReportProgress>,
   readState: ReportStatusReadState,
   hasServerReference = true,
+  hasTrackingToken = true,
 ): string {
   switch (progress) {
+    case 'RESOLVED':
+      return 'Operations marked this incident resolved.';
+    case 'ON_SCENE':
+      return 'Responders have arrived on scene.';
+    case 'EN_ROUTE':
+      return 'Responders are on the way to your location.';
+    case 'DISPATCHED':
+      return 'A response unit has been dispatched to your report.';
     case 'VERIFIED':
       return 'Verified by the command center.';
     case 'RECEIVED':
       return 'Operations received this report. Verification is pending.';
     case 'SUBMITTED':
       if (!hasServerReference) return 'Sent to operations. Waiting for a status reference before checking.';
+      if (!hasTrackingToken || readState === 'legacy_unavailable') {
+        return sosScreenCopy.legacyStatusUnavailable;
+      }
       switch (readState) {
         case 'available':
           return 'Waiting for operations to confirm receipt.';
@@ -392,21 +452,27 @@ export function queueStatusAnnouncement(
 }
 
 export function observedStatusAnnouncement(status: string | null | undefined): string | null {
-  const normalized = status?.trim().toUpperCase();
-  if (normalized === 'RECEIVED') return 'Operations received your SOS report.';
-  if (normalized === 'VERIFIED' || normalized === 'ACKNOWLEDGED' || normalized === 'CLOSED') {
-    return 'Operations verified your SOS report.';
+  const normalized = normalizeCitizenStage(status);
+  switch (normalized) {
+    case 'RECEIVED':
+      return 'Operations received your SOS report.';
+    case 'VERIFIED':
+      return 'Operations verified your SOS report.';
+    case 'DISPATCHED':
+      return 'A response unit was dispatched to your SOS report.';
+    case 'EN_ROUTE':
+      return 'Responders are en route to your SOS report.';
+    case 'ON_SCENE':
+      return 'Responders arrived on scene for your SOS report.';
+    case 'RESOLVED':
+      return 'Operations marked your SOS report resolved.';
+    default:
+      return null;
   }
-  return null;
 }
 
 export function normalizeObservedStatus(status: string | null | undefined): string | null {
-  const normalized = status?.trim().toUpperCase();
-  if (normalized === 'RECEIVED') return 'RECEIVED';
-  if (normalized === 'VERIFIED' || normalized === 'ACKNOWLEDGED' || normalized === 'CLOSED') {
-    return 'VERIFIED';
-  }
-  return null;
+  return normalizeCitizenStage(status);
 }
 
 export type ObservedStatusAnnouncementState = {
@@ -449,17 +515,9 @@ export default function App() {
   const [storeError, setStoreError] = React.useState('');
   const [silentMode, setSilentMode] = React.useState(false);
   const [welcomeVisible, setWelcomeVisible] = React.useState(() => shouldShowWelcome(welcomeStorage()));
-  const [operationsSnapshot, setOperationsSnapshot] = React.useState<OperationsSnapshot>({
-    sosInbox: [],
-    responders: [],
-    evacuationCenters: [],
-    hospitals: [],
-  });
-  const [operationsLoading, setOperationsLoading] = React.useState(true);
-  const [operationsError, setOperationsError] = React.useState('');
-  const [observedReport, setObservedReport] = React.useState<OperationsReport | null>(null);
-  const [statusCheckedAt, setStatusCheckedAt] = React.useState<string | null>(null);
-  const [reportStatusReadState, setReportStatusReadState] = React.useState<ReportStatusReadState>('idle');
+  const [statusByServerId, setStatusByServerId] = React.useState<Record<number, CitizenReportStatusResponse>>({});
+  const [statusCheckedAtByServerId, setStatusCheckedAtByServerId] = React.useState<Record<number, string>>({});
+  const [statusReadStateByServerId, setStatusReadStateByServerId] = React.useState<Record<number, ReportStatusReadState>>({});
   const [statusAnnouncement, setStatusAnnouncement] = React.useState('');
   const queueStatusRef = React.useRef<Map<string, QueueStatus>>(new Map());
   const observedStatusRef = React.useRef<ObservedStatusAnnouncementState | null>(null);
@@ -501,10 +559,28 @@ export default function App() {
     }
   }, []);
 
+  const activeDisplayRecord = screen === 'progress'
+    ? queueReadState === 'ready'
+      ? selectProgressRecord(queueRecords, lastRecord)
+      : lastRecord
+    : lastRecord;
+  const activeServerId =
+    activeDisplayRecord?.status === 'SENT' ? activeDisplayRecord.serverId : undefined;
+  const activeTrackingToken =
+    activeDisplayRecord?.status === 'SENT' ? activeDisplayRecord.trackingToken?.trim() : undefined;
+  const observedReport =
+    activeServerId !== undefined ? (statusByServerId[activeServerId] ?? null) : null;
+  const statusCheckedAt =
+    activeServerId !== undefined ? (statusCheckedAtByServerId[activeServerId] ?? null) : null;
+  const reportStatusReadState: ReportStatusReadState =
+    activeDisplayRecord?.status === 'SENT'
+      ? activeServerId === undefined || !activeTrackingToken
+        ? 'legacy_unavailable'
+        : (statusReadStateByServerId[activeServerId] ?? 'idle')
+      : 'idle';
+
   const clearReportReadback = React.useCallback(() => {
-    setObservedReport(null);
-    setStatusCheckedAt(null);
-    setReportStatusReadState('idle');
+    observedStatusRef.current = null;
   }, []);
 
   const announceQueueResult = React.useCallback(
@@ -553,19 +629,6 @@ export default function App() {
     await refreshQueue();
   }, [coordinator, publishStatusAnnouncement, refreshQueue]);
 
-  const refreshOperationsContext = React.useCallback(async () => {
-    try {
-      const runtimePlatform = Platform.OS === 'android' ? 'android' : Platform.OS === 'web' ? 'web' : 'ios';
-      const snapshot = await fetchOperationsSnapshot(fetch, operationsApiBaseUrl(runtimePlatform));
-      setOperationsSnapshot(snapshot);
-      setOperationsError('');
-    } catch {
-      setOperationsError('Citywide service counts are unavailable right now.');
-    } finally {
-      setOperationsLoading(false);
-    }
-  }, []);
-
   React.useEffect(() => {
     const hydrationTimer = setTimeout(() => {
       void refreshQueue();
@@ -581,34 +644,43 @@ export default function App() {
   }, [refreshQueue]);
 
   React.useEffect(() => {
-    const refreshTimer = setTimeout(() => void refreshOperationsContext(), 0);
-    return () => clearTimeout(refreshTimer);
-  }, [refreshOperationsContext]);
-
-  React.useEffect(() => {
-    const serverId = lastRecord?.status === 'SENT' ? lastRecord.serverId : undefined;
-    const serverReference = lastRecord?.status === 'SENT' ? lastRecord.serverReference : undefined;
-    if (serverId === undefined && !serverReference) {
-      const resetTimer = setTimeout(() => {
-        setObservedReport(null);
-        setStatusCheckedAt(null);
-        setReportStatusReadState('idle');
-      }, 0);
-      return () => clearTimeout(resetTimer);
+    if (activeServerId === undefined || !activeTrackingToken) {
+      return undefined;
     }
 
     let mounted = true;
     const checkStatus = async () => {
       try {
         const runtimePlatform = Platform.OS === 'android' ? 'android' : Platform.OS === 'web' ? 'web' : 'ios';
-        const snapshot = await fetchOperationsSnapshot(fetch, operationsApiBaseUrl(runtimePlatform));
+        const status = await fetchCitizenReportStatus(
+          activeServerId,
+          activeTrackingToken,
+          fetch,
+          operationsApiBaseUrl(runtimePlatform),
+        );
         if (!mounted) return;
-        setOperationsSnapshot(snapshot);
-        setObservedReport(findReportStatus(snapshot, serverId, serverReference) ?? null);
-        setStatusCheckedAt(new Date().toISOString());
-        setReportStatusReadState('available');
-      } catch {
-        if (mounted) setReportStatusReadState('unavailable');
+        setStatusByServerId((previous) => ({
+          ...previous,
+          [activeServerId]: mergeCitizenReportStatus(previous[activeServerId] ?? null, status),
+        }));
+        setStatusCheckedAtByServerId((previous) => ({
+          ...previous,
+          [activeServerId]: new Date().toISOString(),
+        }));
+        setStatusReadStateByServerId((previous) => ({
+          ...previous,
+          [activeServerId]: 'available',
+        }));
+      } catch (error) {
+        if (!mounted) return;
+        const nextState: ReportStatusReadState =
+          error instanceof CitizenStatusError && error.code === 'MISSING_TOKEN'
+            ? 'legacy_unavailable'
+            : 'unavailable';
+        setStatusReadStateByServerId((previous) => ({
+          ...previous,
+          [activeServerId]: nextState,
+        }));
       }
     };
 
@@ -618,10 +690,10 @@ export default function App() {
       mounted = false;
       clearInterval(timer);
     };
-  }, [lastRecord]);
+  }, [activeServerId, activeTrackingToken]);
 
   React.useEffect(() => {
-    const record = lastRecord;
+    const record = activeDisplayRecord;
     if (!record || record.status !== 'SENT' || !observedReport) {
       if (!record || record.status !== 'SENT') observedStatusRef.current = null;
       return;
@@ -637,7 +709,7 @@ export default function App() {
     if (!message) return;
     const announcementTimer = setTimeout(() => publishStatusAnnouncement(message), 0);
     return () => clearTimeout(announcementTimer);
-  }, [lastRecord, observedReport, publishStatusAnnouncement]);
+  }, [activeDisplayRecord, observedReport, publishStatusAnnouncement]);
 
   React.useEffect(() => {
     const applyConnectivity = (state: {
@@ -670,10 +742,7 @@ export default function App() {
         : { label: 'Offline · saves first', color: RC_V4.waiting },
   ];
   const desktopSurface = Platform.OS === 'web' && width >= 480;
-  const headerTransmissionRecord = screen === 'progress'
-    ? queueReadState === 'ready' ? selectProgressRecord(queueRecords, lastRecord) : lastRecord
-    : lastRecord;
-  const headerTitle = getAppHeaderTitle(screen, headerTransmissionRecord, isOnline, isSubmitting, observedReport);
+  const headerTitle = getAppHeaderTitle(screen, activeDisplayRecord, isOnline, isSubmitting, observedReport);
 
   const resetReport = React.useCallback(() => {
     setSelectedCategory(null);
@@ -802,9 +871,6 @@ export default function App() {
                     queueRecords={queueRecords}
                     queueReadState={queueReadState}
                     storeError={storeError}
-                    operationsLoading={operationsLoading}
-                    operationsError={operationsError}
-                    operationsSnapshot={operationsSnapshot}
                     silentMode={silentMode}
                     onSos={openCategory}
                     onProgress={openProgress}
@@ -903,6 +969,7 @@ export default function App() {
                       queueReadState={queueReadState}
                       storeError={storeError}
                       isOnline={isOnline}
+                      statusByServerId={statusByServerId}
                       onRefresh={() => void refreshQueue()}
                       isSubmitting={isSubmitting}
                       onRetryAll={() => void retryPending(true)}
@@ -1105,9 +1172,6 @@ function HomeScreen({
   queueRecords: QueueRecord[];
   queueReadState: QueueReadState;
   storeError: string;
-  operationsLoading: boolean;
-  operationsError: string;
-  operationsSnapshot: OperationsSnapshot;
   silentMode: boolean;
   onSos: () => void;
   onProgress: () => void;
@@ -1291,7 +1355,7 @@ function ProgressScreen({
   isOnline: boolean | null;
   isSubmitting: boolean;
   storeError: string;
-  observedReport: OperationsReport | null;
+  observedReport: CitizenReportStatusResponse | null;
   onRetry: (record: QueueRecord) => void;
   onViewStatus: (record: QueueRecord) => void;
   onNew: () => void;
@@ -1676,9 +1740,22 @@ function transmissionVisual(record: QueueRecord | null, isOnline: boolean | null
       return { tag: 'Send failed', headline: 'Needs attention', support: "It's saved here, but sending failed. Try again.", tone: RC_V4.failed, badge: 'exclamation' };
     case 'SENT': {
       const progress = getReportProgress({ status: 'SENT' }, observedStatus);
-      if (progress === 'VERIFIED') return { tag: 'Verified', headline: 'Verified by operations', support: 'The command center verified this report.', tone: RC_V4.sent, badge: 'check' };
-      if (progress === 'RECEIVED') return { tag: 'Received', headline: 'Received by operations', support: 'Verification has not been recorded yet.', tone: RC_V4.sent, badge: 'check' };
-      return { tag: 'Sent', headline: 'Sent to operations', support: 'Waiting for operations to confirm receipt.', tone: RC_V4.sent, badge: 'check' };
+      switch (progress) {
+        case 'RESOLVED':
+          return { tag: 'Resolved', headline: 'Incident resolved', support: 'Operations marked this incident resolved.', tone: RC_V4.sent, badge: 'check' };
+        case 'ON_SCENE':
+          return { tag: 'On scene', headline: 'Responders on scene', support: 'Responders have arrived on scene.', tone: RC_V4.sent, badge: 'check' };
+        case 'EN_ROUTE':
+          return { tag: 'En route', headline: 'Responders en route', support: 'Responders are on the way to your location.', tone: RC_V4.sent, badge: 'check' };
+        case 'DISPATCHED':
+          return { tag: 'Dispatched', headline: 'Unit dispatched', support: 'A response unit has been assigned to your report.', tone: RC_V4.sent, badge: 'check' };
+        case 'VERIFIED':
+          return { tag: 'Verified', headline: 'Verified by operations', support: 'The command center verified this report.', tone: RC_V4.sent, badge: 'check' };
+        case 'RECEIVED':
+          return { tag: 'Received', headline: 'Received by operations', support: 'Verification has not been recorded yet.', tone: RC_V4.sent, badge: 'check' };
+        default:
+          return { tag: 'Sent', headline: 'Sent to operations', support: 'Waiting for operations to confirm receipt.', tone: RC_V4.sent, badge: 'check' };
+      }
     }
     default:
       return { tag: 'Ready', headline: 'No saved report', support: 'No saved report is available.', tone: RC_V4.inProgress, badge: 'arrow-up' };
@@ -1718,11 +1795,19 @@ export function TransmissionScreen({
         ? { value: 'Online', color: RC_V4.sent }
         : { value: 'Offline', color: RC_V4.waiting };
   const operations = record?.status === 'SENT'
-    ? progress === 'VERIFIED'
-      ? { value: 'Verified', color: RC_V4.sent }
-      : progress === 'RECEIVED'
-        ? { value: 'Received', color: RC_V4.sent }
-        : { value: 'Awaiting status', color: RC_V4.inProgress }
+    ? progress === 'RESOLVED'
+      ? { value: 'Resolved', color: RC_V4.sent }
+      : progress === 'ON_SCENE'
+        ? { value: 'On scene', color: RC_V4.sent }
+        : progress === 'EN_ROUTE'
+          ? { value: 'En route', color: RC_V4.sent }
+          : progress === 'DISPATCHED'
+            ? { value: 'Dispatched', color: RC_V4.sent }
+            : progress === 'VERIFIED'
+              ? { value: 'Verified', color: RC_V4.sent }
+              : progress === 'RECEIVED'
+                ? { value: 'Received', color: RC_V4.sent }
+                : { value: 'Awaiting status', color: RC_V4.inProgress }
     : isError
       ? { value: 'Not sent', color: RC_V4.failed }
       : { value: 'Not yet', color: HOME.muted };
@@ -1898,6 +1983,53 @@ function TransmissionRow({
   );
 }
 
+const LIFECYCLE_STAGE_COPY: Record<
+  CitizenLifecycleStage,
+  {
+    label: string;
+    doneDetail: string;
+    doneWithoutTimeDetail: string;
+    waitingDetail: string;
+  }
+> = {
+  RECEIVED: {
+    label: 'Received',
+    doneDetail: 'Operations received your report',
+    doneWithoutTimeDetail: 'Received by operations · time unavailable',
+    waitingDetail: 'Awaiting operations readback',
+  },
+  VERIFIED: {
+    label: 'Verified',
+    doneDetail: 'Verified by the command center',
+    doneWithoutTimeDetail: 'Verified by the command center',
+    waitingDetail: 'Awaiting command center review',
+  },
+  DISPATCHED: {
+    label: 'Dispatched',
+    doneDetail: 'Response unit assigned',
+    doneWithoutTimeDetail: 'Dispatched · time unavailable',
+    waitingDetail: 'Awaiting confirmation',
+  },
+  EN_ROUTE: {
+    label: 'En route',
+    doneDetail: 'Responders are on the way',
+    doneWithoutTimeDetail: 'En route · time unavailable',
+    waitingDetail: 'Awaiting confirmation',
+  },
+  ON_SCENE: {
+    label: 'On scene',
+    doneDetail: 'Responders arrived on scene',
+    doneWithoutTimeDetail: 'On scene · time unavailable',
+    waitingDetail: 'Awaiting confirmation',
+  },
+  RESOLVED: {
+    label: 'Resolved',
+    doneDetail: 'Incident marked resolved',
+    doneWithoutTimeDetail: 'Resolved · time unavailable',
+    waitingDetail: 'Awaiting confirmation',
+  },
+};
+
 export function ResultScreen({
   record,
   isOnline,
@@ -1914,7 +2046,7 @@ export function ResultScreen({
   isOnline: boolean | null;
   isSubmitting: boolean;
   storeError: string;
-  observedReport: OperationsReport | null;
+  observedReport: CitizenReportStatusResponse | null;
   statusCheckedAt: string | null;
   statusReadState: ReportStatusReadState;
   onRetry: () => void;
@@ -1944,16 +2076,33 @@ export function ResultScreen({
 
   const categoryKey = categoryKeyForApiType(record.payload.emergencyType);
   const option = categoryOptionForKey(categoryKey);
-  const confirmedReport = observedStatusForRecord(record, observedReport) === null ? null : observedReport;
-  const progress = getReportProgress(record, confirmedReport?.status);
-  const isVerified = progress === 'VERIFIED';
-  const isReceived = progress === 'RECEIVED' || isVerified;
-  const reportReference = record.serverReference ?? confirmedReport?.reference ?? 'Awaiting server reference';
+  const hasServerIdentity = record.serverId !== undefined || Boolean(record.serverReference);
+  const hasTrackingToken = Boolean(record.trackingToken?.trim()) && record.serverId !== undefined;
+  const confirmedReport = hasTrackingToken ? confirmedReportForRecord(record, observedReport) : null;
+  const progress = getReportProgress(record, confirmedReport?.currentStage);
+  const effectiveReadState: ReportStatusReadState = hasTrackingToken ? statusReadState : 'legacy_unavailable';
+  const reportReference = record.serverReference ?? confirmedReport?.sosReference ?? 'Awaiting server reference';
   const coordinateText = `${formatCoordinate(record.payload.latitude)}, ${formatCoordinate(record.payload.longitude)} · ${record.payload.gpsAccuracyMeters === undefined ? sosScreenCopy.noAccuracy : `±${Math.round(record.payload.gpsAccuracyMeters)} m`}`;
-  const tagColor = isReceived ? RC_V4.sent : RC_V4.inProgress;
+  const isAdvancedOrConfirmed = progress !== 'SUBMITTED';
+  const tagColor = isAdvancedOrConfirmed ? RC_V4.sent : RC_V4.inProgress;
+  const tagLabel = progress === 'EN_ROUTE' ? 'EN ROUTE' : progress === 'ON_SCENE' ? 'ON SCENE' : progress;
+
+  const reachedSet = new Map<CitizenLifecycleStage, string | null>();
+  if (confirmedReport) {
+    for (const entry of confirmedReport.stages) {
+      if (entry.reached) reachedSet.set(entry.stage, entry.reachedAt);
+    }
+  }
+  const stageStates = CITIZEN_LIFECYCLE_STAGES.map((stage) => ({
+    stage,
+    reached: reachedSet.has(stage),
+    reachedAt: reachedSet.get(stage) ?? null,
+  }));
+  const firstUnreachedIndex = stageStates.findIndex((entry) => !entry.reached);
+
   return (
     <ScrollView contentContainerStyle={styles.resultContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-      <StatusTag label={progress} color={tagColor} />
+      <StatusTag label={tagLabel} color={tagColor} />
       <View style={styles.resultIdentity}>
         <CategoryDisc category={categoryKey} size={56} />
         <View style={styles.flex}>
@@ -1962,37 +2111,59 @@ export function ResultScreen({
         </View>
       </View>
       <Text style={styles.resultSummaryText}>
-        {reportStatusSummary(progress, statusReadState, record.serverId !== undefined || Boolean(record.serverReference))}
+        {reportStatusSummary(progress, effectiveReadState, hasServerIdentity, hasTrackingToken)}
       </Text>
       {confirmedReport && statusCheckedAt ? (
-        <Text style={styles.resultMeta}>Last successful check {formatClock(statusCheckedAt)}. Updates while open.</Text>
+        <Text style={styles.resultMeta}>
+          {effectiveReadState === 'unavailable'
+            ? `Last successful check ${formatClock(statusCheckedAt)}. Live refresh unavailable right now.`
+            : `Last successful check ${formatClock(statusCheckedAt)}. Updates while open.`}
+        </Text>
       ) : null}
 
       <MobileSurface style={styles.timelinePanel}>
         <Eyebrow>STATUS</Eyebrow>
-        <View style={styles.timeline}>
-          <StatusStep
-            state={isReceived ? 'done' : 'active'}
-            connector={isReceived ? 'solid' : 'dashed'}
-            label="Received"
-            time={confirmedReport?.receivedAt ? formatClock(confirmedReport.receivedAt) : undefined}
-            detail={confirmedReport?.receivedAt
-              ? 'Operations received your report'
-              : isReceived
-                ? 'Received by operations · time unavailable'
-                : 'Awaiting operations readback'}
-          />
-          <StatusStep
-            state={isVerified ? 'done' : progress === 'RECEIVED' ? 'active' : 'future'}
-            connector="dashed"
-            label="Verified"
-            detail={isVerified ? 'Verified by the command center' : 'Awaiting command center review'}
-          />
-          <StatusStep state="future" connector="dashed" label="Dispatched" detail="Awaiting confirmation" />
-          <StatusStep state="future" connector="dashed" label="En Route" detail="Awaiting confirmation" />
-          <StatusStep state="future" connector="dashed" label="On Scene" detail="Awaiting confirmation" />
-          <StatusStep state="future" label="Resolved" detail="Awaiting confirmation" />
-        </View>
+        {!hasTrackingToken ? (
+          <View style={styles.statusText}>
+            <Text style={styles.statusLabel}>Status tracking unavailable for this legacy local entry</Text>
+            <Text style={styles.statusDetail}>
+              This entry was saved without a per-report status token. Your saved reference and details remain stored on this device.
+            </Text>
+          </View>
+        ) : (
+          <View style={styles.timeline}>
+            {stageStates.map((entry, index) => {
+              const copy = LIFECYCLE_STAGE_COPY[entry.stage];
+              const stepState: 'done' | 'active' | 'future' = entry.reached
+                ? 'done'
+                : index === firstUnreachedIndex
+                  ? 'active'
+                  : 'future';
+              const connector =
+                index === stageStates.length - 1
+                  ? undefined
+                  : entry.reached
+                    ? 'solid'
+                    : 'dashed';
+              const time = entry.reached && entry.reachedAt ? formatClock(entry.reachedAt) : undefined;
+              const detail = entry.reached
+                ? entry.reachedAt
+                  ? copy.doneDetail
+                  : copy.doneWithoutTimeDetail
+                : copy.waitingDetail;
+              return (
+                <StatusStep
+                  key={entry.stage}
+                  state={stepState}
+                  connector={connector}
+                  label={copy.label}
+                  time={time}
+                  detail={detail}
+                />
+              );
+            })}
+          </View>
+        )}
       </MobileSurface>
       <Text style={styles.footnoteLeft}>Later stages appear only after operations confirm them. Your report stays on record either way.</Text>
 
@@ -2050,6 +2221,7 @@ export function ReportsScreen({
   queueReadState,
   storeError,
   isOnline,
+  statusByServerId,
   onRefresh,
   isSubmitting,
   onRetryAll,
@@ -2060,6 +2232,7 @@ export function ReportsScreen({
   queueReadState: QueueReadState;
   storeError: string;
   isOnline: boolean | null;
+  statusByServerId?: Record<number, CitizenReportStatusResponse>;
   onRefresh: () => void;
   isSubmitting: boolean;
   onRetryAll: () => void;
@@ -2113,6 +2286,11 @@ export function ReportsScreen({
               <QueueRow
                 key={record.clientReportId}
                 record={record}
+                confirmedStage={
+                  record.status === 'SENT' && record.serverId !== undefined
+                    ? statusByServerId?.[record.serverId]?.currentStage
+                    : undefined
+                }
                 last={index === records.length - 1}
                 onOpen={() => onOpen(record)}
                 onRetry={() => onRetry(record)}
@@ -2130,6 +2308,7 @@ export function ReportsScreen({
 
 function QueueRow({
   record,
+  confirmedStage,
   last,
   onOpen,
   onRetry,
@@ -2137,6 +2316,7 @@ function QueueRow({
   retryDisabled,
 }: {
   record: QueueRecord;
+  confirmedStage?: CitizenLifecycleStage;
   last: boolean;
   onOpen: () => void;
   onRetry: () => void;
@@ -2146,11 +2326,12 @@ function QueueRow({
   const copy = STATUS_COPY[record.status];
   const categoryKey = categoryKeyForApiType(record.payload.emergencyType);
   const category = categoryOptionForKey(categoryKey);
+  const stageLabel = confirmedStage ? LIFECYCLE_STAGE_COPY[confirmedStage].label : 'Sent';
   const tag = record.status === 'PENDING'
     ? { label: 'Waiting', color: RC_V4.waiting }
     : record.status === 'ERROR'
       ? { label: 'Needs attention', color: RC_V4.failed }
-      : { label: 'Sent', color: RC_V4.sent };
+      : { label: stageLabel, color: RC_V4.sent };
   const meta = record.status === 'SENT'
     ? [record.serverId !== undefined ? `#${record.serverId}` : null, record.serverReference ? shortReference(record.serverReference) : null].filter(Boolean).join(' · ')
     : record.retryCount > 0 ? `${record.retryCount} ${record.retryCount === 1 ? 'retry' : 'retries'}` : '';

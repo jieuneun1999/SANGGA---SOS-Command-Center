@@ -1,0 +1,311 @@
+.panel {
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.headerMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.headerTitle {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rc-text, #f5f7fb);
+}
+
+.headerSub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--rc-text-muted, #b6c1d0);
+  margin-top: 2px;
+}
+
+.authorityStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.authorityBadge {
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  background: rgb(14 21 30 / 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.authorityBadge span {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rc-text-subtle, #8594a7);
+}
+
+.authorityBadge strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rc-text, #f5f7fb);
+}
+
+.authorityAdvisory {
+  border-color: rgb(217 163 74 / 0.36);
+  background: rgb(217 163 74 / 0.08);
+}
+
+.authorityVerified {
+  border-color: rgb(85 184 150 / 0.36);
+  background: rgb(85 184 150 / 0.08);
+}
+
+.authorityApproved {
+  border-color: rgb(38 140 255 / 0.42);
+  background: rgb(38 140 255 / 0.1);
+}
+
+.actionsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.actionButton {
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--rc-text, #f5f7fb);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actionButton:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.07);
+}
+
+.actionButtonPrimary {
+  background: linear-gradient(180deg, #2468c8, #1a55a8);
+  border-color: rgb(120 170 255 / 0.36);
+}
+
+.actionButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.actionButton:focus-visible,
+.teamCandidateButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #07090d, 0 0 0 4px #268cff;
+}
+
+.fallbackHint {
+  font-size: 11px;
+  color: var(--rc-text-muted, #b6c1d0);
+  margin: 0;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.05);
+  color: var(--rc-text, #f5f7fb);
+}
+
+.statusAvailable {
+  border-color: rgb(85 184 150 / 0.4);
+  background: rgb(85 184 150 / 0.14);
+  color: #8ee5c6;
+}
+
+.statusPartial,
+.statusPending {
+  border-color: rgb(217 163 74 / 0.42);
+  background: rgb(217 163 74 / 0.12);
+  color: #f4c678;
+}
+
+.statusFailed {
+  border-color: rgb(255 70 80 / 0.42);
+  background: rgb(226 56 66 / 0.14);
+  color: #ffb2b7;
+}
+
+.sectionBox {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 6px;
+  background: rgb(9 13 19 / 0.72);
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rc-text, #f5f7fb);
+}
+
+.sectionTitle small {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--rc-text-muted, #b6c1d0);
+}
+
+.kvGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  margin: 0;
+}
+
+.kvGrid div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.kvGrid dt {
+  font-size: 10.5px;
+  color: var(--rc-text-subtle, #8594a7);
+}
+
+.kvGrid dd {
+  margin: 0;
+  font-size: 12px;
+  color: var(--rc-text, #f5f7fb);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bulletList {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--rc-text-muted, #b6c1d0);
+}
+
+.teamCandidates {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teamCandidateButton {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(14 21 30 / 0.85);
+  color: var(--rc-text, #f5f7fb);
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.teamCandidateButton:hover {
+  background: rgb(255 255 255 / 0.05);
+}
+
+.teamCandidateButton[aria-pressed="true"] {
+  border-color: rgb(38 140 255 / 0.6);
+  background: rgb(38 140 255 / 0.14);
+}
+
+.teamCandidateTitle {
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.teamCandidateMeta {
+  font-size: 11.5px;
+  color: var(--rc-text-muted, #b6c1d0);
+}
+
+.citationItem {
+  border-left: 2px solid rgb(38 140 255 / 0.45);
+  padding-left: 8px;
+  display: grid;
+  gap: 2px;
+}
+
+.citationItem strong {
+  font-size: 12px;
+  color: var(--rc-text, #f5f7fb);
+}
+
+.citationItem p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--rc-text-muted, #b6c1d0);
+}
+
+.summaryCopy {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--rc-text, #f5f7fb);
+}
+
+.limitationNote {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #f0be6e;
+}
+
+@media (max-width: 640px) {
+  .authorityStrip,
+  .kvGrid {
+    grid-template-columns: 1fr;
+  }
+}

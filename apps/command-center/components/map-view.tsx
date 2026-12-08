@@ -1076,7 +1076,7 @@ export default function MapView({
           <details open
             className={styles.mapLegendPanel}
             aria-label={legendMode === "facilities" ? "Facility map legend" : "Map legend"}
-            aria-hidden={!mapReady}
+            inert={!mapReady}
           >
             {legendMode === "facilities" ? (
               <>

@@ -3,8 +3,13 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import { BottomNav, ReportsScreen, ResultScreen, TransmissionScreen } from '../App';
-import type { OperationsReport } from './sos/operations';
-import type { QueueRecord, QueueStatus } from './sos/types';
+import {
+  CITIZEN_LIFECYCLE_STAGES,
+  type CitizenLifecycleStage,
+  type CitizenReportStatusResponse,
+  type QueueRecord,
+  type QueueStatus,
+} from './sos/types';
 
 
 // Host doubles exercise presentation and disabled semantics, not native layout.
@@ -44,7 +49,29 @@ function record(status: QueueStatus, id = 'synthetic-one'): QueueRecord {
     payload: { clientReportId: id, emergencyType: 'MEDICAL', peopleCount: 2,
       latitude: 14.676, longitude: 121.0437, reportedAt: '2026-10-26T10:00:00Z',
       description: 'Synthetic presentation check' },
-    ...(status === 'SENT' ? { serverId: 101, serverReference: 'TEST-ONLY-101' } : {}),
+    ...(status === 'SENT' ? { serverId: 101, serverReference: 'TEST-ONLY-101', trackingToken: 'tok-101' } : {}),
+  };
+}
+function statusResponse(
+  id: number,
+  reference: string,
+  currentStage: CitizenLifecycleStage,
+): CitizenReportStatusResponse {
+  const rank = CITIZEN_LIFECYCLE_STAGES.indexOf(currentStage);
+  return {
+    sosReportId: id,
+    sosReference: reference,
+    emergencyType: 'MEDICAL',
+    peopleCount: 2,
+    reportedAt: '2026-10-26T10:00:00Z',
+    receivedAt: rank >= 0 ? '2026-10-26T10:01:00Z' : null,
+    currentStage,
+    stages: CITIZEN_LIFECYCLE_STAGES.map((stage, index) => ({
+      stage,
+      reached: index <= rank,
+      reachedAt: index <= rank && index !== 0 ? `2026-10-26T10:0${index}:00Z` : null,
+    })),
+    updatedAt: '2026-10-26T10:05:00Z',
   };
 }
 const transmissionProps = { isOnline: true, isSubmitting: false, onRetry: noop, onViewStatus: noop, onNew: noop, onHome: noop };
@@ -107,7 +134,7 @@ describe('single selected-report status surface', () => {
     }
   });
   it('does not display another report’s verification or timestamp', () => {
-    const other = { id: '999', reference: 'OTHER-REPORT', status: 'VERIFIED', receivedAt: '2020-01-01T00:00:00Z' } as OperationsReport;
+    const other = statusResponse(999, 'OTHER-REPORT', 'VERIFIED');
     const html = renderToStaticMarkup(<ResultScreen {...resultProps} record={record('SENT')} observedReport={other} statusCheckedAt="2020-01-01T00:00:00Z" />);
     expect(html).not.toContain('VERIFIED');
     expect(html).not.toContain('OTHER-REPORT');
@@ -117,12 +144,28 @@ describe('single selected-report status surface', () => {
     expect(html).toContain('Accuracy unavailable');
   });
   it('shows matched verification while keeping future stages awaiting', () => {
-    const confirmed = { id: '101', reference: 'TEST-ONLY-101', status: 'VERIFIED', reportedAt: '2026-10-26T10:00:00Z' } as OperationsReport;
+    const confirmed = statusResponse(101, 'TEST-ONLY-101', 'VERIFIED');
     const html = renderToStaticMarkup(<ResultScreen {...resultProps} record={record('SENT')} observedReport={confirmed} statusCheckedAt="2026-10-26T10:05:00Z" />);
     expect(html).toContain('VERIFIED');
     expect(html).toContain('Last successful check');
     expect(html.match(/<span>Awaiting confirmation<\/span>/g)).toHaveLength(4);
     expect(html).toContain('Received by operations · time unavailable');
+  });
+  it('renders full 6-stage progression up to RESOLVED when confirmed by the citizen status API', () => {
+    const resolved = statusResponse(101, 'TEST-ONLY-101', 'RESOLVED');
+    const html = renderToStaticMarkup(<ResultScreen {...resultProps} record={record('SENT')} observedReport={resolved} statusCheckedAt="2026-10-26T10:06:00Z" />);
+    expect(html).toContain('RESOLVED');
+    expect(html).toContain('Response unit assigned');
+    expect(html).toContain('Responders are on the way');
+    expect(html).toContain('Responders arrived on scene');
+    expect(html).toContain('Incident marked resolved');
+    expect(html).not.toContain('Awaiting confirmation');
+  });
+  it('handles legacy local entries without trackingToken safely without fabricating status', () => {
+    const legacyRecord = { ...record('SENT'), trackingToken: undefined };
+    const html = renderToStaticMarkup(<ResultScreen {...resultProps} record={legacyRecord} />);
+    expect(html).toContain('Status tracking unavailable for this legacy local entry');
+    expect(html).not.toContain('Dispatched');
   });
 });
 

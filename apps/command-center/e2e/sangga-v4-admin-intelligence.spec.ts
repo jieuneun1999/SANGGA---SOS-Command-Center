@@ -1,0 +1,145 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+import {
+  ADMIN_SESSION,
+  DISPATCHER_SESSION,
+  installResQCityFixture,
+} from "./fixtures";
+
+test("Administrator accesses /admin tabs, passes accessibility, and never leaks password on reset", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "live-operations-1680");
+  await installResQCityFixture(page, { operatorSession: ADMIN_SESSION });
+
+  await page.route("**/api/admin/**", async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    const headers = {
+      "access-control-allow-origin": request.headers().origin || "http://localhost:3100",
+      "access-control-allow-methods": "GET, POST, PATCH, OPTIONS",
+      "access-control-allow-headers":
+        "Accept, Authorization, Content-Type, Idempotency-Key, X-Correlation-Id",
+    };
+    if (request.method() === "OPTIONS") {
+      return route.fulfill({ status: 204, headers });
+    }
+    if (request.method() === "PATCH" && url.pathname === `/api/admin/staff/${ADMIN_SESSION.user.userId}`) {
+      return route.fulfill({
+        status: 409,
+        contentType: "application/json",
+        headers,
+        body: JSON.stringify({ message: "Cannot disable the last active administrator." }),
+      });
+    }
+    if (request.method() === "POST" && url.pathname === `/api/admin/staff/${DISPATCHER_SESSION.user.userId}/reset-password`) {
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers,
+        body: JSON.stringify({
+          userId: DISPATCHER_SESSION.user.userId,
+          resetAt: "2026-09-21T10:05:00.000Z",
+          status: "ok",
+        }),
+      });
+    }
+    return route.fallback();
+  });
+
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const topBar = page.getByTestId("top-status-bar");
+  await expect(topBar).toContainText("Administrator");
+  const adminLink = topBar.getByRole("link", { name: "Administration", exact: true });
+  await expect(adminLink).toHaveAttribute("href", "/admin");
+  await adminLink.click();
+
+  await expect(page.locator("#admin-title")).toHaveText("Administration");
+  await expect(page.getByText("@e2e-dispatcher")).toBeVisible();
+
+  // Verify 409 conflict surfacing on staff mutation
+  await page.getByLabel("Status").nth(1).selectOption("DISABLED");
+  await page.getByRole("button", { name: "Save account changes", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("Cannot disable the last active administrator.");
+
+  // Verify password reset clears inputs and never displays plaintext secret
+  await page.getByRole("button", { name: /E2E Dispatcher/ }).click();
+  const secretValue = "RotateSecret#2026";
+  await page.getByLabel("New password *", { exact: true }).fill(secretValue);
+  await page.getByLabel("Confirm password *", { exact: true }).fill(secretValue);
+  await page.getByRole("button", { name: "Reset password & revoke tokens", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("Password reset for @e2e-dispatcher");
+  await expect(page.getByLabel("New password *", { exact: true })).toHaveValue("");
+  await expect(page.locator("body")).not.toContainText(secretValue);
+
+  // Check Master Data & Audit tabs
+  await page.getByRole("tab", { name: "Resource Master Data" }).click();
+  await expect(page.getByText("TEAM-E2E-01")).toBeVisible();
+  await page.getByRole("button", { name: /Stock Movements/ }).click();
+  await expect(page.getByRole("button", { name: "Receive stock", exact: true })).toBeVisible();
+
+  await page.getByRole("tab", { name: "Administrative Audit" }).click();
+  await expect(page.getByText("STAFF_USER #9902").first()).toBeVisible();
+
+  const axe = await new AxeBuilder({ page }).analyze();
+  const severe = axe.violations.filter(
+    (item) => item.impact === "critical" || item.impact === "serious",
+  );
+  expect(severe).toEqual([]);
+});
+
+test("Dispatcher sees Dispatcher role, hides Administration link, and gets 403 block on /admin", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "live-operations-1680");
+  await installResQCityFixture(page, { operatorSession: DISPATCHER_SESSION });
+
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const topBar = page.getByTestId("top-status-bar");
+  await expect(topBar).toContainText("Dispatcher");
+  await expect(topBar.getByRole("link", { name: "Administration", exact: true })).toHaveCount(0);
+
+  await page.goto("/admin", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#admin-forbidden-title")).toContainText(
+    "403 · Administrator access required",
+  );
+  await expect(page.getByRole("link", { name: "Return to Live Operations", exact: true })).toHaveAttribute(
+    "href",
+    "/",
+  );
+  await expect(page.getByRole("tab", { name: "Staff Accounts" })).toHaveCount(0);
+});
+
+test("Operations Drawer displays advisory intelligence, separate authority badges, and pre-fills team without auto-dispatching", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "live-operations-1680");
+  await installResQCityFixture(page, { operatorSession: ADMIN_SESSION });
+  const writes: string[] = [];
+  page.on("request", (request) => {
+    const url = request.url();
+    if (url.includes("/api/") && !["GET", "OPTIONS"].includes(request.method())) {
+      writes.push(`${request.method()} ${new URL(url).pathname}`);
+    }
+  });
+
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "OPEN OPERATIONS", exact: true }).click();
+  const drawer = page.getByRole("dialog", { name: "Operations", exact: true });
+  await expect(drawer).toBeVisible();
+
+  await expect(drawer).toContainText("Automated Assessment (Advisory)");
+  await expect(drawer).toContainText("Human Verification");
+  await expect(drawer).toContainText("Approved Dispatch");
+  await expect(drawer).toContainText("sangga-verify-v1.0.0");
+  await expect(drawer).toContainText("Open-Meteo");
+  await expect(drawer).toContainText("QC DRRMO Flood SOP");
+
+  const teamCandidate = drawer.getByRole("button", { name: /TEAM #4101 · Pansol Response Unit/ });
+  await expect(teamCandidate).toBeVisible();
+  await teamCandidate.click();
+  await expect(teamCandidate).toHaveAttribute("aria-pressed", "true");
+  await expect(drawer).toContainText("Advisory candidate #4101 (Pansol Response Unit) pre-filled");
+  expect(writes).toEqual([]);
+});

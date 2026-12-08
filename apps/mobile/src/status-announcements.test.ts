@@ -14,8 +14,13 @@ import {
   selectProgressRecord,
   shouldAnnounceObservedStatus,
 } from '../App';
-import type { QueueRecord, QueueStatus } from './sos/types';
-import type { OperationsReport } from './sos/operations';
+import {
+  CITIZEN_LIFECYCLE_STAGES,
+  type CitizenLifecycleStage,
+  type CitizenReportStatusResponse,
+  type QueueRecord,
+  type QueueStatus,
+} from './sos/types';
 
 vi.mock('react-native', () => ({
   AccessibilityInfo: { announceForAccessibility: vi.fn() },
@@ -66,12 +71,21 @@ describe('mobile status announcements', () => {
     expect(queueStatusAnnouncement('ERROR')).toMatch(/failed|retry/i);
   });
 
-  it('announces only supported backend transitions and suppresses duplicate polling', () => {
+  it('announces all 6 backend lifecycle transitions, maps legacy aliases, and ignores unknown values', () => {
     expect(normalizeObservedStatus('received')).toBe('RECEIVED');
     expect(normalizeObservedStatus('acknowledged')).toBe('VERIFIED');
+    expect(normalizeObservedStatus('dispatched')).toBe('DISPATCHED');
+    expect(normalizeObservedStatus('en_route')).toBe('EN_ROUTE');
+    expect(normalizeObservedStatus('on_scene')).toBe('ON_SCENE');
+    expect(normalizeObservedStatus('resolved')).toBe('RESOLVED');
+    expect(normalizeObservedStatus('unknown_stage')).toBeNull();
     expect(observedStatusAnnouncement('RECEIVED')).toMatch(/received/i);
     expect(observedStatusAnnouncement('VERIFIED')).toMatch(/verified/i);
-    expect(observedStatusAnnouncement('DISPATCHED')).toBeNull();
+    expect(observedStatusAnnouncement('DISPATCHED')).toMatch(/dispatched/i);
+    expect(observedStatusAnnouncement('EN_ROUTE')).toMatch(/en route/i);
+    expect(observedStatusAnnouncement('ON_SCENE')).toMatch(/on scene/i);
+    expect(observedStatusAnnouncement('RESOLVED')).toMatch(/resolved/i);
+    expect(observedStatusAnnouncement('UNKNOWN_STAGE')).toBeNull();
 
     const received = { clientReportId: 'client-1', status: 'RECEIVED' };
     expect(shouldAnnounceObservedStatus(null, received)).toBe(true);
@@ -84,6 +98,29 @@ describe('mobile status announcements', () => {
     ).toBe(true);
   });
 });
+
+function citizenStatus(
+  id: number,
+  reference: string,
+  currentStage: CitizenLifecycleStage,
+): CitizenReportStatusResponse {
+  const rank = CITIZEN_LIFECYCLE_STAGES.indexOf(currentStage);
+  return {
+    sosReportId: id,
+    sosReference: reference,
+    emergencyType: 'FIRE',
+    peopleCount: 1,
+    reportedAt: '2026-09-24T10:00:00.000Z',
+    receivedAt: '2026-09-24T10:00:05.000Z',
+    currentStage,
+    stages: CITIZEN_LIFECYCLE_STAGES.map((stage, index) => ({
+      stage,
+      reached: index <= rank,
+      reachedAt: index <= rank ? `2026-09-24T10:0${index}:05.000Z` : null,
+    })),
+    updatedAt: '2026-09-24T10:05:00.000Z',
+  };
+}
 
 describe('mobile status display', () => {
   it('keeps unknown citywide counts distinct from a real zero', () => {
@@ -144,15 +181,17 @@ describe('mobile status display', () => {
     });
   });
 
-  it('uses matching operations readback for sent cloud status without inventing later states', () => {
+  it('uses matching report-specific status readback across all 6 lifecycle stages', () => {
     const sent = {
       ...queueRecord('client-587', 'SENT', '2026-09-24T10:00:00.000Z'),
       serverId: 587,
       serverReference: 'RQC-587',
+      trackingToken: 'tok-587',
     };
-    const received = { id: '587', reference: 'RQC-587', status: 'RECEIVED' };
-    const verified = { ...received, status: 'VERIFIED' };
-    const mismatched = { id: '588', reference: 'RQC-588', status: 'VERIFIED' };
+    const received = citizenStatus(587, 'RQC-587', 'RECEIVED');
+    const verified = citizenStatus(587, 'RQC-587', 'VERIFIED');
+    const dispatched = citizenStatus(587, 'RQC-587', 'DISPATCHED');
+    const mismatched = citizenStatus(588, 'RQC-588', 'VERIFIED');
 
     expect(observedStatusForRecord(sent, received)).toBe('RECEIVED');
     expect(getTransmissionPresentation('SENT', false, false, observedStatusForRecord(sent, received))).toMatchObject({
@@ -163,19 +202,34 @@ describe('mobile status display', () => {
       title: 'Report verified',
       stateLabel: 'VERIFIED',
     });
+    expect(getTransmissionPresentation('SENT', true, false, observedStatusForRecord(sent, dispatched))).toMatchObject({
+      title: 'Unit dispatched',
+      stateLabel: 'DISPATCHED',
+    });
     expect(observedStatusForRecord(sent, mismatched)).toBeNull();
-    expect(getTransmissionPresentation('SENT', true, false, 'DISPATCHED')).toMatchObject({
-      title: 'Report sent',
-      stateLabel: 'SENT TO OPERATIONS',
+    expect(getTransmissionPresentation('SENT', true, false, 'EN_ROUTE')).toMatchObject({
+      title: 'Responders en route',
+      stateLabel: 'EN ROUTE',
+    });
+    expect(getTransmissionPresentation('SENT', true, false, 'ON_SCENE')).toMatchObject({
+      title: 'Responders on scene',
+      stateLabel: 'ON SCENE',
+    });
+    expect(getTransmissionPresentation('SENT', true, false, 'RESOLVED')).toMatchObject({
+      title: 'Report resolved',
+      stateLabel: 'RESOLVED',
     });
   });
 
-  it('does not claim live status when an operations read fails', () => {
+  it('does not claim live status when an operations read fails or for legacy entries without trackingToken', () => {
     expect(reportStatusSummary('SUBMITTED', 'unavailable')).toBe(
       'Status could not be checked. The sent report remains saved on this device.',
     );
     expect(reportStatusSummary('SUBMITTED', 'idle', false)).toBe(
       'Sent to operations. Waiting for a status reference before checking.',
+    );
+    expect(reportStatusSummary('SUBMITTED', 'legacy_unavailable', true, false)).toBe(
+      'Status tracking unavailable for this legacy local entry.',
     );
     expect(reportStatusSummary('VERIFIED', 'unavailable')).toBe('Verified by the command center.');
   });
@@ -186,22 +240,11 @@ describe('mobile AppHeader titles', () => {
     ...queueRecord('client-587', 'SENT', '2026-09-24T10:00:00.000Z'),
     serverId: 587,
     serverReference: 'RQC-587',
+    trackingToken: 'tok-587',
   };
-  const matchingReceived: OperationsReport = {
-    id: '587',
-    reference: 'RQC-587',
-    status: 'RECEIVED',
-  };
-  const matchingVerified: OperationsReport = {
-    id: '587',
-    reference: 'RQC-587',
-    status: 'VERIFIED',
-  };
-  const foreignVerified: OperationsReport = {
-    id: '588',
-    reference: 'RQC-588',
-    status: 'VERIFIED',
-  };
+  const matchingReceived = citizenStatus(587, 'RQC-587', 'RECEIVED');
+  const matchingVerified = citizenStatus(587, 'RQC-587', 'VERIFIED');
+  const foreignVerified = citizenStatus(588, 'RQC-588', 'VERIFIED');
 
   type HeaderTitleCase = {
     name: string;
@@ -209,7 +252,7 @@ describe('mobile AppHeader titles', () => {
     record: QueueRecord | null;
     isOnline: boolean | null;
     isSubmitting: boolean;
-    observedReport: OperationsReport | null;
+    observedReport: CitizenReportStatusResponse | null;
     expected: string | undefined;
   };
 
@@ -330,7 +373,7 @@ describe('mobile AppHeader titles', () => {
       isSubmitting: false,
       observedReport: {
         ...matchingVerified,
-        reference: 'SOS-REF-987654',
+        sosReference: 'SOS-REF-987654',
       },
       expected: 'SOS report status',
     },

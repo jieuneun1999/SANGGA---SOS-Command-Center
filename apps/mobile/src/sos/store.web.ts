@@ -6,13 +6,33 @@ function browserStorage(): Storage | undefined {
   return typeof globalThis.localStorage === 'undefined' ? undefined : globalThis.localStorage;
 }
 
+function normalizeBrowserRecord(record: QueueRecord): QueueRecord {
+  const trackingProof =
+    typeof record.trackingProof === 'string' && record.trackingProof.length > 0
+      ? record.trackingProof
+      : typeof record.payload?.trackingProof === 'string' && record.payload.trackingProof.length > 0
+        ? record.payload.trackingProof
+        : undefined;
+  const trackingToken =
+    typeof record.trackingToken === 'string' && record.trackingToken.length > 0
+      ? record.trackingToken
+      : undefined;
+  return {
+    ...record,
+    ...(trackingProof ? { trackingProof } : {}),
+    ...(trackingToken ? { trackingToken } : {}),
+  };
+}
+
 function readRecords(storage: Storage | undefined): QueueRecord[] {
   if (!storage) return [];
   try {
     const raw = storage.getItem(LOCAL_STORAGE_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as QueueRecord[]) : [];
+    return Array.isArray(parsed)
+      ? (parsed as QueueRecord[]).map(normalizeBrowserRecord)
+      : [];
   } catch {
     return [];
   }

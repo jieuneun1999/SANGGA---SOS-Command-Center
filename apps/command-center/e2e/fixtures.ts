@@ -26,6 +26,18 @@ export const ADMIN_SESSION = {
   },
 } satisfies OperatorSession;
 
+export const DISPATCHER_SESSION = {
+  accessToken: "e2e-dispatcher-session",
+  expiresIn: 3600,
+  tokenType: "Bearer",
+  user: {
+    userId: 9902,
+    username: "e2e-dispatcher",
+    displayName: "E2E Dispatcher",
+    role: "OPERATOR",
+  },
+} satisfies OperatorSession;
+
 const ALERT_RECEIVED = "2026-09-21T10:00:00.000Z";
 const ALERT_VERIFIED = "2026-09-21T09:42:00.000Z";
 
@@ -525,7 +537,7 @@ export async function installResQCityFixture(
     const corsHeaders = {
       "access-control-allow-origin": requestOrigin || "http://localhost:3100",
       "access-control-allow-credentials": "true",
-      "access-control-allow-methods": "GET, OPTIONS",
+      "access-control-allow-methods": "GET, POST, PATCH, OPTIONS",
       "access-control-allow-headers":
         "Accept, Authorization, Content-Type, Idempotency-Key, X-Correlation-Id",
       "access-control-max-age": "600",
@@ -534,6 +546,16 @@ export async function installResQCityFixture(
 
     if (request.method() === "OPTIONS") {
       await route.fulfill({ status: 204, headers: corsHeaders });
+      return;
+    }
+
+    if (request.method() === "POST" && url.pathname === "/api/auth/logout") {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: corsHeaders,
+        body: JSON.stringify({ status: "ok" }),
+      });
       return;
     }
 
@@ -549,8 +571,98 @@ export async function installResQCityFixture(
       return;
     }
 
+    const authorization = request.headers().authorization;
+    if (url.pathname === "/api/auth/me") {
+      if (!authorization || !authorization.startsWith("Bearer ")) {
+        await route.fulfill({
+          status: 401,
+          contentType: "application/json",
+          headers: corsHeaders,
+          body: JSON.stringify({ message: "Unauthorized" }),
+        });
+        return;
+      }
+      const user =
+        authorization === `Bearer ${DISPATCHER_SESSION.accessToken}`
+          ? DISPATCHER_SESSION.user
+          : operatorSession?.user ?? ADMIN_SESSION.user;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: { ...corsHeaders, "cache-control": "no-store" },
+        body: JSON.stringify({ user }),
+      });
+      return;
+    }
+
+    if (url.pathname === "/api/operations/snapshot" && (!authorization || !authorization.startsWith("Bearer "))) {
+      await route.fulfill({
+        status: 401,
+        contentType: "application/json",
+        headers: corsHeaders,
+        body: JSON.stringify({ message: "Unauthorized" }),
+      });
+      return;
+    }
+
     const json = (() => {
       switch (url.pathname) {
+        case "/api/admin/staff":
+          return [
+            {
+              userId: ADMIN_SESSION.user.userId,
+              username: ADMIN_SESSION.user.username,
+              email: "admin@sangga.local",
+              displayName: ADMIN_SESSION.user.displayName,
+              roleCode: "ADMIN",
+              statusCode: "ACTIVE",
+              tokenVersion: 1,
+              lastLoginAt: ALERT_RECEIVED,
+              createdAt: ALERT_VERIFIED,
+              updatedAt: ALERT_RECEIVED,
+            },
+            {
+              userId: DISPATCHER_SESSION.user.userId,
+              username: DISPATCHER_SESSION.user.username,
+              email: "dispatcher@sangga.local",
+              displayName: DISPATCHER_SESSION.user.displayName,
+              roleCode: "OPERATOR",
+              statusCode: "ACTIVE",
+              tokenVersion: 1,
+              lastLoginAt: ALERT_VERIFIED,
+              createdAt: ALERT_VERIFIED,
+              updatedAt: ALERT_VERIFIED,
+            },
+          ];
+        case "/api/admin/resources":
+          return [
+            {
+              resourceId: 601,
+              resourceCode: "RES-MED-KIT",
+              resourceName: "Trauma Medical Kit",
+              categoryCode: "MEDICAL",
+              unitOfMeasure: "KIT",
+              minimumStock: 10,
+              isActive: true,
+            },
+          ];
+        case "/api/admin/audit":
+          return [
+            {
+              auditId: 1001,
+              entityType: "STAFF_USER",
+              entityId: DISPATCHER_SESSION.user.userId,
+              actionType: "CREATED",
+              actorUserId: ADMIN_SESSION.user.userId,
+              actorUsername: ADMIN_SESSION.user.username,
+              actorDisplayName: ADMIN_SESSION.user.displayName,
+              occurredAt: ALERT_RECEIVED,
+              correlationId: "corr-e2e-admin-audit-1",
+              oldValues: null,
+              newValues: { roleCode: "OPERATOR", statusCode: "ACTIVE" },
+              metadata: { synthetic: true },
+            },
+          ];
         case "/api/operations/snapshot":
           return E2E_SNAPSHOT;
         case "/api/incidents":
@@ -624,6 +736,114 @@ export async function installResQCityFixture(
             },
           ];
         default: {
+          const intelligenceMatch = url.pathname.match(/^\/api\/intelligence\/reports\/(\d+)$/);
+          if (intelligenceMatch) {
+            const reportId = Number(intelligenceMatch[1]);
+            const reportRow = E2E_SNAPSHOT.sosInbox.find((row) => row.id === reportId);
+            return {
+              sosReportId: reportId,
+              sosReference: reportRow?.reference ?? `SOS-E2E-${reportId}`,
+              sosStatus: reportRow?.status ?? "RECEIVED",
+              status: "AVAILABLE",
+              workItem: {
+                workItemId: reportId + 1000,
+                sosReportId: reportId,
+                status: "COMPLETED",
+                attemptCount: 1,
+                maxAttempts: 3,
+                executionMode: "N8N_WORKER",
+                lastError: null,
+                updatedAt: ALERT_RECEIVED,
+              },
+              assessment: {
+                assessmentStatus: "AVAILABLE",
+                ruleVersion: "sangga-verify-v1.0.0",
+                verification: {
+                  verificationState: "RECOMMEND_REVIEW",
+                  priorityIndicator: "HIGH",
+                  urgencyLevel: "HIGH",
+                  credibilityLevel: "MODERATE",
+                  abuseRiskLevel: "LOW",
+                  ruleResults: [
+                    {
+                      ruleCode: "PEOPLE_COUNT_ELEVATED",
+                      outcome: "MATCHED",
+                      explanation: "Four affected citizens reported.",
+                    },
+                  ],
+                  supportingReasons: ["Valid coordinates within Quezon City coverage."],
+                  missingEvidence: [],
+                  limitations: [],
+                  autoVerified: false,
+                },
+                externalEvidence: {
+                  status: "AVAILABLE",
+                  weather: { precipitationMm: 12.4, condition: "Heavy rain" },
+                  seismic: { maxMagnitudeNearby: null },
+                  limitations: [],
+                },
+                spatialContext: {
+                  queryMode: "ORACLE_SPATIAL",
+                  barangayResolution: { barangayDisplayName: "Pansol" },
+                  nearbyReportCount: 1,
+                  suitableTeams: [
+                    {
+                      teamId: 4101,
+                      teamCode: "TEAM-E2E-01",
+                      teamName: "Pansol Response Unit",
+                      distanceMeters: 180,
+                      availableResponderCount: 3,
+                      statusCode: "ACTIVE",
+                    },
+                  ],
+                  nearbyHospitals: [],
+                  suitableEvacuationCenters: [],
+                  limitations: [],
+                },
+                ragCitations: [
+                  {
+                    chunkId: "rag-e2e-1",
+                    documentTitle: "QC DRRMO Flood SOP",
+                    sectionTitle: "Sector Rescue",
+                    excerpt: "Assign nearest rescue team with watercraft gear when flood exceeds curb depth.",
+                    score: 0.91,
+                  },
+                ],
+                aiAssessment: {
+                  status: "AVAILABLE",
+                  advisoryOnly: true,
+                  modelProvider: "google-gemini",
+                  modelName: "gemini-2.5-flash",
+                  assessedAt: ALERT_RECEIVED,
+                  assessment: {
+                    incidentSummary: "Localized flooding report requiring dispatcher review.",
+                    suggestedPriority: "HIGH",
+                    supportingReasons: ["Heavy precipitation recorded nearby."],
+                    relevantEvidence: ["Open-Meteo precipitation 12.4 mm"],
+                    uncertainty: ["Citizen water depth estimate not yet field verified."],
+                    recommendedConsiderations: ["Verify flooded lane access before vehicle commitment."],
+                    eligibleResourceCandidates: [
+                      {
+                        candidateType: "TEAM",
+                        id: 4101,
+                        name: "Pansol Response Unit",
+                        statusCode: "ACTIVE",
+                        distanceMeters: 180,
+                        rationale: "Closest active team with available responders.",
+                      },
+                    ],
+                    knowledgeCitations: ["QC DRRMO Flood SOP"],
+                    limitations: [],
+                  },
+                  limitations: [],
+                },
+                limitations: [],
+                modelProvider: "google-gemini",
+                modelName: "gemini-2.5-flash",
+                assessedAt: ALERT_RECEIVED,
+              },
+            };
+          }
           const detailMatch = url.pathname.match(/^\/api\/(incidents|dispatches)\/(\d+)$/);
           if (detailMatch) {
             const id = Number(detailMatch[2]);

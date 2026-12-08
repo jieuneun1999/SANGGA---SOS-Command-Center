@@ -211,7 +211,7 @@ test("Facilities tabs move with arrow keys and expose truthful facility data", a
   await expect(evacuationTab).toBeFocused();
   await expect(evacuationTab).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText("Pansol Covered Court")).toBeVisible();
-  await expect(page.getByText(/marked synthetic/i).first()).toBeVisible();
+  await expect(page.getByText(/marked synthetic|SYNTHETIC OPERATIONAL VALUES/i).first()).toBeVisible();
   await page.keyboard.press("ArrowLeft");
   await expect(hospitalsTab).toBeFocused();
   await expect(hospitalsTab).toHaveAttribute("aria-selected", "true");

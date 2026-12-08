@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { WifiHigh, WifiSlash } from "@phosphor-icons/react";
+import { WifiHigh } from "@phosphor-icons/react/dist/csr/WifiHigh";
+import { WifiSlash } from "@phosphor-icons/react/dist/csr/WifiSlash";
 import { usePathname } from "next/navigation";
 import { WORKSPACE_REGISTRY } from "../lib/workspace-registry";
 
@@ -10,6 +11,7 @@ import {
   useOperations,
 } from "./operations-provider";
 import { SanggaBrand } from "./sangga-brand";
+import { WorkspaceLink } from "./workspace-motion";
 import styles from "./command-shell.module.css";
 
 function formatClock(value: Date | null): string {
@@ -61,12 +63,23 @@ export function TopStatusBar() {
   const operatorName = operatorSession
     ? operatorSession.user.displayName || operatorSession.user.username
     : null;
+  const isAdmin = operatorSession?.user.role === "ADMIN";
+  const roleLabel = isAdmin ? "Administrator" : "Dispatcher";
+  const isAdminRoute = pathname === "/admin";
+  const contextLabel = isAdminRoute
+    ? { name: "Administration", subtitle: "Staff, master data & audit" }
+    : workspace
+      ? { name: workspace.name, subtitle: workspace.subtitle }
+      : { name: "Operations", subtitle: undefined };
 
   return (
     <header className={styles.topStatusBar} data-testid="top-status-bar">
       <div className={styles.shellIdentity}>
         <SanggaBrand className={styles.shellBrand} />
-        <p className={styles.shellContext}>Command Center <i aria-hidden="true">/</i> <span>{workspace?.name ?? "Operations"}</span>{workspace?.subtitle ? <small>{workspace.subtitle}</small> : null}</p>
+        <p className={styles.shellContext}>
+          Command Center <i aria-hidden="true">/</i> <span>{contextLabel.name}</span>
+          {contextLabel.subtitle ? <small>{contextLabel.subtitle}</small> : null}
+        </p>
       </div>
 
       <div className={styles.topStatusBarMeta}>
@@ -111,11 +124,20 @@ export function TopStatusBar() {
           <div
             className={styles.topStatusBarOperator}
             role="group"
-            aria-label={`Signed in as ${operatorName}`}
-            title={`Signed in as ${operatorName}`}
+            aria-label={`Signed in as ${operatorName} (${roleLabel})`}
+            title={`Signed in as ${operatorName} (${roleLabel})`}
           >
-            <span className={styles.topStatusBarOperatorLabel}>Operator</span>
+            <span className={styles.topStatusBarOperatorLabel}>{roleLabel}</span>
             <strong>{operatorName}</strong>
+            {isAdmin ? (
+              <WorkspaceLink
+                href="/admin"
+                className={`${styles.shellAdminLink} ${isAdminRoute ? styles.shellAdminLinkActive : ""}`}
+                aria-current={isAdminRoute ? "page" : undefined}
+              >
+                Administration
+              </WorkspaceLink>
+            ) : null}
             <button
               className={styles.shellTextButton}
               type="button"

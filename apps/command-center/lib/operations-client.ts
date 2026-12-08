@@ -3,6 +3,16 @@ import { io, type Socket } from "socket.io-client";
 import type { OperationsEvent } from "./operations-state";
 import type { OperationsSnapshot } from "./operations-types";
 import type {
+  AdminAuditEntry,
+  AdminResourceRecord,
+  AdminStaffUser,
+  AdminTeamRecord,
+  AdminVehicleRecord,
+  CreateAdminResourceInput,
+  CreateAdminStaffInput,
+  CreateAdminTeamInput,
+  CreateAdminVehicleInput,
+  IntelligenceWorkItem,
   OperationalBarangayResolution,
   OperationalDispatchDetail,
   OperationalIncidentDetail,
@@ -12,6 +22,16 @@ import type {
   OperationalSuitableTeam,
   OperatorSession,
   OperationalSnapshot,
+  ReportIntelligenceResponse,
+  ResetAdminStaffPasswordResponse,
+  ResourceReceiveIssueInput,
+  ResourceTransferInput,
+  RunDirectIntelligenceResponse,
+  UpdateAdminResourceInput,
+  UpdateAdminStaffInput,
+  UpdateAdminStaffResult,
+  UpdateAdminTeamInput,
+  UpdateAdminVehicleInput,
 } from "./operational-types";
 
 export type OperationsConnectionState =
@@ -30,6 +50,7 @@ export const OPERATIONAL_EVENT_NAMES = [
   "asset.vehicle.updated",
   "resource.inventory.updated",
   "resource.allocation.updated",
+  "intelligence.updated",
 ] as const;
 
 export type OperationalEventName = (typeof OPERATIONAL_EVENT_NAMES)[number];
@@ -59,6 +80,7 @@ export type OperationsClient = {
   baseUrl: string;
   session(): OperatorSession | null;
   login(username: string, password: string): Promise<OperatorSession>;
+  fetchMe(): Promise<{ user: OperatorSession["user"] }>;
   logout(): void;
   fetchSnapshot(signal?: AbortSignal): Promise<OperationsSnapshot>;
   fetchOperationalSnapshot(): Promise<OperationalSnapshot>;
@@ -101,6 +123,25 @@ export type OperationsClient = {
   ): Promise<OperationalDispatchDetail>;
   issueReserved(dispatchId: number, allocationId: number, quantity: number): Promise<unknown>;
   releaseReserved(dispatchId: number, allocationId: number): Promise<unknown>;
+  fetchReportIntelligence(sosReportId: number | string): Promise<ReportIntelligenceResponse>;
+  retryReportIntelligence(sosReportId: number | string): Promise<IntelligenceWorkItem>;
+  runReportIntelligenceOnce(sosReportId: number | string, force?: boolean): Promise<RunDirectIntelligenceResponse>;
+  fetchAdminStaff(query?: { search?: string; role?: string; status?: string }): Promise<AdminStaffUser[]>;
+  fetchAdminStaffMember(userId: number): Promise<AdminStaffUser>;
+  createAdminStaff(input: CreateAdminStaffInput): Promise<AdminStaffUser>;
+  updateAdminStaff(userId: number, input: UpdateAdminStaffInput): Promise<UpdateAdminStaffResult>;
+  resetAdminStaffPassword(userId: number, password: string): Promise<ResetAdminStaffPasswordResponse>;
+  fetchAdminAudit(query?: { entityType?: string; actionType?: string; limit?: number }): Promise<AdminAuditEntry[]>;
+  createAdminTeam(input: CreateAdminTeamInput): Promise<AdminTeamRecord>;
+  updateAdminTeam(teamId: number, input: UpdateAdminTeamInput): Promise<AdminTeamRecord>;
+  createAdminVehicle(input: CreateAdminVehicleInput): Promise<AdminVehicleRecord>;
+  updateAdminVehicle(vehicleId: number, input: UpdateAdminVehicleInput): Promise<AdminVehicleRecord>;
+  fetchAdminResources(): Promise<AdminResourceRecord[]>;
+  createAdminResource(input: CreateAdminResourceInput): Promise<AdminResourceRecord>;
+  updateAdminResource(resourceId: number, input: UpdateAdminResourceInput): Promise<AdminResourceRecord>;
+  receiveResourceStock(input: ResourceReceiveIssueInput): Promise<unknown>;
+  issueResourceStock(input: ResourceReceiveIssueInput): Promise<unknown>;
+  transferResourceStock(input: ResourceTransferInput): Promise<unknown>;
   subscribe(
     onEvent: (event: OperationsEvent) => void,
     onConnection: (state: OperationsConnectionState) => void,
@@ -159,6 +200,21 @@ function spatialQuery(values: Record<string, number | string | undefined>): stri
   return query.toString();
 }
 
+function sanitizeServerMessage(body: unknown): string | null {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  const candidate = (body as { message?: unknown; error?: unknown }).message ??
+    (body as { message?: unknown; error?: unknown }).error;
+  const raw = Array.isArray(candidate)
+    ? candidate.filter((item): item is string => typeof item === "string").join("; ")
+    : typeof candidate === "string"
+      ? candidate.trim()
+      : "";
+  if (!raw || /\b(ORA-|SELECT\s+|INSERT\s+|UPDATE\s+|DELETE\s+|ECONNREFUSED)\b/i.test(raw)) {
+    return null;
+  }
+  return raw;
+}
+
 export function createOperationsClient(): OperationsClient {
   const baseUrl = getApiBaseUrl();
   let currentSession = readSession();
@@ -167,6 +223,7 @@ export function createOperationsClient(): OperationsClient {
     path: string,
     init: RequestInit = {},
     authenticated = true,
+    options: { useServerErrorMessage?: boolean } = {},
   ): Promise<T> {
     const headers = new Headers(init.headers);
     headers.set("Accept", "application/json");
@@ -192,8 +249,13 @@ export function createOperationsClient(): OperationsClient {
         currentSession = null;
         if (typeof window !== "undefined") window.sessionStorage.removeItem(SESSION_KEY);
       }
+      const serverMessage =
+        options.useServerErrorMessage && response.status < 500
+          ? sanitizeServerMessage(body)
+          : null;
       const message =
-        response.status === 401
+        serverMessage ??
+        (response.status === 401
           ? "Operator authentication is required."
           : response.status === 403
             ? "This operator role cannot perform that action."
@@ -201,7 +263,7 @@ export function createOperationsClient(): OperationsClient {
               ? "Oracle rejected the action because operational state changed. Refresh and review it."
               : response.status >= 500
                 ? "The operations service is unavailable."
-                : "The operations request was not accepted.";
+                : "The operations request was not accepted.");
       throw new OperationsClientError(message, response.status);
     }
     return body as T;
@@ -214,13 +276,23 @@ export function createOperationsClient(): OperationsClient {
     return currentSession;
   }
 
-  async function command<T>(path: string, body: unknown): Promise<T> {
+  async function command<T>(
+    path: string,
+    body: unknown,
+    method: "POST" | "PATCH" = "POST",
+    useServerErrorMessage = false,
+  ): Promise<T> {
     const session = await requireSession();
-    return requestJson<T>(path, {
-      method: "POST",
-      headers: commandHeaders(session.accessToken),
-      body: JSON.stringify(body),
-    });
+    return requestJson<T>(
+      path,
+      {
+        method,
+        headers: commandHeaders(session.accessToken),
+        body: JSON.stringify(body),
+      },
+      true,
+      { useServerErrorMessage },
+    );
   }
 
   return {
@@ -245,12 +317,49 @@ export function createOperationsClient(): OperationsClient {
       }
       return next;
     },
+    async fetchMe() {
+      await requireSession();
+      const response = await requestJson<{ user?: OperatorSession["user"] } | OperatorSession["user"]>(
+        "/api/auth/me",
+      );
+      const user =
+        response && typeof response === "object" && "user" in response && response.user
+          ? response.user
+          : (response as OperatorSession["user"]);
+      if (!user || typeof user.username !== "string" || typeof user.role !== "string") {
+        throw new OperationsClientError("The operator profile response was invalid.");
+      }
+      if (currentSession) {
+        currentSession = {
+          ...currentSession,
+          user: {
+            ...currentSession.user,
+            ...user,
+          },
+        };
+        if (typeof window !== "undefined") {
+          window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+        }
+      }
+      return { user };
+    },
     logout() {
+      const token = currentSession?.accessToken;
       currentSession = null;
       if (typeof window !== "undefined") window.sessionStorage.removeItem(SESSION_KEY);
+      if (token && typeof fetch === "function") {
+        void fetch(`${baseUrl}/api/auth/logout`, {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }).catch(() => undefined);
+      }
     },
     async fetchSnapshot(signal) {
-      return requestJson<OperationsSnapshot>("/api/operations/snapshot", { signal }, false);
+      await requireSession();
+      return requestJson<OperationsSnapshot>("/api/operations/snapshot", { signal }, true);
     },
     async fetchOperationalSnapshot() {
       await requireSession();
@@ -358,7 +467,155 @@ export function createOperationsClient(): OperationsClient {
         body: "{}",
       });
     },
+    async fetchReportIntelligence(sosReportId) {
+      await requireSession();
+      return requestJson<ReportIntelligenceResponse>(
+        `/api/intelligence/reports/${positiveId(sosReportId)}`,
+        {},
+        true,
+        { useServerErrorMessage: true },
+      );
+    },
+    async retryReportIntelligence(sosReportId) {
+      return command<IntelligenceWorkItem>(
+        `/api/intelligence/reports/${positiveId(sosReportId)}/retry`,
+        {},
+        "POST",
+        true,
+      );
+    },
+    async runReportIntelligenceOnce(sosReportId, force = false) {
+      return command<RunDirectIntelligenceResponse>(
+        `/api/intelligence/reports/${positiveId(sosReportId)}/run-once`,
+        { force },
+        "POST",
+        true,
+      );
+    },
+    async fetchAdminStaff(query = {}) {
+      await requireSession();
+      const qs = spatialQuery({
+        search: query.search?.trim() || undefined,
+        role: query.role?.trim() || undefined,
+        status: query.status?.trim() || undefined,
+      });
+      return requestJson<AdminStaffUser[]>(
+        qs ? `/api/admin/staff?${qs}` : "/api/admin/staff",
+        {},
+        true,
+        { useServerErrorMessage: true },
+      );
+    },
+    async fetchAdminStaffMember(userId) {
+      await requireSession();
+      return requestJson<AdminStaffUser>(
+        `/api/admin/staff/${positiveId(userId)}`,
+        {},
+        true,
+        { useServerErrorMessage: true },
+      );
+    },
+    async createAdminStaff(input) {
+      return command<AdminStaffUser>("/api/admin/staff", input, "POST", true);
+    },
+    async updateAdminStaff(userId, input) {
+      const response = await command<AdminStaffUser | UpdateAdminStaffResult>(
+        `/api/admin/staff/${positiveId(userId)}`,
+        input,
+        "PATCH",
+        true,
+      );
+      if (response && typeof response === "object" && "staff" in response && response.staff) {
+        return {
+          staff: response.staff,
+          sessionRevoked: Boolean(response.sessionRevoked),
+        };
+      }
+      return {
+        staff: response as AdminStaffUser,
+        sessionRevoked: input.roleCode !== undefined || input.statusCode === "DISABLED",
+      };
+    },
+    async resetAdminStaffPassword(userId, password) {
+      return command<ResetAdminStaffPasswordResponse>(
+        `/api/admin/staff/${positiveId(userId)}/reset-password`,
+        { password },
+        "POST",
+        true,
+      );
+    },
+    async fetchAdminAudit(query = {}) {
+      await requireSession();
+      const qs = spatialQuery({
+        entityType: query.entityType?.trim() || undefined,
+        actionType: query.actionType?.trim() || undefined,
+        limit: query.limit,
+      });
+      return requestJson<AdminAuditEntry[]>(
+        qs ? `/api/admin/audit?${qs}` : "/api/admin/audit",
+        {},
+        true,
+        { useServerErrorMessage: true },
+      );
+    },
+    async createAdminTeam(input) {
+      return command<AdminTeamRecord>("/api/admin/teams", input, "POST", true);
+    },
+    async updateAdminTeam(teamId, input) {
+      return command<AdminTeamRecord>(
+        `/api/admin/teams/${positiveId(teamId)}`,
+        input,
+        "PATCH",
+        true,
+      );
+    },
+    async createAdminVehicle(input) {
+      return command<AdminVehicleRecord>("/api/admin/vehicles", input, "POST", true);
+    },
+    async updateAdminVehicle(vehicleId, input) {
+      return command<AdminVehicleRecord>(
+        `/api/admin/vehicles/${positiveId(vehicleId)}`,
+        input,
+        "PATCH",
+        true,
+      );
+    },
+    async fetchAdminResources() {
+      await requireSession();
+      return requestJson<AdminResourceRecord[]>(
+        "/api/admin/resources",
+        {},
+        true,
+        { useServerErrorMessage: true },
+      );
+    },
+    async createAdminResource(input) {
+      return command<AdminResourceRecord>("/api/admin/resources", input, "POST", true);
+    },
+    async updateAdminResource(resourceId, input) {
+      return command<AdminResourceRecord>(
+        `/api/admin/resources/${positiveId(resourceId)}`,
+        input,
+        "PATCH",
+        true,
+      );
+    },
+    async receiveResourceStock(input) {
+      return command<unknown>("/api/resources/receive", input, "POST", true);
+    },
+    async issueResourceStock(input) {
+      return command<unknown>("/api/resources/issue", input, "POST", true);
+    },
+    async transferResourceStock(input) {
+      return command<unknown>("/api/resources/transfer", input, "POST", true);
+    },
     subscribe(onEvent, onConnection, onOperationalEvent) {
+      const token = currentSession?.accessToken;
+      if (!token) {
+        onConnection("disconnected");
+        return () => undefined;
+      }
+
       let socket: Socket | null = null;
       let closed = false;
       const handleCreated = (payload: unknown) => {
@@ -381,7 +638,11 @@ export function createOperationsClient(): OperationsClient {
       };
 
       onConnection("connecting");
-      socket = io(baseUrl, { transports: ["websocket"], autoConnect: true });
+      socket = io(baseUrl, {
+        transports: ["websocket"],
+        autoConnect: true,
+        auth: { token },
+      });
       socket.on("sos.created", handleCreated);
       socket.on("sos.updated", handleUpdated);
       socket.on("connect", handleConnect);

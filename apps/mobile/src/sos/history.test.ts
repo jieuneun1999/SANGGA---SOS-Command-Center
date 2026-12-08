@@ -59,7 +59,7 @@ describe("mobile saved report history", () => {
     expect(selectNewestSentRecord([oldSent, newestPending, newestSent])).toBe(newestSent);
   });
 
-  it("maps local and observed backend states without inventing later response stages", () => {
+  it("maps local and all 6 observed backend lifecycle stages", () => {
     const sent = record({
       clientReportId: "sent",
       status: "SENT",
@@ -68,6 +68,10 @@ describe("mobile saved report history", () => {
     expect(getReportProgress(sent)).toBe("SUBMITTED");
     expect(getReportProgress(sent, "RECEIVED")).toBe("RECEIVED");
     expect(getReportProgress(sent, "VERIFIED")).toBe("VERIFIED");
+    expect(getReportProgress(sent, "DISPATCHED")).toBe("DISPATCHED");
+    expect(getReportProgress(sent, "EN_ROUTE")).toBe("EN_ROUTE");
+    expect(getReportProgress(sent, "ON_SCENE")).toBe("ON_SCENE");
+    expect(getReportProgress(sent, "RESOLVED")).toBe("RESOLVED");
     expect(getReportProgress(record({ clientReportId: "pending", status: "PENDING", updatedAt: sent.updatedAt }))).toBe("PENDING");
     expect(getReportProgress(record({ clientReportId: "error", status: "ERROR", updatedAt: sent.updatedAt }))).toBe("ERROR");
   });

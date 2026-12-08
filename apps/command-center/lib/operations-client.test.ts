@@ -130,33 +130,115 @@ describe("operations client", () => {
     });
   });
 
-  it("clears the local operator session after logout", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(session)));
+  it("calls POST /api/auth/logout with the bearer token and clears the local session", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(session));
+    vi.stubGlobal("fetch", fetchMock);
     const client = createOperationsClient();
     await client.login("operator", "secret");
     expect(client.session()?.user.username).toBe("operator");
     client.logout();
     expect(client.session()).toBeNull();
+    const logoutCall = fetchMock.mock.calls.find(
+      ([input]) => new URL(String(input)).pathname === "/api/auth/logout",
+    );
+    expect(logoutCall).toBeDefined();
+    expect(logoutCall?.[1]?.method).toBe("POST");
+    expect(new Headers(logoutCall?.[1]?.headers).get("Authorization")).toBe("Bearer operator-token");
   });
 
-  it("subscribes to committed operational events and removes listeners on cleanup", () => {
+  it("refuses unauthenticated Socket.IO connections and attaches auth.token once signed in", async () => {
+    const { io } = await import("socket.io-client");
+    vi.mocked(io).mockClear();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(session)));
+
     const client = createOperationsClient();
+    const connectionStates: string[] = [];
+    const unauthStop = client.subscribe(
+      () => undefined,
+      (state) => connectionStates.push(state),
+    );
+    expect(connectionStates).toEqual(["disconnected"]);
+    expect(io).not.toHaveBeenCalled();
+    unauthStop();
+
+    await client.login("operator", "secret");
     const events: string[] = [];
     const stop = client.subscribe(
       () => undefined,
       () => undefined,
       (event) => events.push(event.eventName),
     );
+    expect(io).toHaveBeenCalledWith(expect.any(String), {
+      transports: ["websocket"],
+      autoConnect: true,
+      auth: { token: "operator-token" },
+    });
 
     socketHarness.handlers.get("dispatch.updated")?.({
       eventName: "dispatch.updated",
       entityId: 41,
     });
-    expect(events).toEqual(["dispatch.updated"]);
+    socketHarness.handlers.get("intelligence.updated")?.({
+      eventName: "intelligence.updated",
+      entityId: 91,
+    });
+    expect(events).toEqual(["dispatch.updated", "intelligence.updated"]);
 
     stop();
     expect(socketHarness.disconnect).toHaveBeenCalledOnce();
     expect(socketHarness.handlers.has("dispatch.updated")).toBe(false);
+    expect(socketHarness.handlers.has("intelligence.updated")).toBe(false);
+  });
+
+  it("attaches Bearer token to fetchSnapshot, reconciles /api/auth/me, and surfaces backend conflicts for admin/stock routes", async () => {
+    const adminSession = {
+      ...session,
+      user: { ...session.user, role: "ADMIN" },
+    };
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const path = new URL(String(input)).pathname;
+      if (path === "/api/auth/login") return jsonResponse(session);
+      if (path === "/api/operations/snapshot") return jsonResponse({ sosInbox: [], responders: [], evacuationCenters: [], hospitals: [] });
+      if (path === "/api/auth/me") return jsonResponse({ user: adminSession.user });
+      if (path === "/api/admin/staff/7" && init?.method === "PATCH") {
+        return jsonResponse({ message: "Cannot disable the last active administrator." }, 409);
+      }
+      if (path === "/api/intelligence/reports/42") {
+        return jsonResponse({
+          sosReportId: 42,
+          sosReference: "SOS-42",
+          sosStatus: "RECEIVED",
+          status: "AVAILABLE",
+          workItem: null,
+          assessment: null,
+        });
+      }
+      throw new Error(`unexpected request ${path}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const client = createOperationsClient();
+    await expect(client.fetchSnapshot()).rejects.toMatchObject({ status: 401 });
+
+    await client.login("operator", "secret");
+    await client.fetchSnapshot();
+    const snapshotCall = fetchMock.mock.calls.find(
+      ([input]) => new URL(String(input)).pathname === "/api/operations/snapshot",
+    );
+    expect(new Headers(snapshotCall?.[1]?.headers).get("Authorization")).toBe("Bearer operator-token");
+
+    await expect(client.fetchMe()).resolves.toMatchObject({ user: { role: "ADMIN" } });
+    expect(client.session()?.user.role).toBe("ADMIN");
+
+    await expect(client.updateAdminStaff(7, { statusCode: "DISABLED" })).rejects.toMatchObject({
+      status: 409,
+      message: "Cannot disable the last active administrator.",
+    });
+
+    await expect(client.fetchReportIntelligence(42)).resolves.toMatchObject({
+      sosReportId: 42,
+      status: "AVAILABLE",
+    });
   });
 
   it("loads authenticated Oracle Spatial candidates with typed query contracts", async () => {

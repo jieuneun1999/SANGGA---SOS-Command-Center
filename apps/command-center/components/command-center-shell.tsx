@@ -95,6 +95,7 @@ export function CommandCenterShell() {
     operationalSnapshot,
     operationalLoading,
     reconciliationVersion,
+    intelligenceVersions,
     acknowledgingId,
     acknowledgementMessage,
     setFilter,
@@ -438,6 +439,9 @@ export function CommandCenterShell() {
             snapshot={operationalSnapshot}
             loading={operationalLoading}
             reconciliationVersion={reconciliationVersion}
+            intelligenceVersion={
+              intelligenceVersions[Number(selectedAlert.id)] ?? intelligenceVersions[0] ?? 0
+            }
             onOpenLogin={openLogin}
             onRefresh={loadOperational}
           />

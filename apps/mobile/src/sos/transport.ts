@@ -91,7 +91,16 @@ export function createHttpSosTransport(
         );
       }
 
-      return { id, reference };
+      const trackingToken =
+        typeof body?.trackingToken === 'string' && body.trackingToken.trim().length > 0
+          ? body.trackingToken.trim()
+          : undefined;
+
+      return {
+        id,
+        reference,
+        ...(trackingToken ? { trackingToken } : {}),
+      };
     },
   };
 }

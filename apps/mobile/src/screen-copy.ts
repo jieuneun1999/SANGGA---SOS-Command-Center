@@ -49,4 +49,5 @@ export const sosScreenCopy = {
   reviewAccuracy: 'GPS accuracy',
   reviewTime: 'Report time',
   noAccuracy: 'Accuracy unavailable',
+  legacyStatusUnavailable: 'Status tracking unavailable for this legacy local entry.',
 } as const;
