@@ -1,0 +1,246 @@
+{
+  "corpusVersion": "sangga-qc-corpus-v1.0.0",
+  "jurisdiction": "Quezon City, Metro Manila, Philippines",
+  "documents": [
+    {
+      "documentKey": "SOP-QC-MED-01",
+      "title": "Quezon City Medical Emergency Triage and Hospital Pre-Alert SOP",
+      "categoryCode": "MEDICAL",
+      "sourceName": "QCDRRMO Emergency Medical Services Guidance (Academic Adaptation)",
+      "sourceUrl": "https://quezoncity.gov.ph/departments/quezon-city-disaster-risk-reduction-and-management-office/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-MED-01#1",
+          "chunkIndex": 0,
+          "text": "For acute medical SOS reports in Quezon City, responders with MEDICAL capability must prioritize Airway, Breathing, and Circulation stabilization before transport. Life-threatening presentations including chest pain, severe hemorrhage, respiratory distress, unresponsiveness, obstetrical emergencies, or anaphylaxis map to CRITICAL or HIGH urgency indicators for operator review."
+        },
+        {
+          "chunkKey": "SOP-QC-MED-01#2",
+          "chunkIndex": 1,
+          "text": "Hospital routing must consider nearest active Quezon City LGU and DOH tertiary hospitals matched to clinical need: Quezon City General Hospital (District 1), Novaliches District Hospital (District 5), Rosario Maclang Bautista General Hospital (District 2), East Avenue Medical Center, Quirino Memorial Medical Center, Philippine Heart Center, Lung Center of the Philippines, National Kidney and Transplant Institute, Philippine Orthopedic Center, Philippine Children's Medical Center, and National Children's Hospital. Operators must verify bed and receiving readiness via radio or landline because the system does not track live hospital bed occupancy."
+        }
+      ]
+    },
+    {
+      "documentKey": "SOP-QC-FIRE-02",
+      "title": "Urban Fire, Smoke Suppression, and Structural Evacuation SOP",
+      "categoryCode": "FIRE",
+      "sourceName": "BFP Quezon City & QCDRRMO Fire Response Protocol (Academic Adaptation)",
+      "sourceUrl": "https://bfp.gov.ph/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-FIRE-02#1",
+          "chunkIndex": 0,
+          "text": "Structural and residential fire incidents in dense Quezon City barangays require rapid assignment of teams holding FIRE_SUPPRESSION capability, coordinated with Bureau of Fire Protection (BFP) Quezon City Fire District stations. Establish an upwind staging perimeter, verify electrical main cutoffs with Meralco liaison where live lines are threatened, and assess rapid fire spread risk across informal settlements or multi-story buildings."
+        },
+        {
+          "chunkKey": "SOP-QC-FIRE-02#2",
+          "chunkIndex": 1,
+          "text": "Evacuate occupants away from smoke plumes toward open, hazard-verified evacuation centers using FLOOD_FIRE shelter eligibility rules. Account for elderly residents, children, and persons with disabilities during egress, check for smoke inhalation casualties requiring MEDICAL transport to East Avenue Medical Center or Lung Center of the Philippines, and keep apparatus access corridors clear for arriving tankers."
+        }
+      ]
+    },
+    {
+      "documentKey": "SOP-QC-FLD-03",
+      "title": "Flood, Typhoon Rescue, and PAGASA Rainfall Advisory SOP",
+      "categoryCode": "FLOOD",
+      "sourceName": "PAGASA Heavy Rainfall & QCDRRMO Flood Rescue SOP (Academic Adaptation)",
+      "sourceUrl": "https://www.pagasa.dost.gov.ph/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-FLD-03#1",
+          "chunkIndex": 0,
+          "text": "Under PAGASA Rainfall Warning System levels: Yellow Advisory (7.5-15 mm/hr) indicates flooding is possible in low-lying Quezon City areas; Orange Warning (15-30 mm/hr) indicates threatening floods; Red Warning (>30 mm/hr or >65 mm in 3 hours) requires immediate evacuation along the Tullahan River, San Juan River, Dario Creek, Culiat Creek, and Marikina boundary corridors including Bagong Silangan, Roxas, Tatalon, Talayan, Damayang Lagi, and Commonwealth."
+        },
+        {
+          "chunkKey": "SOP-QC-FLD-03#2",
+          "chunkIndex": 1,
+          "text": "Flood rescues require teams with WATER_RESCUE capability equipped with personal flotation devices (life vests), rescue throw ropes, and high-clearance rescue vehicles or inflatable boats. Never drive standard ambulances through moving floodwaters above axle height. Check for energized downed utility poles in flooded streets before water entry and direct displaced households to flood-eligible evacuation centers with verified remaining capacity."
+        }
+      ]
+    },
+    {
+      "documentKey": "SOP-QC-EQK-04",
+      "title": "Earthquake and Trapped Structural Collapse Search-and-Rescue SOP",
+      "categoryCode": "TRAPPED",
+      "sourceName": "NDRRMC & QCDRRMO Earthquake Collapse SAR SOP (Academic Adaptation)",
+      "sourceUrl": "https://ndrrmc.gov.ph/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-EQK-04#1",
+          "chunkIndex": 0,
+          "text": "For TRAPPED SOS reports following felt seismic activity (especially near the West Valley Fault corridor affecting eastern Quezon City barangays such as Bagumbayan, Libis, Ugong Norte, Matandang Balara, Batasan Hills, and Payatas) or localized structural failure, deploy teams with SEARCH_RESCUE capability and structural stabilization gear. Corroborate shaking context against USGS seismic detections within 100 km and M3.0+ thresholds while treating localized building collapse reports as credible even without major regional quakes."
+        },
+        {
+          "chunkKey": "SOP-QC-EQK-04#2",
+          "chunkIndex": 1,
+          "text": "Before interior entry into compromised structures, establish collapse safety zones, shut off LPG and utility mains, maintain aftershock lookout and rapid egress whistle signals, and stage trauma care for crush injuries and compartment syndrome. Route major orthopedic trauma toward Philippine Orthopedic Center, East Avenue Medical Center, or Quezon City General Hospital based on proximity and road passability."
+        }
+      ]
+    },
+    {
+      "documentKey": "SOP-QC-UTL-05",
+      "title": "Traffic Collision, Road Obstruction, and Electrical Utility Hazard SOP",
+      "categoryCode": "OTHER",
+      "sourceName": "QCDRRMO & MMDA Road/Utility Hazard Coordination SOP (Academic Adaptation)",
+      "sourceUrl": "https://quezoncity.gov.ph/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-UTL-05#1",
+          "chunkIndex": 0,
+          "text": "Traffic collisions, fallen trees, transformer fires, and downed power lines along major Quezon City arteries (EDSA, Commonwealth Avenue, Quezon Avenue, Katipunan Avenue, Quirino Highway) require perimeter control with SECURITY or SEARCH_RESCUE teams before medical extrication. Treat every downed overhead conductor as energized until Meralco field crews confirm isolation and grounding."
+        },
+        {
+          "chunkKey": "SOP-QC-UTL-05#2",
+          "chunkIndex": 1,
+          "text": "For road-blocking debris or vehicle extrication, coordinate with Quezon City Task Force for Transport and Traffic Management (TF-TTM) and MMDA to clear emergency vehicle ingress lanes. Document hazard location coordinates, fuel or oil leaks, and secondary traffic risks so incoming ambulances and rescue units take unobstructed alternate routes."
+        }
+      ]
+    },
+    {
+      "documentKey": "SOP-QC-EVC-06",
+      "title": "Evacuation Center Intake, Capacity Verification, and Shelter Safety SOP",
+      "categoryCode": "SUPPLIES",
+      "sourceName": "DSWD & Quezon City Evacuation Center Management SOP (Academic Adaptation)",
+      "sourceUrl": "https://www.dswd.gov.ph/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-EVC-06#1",
+          "chunkIndex": 0,
+          "text": "Before recommending an evacuation center for displaced families or SUPPLIES requests, operators must check STATUS_CODE = 'OPEN', confirm availableCapacity meets or exceeds reported peopleCount, and verify hazard compatibility (flood/fire vs earthquake open-ground shelters). Where operationalValuesSynthetic is marked true on academic capacity figures, field personnel must confirm actual floor space and facility readiness with the Barangay DRRMC camp manager."
+        },
+        {
+          "chunkKey": "SOP-QC-EVC-06#2",
+          "chunkIndex": 1,
+          "text": "Standard relief intake allocates Potable Water, Family Food Packs or Ready-to-Eat Meals, Blankets, Sleeping Mats, Hygiene Kits, and First Aid Kits from verified RESOURCE_INVENTORY stock. Maintain camp sanitation, separate medical isolation bays for infectious symptoms, and record shelter intake counts without exposing citizen personal contact details outside authorized operational records."
+        }
+      ]
+    },
+    {
+      "documentKey": "SOP-QC-DSP-07",
+      "title": "Human-Supervised Dispatch Authorization and Resource Eligibility SOP",
+      "categoryCode": "GENERAL",
+      "sourceName": "ResQCity SANGGA Governance and Command Center SOP",
+      "sourceUrl": "https://quezoncity.gov.ph/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-DSP-07#1",
+          "chunkIndex": 0,
+          "text": "All deterministic verification rules, external hazard feeds, Oracle Vector RAG citations, and Gemini AI situation summaries are strictly advisory. Neither n8n workflows nor AI models may auto-verify an SOS report, auto-create or escalate an incident, auto-approve a dispatch, or reserve inventory. Human operators (OPERATOR or ADMIN) retain sole authority to acknowledge SOS reports, link incidents, and approve dispatches."
+        },
+        {
+          "chunkKey": "SOP-QC-DSP-07#2",
+          "chunkIndex": 1,
+          "text": "Eligible dispatch recommendations must reference only ACTIVE responder teams that have no conflicting active dispatch (RECOMMENDED, APPROVED, EN_ROUTE, or ARRIVED), available responders holding non-expired required capabilities, and AVAILABLE vehicles. Resource reservations must reference verified inventory rows with sufficient unreserved quantity through transactional backend procedures."
+        }
+      ]
+    },
+    {
+      "documentKey": "SOP-QC-MCI-08",
+      "title": "Mass Casualty Incident (MCI) START Triage and Hospital Distribution SOP",
+      "categoryCode": "MEDICAL",
+      "sourceName": "DOH Health Emergency Management Bureau & QCDRRMO MCI SOP (Academic Adaptation)",
+      "sourceUrl": "https://doh.gov.ph/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-MCI-08#1",
+          "chunkIndex": 0,
+          "text": "Any emergency report involving 5 or more affected persons (peopleCount >= 5) with trauma, fire, collapse, or multi-vehicle collision indicators triggers Mass Casualty Incident (MCI) consideration for human operator review. First-arriving MEDICAL responders establish a Casualty Collection Point (CCP) outside the hot zone and apply START triage: Immediate (Red), Delayed (Yellow), Minor (Green), and Expectant/Deceased (Black)."
+        },
+        {
+          "chunkKey": "SOP-QC-MCI-08#2",
+          "chunkIndex": 1,
+          "text": "Distribute Red and Yellow casualties across multiple Quezon City hospitals rather than overloading a single emergency department. Pair East Avenue Medical Center and Quezon City General Hospital with Quirino Memorial Medical Center, Novaliches District Hospital, or specialty national hospitals (Philippine Orthopedic Center for crush trauma, National Children's Hospital or Philippine Children's Medical Center for pediatric casualties)."
+        }
+      ]
+    },
+    {
+      "documentKey": "SOP-QC-HAZ-09",
+      "title": "Hazardous Materials, Chemical Leak, and Toxic Smoke Containment SOP",
+      "categoryCode": "FIRE",
+      "sourceName": "BFP Special Rescue Force & DENR-EMB Hazmat Guidance (Academic Adaptation)",
+      "sourceUrl": "https://bfp.gov.ph/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-HAZ-09#1",
+          "chunkIndex": 0,
+          "text": "Reports mentioning chemical odors, industrial storage fires, chlorine or ammonia leaks, or thick toxic smoke require immediate isolation upwind and uphill using Emergency Response Guidebook (ERG) standoff distances. Standard responder teams without specialized hazmat PPE and respiratory protection must NOT enter the hot zone; request BFP Special Rescue Force / Hazmat containment."
+        },
+        {
+          "chunkKey": "SOP-QC-HAZ-09#2",
+          "chunkIndex": 1,
+          "text": "Use local wind speed and wind direction observations to identify downwind barangay streets and evacuation centers that could be exposed to drifting smoke plumes. Establish emergency decontamination washdown corridors for exposed evacuees and pre-alert Lung Center of the Philippines or East Avenue Medical Center toxicology/respiratory teams."
+        }
+      ]
+    },
+    {
+      "documentKey": "SOP-QC-VUL-10",
+      "title": "Elderly, Pediatric, Pregnant, and Vulnerable Evacuee Protection SOP",
+      "categoryCode": "SUPPLIES",
+      "sourceName": "DSWD & Quezon City Inclusive DRRM Protocol (Academic Adaptation)",
+      "sourceUrl": "https://quezoncity.gov.ph/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-VUL-10#1",
+          "chunkIndex": 0,
+          "text": "When SOS descriptions indicate infants, young children, pregnant individuals, senior citizens, wheelchair users, or oxygen/dialysis-dependent patients, escalate rescue and evacuation priority for operator review. Assign teams with MEDICAL and LOGISTICS capabilities to ensure assisted extraction, stretcher or mobility support, and uninterrupted chronic-medication or power continuity."
+        },
+        {
+          "chunkKey": "SOP-QC-VUL-10#2",
+          "chunkIndex": 1,
+          "text": "At evacuation centers, prioritize ground-floor accessible bays, maternal/child-friendly spaces, clean potable water, and hygiene kits for vulnerable households. Route acute pediatric emergencies to Philippine Children's Medical Center or National Children's Hospital and renal/dialysis emergencies to National Kidney and Transplant Institute when clinically indicated."
+        }
+      ]
+    },
+    {
+      "documentKey": "SOP-QC-COM-11",
+      "title": "Communication Outage, Degraded Network, and Offline SOS Continuity SOP",
+      "categoryCode": "GENERAL",
+      "sourceName": "ResQCity SANGGA Resilient Dispatch & Comms Continuity SOP",
+      "sourceUrl": "https://quezoncity.gov.ph/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-COM-11#1",
+          "chunkIndex": 0,
+          "text": "During typhoons, power outages, or cellular congestion in Quezon City, citizen mobile devices queue SOS reports locally with CONNECTIVITY_CODE = 'OFFLINE' or 'DEGRADED' and deliver them via HTTPS, SMS, or trusted relay when connectivity returns. A gap between reportedAt and receivedAt on OFFLINE or SMS-relayed SOS reports is expected outage behavior and must NOT by itself trigger spam rejection without corroborating indicators."
+        },
+        {
+          "chunkKey": "SOP-QC-COM-11#2",
+          "chunkIndex": 1,
+          "text": "When primary cellular data links degrade in an affected barangay, deploy responders holding COMMUNICATIONS capability and Handheld Radio units to establish VHF/UHF relay coverage between the incident site, Barangay Hall action desk, and the Quezon City Command Center. Keep core SOS persistence and dispatch operations running locally even if external weather APIs, n8n, or Gemini AI services are unreachable."
+        }
+      ]
+    },
+    {
+      "documentKey": "SOP-QC-SCN-12",
+      "title": "Post-Arrival Scene Coordination, Resource Sustainment, and Closure SOP",
+      "categoryCode": "GENERAL",
+      "sourceName": "QCDRRMO Incident Command System Field Coordination SOP (Academic Adaptation)",
+      "sourceUrl": "https://quezoncity.gov.ph/",
+      "versionTag": "1.0.0",
+      "chunks": [
+        {
+          "chunkKey": "SOP-QC-SCN-12#1",
+          "chunkIndex": 0,
+          "text": "Upon team arrival on scene (dispatch status ARRIVED), the team lead establishes an on-scene Incident Command Post, conducts a 360-degree hazard size-up, confirms headcount against the reported peopleCount, and radios updated casualty or evacuation needs to the Command Center operator."
+        },
+        {
+          "chunkKey": "SOP-QC-SCN-12#2",
+          "chunkIndex": 1,
+          "text": "Operators track issued vs unused reserved inventory allocations so unconsumed supplies are explicitly released back to stock before closing a dispatch (COMPLETED). Record clear status-change reasons and after-action timestamps to preserve a complete audit trail across preparedness, response, and recovery."
+        }
+      ]
+    }
+  ]
+}

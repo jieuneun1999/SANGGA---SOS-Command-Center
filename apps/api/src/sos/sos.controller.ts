@@ -2,9 +2,12 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Get,
   HttpCode,
+  HttpException,
   HttpStatus,
   InternalServerErrorException,
+  NotFoundException,
   Param,
   Post,
   Req,
@@ -20,6 +23,7 @@ import {
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { Roles } from '../auth/roles.decorator.js';
 import { RolesGuard } from '../auth/roles.guard.js';
+import { mapOracleError } from '../common/oracle-error-map.js';
 import { validateSosPayload } from './sos.contract.js';
 import { SosService } from './sos.service.js';
 
@@ -33,6 +37,20 @@ function parsePositiveId(value: string): number | null {
   }
   const id = Number(value);
   return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
+function extractTrackingTokenHeader(
+  headers: Record<string, string | string[] | undefined>,
+): string | null {
+  const raw = headers['x-sos-tracking-token'];
+  if (typeof raw !== 'string') {
+    return null;
+  }
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > 256) {
+    return null;
+  }
+  return trimmed;
 }
 
 @Controller('api/sos')
@@ -51,9 +69,32 @@ export class SosController {
 
     try {
       return await this.service.createReport(validation.data);
-    } catch {
+    } catch (error) {
+      if (error instanceof HttpException || mapOracleError(error) !== null) {
+        throw error;
+      }
       throw new InternalServerErrorException('Unable to persist SOS report');
     }
+  }
+
+  @Get(':sosReportId/status')
+  async status(
+    @Param('sosReportId') sosReportId: string,
+    @Req() request: { headers: Record<string, string | string[] | undefined> },
+  ) {
+    const id = parsePositiveId(sosReportId);
+    if (id === null) {
+      throw new BadRequestException({
+        message: 'sosReportId must be a positive integer',
+      });
+    }
+
+    const trackingToken = extractTrackingTokenHeader(request.headers);
+    if (!trackingToken) {
+      throw new NotFoundException('Report status is unavailable');
+    }
+
+    return this.service.getCitizenStatus(id, trackingToken);
   }
 
   @Post(':sosReportId/acknowledge')
@@ -80,7 +121,10 @@ export class SosController {
 
     try {
       return await this.service.acknowledge(id, this.actor(request).userId);
-    } catch {
+    } catch (error) {
+      if (error instanceof HttpException || mapOracleError(error) !== null) {
+        throw error;
+      }
       throw new InternalServerErrorException(
         'Unable to acknowledge SOS report',
       );

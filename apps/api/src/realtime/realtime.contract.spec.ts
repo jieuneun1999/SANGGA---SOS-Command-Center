@@ -21,6 +21,7 @@ describe('operational realtime event contract', () => {
       'asset.vehicle.updated',
       'resource.inventory.updated',
       'resource.allocation.updated',
+      'intelligence.updated',
     ] satisfies readonly OperationalEventName[]);
   });
 

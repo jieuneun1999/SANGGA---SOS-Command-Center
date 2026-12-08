@@ -1,3 +1,4 @@
+import type { CitizenReportStatusResponse } from './citizen-status.projection.js';
 import type { SosPayload } from './sos.contract.js';
 
 export interface SosReport {
@@ -5,6 +6,7 @@ export interface SosReport {
   sosReference: string;
   clientReportId: string;
   status: string;
+  trackingToken?: string;
   emergencyType?: string;
   peopleCount?: number;
   description?: string | null;
@@ -31,6 +33,10 @@ export interface SosRepository {
     bivarianceHack(input: SosPayload): Promise<SosCreateResult>;
   }['bivarianceHack'];
   markVerified(sosReportId: number, actorUserId: number): Promise<SosReport>;
+  getCitizenStatus?(
+    sosReportId: number,
+    trackingToken: string,
+  ): Promise<CitizenReportStatusResponse>;
 }
 
 export type SosEventName = 'sos.created' | 'sos.updated';
@@ -114,6 +120,11 @@ export interface HospitalItem {
   districtNo?: number | null;
   isActive?: string | null;
   coordinates: Coordinates;
+}
+
+export interface PublicFacilitiesSnapshot {
+  evacuationCenters: EvacuationCenterItem[];
+  hospitals: HospitalItem[];
 }
 
 export interface OperationsSnapshot {

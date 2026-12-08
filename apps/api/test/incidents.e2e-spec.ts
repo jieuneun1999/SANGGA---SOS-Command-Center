@@ -11,6 +11,7 @@ import {
   type AuthRepository,
 } from './../src/auth/auth.service.js';
 import type { AuthUserRecord } from './../src/auth/auth.types.js';
+import { JwtTokenService } from './../src/auth/jwt-token.service.js';
 import {
   INCIDENT_REPOSITORY,
   type IncidentRepository,
@@ -243,7 +244,8 @@ describe('M6 incident API routes', () => {
     const citizenLogin = await request(app.getHttpServer())
       .post('/api/auth/login')
       .send({ username: 'SIM-CITIZEN-01', password });
-    citizenToken = citizenLogin.body.accessToken as string;
+    expect(citizenLogin.status).toBe(401);
+    citizenToken = await moduleFixture.get(JwtTokenService).sign(8, 1);
   });
 
   afterEach(async () => {
@@ -265,15 +267,17 @@ describe('M6 incident API routes', () => {
     expect(responses.every((response) => response.status === 401)).toBe(true);
   });
 
-  it('rejects an authenticated citizen before reaching the repository', async () => {
+  it('rejects citizen login and forged citizen tokens before reaching the repository', async () => {
     const login = await request(app.getHttpServer())
       .post('/api/auth/login')
       .send({ username: 'SIM-CITIZEN-01', password });
+    expect(login.status).toBe(401);
+
     const response = await request(app.getHttpServer())
       .get('/api/incidents')
-      .set('Authorization', `Bearer ${login.body.accessToken}`);
+      .set('Authorization', `Bearer ${citizenToken}`);
 
-    expect(response.status).toBe(403);
+    expect(response.status).toBe(401);
     expect(incidentRepository.list).not.toHaveBeenCalled();
   });
 
@@ -447,7 +451,7 @@ describe('M6 incident API routes', () => {
       .post('/api/incidents/44/priority')
       .set('Authorization', `Bearer ${citizenToken}`)
       .send({ priorityCode: 'CRITICAL' });
-    expect(forbidden.status).toBe(403);
+    expect(forbidden.status).toBe(401);
 
     vi.mocked(incidentRepository.setPriority).mockRejectedValueOnce({
       errorNum: 20325,

@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 
 import { OracleModule } from '../oracle/oracle.module.js';
 import { CommonModule } from '../common/common.module.js';
@@ -13,13 +13,16 @@ import {
 } from './login-rate-limiter.js';
 import { OracleAuthRepository } from './oracle-auth.repository.js';
 import { RolesGuard } from './roles.guard.js';
+import { SessionRevocationService } from './session-revocation.service.js';
 
+@Global()
 @Module({
   imports: [OracleModule, CommonModule],
   controllers: [AuthController],
   providers: [
     AuthService,
     JwtTokenService,
+    SessionRevocationService,
     {
       provide: LOGIN_RATE_LIMITER_OPTIONS,
       useFactory: getLoginRateLimitOptions,
@@ -33,6 +36,13 @@ import { RolesGuard } from './roles.guard.js';
       useExisting: OracleAuthRepository,
     },
   ],
-  exports: [AuthService, JwtAuthGuard, RolesGuard, AUTH_REPOSITORY],
+  exports: [
+    AuthService,
+    JwtTokenService,
+    JwtAuthGuard,
+    RolesGuard,
+    SessionRevocationService,
+    AUTH_REPOSITORY,
+  ],
 })
 export class AuthModule {}

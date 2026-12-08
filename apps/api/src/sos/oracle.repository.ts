@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import {
   Inject,
   Injectable,
+  NotFoundException,
   ServiceUnavailableException,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -15,12 +16,23 @@ import {
   type OracleDriver,
   type OracleResult,
 } from '../oracle-feasibility.service.js';
+import {
+  projectCitizenLifecycle,
+  type CitizenLinkedDispatchInput,
+  type CitizenLinkedIncidentInput,
+  type CitizenReportStatusResponse,
+} from './citizen-status.projection.js';
 import type { SosPayload } from './sos.contract.js';
 import {
   toSafeNumber,
   toSafeString,
   toSafeTimestamp,
 } from './oracle-normalization.js';
+import {
+  deriveTrackingToken,
+  sha256Hex,
+  sha256Matches,
+} from './sos-tracking.crypto.js';
 import type { SosReport, SosRepository } from './sos.types.js';
 
 type OracleRow = Record<string, unknown>;
@@ -78,6 +90,105 @@ SELECT COUNT(*) AS CREATED_COUNT
    AND ENTITY_ID = :sosReportId
    AND ACTION_TYPE = 'CREATE_REPORT'
    AND CORRELATION_ID = :correlationId`;
+
+export const MERGE_SOS_REPORT_TRACKING_SQL = `
+MERGE INTO RESQCITY_APP.SOS_REPORT_TRACKING t
+USING (SELECT :sosReportId AS SOS_REPORT_ID FROM DUAL) src
+   ON (t.SOS_REPORT_ID = src.SOS_REPORT_ID)
+ WHEN NOT MATCHED THEN
+   INSERT (
+     SOS_REPORT_ID,
+     TRACKING_TOKEN_HASH,
+     CLAIM_PROOF_HASH,
+     CREATED_AT,
+     UPDATED_AT
+   ) VALUES (
+     :sosReportId,
+     :trackingTokenHash,
+     :claimProofHash,
+     SYSTIMESTAMP,
+     SYSTIMESTAMP
+   )`;
+
+export const SOS_REPORT_TRACKING_BY_ID_SQL = `
+SELECT TRACKING_TOKEN_HASH,
+       CLAIM_PROOF_HASH
+  FROM RESQCITY_APP.SOS_REPORT_TRACKING
+ WHERE SOS_REPORT_ID = :sosReportId`;
+
+export const MERGE_INTELLIGENCE_WORK_ITEM_SQL = `
+MERGE INTO RESQCITY_APP.INTELLIGENCE_WORK_ITEMS w
+USING (SELECT :workKey AS WORK_KEY FROM DUAL) src
+   ON (w.WORK_KEY = src.WORK_KEY)
+ WHEN NOT MATCHED THEN
+   INSERT (
+     WORK_KEY,
+     SOS_REPORT_ID,
+     STATUS_CODE,
+     ATTEMPT_COUNT,
+     MAX_ATTEMPTS,
+     CORRELATION_ID,
+     CREATED_AT,
+     UPDATED_AT
+   ) VALUES (
+     :workKey,
+     :sosReportId,
+     'PENDING',
+     0,
+     5,
+     :correlationId,
+     SYSTIMESTAMP,
+     SYSTIMESTAMP
+   )`;
+
+export const SOS_CITIZEN_STATUS_REPORT_SQL = `
+SELECT s.SOS_REPORT_ID,
+       s.SOS_REFERENCE,
+       s.EMERGENCY_TYPE,
+       s.PEOPLE_COUNT,
+       s.STATUS_CODE,
+       s.REPORTED_AT,
+       s.RECEIVED_AT,
+       s.UPDATED_AT,
+       t.TRACKING_TOKEN_HASH
+  FROM RESQCITY_APP.SOS_REPORTS s
+  LEFT JOIN RESQCITY_APP.SOS_REPORT_TRACKING t
+    ON t.SOS_REPORT_ID = s.SOS_REPORT_ID
+ WHERE s.SOS_REPORT_ID = :sosReportId`;
+
+export const SOS_CITIZEN_LINKED_INCIDENTS_SQL = `
+SELECT l.INCIDENT_ID,
+       l.LINK_TYPE,
+       l.LINKED_AT,
+       i.STATUS_CODE,
+       i.OPENED_AT,
+       i.ACKNOWLEDGED_AT,
+       i.RESOLVED_AT,
+       i.CLOSED_AT,
+       i.UPDATED_AT
+  FROM RESQCITY_APP.INCIDENT_REPORT_LINKS l
+  JOIN RESQCITY_APP.INCIDENTS i
+    ON i.INCIDENT_ID = l.INCIDENT_ID
+ WHERE l.SOS_REPORT_ID = :sosReportId
+ ORDER BY CASE l.LINK_TYPE WHEN 'PRIMARY' THEN 1 WHEN 'RELATED' THEN 2 ELSE 3 END,
+          l.LINKED_AT DESC,
+          l.INCIDENT_ID DESC`;
+
+export const SOS_CITIZEN_LINKED_DISPATCHES_SQL = `
+SELECT d.DISPATCH_ID,
+       d.INCIDENT_ID,
+       d.STATUS_CODE,
+       d.REQUESTED_AT,
+       d.APPROVED_AT,
+       d.DEPARTED_AT,
+       d.ARRIVED_AT,
+       d.COMPLETED_AT,
+       d.UPDATED_AT
+  FROM RESQCITY_APP.DISPATCHES d
+  JOIN RESQCITY_APP.INCIDENT_REPORT_LINKS l
+    ON l.INCIDENT_ID = d.INCIDENT_ID
+ WHERE l.SOS_REPORT_ID = :sosReportId
+ ORDER BY d.DISPATCH_ID`;
 
 export const CREATE_SOS_REPORT_SQL = `
 BEGIN
@@ -141,6 +252,41 @@ function normalizeSosReport(row: OracleRow): SosReport {
     barangayDisplayName: toSafeString(row.BARANGAY_DISPLAY_NAME),
     districtNo: toSafeNumber(row.DISTRICT_NO),
     deviceId: toSafeNumber(row.DEVICE_ID),
+  };
+}
+
+function mapIncidentRow(row: OracleRow): CitizenLinkedIncidentInput | null {
+  const incidentId = toSafeNumber(row.INCIDENT_ID);
+  const statusCode = toSafeString(row.STATUS_CODE);
+  if (incidentId === null || !statusCode) return null;
+  return {
+    incidentId,
+    linkType: toSafeString(row.LINK_TYPE) ?? 'PRIMARY',
+    linkedAt: toSafeTimestamp(row.LINKED_AT),
+    statusCode,
+    openedAt: toSafeTimestamp(row.OPENED_AT),
+    acknowledgedAt: toSafeTimestamp(row.ACKNOWLEDGED_AT),
+    resolvedAt: toSafeTimestamp(row.RESOLVED_AT),
+    closedAt: toSafeTimestamp(row.CLOSED_AT),
+    updatedAt: toSafeTimestamp(row.UPDATED_AT),
+  };
+}
+
+function mapDispatchRow(row: OracleRow): CitizenLinkedDispatchInput | null {
+  const dispatchId = toSafeNumber(row.DISPATCH_ID);
+  const incidentId = toSafeNumber(row.INCIDENT_ID);
+  const statusCode = toSafeString(row.STATUS_CODE);
+  if (dispatchId === null || incidentId === null || !statusCode) return null;
+  return {
+    dispatchId,
+    incidentId,
+    statusCode,
+    requestedAt: toSafeTimestamp(row.REQUESTED_AT),
+    approvedAt: toSafeTimestamp(row.APPROVED_AT),
+    departedAt: toSafeTimestamp(row.DEPARTED_AT),
+    arrivedAt: toSafeTimestamp(row.ARRIVED_AT),
+    completedAt: toSafeTimestamp(row.COMPLETED_AT),
+    updatedAt: toSafeTimestamp(row.UPDATED_AT),
   };
 }
 
@@ -213,8 +359,16 @@ export class OracleSosRepository implements SosRepository {
         input.clientReportId,
       );
       if (existing) {
+        const trackingToken = await this.resolveReplayTrackingToken(
+          connection,
+          existing,
+          input.trackingProof,
+        );
         await connection.commit();
-        return { report: existing, created: false };
+        return {
+          report: trackingToken ? { ...existing, trackingToken } : existing,
+          created: false,
+        };
       }
 
       const device = await this.findDeviceAndCitizen(connection);
@@ -271,8 +425,37 @@ export class OracleSosRepository implements SosRepository {
       );
       const created = toSafeNumber(firstRow(ownership)?.CREATED_COUNT) === 1;
 
+      let trackingToken: string | undefined;
+      if (created) {
+        trackingToken = deriveTrackingToken(
+          report.sosReportId,
+          report.clientReportId,
+        );
+        await connection.execute(MERGE_SOS_REPORT_TRACKING_SQL, {
+          sosReportId: report.sosReportId,
+          trackingTokenHash: sha256Hex(trackingToken),
+          claimProofHash: input.trackingProof
+            ? sha256Hex(input.trackingProof)
+            : null,
+        });
+        await connection.execute(MERGE_INTELLIGENCE_WORK_ITEM_SQL, {
+          workKey: `sos-assess:${report.sosReportId}`,
+          sosReportId: report.sosReportId,
+          correlationId,
+        });
+      } else {
+        trackingToken = await this.resolveReplayTrackingToken(
+          connection,
+          report,
+          input.trackingProof,
+        );
+      }
+
       await connection.commit();
-      return { report, created };
+      return {
+        report: trackingToken ? { ...report, trackingToken } : report,
+        created,
+      };
     });
   }
 
@@ -298,6 +481,96 @@ export class OracleSosRepository implements SosRepository {
       await connection.commit();
       return report;
     });
+  }
+
+  async getCitizenStatus(
+    sosReportId: number,
+    trackingToken: string,
+  ): Promise<CitizenReportStatusResponse> {
+    const normalizedToken = trackingToken.trim();
+    if (
+      !Number.isSafeInteger(sosReportId) ||
+      sosReportId <= 0 ||
+      !normalizedToken ||
+      normalizedToken.length > 256
+    ) {
+      throw new NotFoundException('Report status is unavailable');
+    }
+
+    return withOracleConnection(this.driver, async (connection) => {
+      const reportResult = await connection.execute<OracleRow>(
+        SOS_CITIZEN_STATUS_REPORT_SQL,
+        { sosReportId },
+        { outFormat: this.driver.OUT_FORMAT_OBJECT },
+      );
+      const reportRow = firstRow(reportResult);
+      const storedTokenHash = toSafeString(reportRow?.TRACKING_TOKEN_HASH);
+      if (!reportRow || !sha256Matches(normalizedToken, storedTokenHash)) {
+        throw new NotFoundException('Report status is unavailable');
+      }
+
+      const [incidentsResult, dispatchesResult] = await Promise.all([
+        connection.execute<OracleRow>(
+          SOS_CITIZEN_LINKED_INCIDENTS_SQL,
+          { sosReportId },
+          { outFormat: this.driver.OUT_FORMAT_OBJECT },
+        ),
+        connection.execute<OracleRow>(
+          SOS_CITIZEN_LINKED_DISPATCHES_SQL,
+          { sosReportId },
+          { outFormat: this.driver.OUT_FORMAT_OBJECT },
+        ),
+      ]);
+
+      const incidents = (incidentsResult.rows ?? [])
+        .map(mapIncidentRow)
+        .filter((item): item is CitizenLinkedIncidentInput => item !== null);
+      const dispatches = (dispatchesResult.rows ?? [])
+        .map(mapDispatchRow)
+        .filter((item): item is CitizenLinkedDispatchInput => item !== null);
+
+      return projectCitizenLifecycle({
+        sosReportId: toSafeNumber(reportRow.SOS_REPORT_ID) ?? sosReportId,
+        sosReference: toSafeString(reportRow.SOS_REFERENCE) ?? '',
+        emergencyType: toSafeString(reportRow.EMERGENCY_TYPE),
+        peopleCount: toSafeNumber(reportRow.PEOPLE_COUNT) ?? 1,
+        reportStatusCode: toSafeString(reportRow.STATUS_CODE) ?? 'RECEIVED',
+        reportedAt: toSafeTimestamp(reportRow.REPORTED_AT),
+        receivedAt: toSafeTimestamp(reportRow.RECEIVED_AT),
+        reportUpdatedAt: toSafeTimestamp(reportRow.UPDATED_AT),
+        incidents,
+        dispatches,
+      });
+    });
+  }
+
+  private async resolveReplayTrackingToken(
+    connection: OracleConnection,
+    report: SosReport,
+    trackingProof: string | undefined,
+  ): Promise<string | undefined> {
+    if (!trackingProof) {
+      return undefined;
+    }
+    const result = await connection.execute<OracleRow>(
+      SOS_REPORT_TRACKING_BY_ID_SQL,
+      { sosReportId: report.sosReportId },
+      { outFormat: this.driver.OUT_FORMAT_OBJECT },
+    );
+    const row = firstRow(result);
+    const storedProofHash = toSafeString(row?.CLAIM_PROOF_HASH);
+    const storedTokenHash = toSafeString(row?.TRACKING_TOKEN_HASH);
+    if (!sha256Matches(trackingProof, storedProofHash)) {
+      return undefined;
+    }
+
+    const derivedToken = deriveTrackingToken(
+      report.sosReportId,
+      report.clientReportId,
+    );
+    return sha256Matches(derivedToken, storedTokenHash)
+      ? derivedToken
+      : undefined;
   }
 
   private async findByClientReportId(
@@ -341,5 +614,4 @@ export class OracleSosRepository implements SosRepository {
     const userId = toSafeNumber(row?.USER_ID);
     return deviceId !== null && userId !== null ? { deviceId, userId } : null;
   }
-
 }

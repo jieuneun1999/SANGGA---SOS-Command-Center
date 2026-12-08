@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
+import type { Socket } from 'socket.io';
 
+import { Role } from '../auth/auth.types.js';
+import { SessionRevocationService } from '../auth/session-revocation.service.js';
 import { SosGateway } from './sos.gateway.js';
 import type { OperationalEventEnvelope } from '../realtime/realtime.contract.js';
 
@@ -10,6 +13,7 @@ const report = {
   emergencyType: 'FIRE',
   peopleCount: 3,
   status: 'RECEIVED',
+  trackingToken: 'secret-tracking-token',
   reportedAt: '2026-09-02T08:00:00.000Z',
   latitude: 14.676,
   longitude: 121.0437,
@@ -18,8 +22,30 @@ const report = {
   description: 'Smoke near the school gate.',
 };
 
+function makeSocket(
+  overrides: {
+    authToken?: unknown;
+    authorization?: string | string[];
+    connected?: boolean;
+  } = {},
+): Socket {
+  return {
+    connected: overrides.connected ?? true,
+    data: {},
+    handshake: {
+      auth: overrides.authToken !== undefined ? { token: overrides.authToken } : {},
+      headers:
+        overrides.authorization !== undefined
+          ? { authorization: overrides.authorization }
+          : {},
+    },
+    join: vi.fn().mockResolvedValue(undefined),
+    disconnect: vi.fn(),
+  } as unknown as Socket;
+}
+
 describe('SOS realtime gateway contract', () => {
-  it('publishes a stable sos.created payload with no transport or credential details', () => {
+  it('publishes a stable sos.created payload with no trackingToken or credential details', () => {
     const emitter = { emit: vi.fn() };
     const gateway = new SosGateway(emitter);
 
@@ -45,10 +71,12 @@ describe('SOS realtime gateway contract', () => {
       string,
       Record<string, unknown>,
     ];
+    expect(payload).not.toHaveProperty('trackingToken');
     expect(Object.keys(payload)).not.toEqual(
       expect.arrayContaining([
         'password',
         'token',
+        'trackingToken',
         'secret',
         'connectionString',
         'databaseUrl',
@@ -93,5 +121,57 @@ describe('SOS realtime gateway contract', () => {
     gateway.publishOperational(event);
 
     expect(emitter.emit).toHaveBeenCalledWith('incident.updated', event);
+  });
+
+  it('disconnects unauthorized Socket.IO connections and tracks/revokes authenticated staff sockets', async () => {
+    const authService = {
+      authenticateToken: vi.fn(async (token: string) => {
+        if (token === 'valid-op-jwt') {
+          return {
+            userId: 7,
+            username: 'SIM-OP-01',
+            email: null,
+            displayName: 'Dispatcher',
+            role: Role.OPERATOR,
+          };
+        }
+        throw new Error('Unauthorized');
+      }),
+    };
+    const revocation = new SessionRevocationService();
+    const gateway = new SosGateway(
+      { emit: vi.fn() },
+      authService as never,
+      revocation,
+    );
+
+    const missingAuthClient = makeSocket();
+    await gateway.handleConnection(missingAuthClient);
+    expect(missingAuthClient.disconnect).toHaveBeenCalledWith(true);
+
+    const invalidTokenClient = makeSocket({ authorization: 'Bearer bad-jwt' });
+    await gateway.handleConnection(invalidTokenClient);
+    expect(invalidTokenClient.disconnect).toHaveBeenCalledWith(true);
+
+    const authTokenClient = makeSocket({ authToken: 'Bearer valid-op-jwt' });
+    await gateway.handleConnection(authTokenClient);
+    expect(authTokenClient.disconnect).not.toHaveBeenCalled();
+    expect(authTokenClient.data.user).toMatchObject({
+      userId: 7,
+      role: Role.OPERATOR,
+    });
+    expect(authTokenClient.join).toHaveBeenCalled();
+
+    const headerTokenClient = makeSocket({
+      authorization: 'Bearer valid-op-jwt',
+    });
+    await gateway.handleConnection(headerTokenClient);
+    expect(headerTokenClient.disconnect).not.toHaveBeenCalled();
+
+    revocation.disconnectUser(7);
+    expect(authTokenClient.disconnect).toHaveBeenCalledWith(true);
+    expect(headerTokenClient.disconnect).toHaveBeenCalledWith(true);
+
+    gateway.onModuleDestroy();
   });
 });

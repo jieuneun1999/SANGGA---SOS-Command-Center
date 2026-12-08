@@ -1,4 +1,8 @@
-import { Injectable, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
+import {
+  Injectable,
+  ServiceUnavailableException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { SignJWT, jwtVerify } from 'jose';
 
 import type { VerifiedToken } from './auth.types.js';
@@ -17,7 +21,9 @@ function configuredTtl(environment: NodeJS.ProcessEnv = process.env): number {
   return value;
 }
 
-function configuredSecret(environment: NodeJS.ProcessEnv = process.env): Uint8Array {
+function configuredSecret(
+  environment: NodeJS.ProcessEnv = process.env,
+): Uint8Array {
   const secret = environment.RESQCITY_JWT_SECRET ?? '';
   if (new TextEncoder().encode(secret).byteLength < MIN_SECRET_BYTES) {
     throw new ServiceUnavailableException('Authentication is not configured');
@@ -31,14 +37,19 @@ export class JwtTokenService {
     return configuredTtl();
   }
 
-  async sign(userId: number): Promise<string> {
-    if (!Number.isSafeInteger(userId) || userId <= 0) {
+  async sign(userId: number, tokenVersion = 1): Promise<string> {
+    if (
+      !Number.isSafeInteger(userId) ||
+      userId <= 0 ||
+      !Number.isSafeInteger(tokenVersion) ||
+      tokenVersion < 1
+    ) {
       throw new UnauthorizedException('Invalid authenticated user');
     }
 
     const issuedAt = Math.floor(Date.now() / 1000);
     const expiresAt = issuedAt + configuredTtl();
-    return new SignJWT({})
+    return new SignJWT({ tokenVersion })
       .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
       .setSubject(String(userId))
       .setIssuedAt(issuedAt)
@@ -58,15 +69,19 @@ export class JwtTokenService {
       const userId = Number(payload.sub);
       const issuedAt = payload.iat;
       const expiresAt = payload.exp;
+      const tokenVersion = payload.tokenVersion;
       if (
         !Number.isSafeInteger(userId) ||
         userId <= 0 ||
         typeof issuedAt !== 'number' ||
-        typeof expiresAt !== 'number'
+        typeof expiresAt !== 'number' ||
+        typeof tokenVersion !== 'number' ||
+        !Number.isSafeInteger(tokenVersion) ||
+        tokenVersion < 1
       ) {
         throw new UnauthorizedException('Invalid access token');
       }
-      return { expiresAt, issuedAt, userId };
+      return { expiresAt, issuedAt, tokenVersion, userId };
     } catch (error) {
       if (error instanceof UnauthorizedException) throw error;
       if (error instanceof ServiceUnavailableException) throw error;

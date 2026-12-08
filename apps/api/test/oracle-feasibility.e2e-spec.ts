@@ -1,11 +1,40 @@
+import { randomBytes, randomUUID } from 'node:crypto';
+import bcrypt from 'bcryptjs';
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { AppModule } from './../src/app.module.js';
+import {
+  AUTH_REPOSITORY,
+  type AuthRepository,
+} from './../src/auth/auth.service.js';
+import type { AuthUserRecord } from './../src/auth/auth.types.js';
 import { OracleService } from './../src/oracle-feasibility.service.js';
+
+class InMemoryAuthRepository implements AuthRepository {
+  constructor(private readonly users: AuthUserRecord[]) {}
+
+  async findByUsername(username: string): Promise<AuthUserRecord | null> {
+    return this.users.find((u) => u.username === username) ?? null;
+  }
+
+  async findActiveById(userId: number): Promise<AuthUserRecord | null> {
+    return (
+      this.users.find(
+        (u) => u.userId === userId && u.statusCode === 'ACTIVE',
+      ) ?? null
+    );
+  }
+
+  async updateLastLogin(): Promise<void> {}
+}
 
 describe('Oracle feasibility routes (e2e)', () => {
   let app: INestApplication;
+  let adminToken: string;
+  let operatorToken: string;
   const oracleServiceMock = {
     getHealth: vi.fn().mockResolvedValue({
       database: 'oracle',
@@ -38,20 +67,62 @@ describe('Oracle feasibility routes (e2e)', () => {
   };
 
   beforeEach(async () => {
+    vi.stubEnv('NODE_ENV', 'test');
+    vi.stubEnv('RESQCITY_JWT_SECRET', randomBytes(32).toString('base64url'));
     vi.clearAllMocks();
+    const password = randomUUID();
+    const passwordHash = await bcrypt.hash(password, 4);
+    const authRepo = new InMemoryAuthRepository([
+      {
+        userId: 1,
+        username: 'SIM-ADMIN-01',
+        email: 'admin@example.test',
+        displayName: 'Admin',
+        roleCode: 'ADMIN',
+        statusCode: 'ACTIVE',
+        passwordHash,
+        tokenVersion: 1,
+      },
+      {
+        userId: 7,
+        username: 'SIM-OP-01',
+        email: 'operator@example.test',
+        displayName: 'Dispatcher',
+        roleCode: 'OPERATOR',
+        statusCode: 'ACTIVE',
+        passwordHash,
+        tokenVersion: 1,
+      },
+    ]);
+
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     })
+      .overrideProvider(AUTH_REPOSITORY)
+      .useValue(authRepo)
       .overrideProvider(OracleService)
       .useValue(oracleServiceMock)
       .compile();
 
     app = moduleFixture.createNestApplication();
     await app.init();
+
+    adminToken = (
+      await request(app.getHttpServer())
+        .post('/api/auth/login')
+        .send({ username: 'SIM-ADMIN-01', password })
+    ).body.accessToken as string;
+
+    operatorToken = (
+      await request(app.getHttpServer())
+        .post('/api/auth/login')
+        .send({ username: 'SIM-OP-01', password })
+    ).body.accessToken as string;
   });
 
   afterEach(async () => {
     await app.close();
+    vi.unstubAllEnvs();
   });
 
   it('preserves the existing API health route', async () => {
@@ -78,9 +149,23 @@ describe('Oracle feasibility routes (e2e)', () => {
     expect(oracleServiceMock.getHealth).toHaveBeenCalledOnce();
   });
 
-  it('serves the fixed read-write route without accepting a request body', async () => {
+  it('requires ADMIN authentication for POST /oracle/feasibility/read-write', async () => {
     await request(app.getHttpServer())
       .post('/oracle/feasibility/read-write')
+      .send({ ignored: true })
+      .expect(401);
+
+    await request(app.getHttpServer())
+      .post('/oracle/feasibility/read-write')
+      .set('Authorization', `Bearer ${operatorToken}`)
+      .send({ ignored: true })
+      .expect(403);
+
+    expect(oracleServiceMock.runReadWriteProbe).not.toHaveBeenCalled();
+
+    await request(app.getHttpServer())
+      .post('/oracle/feasibility/read-write')
+      .set('Authorization', `Bearer ${adminToken}`)
       .send({ ignored: true })
       .expect(201)
       .expect({

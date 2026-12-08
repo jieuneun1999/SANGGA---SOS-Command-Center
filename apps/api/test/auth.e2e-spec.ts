@@ -6,32 +6,53 @@ import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AppModule } from './../src/app.module.js';
-import { AUTH_REPOSITORY, type AuthRepository } from './../src/auth/auth.service.js';
+import {
+  AUTH_REPOSITORY,
+  type AuthRepository,
+} from './../src/auth/auth.service.js';
 import type { AuthUserRecord } from './../src/auth/auth.types.js';
+import { JwtTokenService } from './../src/auth/jwt-token.service.js';
 
 class InMemoryAuthRepository implements AuthRepository {
   public lastLoginUserId: number | undefined;
+  public users: AuthUserRecord[];
 
-  constructor(public user: AuthUserRecord) {}
+  constructor(user: AuthUserRecord, extraUsers: AuthUserRecord[] = []) {
+    this.users = [user, ...extraUsers];
+  }
+
+  get user(): AuthUserRecord {
+    return this.users[0];
+  }
 
   async findByUsername(username: string): Promise<AuthUserRecord | null> {
-    return this.user.username === username ? { ...this.user } : null;
+    const found = this.users.find((u) => u.username === username);
+    return found ? { ...found } : null;
   }
 
   async findActiveById(userId: number): Promise<AuthUserRecord | null> {
-    return this.user.userId === userId && this.user.statusCode === 'ACTIVE'
-      ? { ...this.user }
-      : null;
+    const found = this.users.find(
+      (u) => u.userId === userId && u.statusCode === 'ACTIVE',
+    );
+    return found ? { ...found } : null;
   }
 
   async updateLastLogin(userId: number): Promise<void> {
     this.lastLoginUserId = userId;
+  }
+
+  async incrementTokenVersion(userId: number): Promise<void> {
+    const found = this.users.find((u) => u.userId === userId);
+    if (found) {
+      found.tokenVersion = (found.tokenVersion ?? 1) + 1;
+    }
   }
 }
 
 describe('CP2 authentication routes (e2e)', () => {
   let app: INestApplication;
   let repository: InMemoryAuthRepository;
+  let jwtTokens: JwtTokenService;
   let password: string;
 
   beforeEach(async () => {
@@ -41,15 +62,41 @@ describe('CP2 authentication routes (e2e)', () => {
     vi.stubEnv('RESQCITY_LOGIN_RATE_MAX_ATTEMPTS', '3');
     vi.stubEnv('RESQCITY_LOGIN_RATE_WINDOW_SECONDS', '1');
     password = randomUUID();
-    repository = new InMemoryAuthRepository({
-      userId: 7,
-      username: 'SIM-OP-01',
-      email: 'operator@example.test',
-      displayName: 'Synthetic Operator',
-      roleCode: 'OPERATOR',
-      statusCode: 'ACTIVE',
-      passwordHash: await bcrypt.hash(password, 4),
-    });
+    const passwordHash = await bcrypt.hash(password, 4);
+    repository = new InMemoryAuthRepository(
+      {
+        userId: 7,
+        username: 'SIM-OP-01',
+        email: 'operator@example.test',
+        displayName: 'Synthetic Operator',
+        roleCode: 'OPERATOR',
+        statusCode: 'ACTIVE',
+        passwordHash,
+        tokenVersion: 1,
+      },
+      [
+        {
+          userId: 8,
+          username: 'SIM-CITIZEN-01',
+          email: 'citizen@example.test',
+          displayName: 'Synthetic Citizen',
+          roleCode: 'CITIZEN',
+          statusCode: 'ACTIVE',
+          passwordHash,
+          tokenVersion: 1,
+        },
+        {
+          userId: 9,
+          username: 'SIM-RM-01',
+          email: 'rm@example.test',
+          displayName: 'Synthetic RM',
+          roleCode: 'RESOURCE_MANAGER',
+          statusCode: 'ACTIVE',
+          passwordHash,
+          tokenVersion: 1,
+        },
+      ],
+    );
 
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
@@ -60,6 +107,7 @@ describe('CP2 authentication routes (e2e)', () => {
 
     app = moduleFixture.createNestApplication();
     await app.init();
+    jwtTokens = moduleFixture.get(JwtTokenService);
   });
 
   afterEach(async () => {
@@ -89,6 +137,26 @@ describe('CP2 authentication routes (e2e)', () => {
     });
     expect(JSON.stringify(response.body)).not.toMatch(/passwordHash|password/i);
     expect(repository.lastLoginUserId).toBe(7);
+  });
+
+  it('rejects CITIZEN and RESOURCE_MANAGER roles at login and token authentication', async () => {
+    for (const [userId, username] of [
+      [8, 'SIM-CITIZEN-01'],
+      [9, 'SIM-RM-01'],
+    ] as const) {
+      const login = await request(app.getHttpServer())
+        .post('/api/auth/login')
+        .send({ username, password });
+      expect(login.status).toBe(401);
+      expect(login.body.error.code).toBe('AUTH_REQUIRED');
+
+      const minted = await jwtTokens.sign(userId, 1);
+      const me = await request(app.getHttpServer())
+        .get('/api/auth/me')
+        .set('Authorization', `Bearer ${minted}`);
+      expect(me.status).toBe(401);
+      expect(me.body.error.code).toBe('AUTH_REQUIRED');
+    }
   });
 
   it('returns one safe 401 contract for a wrong password and a missing account', async () => {
@@ -169,7 +237,7 @@ describe('CP2 authentication routes (e2e)', () => {
     expect(invalid.body.error.code).toBe('AUTH_REQUIRED');
   });
 
-  it('returns the server-derived active actor and rejects the same token after deactivation', async () => {
+  it('returns the server-derived active actor, invalidates tokens on logout, and rejects deactivation', async () => {
     const login = await request(app.getHttpServer())
       .post('/api/auth/login')
       .send({ username: repository.user.username, password });
@@ -189,10 +257,27 @@ describe('CP2 authentication routes (e2e)', () => {
       },
     });
 
-    repository.user.statusCode = 'INACTIVE';
-    const inactive = await request(app.getHttpServer())
+    const logout = await request(app.getHttpServer())
+      .post('/api/auth/logout')
+      .set('Authorization', `Bearer ${token}`);
+    expect(logout.status).toBe(200);
+    expect(repository.user.tokenVersion).toBe(2);
+
+    const revokedAfterLogout = await request(app.getHttpServer())
       .get('/api/auth/me')
       .set('Authorization', `Bearer ${token}`);
+    expect(revokedAfterLogout.status).toBe(401);
+    expect(revokedAfterLogout.body.error.code).toBe('AUTH_REQUIRED');
+
+    const relogin = await request(app.getHttpServer())
+      .post('/api/auth/login')
+      .send({ username: repository.user.username, password });
+    const nextToken = relogin.body.accessToken as string;
+
+    repository.user.statusCode = 'DISABLED';
+    const inactive = await request(app.getHttpServer())
+      .get('/api/auth/me')
+      .set('Authorization', `Bearer ${nextToken}`);
     expect(inactive.status).toBe(401);
     expect(inactive.body.error.code).toBe('AUTH_REQUIRED');
   });

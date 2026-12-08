@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import bcrypt from 'bcryptjs';
-import { INestApplication } from '@nestjs/common';
+import { INestApplication, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -11,6 +11,7 @@ import {
   type AuthRepository,
 } from './../src/auth/auth.service.js';
 import type { AuthUserRecord } from './../src/auth/auth.types.js';
+import { JwtTokenService } from './../src/auth/jwt-token.service.js';
 import { OperationsService } from './../src/sos/operations.service.js';
 import { SosService } from './../src/sos/sos.service.js';
 
@@ -30,11 +31,31 @@ const createdResponse = {
   sosReference: 'SOS-20260902-000101',
   clientReportId: validPayload.clientReportId,
   status: 'RECEIVED',
+  trackingToken: 'a'.repeat(64),
   emergencyType: validPayload.emergencyType,
   peopleCount: validPayload.peopleCount,
   reportedAt: validPayload.reportedAt,
   latitude: validPayload.latitude,
   longitude: validPayload.longitude,
+};
+
+const citizenStatusResponse = {
+  sosReportId: 101,
+  sosReference: 'SOS-20260902-000101',
+  emergencyType: 'FIRE',
+  peopleCount: 2,
+  reportedAt: '2026-09-02T08:00:00.000Z',
+  receivedAt: '2026-09-02T08:00:01.000Z',
+  currentStage: 'VERIFIED',
+  stages: [
+    { stage: 'RECEIVED', reached: true, reachedAt: '2026-09-02T08:00:01.000Z' },
+    { stage: 'VERIFIED', reached: true, reachedAt: '2026-09-02T08:02:00.000Z' },
+    { stage: 'DISPATCHED', reached: false, reachedAt: null },
+    { stage: 'EN_ROUTE', reached: false, reachedAt: null },
+    { stage: 'ON_SCENE', reached: false, reachedAt: null },
+    { stage: 'RESOLVED', reached: false, reachedAt: null },
+  ],
+  updatedAt: '2026-09-02T08:02:00.000Z',
 };
 
 const snapshotResponse = {
@@ -64,6 +85,11 @@ const snapshotResponse = {
   statusCounts: { RECEIVED: 1 },
 };
 
+const publicFacilitiesResponse = {
+  evacuationCenters: snapshotResponse.evacuationCenters,
+  hospitals: snapshotResponse.hospitals,
+};
+
 class InMemoryAuthRepository implements AuthRepository {
   constructor(public readonly users: AuthUserRecord[]) {}
 
@@ -80,22 +106,37 @@ class InMemoryAuthRepository implements AuthRepository {
   }
 
   async updateLastLogin(): Promise<void> {}
+
+  async incrementTokenVersion(userId: number): Promise<void> {
+    const user = this.users.find((candidate) => candidate.userId === userId);
+    if (user) {
+      user.tokenVersion = (user.tokenVersion ?? 1) + 1;
+    }
+  }
 }
 
 describe('M3-M5 API endpoint contract', () => {
   let app: INestApplication | undefined;
   let authRepository: InMemoryAuthRepository;
+  let jwtTokens: JwtTokenService;
   let password: string;
   let operatorToken: string;
-  let citizenToken: string;
+  const { trackingToken: _trackingToken, ...verifiedBase } = createdResponse;
   const sosServiceMock = {
     createReport: vi.fn().mockResolvedValue(createdResponse),
     acknowledge: vi
       .fn()
-      .mockResolvedValue({ ...createdResponse, status: 'VERIFIED' }),
+      .mockResolvedValue({ ...verifiedBase, status: 'VERIFIED' }),
+    getCitizenStatus: vi.fn(async (_id: number, token: string) => {
+      if (token !== createdResponse.trackingToken) {
+        throw new NotFoundException('Report status is unavailable');
+      }
+      return citizenStatusResponse;
+    }),
   };
   const operationsServiceMock = {
     getSnapshot: vi.fn().mockResolvedValue(snapshotResponse),
+    getPublicFacilities: vi.fn().mockResolvedValue(publicFacilitiesResponse),
   };
 
   beforeEach(async () => {
@@ -113,6 +154,7 @@ describe('M3-M5 API endpoint contract', () => {
         roleCode: 'OPERATOR',
         statusCode: 'ACTIVE',
         passwordHash: await bcrypt.hash(password, 4),
+        tokenVersion: 1,
       },
       {
         userId: 8,
@@ -122,6 +164,7 @@ describe('M3-M5 API endpoint contract', () => {
         roleCode: 'CITIZEN',
         statusCode: 'ACTIVE',
         passwordHash: await bcrypt.hash(password, 4),
+        tokenVersion: 1,
       },
     ]);
 
@@ -138,16 +181,12 @@ describe('M3-M5 API endpoint contract', () => {
 
     app = moduleFixture.createNestApplication();
     await app.init();
+    jwtTokens = moduleFixture.get(JwtTokenService);
 
     const operatorLogin = await request(app.getHttpServer())
       .post('/api/auth/login')
       .send({ username: 'SIM-OP-01', password });
     operatorToken = operatorLogin.body.accessToken as string;
-
-    const citizenLogin = await request(app.getHttpServer())
-      .post('/api/auth/login')
-      .send({ username: 'SIM-CITIZEN-01', password });
-    citizenToken = citizenLogin.body.accessToken as string;
   });
 
   afterEach(async () => {
@@ -156,7 +195,7 @@ describe('M3-M5 API endpoint contract', () => {
     vi.unstubAllEnvs();
   });
 
-  it('POST /api/sos accepts JSON, returns 201, and exposes only the persisted report', async () => {
+  it('POST /api/sos accepts JSON, returns 201, and exposes the persisted report', async () => {
     await request(app!.getHttpServer())
       .post('/api/sos')
       .set('Origin', 'http://localhost:8081')
@@ -166,22 +205,52 @@ describe('M3-M5 API endpoint contract', () => {
       .expect((response) => {
         expect(response.body).toEqual(expect.objectContaining(createdResponse));
         expect(JSON.stringify(response.body)).not.toMatch(
-          /password|token|secret|connectionString|privateKey/i,
+          /password|secret|connectionString|privateKey/i,
         );
       });
 
     expect(sosServiceMock.createReport).toHaveBeenCalledWith(validPayload);
   });
 
-  it('GET /api/operations/snapshot returns the browser-safe operational snapshot', async () => {
+  it('GET /api/sos/:id/status requires X-SOS-Tracking-Token and returns uniform 404 on missing or invalid token', async () => {
+    await request(app!.getHttpServer())
+      .get('/api/sos/101/status')
+      .expect(404);
+
+    await request(app!.getHttpServer())
+      .get('/api/sos/101/status')
+      .set('X-SOS-Tracking-Token', 'invalid-token')
+      .expect(404);
+
+    await request(app!.getHttpServer())
+      .get('/api/sos/101/status')
+      .set('X-SOS-Tracking-Token', createdResponse.trackingToken)
+      .expect(200)
+      .expect(citizenStatusResponse);
+  });
+
+  it('GET /api/operations/snapshot requires staff authentication while GET /api/public/facilities stays public', async () => {
     await request(app!.getHttpServer())
       .get('/api/operations/snapshot')
       .set('Origin', 'http://localhost:3001')
+      .expect(401);
+    expect(operationsServiceMock.getSnapshot).not.toHaveBeenCalled();
+
+    await request(app!.getHttpServer())
+      .get('/api/operations/snapshot')
+      .set('Origin', 'http://localhost:3001')
+      .set('Authorization', `Bearer ${operatorToken}`)
       .expect(200)
       .expect('Content-Type', /json/)
       .expect(snapshotResponse);
-
     expect(operationsServiceMock.getSnapshot).toHaveBeenCalledOnce();
+
+    await request(app!.getHttpServer())
+      .get('/api/public/facilities')
+      .set('Origin', 'http://localhost:8081')
+      .expect(200)
+      .expect(publicFacilitiesResponse);
+    expect(operationsServiceMock.getPublicFacilities).toHaveBeenCalledOnce();
   });
 
   it('requires authentication before acknowledging a report', async () => {
@@ -194,12 +263,18 @@ describe('M3-M5 API endpoint contract', () => {
     expect(sosServiceMock.acknowledge).not.toHaveBeenCalled();
   });
 
-  it('rejects a citizen role before acknowledging a report', async () => {
+  it('rejects a citizen login and forged citizen token before acknowledging a report', async () => {
+    const citizenLogin = await request(app!.getHttpServer())
+      .post('/api/auth/login')
+      .send({ username: 'SIM-CITIZEN-01', password });
+    expect(citizenLogin.status).toBe(401);
+
+    const forgedCitizenToken = await jwtTokens.sign(8, 1);
     await request(app!.getHttpServer())
       .post('/api/sos/101/acknowledge')
-      .set('Authorization', `Bearer ${citizenToken}`)
+      .set('Authorization', `Bearer ${forgedCitizenToken}`)
       .send({})
-      .expect(403);
+      .expect(401);
 
     expect(sosServiceMock.acknowledge).not.toHaveBeenCalled();
   });

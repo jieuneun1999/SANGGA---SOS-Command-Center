@@ -21,6 +21,7 @@ export interface SosPayload {
   longitude: number;
   gpsAccuracyMeters?: number;
   description?: string;
+  trackingProof?: string;
 }
 
 export type SosValidationResult =
@@ -36,6 +37,7 @@ const PAYLOAD_KEYS = new Set<keyof SosPayload>([
   'longitude',
   'gpsAccuracyMeters',
   'description',
+  'trackingProof',
 ]);
 
 function addError(
@@ -201,6 +203,22 @@ export function validateSosPayload(input: unknown): SosValidationResult {
         'description',
         'description must be at most 4000 characters',
       );
+    }
+  }
+
+  if (hasOwn(input, 'trackingProof')) {
+    const trackingProof = input.trackingProof;
+    if (typeof trackingProof !== 'string') {
+      addError(errors, 'trackingProof', 'trackingProof must be a string');
+    } else {
+      const trimmed = trackingProof.trim();
+      if (trimmed.length < 16 || trackingProof.length > 128) {
+        addError(
+          errors,
+          'trackingProof',
+          'trackingProof must be between 16 and 128 characters',
+        );
+      }
     }
   }
 

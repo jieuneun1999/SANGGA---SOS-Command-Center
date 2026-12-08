@@ -30,7 +30,7 @@ import type { InventoryQuery } from './resources.types.js';
 
 @Controller('api/resources')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(Role.OPERATOR, Role.RESOURCE_MANAGER, Role.ADMIN)
+@Roles(Role.OPERATOR, Role.ADMIN)
 export class ResourcesController {
   constructor(private readonly service: ResourcesService) {}
 
@@ -54,7 +54,7 @@ export class ResourcesController {
 
   @Post('receive')
   @HttpCode(HttpStatus.OK)
-  @Roles(Role.RESOURCE_MANAGER, Role.ADMIN)
+  @Roles(Role.ADMIN)
   receive(@Body() body: unknown, @Req() request: AuthenticatedRequest) {
     const validation = validateReceiveStockPayload(body);
     if (!validation.success) throw this.invalidPayload(validation.errors);
@@ -63,7 +63,7 @@ export class ResourcesController {
 
   @Post('issue')
   @HttpCode(HttpStatus.OK)
-  @Roles(Role.RESOURCE_MANAGER, Role.ADMIN)
+  @Roles(Role.ADMIN)
   issue(@Body() body: unknown, @Req() request: AuthenticatedRequest) {
     const validation = validateIssueStockPayload(body);
     if (!validation.success) throw this.invalidPayload(validation.errors);
@@ -72,7 +72,7 @@ export class ResourcesController {
 
   @Post('transfer')
   @HttpCode(HttpStatus.OK)
-  @Roles(Role.RESOURCE_MANAGER, Role.ADMIN)
+  @Roles(Role.ADMIN)
   transfer(@Body() body: unknown, @Req() request: AuthenticatedRequest) {
     const validation = validateTransferStockPayload(body);
     if (!validation.success) throw this.invalidPayload(validation.errors);

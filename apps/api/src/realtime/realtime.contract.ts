@@ -10,6 +10,7 @@ export const OPERATIONAL_EVENT_NAMES = [
   'asset.vehicle.updated',
   'resource.inventory.updated',
   'resource.allocation.updated',
+  'intelligence.updated',
 ] as const;
 
 export type OperationalEventName = (typeof OPERATIONAL_EVENT_NAMES)[number];

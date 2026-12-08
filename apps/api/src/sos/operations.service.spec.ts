@@ -155,4 +155,41 @@ describe('operations snapshot contract', () => {
       'DBMS_LOB.SUBSTR(DESCRIPTION, 4000, 1) AS DESCRIPTION',
     );
   });
+
+  it('returns only evacuation centers and hospitals for public facilities without querying SOS or responders', async () => {
+    const repository = {
+      listSosInbox: vi.fn(),
+      listResponderOverlays: vi.fn(),
+      listEvacuationCenters: vi.fn().mockResolvedValue([
+        {
+          EVACUATION_CENTER_ID: 44,
+          CENTER_CODE: 'SIM-EVC-D4-01',
+          CENTER_NAME: 'District 4 Covered Court',
+          CAPACITY: 240,
+          OCCUPIED_COUNT: 18,
+          LATITUDE: 14.675,
+          LONGITUDE: 121.045,
+        },
+      ]),
+      listHospitals: vi.fn().mockResolvedValue([
+        {
+          HOSPITAL_ID: 55,
+          HOSPITAL_CODE: 'HOSP-QC-001',
+          HOSPITAL_NAME: 'Quezon City General Hospital',
+          STATUS_CODE: 'OPEN',
+          LATITUDE: '14.65',
+          LONGITUDE: '121.04',
+        },
+      ]),
+    };
+
+    const result = await new OperationsService(repository).getPublicFacilities();
+
+    expect(Object.keys(result).sort()).toEqual([
+      'evacuationCenters',
+      'hospitals',
+    ]);
+    expect(repository.listSosInbox).not.toHaveBeenCalled();
+    expect(repository.listResponderOverlays).not.toHaveBeenCalled();
+  });
 });

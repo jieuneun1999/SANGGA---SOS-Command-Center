@@ -32,12 +32,16 @@ import { ResourcesModule } from './resources/resources.module.js';
 import { DispatchesModule } from './dispatches/dispatches.module.js';
 import { SpatialModule } from './spatial/spatial.module.js';
 import { RealtimeModule } from './realtime/realtime.module.js';
+import { AdminModule } from './admin/admin.module.js';
+import { IntelligenceModule } from './intelligence/intelligence.module.js';
 
 @Module({
   imports: [
     CommonModule,
     OracleModule,
     AuthModule,
+    AdminModule,
+    IntelligenceModule,
     IncidentsModule,
     AssetsModule,
     ResourcesModule,

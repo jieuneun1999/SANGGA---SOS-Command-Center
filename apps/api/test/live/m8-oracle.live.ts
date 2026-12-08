@@ -8,6 +8,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { AppModule } from '../../src/app.module.js';
+import { JwtTokenService } from '../../src/auth/jwt-token.service.js';
 
 type DbConnection = oracledb.Connection;
 type DbRow = Record<string, unknown>;
@@ -2030,8 +2031,11 @@ describe('M8 live Oracle/Nest operational response gate', () => {
       const citizenLogin = await request(currentApp().getHttpServer())
         .post('/api/auth/login')
         .send({ username: citizenUsername, password: liveConfig.testPassword });
-      expect(citizenLogin.status).toBe(200);
-      const citizenToken = citizenLogin.body.accessToken as string;
+      expect(citizenLogin.status).toBe(401);
+      const citizenUserId = fixture.ids.userIds[fixture.ids.userIds.length - 1];
+      const citizenToken = await currentApp()
+        .get(JwtTokenService)
+        .sign(citizenUserId, 1);
       const inactiveLogin = await request(currentApp().getHttpServer())
         .post('/api/auth/login')
         .send({ username: inactiveUsername, password: liveConfig.testPassword });
@@ -2046,7 +2050,7 @@ describe('M8 live Oracle/Nest operational response gate', () => {
             .get('/api/incidents')
             .set('Authorization', `Bearer ${citizenToken}`)
         ).status,
-      ).toBe(403);
+      ).toBe(401);
 
       const reportPayload = (suffix: string) => ({
         clientReportId: `${fixture.prefix}-${suffix}`,
@@ -2358,6 +2362,26 @@ describe('M8 live Oracle/Nest operational response gate', () => {
           );
         }
         for (const sosReportId of sosReportIds) {
+          for (const table of [
+            'INTELLIGENCE_ASSESSMENTS',
+            'INTELLIGENCE_WORK_ITEMS',
+            'SOS_REPORT_TRACKING',
+          ] as const) {
+            try {
+              await execute(
+                connection,
+                `DELETE FROM ${DB_OWNER}.${table} WHERE SOS_REPORT_ID = :sosReportId`,
+                { sosReportId },
+              );
+            } catch (error) {
+              const oracleError = error as { errorNum?: unknown; message?: unknown };
+              const message =
+                typeof oracleError?.message === 'string' ? oracleError.message : '';
+              if (oracleError?.errorNum !== 942 && !/ORA-00942/i.test(message)) {
+                throw error;
+              }
+            }
+          }
           await execute(
             connection,
             `DELETE FROM ${DB_OWNER}.AUDIT_LOG

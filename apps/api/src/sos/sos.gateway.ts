@@ -1,7 +1,20 @@
-import { Inject, Injectable, Optional } from '@nestjs/common';
-import { WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
-import type { Server } from 'socket.io';
+import {
+  Inject,
+  Injectable,
+  OnModuleDestroy,
+  Optional,
+} from '@nestjs/common';
+import {
+  type OnGatewayConnection,
+  type OnGatewayDisconnect,
+  WebSocketGateway,
+  WebSocketServer,
+} from '@nestjs/websockets';
+import type { Server, Socket } from 'socket.io';
 
+import { AuthService } from '../auth/auth.service.js';
+import type { AuthenticatedActor } from '../auth/auth.types.js';
+import { SessionRevocationService } from '../auth/session-revocation.service.js';
 import type { OperationalEventEnvelope } from '../realtime/realtime.contract.js';
 import { SOS_EMITTER } from './sos.tokens.js';
 import type {
@@ -16,6 +29,8 @@ export interface RealtimeEmitter {
     payload: Record<string, unknown>,
   ): unknown;
 }
+
+const STAFF_ROOM = 'staff:operations';
 
 const PUBLIC_REPORT_KEYS = [
   'sosReportId',
@@ -65,17 +80,139 @@ function publicReport(report: SosReport): Record<string, unknown> {
   return payload;
 }
 
+function extractSocketToken(client: Socket): string | null {
+  const authToken = (
+    client.handshake?.auth as Record<string, unknown> | undefined
+  )?.token;
+  if (typeof authToken === 'string') {
+    const trimmed = authToken.trim();
+    const bearerMatch = /^Bearer\s+(\S+)$/i.exec(trimmed);
+    if (bearerMatch) {
+      return bearerMatch[1];
+    }
+    if (trimmed.length > 0 && !/\s/.test(trimmed)) {
+      return trimmed;
+    }
+  }
+
+  const authorization = client.handshake?.headers?.authorization;
+  const rawHeader = Array.isArray(authorization)
+    ? authorization[0]
+    : authorization;
+  if (typeof rawHeader === 'string') {
+    const match = /^Bearer\s+(\S+)$/i.exec(rawHeader.trim());
+    if (match) {
+      return match[1];
+    }
+  }
+
+  return null;
+}
+
 @Injectable()
 @WebSocketGateway({ cors: { origin: getLocalCorsOrigins() } })
-export class SosGateway implements RealtimePublisher {
+export class SosGateway
+  implements
+    RealtimePublisher,
+    OnGatewayConnection,
+    OnGatewayDisconnect,
+    OnModuleDestroy
+{
   @WebSocketServer()
   private server?: Server;
+
+  private readonly userSockets = new Map<number, Set<Socket>>();
+  private readonly unregisterRevocation?: () => void;
 
   constructor(
     @Optional()
     @Inject(SOS_EMITTER)
     private readonly injectedEmitter?: RealtimeEmitter,
-  ) {}
+    @Optional()
+    private readonly authService?: AuthService,
+    @Optional()
+    sessionRevocation?: SessionRevocationService,
+  ) {
+    this.unregisterRevocation = sessionRevocation?.registerDisconnectHandler(
+      (userId) => this.disconnectUser(userId),
+    );
+  }
+
+  onModuleDestroy(): void {
+    this.unregisterRevocation?.();
+    this.userSockets.clear();
+  }
+
+  async handleConnection(client: Socket): Promise<void> {
+    const token = extractSocketToken(client);
+    if (!token || !this.authService) {
+      client.disconnect(true);
+      return;
+    }
+
+    try {
+      const user = await this.authService.authenticateToken(token);
+      if (client.connected === false) {
+        return;
+      }
+
+      const data = (client.data ??= {}) as { user?: AuthenticatedActor };
+      data.user = user;
+
+      const sockets = this.userSockets.get(user.userId) ?? new Set<Socket>();
+      sockets.add(client);
+      this.userSockets.set(user.userId, sockets);
+
+      if (typeof client.join === 'function') {
+        await client.join(STAFF_ROOM);
+      }
+    } catch {
+      client.disconnect(true);
+    }
+  }
+
+  handleDisconnect(client: Socket): void {
+    const userId = (client.data as { user?: AuthenticatedActor } | undefined)
+      ?.user?.userId;
+    if (typeof userId !== 'number') {
+      return;
+    }
+
+    const sockets = this.userSockets.get(userId);
+    if (!sockets) {
+      return;
+    }
+    sockets.delete(client);
+    if (sockets.size === 0) {
+      this.userSockets.delete(userId);
+    }
+  }
+
+  disconnectUser(userId: number): void {
+    if (!Number.isSafeInteger(userId) || userId <= 0) {
+      return;
+    }
+
+    const tracked = this.userSockets.get(userId);
+    if (tracked) {
+      for (const socket of Array.from(tracked)) {
+        socket.disconnect(true);
+      }
+      this.userSockets.delete(userId);
+    }
+
+    const liveSockets = this.server?.sockets?.sockets;
+    if (liveSockets && typeof liveSockets.values === 'function') {
+      for (const socket of liveSockets.values()) {
+        const socketUserId = (
+          socket.data as { user?: AuthenticatedActor } | undefined
+        )?.user?.userId;
+        if (socketUserId === userId) {
+          socket.disconnect(true);
+        }
+      }
+    }
+  }
 
   publish(eventName: SosEventName, report: SosReport): void;
   publish(event: OperationalEventEnvelope): void | Promise<void>;
@@ -91,19 +228,11 @@ export class SosGateway implements RealtimePublisher {
       return;
     }
 
-    const emitter = this.injectedEmitter ?? this.server;
-    if (!emitter) {
-      return;
-    }
-    emitter.emit(eventNameOrEnvelope, publicReport(report));
+    this.emitToStaff(eventNameOrEnvelope, publicReport(report));
   }
 
   publishOperational(event: OperationalEventEnvelope): void | Promise<void> {
-    const emitter = this.injectedEmitter ?? this.server;
-    if (!emitter) {
-      return;
-    }
-    const result = emitter.emit(event.eventName, event);
+    const result = this.emitToStaff(event.eventName, event);
     if (
       typeof result === 'object' &&
       result !== null &&
@@ -122,5 +251,24 @@ export class SosGateway implements RealtimePublisher {
 
   publishUpdated(report: SosReport): void {
     this.publish('sos.updated', report);
+  }
+
+  private emitToStaff(
+    eventName: SosEventName | OperationalEventEnvelope['eventName'],
+    payload: Record<string, unknown>,
+  ): unknown {
+    if (this.injectedEmitter) {
+      return this.injectedEmitter.emit(eventName, payload);
+    }
+    if (!this.server) {
+      return undefined;
+    }
+    if (
+      'to' in this.server &&
+      typeof (this.server as { to?: unknown }).to === 'function'
+    ) {
+      return this.server.to(STAFF_ROOM).emit(eventName, payload);
+    }
+    return this.server.emit(eventName, payload);
   }
 }

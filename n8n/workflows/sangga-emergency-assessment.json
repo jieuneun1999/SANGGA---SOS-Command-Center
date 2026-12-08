@@ -1,0 +1,629 @@
+{
+  "name": "SANGGA — Emergency Assessment",
+  "id": "8b4c9e10-3a72-4d5e-9c1f-2a8b6e4d1c01",
+  "description": "Polls queued NestJS intelligence work items every 10s or manually, fetches Spatial context, Open-Meteo/USGS external evidence, deterministic verification, NVIDIA Nemotron query embeddings, Oracle Vector RAG citations, and Gemini advisory assessment, then persists results without auto-verifying SOS reports.",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### SANGGA — Emergency Assessment (M9-M14)\nPolls `POST /api/integration/intelligence/claim` on NestJS.\nConfigure two n8n credentials before activating:\n1. Header Auth (`httpHeaderAuth`) with header name `X-Sangga-Service-Token`.\n2. Bearer Auth (`httpBearerAuth`) with your NVIDIA API key for `nvidia/nemotron-3.5-embed-8b`.",
+        "height": 180,
+        "width": 380,
+        "color": 4
+      },
+      "id": "8b4c9e10-0001-4000-8000-000000000001",
+      "name": "Workflow Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 10
+            }
+          ]
+        }
+      },
+      "id": "8b4c9e10-0002-4000-8000-000000000002",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        280
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "8b4c9e10-0003-4000-8000-000000000003",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        180,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3000/api/integration/intelligence/claim",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={ \"leaseOwner\": \"n8n-sangga-worker\", \"leaseSeconds\": 120 }",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "8b4c9e10-0004-4000-8000-000000000004",
+      "name": "Claim Intelligence Work Item",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        360
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SANGGA_N8N_SERVICE_TOKEN_CREDENTIAL",
+          "name": "SANGGA Service Token (X-Sangga-Service-Token)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "claim-check-true",
+              "leftValue": "={{ $('Claim Intelligence Work Item').item.json.claimed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8b4c9e10-0005-4000-8000-000000000005",
+      "name": "Work Item Claimed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        680,
+        360
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "8b4c9e10-0006-4000-8000-000000000006",
+      "name": "No Pending Work",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        940,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://host.docker.internal:3000/api/integration/intelligence/work/' + $('Claim Intelligence Work Item').item.json.workItem.workItemId + '/context' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": false,
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "8b4c9e10-0007-4000-8000-000000000007",
+      "name": "Fetch Work Context",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        280
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SANGGA_N8N_SERVICE_TOKEN_CREDENTIAL",
+          "name": "SANGGA Service Token (X-Sangga-Service-Token)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://host.docker.internal:3000/api/integration/intelligence/work/' + $('Claim Intelligence Work Item').item.json.workItem.workItemId + '/external-evidence' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ sosReportId: $('Fetch Work Context').item.json.report.sosReportId, latitude: $('Fetch Work Context').item.json.report.latitude, longitude: $('Fetch Work Context').item.json.report.longitude }) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "8b4c9e10-0008-4000-8000-000000000008",
+      "name": "Fetch External Evidence",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        280
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SANGGA_N8N_SERVICE_TOKEN_CREDENTIAL",
+          "name": "SANGGA Service Token (X-Sangga-Service-Token)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://host.docker.internal:3000/api/integration/intelligence/work/' + $('Claim Intelligence Work Item').item.json.workItem.workItemId + '/verify' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ context: $('Fetch Work Context').item.json, externalEvidence: $('Fetch External Evidence').item.json }) }}",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "8b4c9e10-0009-4000-8000-000000000009",
+      "name": "Run Deterministic Verification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1420,
+        280
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SANGGA_N8N_SERVICE_TOKEN_CREDENTIAL",
+          "name": "SANGGA Service Token (X-Sangga-Service-Token)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://integrate.api.nvidia.com/v1/embeddings",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ input: [String($('Fetch Work Context').item.json.report.emergencyType || 'GENERAL') + ' emergency in Quezon City' + ($('Fetch Work Context').item.json.report.barangayDisplayName ? ' barangay ' + $('Fetch Work Context').item.json.report.barangayDisplayName : '') + ': ' + String($('Fetch Work Context').item.json.report.description || 'SOP response and dispatch guidance')], model: 'nvidia/nemotron-3.5-embed-8b', input_type: 'query', encoding_format: 'float', truncate: 'END' }) }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "8b4c9e10-0010-4000-8000-000000000010",
+      "name": "NVIDIA Nemotron Embed Query",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1660,
+        280
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "NVIDIA_NEMOTRON_CREDENTIAL",
+          "name": "NVIDIA Nemotron API Key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://host.docker.internal:3000/api/integration/intelligence/work/' + $('Claim Intelligence Work Item').item.json.workItem.workItemId + '/rag' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ queryVector: $('NVIDIA Nemotron Embed Query').item.json.data[0].embedding, embeddingModel: $('NVIDIA Nemotron Embed Query').item.json.model || 'nvidia/nemotron-3.5-embed-8b', topK: 5 }) }}",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "8b4c9e10-0011-4000-8000-000000000011",
+      "name": "Search Oracle Vector RAG",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1900,
+        280
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SANGGA_N8N_SERVICE_TOKEN_CREDENTIAL",
+          "name": "SANGGA Service Token (X-Sangga-Service-Token)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://host.docker.internal:3000/api/integration/intelligence/work/' + $('Claim Intelligence Work Item').item.json.workItem.workItemId + '/ai-assess' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ context: $('Fetch Work Context').item.json, verification: $('Run Deterministic Verification').item.json, externalEvidence: $('Fetch External Evidence').item.json, ragResult: $('Search Oracle Vector RAG').item.json }) }}",
+        "options": {
+          "timeout": 25000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "8b4c9e10-0012-4000-8000-000000000012",
+      "name": "Run Gemini AI Assessment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2140,
+        280
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SANGGA_N8N_SERVICE_TOKEN_CREDENTIAL",
+          "name": "SANGGA Service Token (X-Sangga-Service-Token)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://host.docker.internal:3000/api/integration/intelligence/work/' + $('Claim Intelligence Work Item').item.json.workItem.workItemId + '/result' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ context: $('Fetch Work Context').item.json, verification: $('Run Deterministic Verification').item.json, externalEvidence: $('Fetch External Evidence').item.json, ragResult: $('Search Oracle Vector RAG').item.json, aiResult: $('Run Gemini AI Assessment').item.json }) }}",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "8b4c9e10-0013-4000-8000-000000000013",
+      "name": "Persist Intelligence Assessment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2380,
+        280
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SANGGA_N8N_SERVICE_TOKEN_CREDENTIAL",
+          "name": "SANGGA Service Token (X-Sangga-Service-Token)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://host.docker.internal:3000/api/integration/intelligence/work/' + $('Claim Intelligence Work Item').item.json.workItem.workItemId + '/fail' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ errorMessage: String($json.error?.message || $json.message || 'n8n intelligence workflow step failed'), retryable: true }) }}",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "8b4c9e10-0014-4000-8000-000000000014",
+      "name": "Report Work Failure",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1660,
+        560
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SANGGA_N8N_SERVICE_TOKEN_CREDENTIAL",
+          "name": "SANGGA Service Token (X-Sangga-Service-Token)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Claim Intelligence Work Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Claim Intelligence Work Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Intelligence Work Item": {
+      "main": [
+        [
+          {
+            "node": "Work Item Claimed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Work Item Claimed?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Work Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Pending Work",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Work Context": {
+      "main": [
+        [
+          {
+            "node": "Fetch External Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report Work Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch External Evidence": {
+      "main": [
+        [
+          {
+            "node": "Run Deterministic Verification",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report Work Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Deterministic Verification": {
+      "main": [
+        [
+          {
+            "node": "NVIDIA Nemotron Embed Query",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report Work Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NVIDIA Nemotron Embed Query": {
+      "main": [
+        [
+          {
+            "node": "Search Oracle Vector RAG",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report Work Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Oracle Vector RAG": {
+      "main": [
+        [
+          {
+            "node": "Run Gemini AI Assessment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report Work Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Gemini AI Assessment": {
+      "main": [
+        [
+          {
+            "node": "Persist Intelligence Assessment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report Work Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Persist Intelligence Assessment": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Report Work Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Manila"
+  }
+}

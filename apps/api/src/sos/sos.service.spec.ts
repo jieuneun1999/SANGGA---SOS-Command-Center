@@ -26,7 +26,7 @@ const createdReport = {
 };
 
 type CreateResult = {
-  report: typeof createdReport;
+  report: typeof createdReport & { trackingToken?: string };
   created: boolean;
 };
 
@@ -36,6 +36,10 @@ type Repository = {
     sosReportId: number,
     actorUserId: number,
   ) => Promise<typeof createdReport>;
+  getCitizenStatus?: (
+    sosReportId: number,
+    trackingToken: string,
+  ) => Promise<never>;
 };
 
 type RealtimePublisher = {
@@ -50,12 +54,16 @@ function makeService(
 }
 
 describe('SOS service transaction and event contract', () => {
-  it('publishes sos.created only after the repository reports a committed row', async () => {
+  it('publishes sos.created only after the repository reports a committed row and strips trackingToken from realtime', async () => {
     let commitObserved = false;
+    const reportWithToken = {
+      ...createdReport,
+      trackingToken: 'citizen-only-tracking-token',
+    };
     const repository: Repository = {
       createReport: vi.fn(async () => {
         commitObserved = true;
-        return { report: createdReport, created: true };
+        return { report: reportWithToken, created: true };
       }),
       markVerified: vi.fn(),
     };
@@ -69,7 +77,7 @@ describe('SOS service transaction and event contract', () => {
       payload,
     );
 
-    expect(result).toEqual(createdReport);
+    expect(result).toEqual(reportWithToken);
     expect(repository.createReport).toHaveBeenCalledOnce();
     expect(publisher.publish).toHaveBeenCalledOnce();
     expect(publisher.publish).toHaveBeenCalledWith(

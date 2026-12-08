@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppModule } from './../src/app.module.js';
 import type { AuthRepository } from './../src/auth/auth.service.js';
 import type { AuthUserRecord } from './../src/auth/auth.types.js';
+import { JwtTokenService } from './../src/auth/jwt-token.service.js';
 import { OracleAuthRepository } from './../src/auth/oracle-auth.repository.js';
 import {
   SPATIAL_REPOSITORY,
@@ -88,11 +89,11 @@ describe('M7 Spatial API routes', () => {
         .post('/api/auth/login')
         .send({ username: 'SIM-OP-01', password })
     ).body.accessToken as string;
-    citizenToken = (
-      await request(app.getHttpServer())
-        .post('/api/auth/login')
-        .send({ username: 'SIM-CITIZEN-01', password })
-    ).body.accessToken as string;
+    const citizenLogin = await request(app.getHttpServer())
+      .post('/api/auth/login')
+      .send({ username: 'SIM-CITIZEN-01', password });
+    expect(citizenLogin.status).toBe(401);
+    citizenToken = await fixture.get(JwtTokenService).sign(8, 1);
   });
 
   afterEach(async () => {
@@ -183,7 +184,7 @@ describe('M7 Spatial API routes', () => {
     await request(app.getHttpServer())
       .get('/api/spatial/teams?incidentId=44')
       .set('Authorization', `Bearer ${citizenToken}`)
-      .expect(403);
+      .expect(401);
     await request(app.getHttpServer())
       .get(
         '/api/spatial/nearby-reports?lat=91&lng=121&radiusMeters=0&actorUserId=7',

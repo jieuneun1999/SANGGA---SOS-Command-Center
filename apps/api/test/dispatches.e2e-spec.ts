@@ -9,6 +9,7 @@ import { AppModule } from './../src/app.module.js';
 import { OracleAuthRepository } from './../src/auth/oracle-auth.repository.js';
 import type { AuthRepository } from './../src/auth/auth.service.js';
 import type { AuthUserRecord } from './../src/auth/auth.types.js';
+import { JwtTokenService } from './../src/auth/jwt-token.service.js';
 import {
   DISPATCH_REPOSITORY,
   type DispatchDetail,
@@ -326,7 +327,8 @@ describe('M6 dispatch API routes', () => {
     const citizenLogin = await request(app.getHttpServer())
       .post('/api/auth/login')
       .send({ username: 'SIM-CITIZEN-01', password });
-    citizenToken = citizenLogin.body.accessToken as string;
+    expect(citizenLogin.status).toBe(401);
+    citizenToken = await moduleFixture.get(JwtTokenService).sign(8, 1);
   });
 
   afterEach(async () => {
@@ -399,7 +401,7 @@ describe('M6 dispatch API routes', () => {
       .post('/api/dispatches/44/allocations/701/issue')
       .set('Authorization', `Bearer ${citizenToken}`)
       .send({ quantity: 2 });
-    expect(forbidden.status).toBe(403);
+    expect(forbidden.status).toBe(401);
 
     const invalid = await request(app.getHttpServer())
       .post('/api/dispatches/44/allocations/701/issue')
@@ -434,7 +436,7 @@ describe('M6 dispatch API routes', () => {
       .post('/api/dispatches/44/allocations/701/release')
       .set('Authorization', `Bearer ${citizenToken}`)
       .send({});
-    expect(forbidden.status).toBe(403);
+    expect(forbidden.status).toBe(401);
   });
 
   it('serves authoritative list/detail/timeline and lifecycle commands including atomic approval', async () => {
@@ -668,7 +670,7 @@ describe('M6 dispatch API routes', () => {
       .set('Authorization', `Bearer ${citizenToken}`)
       .set('Idempotency-Key', '550e8400-e29b-41d4-a716-446655440031')
       .send({ resourceRequests: [] });
-    expect(forbidden.status).toBe(403);
+    expect(forbidden.status).toBe(401);
 
     vi.mocked(dispatchRepository.approve).mockRejectedValueOnce({
       errorNum: 20519,
@@ -780,7 +782,7 @@ describe('M6 dispatch API routes', () => {
       .get('/api/dispatches')
       .set('Authorization', `Bearer ${citizenToken}`);
 
-    expect(response.status).toBe(403);
+    expect(response.status).toBe(401);
     expect(dispatchRepository.list).not.toHaveBeenCalled();
   });
 

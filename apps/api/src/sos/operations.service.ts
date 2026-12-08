@@ -13,6 +13,7 @@ import type {
   HospitalItem,
   OperationsRepository,
   OperationsSnapshot,
+  PublicFacilitiesSnapshot,
   ResponderOverlay,
   SosInboxItem,
 } from './sos.types.js';
@@ -149,5 +150,17 @@ export class OperationsService {
       hospitals: hospitalRows.map(mapHospitalRow),
       statusCounts,
     }) as OperationsSnapshot;
+  }
+
+  async getPublicFacilities(): Promise<PublicFacilitiesSnapshot> {
+    const [evacuationRows, hospitalRows] = await Promise.all([
+      this.repository.listEvacuationCenters(),
+      this.repository.listHospitals(),
+    ]);
+
+    return safeJsonValue({
+      evacuationCenters: evacuationRows.map(mapEvacuationRow),
+      hospitals: hospitalRows.map(mapHospitalRow),
+    }) as PublicFacilitiesSnapshot;
   }
 }

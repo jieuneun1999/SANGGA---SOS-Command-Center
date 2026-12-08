@@ -20,7 +20,8 @@ const USER_COLUMNS = `
          DISPLAY_NAME AS "displayName",
          ROLE_CODE AS "roleCode",
          STATUS_CODE AS "statusCode",
-         PASSWORD_HASH AS "passwordHash"
+         PASSWORD_HASH AS "passwordHash",
+         TOKEN_VERSION AS "tokenVersion"
     FROM RESQCITY_APP.USERS`;
 
 const USER_BY_USERNAME_SQL = `${USER_COLUMNS}
@@ -37,12 +38,19 @@ const UPDATE_LAST_LOGIN_SQL = `
    WHERE USER_ID = :userId
      AND STATUS_CODE = 'ACTIVE'`;
 
+const INCREMENT_TOKEN_VERSION_SQL = `
+  UPDATE RESQCITY_APP.USERS
+     SET TOKEN_VERSION = TOKEN_VERSION + 1,
+         UPDATED_AT = SYSTIMESTAMP
+   WHERE USER_ID = :userId`;
+
 function mapUser(row: OracleRow): AuthUserRecord | null {
   const userId = toSafeNumber(row.userId);
   const username = toSafeString(row.username);
   const roleCode = toSafeString(row.roleCode);
   const statusCode = toSafeString(row.statusCode);
   if (userId === null || !username || !roleCode || !statusCode) return null;
+  const parsedTokenVersion = toSafeNumber(row.tokenVersion);
   return {
     userId,
     username,
@@ -51,6 +59,12 @@ function mapUser(row: OracleRow): AuthUserRecord | null {
     roleCode,
     statusCode,
     passwordHash: toSafeString(row.passwordHash),
+    tokenVersion:
+      parsedTokenVersion !== null &&
+      Number.isSafeInteger(parsedTokenVersion) &&
+      parsedTokenVersion >= 1
+        ? parsedTokenVersion
+        : 1,
   };
 }
 
@@ -79,6 +93,18 @@ export class OracleAuthRepository implements AuthRepository {
     };
     await this.transactions.runInTransaction(context, async (connection) => {
       await connection.execute(UPDATE_LAST_LOGIN_SQL, { userId });
+    });
+  }
+
+  async incrementTokenVersion(userId: number): Promise<void> {
+    const context: OperationContext = {
+      actorUserId: userId,
+      correlationId: this.correlation.current() ?? randomUUID(),
+      module: 'auth',
+      operation: 'logout',
+    };
+    await this.transactions.runInTransaction(context, async (connection) => {
+      await connection.execute(INCREMENT_TOKEN_VERSION_SQL, { userId });
     });
   }
 

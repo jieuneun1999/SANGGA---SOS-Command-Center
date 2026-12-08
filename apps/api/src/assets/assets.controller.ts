@@ -14,7 +14,7 @@ import { validateAssetQuery } from './assets.contract.js';
 import { AssetsService } from './assets.service.js';
 import type { AssetQuery } from './assets.types.js';
 
-const OPERATIONAL_READ_ROLES = [Role.OPERATOR, Role.RESOURCE_MANAGER, Role.ADMIN] as const;
+const OPERATIONAL_READ_ROLES = [Role.OPERATOR, Role.ADMIN] as const;
 
 function parseQuery(query: unknown): AssetQuery {
   const validation = validateAssetQuery(query);

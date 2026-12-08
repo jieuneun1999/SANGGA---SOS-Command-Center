@@ -1,0 +1,214 @@
+{
+  "name": "SANGGA — Knowledge Ingestion (NVIDIA Nemotron)",
+  "id": "9c5d0f21-4b83-4e6f-ad20-3b9c7f5e2d02",
+  "description": "Fetches the curated Quezon City emergency SOP corpus from NestJS, generates passage embeddings via NVIDIA Nemotron (nvidia/nemotron-3.5-embed-8b), and idempotently upserts chunks and FLOAT32 vectors into Oracle 26ai.",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### SANGGA — Knowledge Ingestion (NVIDIA Nemotron)\nManual workflow to embed and upsert the 12 curated Quezon City SOP documents into Oracle 26ai (`KNOWLEDGE_DOCUMENTS` and `KNOWLEDGE_CHUNKS`).\nUses your n8n Header Auth (`X-Sangga-Service-Token`) and NVIDIA Bearer Auth credentials.",
+        "height": 160,
+        "width": 380,
+        "color": 4
+      },
+      "id": "9c5d0f21-0001-4000-8000-000000000001",
+      "name": "Ingestion Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9c5d0f21-0002-4000-8000-000000000002",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://host.docker.internal:3000/api/integration/intelligence/knowledge/corpus",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": false,
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "9c5d0f21-0003-4000-8000-000000000003",
+      "name": "Fetch Curated SOP Corpus",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SANGGA_N8N_SERVICE_TOKEN_CREDENTIAL",
+          "name": "SANGGA Service Token (X-Sangga-Service-Token)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "chunks",
+        "include": "noOtherFields",
+        "options": {}
+      },
+      "id": "9c5d0f21-0004-4000-8000-000000000004",
+      "name": "Split Out Chunks",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://integrate.api.nvidia.com/v1/embeddings",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ input: [$('Split Out Chunks').item.json.text], model: 'nvidia/nemotron-3.5-embed-8b', input_type: 'passage', encoding_format: 'float', truncate: 'END' }) }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "9c5d0f21-0005-4000-8000-000000000005",
+      "name": "NVIDIA Nemotron Embed Passage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        300
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "NVIDIA_NEMOTRON_CREDENTIAL",
+          "name": "NVIDIA Nemotron API Key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3000/api/integration/intelligence/knowledge/upsert",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chunks: [{ documentKey: $('Split Out Chunks').item.json.documentKey, title: $('Split Out Chunks').item.json.title, categoryCode: $('Split Out Chunks').item.json.categoryCode, sourceName: $('Split Out Chunks').item.json.sourceName, sourceUrl: $('Split Out Chunks').item.json.sourceUrl, versionTag: $('Split Out Chunks').item.json.versionTag, documentContentHash: $('Split Out Chunks').item.json.documentContentHash, chunkKey: $('Split Out Chunks').item.json.chunkKey, chunkIndex: $('Split Out Chunks').item.json.chunkIndex, text: $('Split Out Chunks').item.json.text, contentHash: $('Split Out Chunks').item.json.contentHash, embedding: $('NVIDIA Nemotron Embed Passage').item.json.data[0].embedding, embeddingModel: $('NVIDIA Nemotron Embed Passage').item.json.model || 'nvidia/nemotron-3.5-embed-8b' }] }) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "9c5d0f21-0006-4000-8000-000000000006",
+      "name": "Upsert Chunk Vector to Oracle",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1140,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "SANGGA_N8N_SERVICE_TOKEN_CREDENTIAL",
+          "name": "SANGGA Service Token (X-Sangga-Service-Token)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch Curated SOP Corpus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Curated SOP Corpus": {
+      "main": [
+        [
+          {
+            "node": "Split Out Chunks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Chunks": {
+      "main": [
+        [
+          {
+            "node": "NVIDIA Nemotron Embed Passage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NVIDIA Nemotron Embed Passage": {
+      "main": [
+        [
+          {
+            "node": "Upsert Chunk Vector to Oracle",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Manila"
+  }
+}

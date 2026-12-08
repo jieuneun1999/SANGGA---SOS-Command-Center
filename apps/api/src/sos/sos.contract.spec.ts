@@ -161,4 +161,21 @@ describe('POST /api/sos payload contract', () => {
       );
     }
   });
+
+  it('accepts optional trackingProof between 16 and 128 characters and rejects malformed proofs', () => {
+    const validWithProof = validateSosPayload({
+      ...validPayload,
+      trackingProof: 'p'.repeat(16),
+    });
+    expect(validWithProof.success).toBe(true);
+
+    const shortProof = validateSosPayload({ ...validPayload, trackingProof: 'short-proof' });
+    expect(shortProof.success).toBe(false);
+
+    const longProof = validateSosPayload({ ...validPayload, trackingProof: 'p'.repeat(129) });
+    expect(longProof.success).toBe(false);
+
+    const badProofType = validateSosPayload({ ...validPayload, trackingProof: 12345 });
+    expect(badProofType.success).toBe(false);
+  });
 });

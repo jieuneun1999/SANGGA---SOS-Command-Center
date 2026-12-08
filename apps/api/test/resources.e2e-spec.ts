@@ -9,6 +9,7 @@ import { AppModule } from './../src/app.module.js';
 import { OracleAuthRepository } from './../src/auth/oracle-auth.repository.js';
 import type { AuthRepository } from './../src/auth/auth.service.js';
 import type { AuthUserRecord } from './../src/auth/auth.types.js';
+import { JwtTokenService } from './../src/auth/jwt-token.service.js';
 import { OracleTransactionService } from './../src/oracle/oracle-transaction.service.js';
 import {
   RESOURCES_REPOSITORY,
@@ -66,16 +67,22 @@ function assertResourceEvent(
 }
 
 class InMemoryAuthRepository implements AuthRepository {
-  constructor(public readonly user: AuthUserRecord) {}
+  constructor(public readonly users: AuthUserRecord[]) {}
+
+  get user(): AuthUserRecord {
+    return this.users[0];
+  }
 
   async findByUsername(username: string): Promise<AuthUserRecord | null> {
-    return this.user.username === username ? { ...this.user } : null;
+    return this.users.find((u) => u.username === username) ?? null;
   }
 
   async findActiveById(userId: number): Promise<AuthUserRecord | null> {
-    return this.user.userId === userId && this.user.statusCode === 'ACTIVE'
-      ? { ...this.user }
-      : null;
+    return (
+      this.users.find(
+        (u) => u.userId === userId && u.statusCode === 'ACTIVE',
+      ) ?? null
+    );
   }
 
   async updateLastLogin(): Promise<void> {}
@@ -85,8 +92,10 @@ describe('M6 resource routes', () => {
   let app: INestApplication;
   let password: string;
   let repository: InMemoryAuthRepository;
+  let jwtTokens: JwtTokenService;
   let resourcesRepository: ResourcesRepository;
-  let token: string;
+  let adminToken: string;
+  let operatorToken: string;
   let eventTransport: CapturingOperationalEventTransport;
 
   const inventory = {
@@ -122,15 +131,39 @@ describe('M6 resource routes', () => {
     vi.stubEnv('RESQCITY_JWT_SECRET', randomBytes(32).toString('base64url'));
     vi.stubEnv('RESQCITY_JWT_TTL_SECONDS', '300');
     password = randomUUID();
-    repository = new InMemoryAuthRepository({
-      userId: 7,
-      username: 'SIM-RM-01',
-      email: 'resource@example.test',
-      displayName: 'Synthetic Resource Manager',
-      roleCode: 'RESOURCE_MANAGER',
-      statusCode: 'ACTIVE',
-      passwordHash: await bcrypt.hash(password, 4),
-    });
+    const hash = await bcrypt.hash(password, 4);
+    repository = new InMemoryAuthRepository([
+      {
+        userId: 7,
+        username: 'SIM-ADMIN-01',
+        email: 'admin@example.test',
+        displayName: 'Synthetic Admin',
+        roleCode: 'ADMIN',
+        statusCode: 'ACTIVE',
+        passwordHash: hash,
+        tokenVersion: 1,
+      },
+      {
+        userId: 8,
+        username: 'SIM-OP-01',
+        email: 'operator@example.test',
+        displayName: 'Synthetic Dispatcher',
+        roleCode: 'OPERATOR',
+        statusCode: 'ACTIVE',
+        passwordHash: hash,
+        tokenVersion: 1,
+      },
+      {
+        userId: 9,
+        username: 'SIM-RM-01',
+        email: 'resource@example.test',
+        displayName: 'Legacy Resource Manager',
+        roleCode: 'RESOURCE_MANAGER',
+        statusCode: 'ACTIVE',
+        passwordHash: hash,
+        tokenVersion: 1,
+      },
+    ]);
     resourcesRepository = {
       listInventory: vi.fn().mockResolvedValue([inventory]),
       findInventory: vi.fn().mockResolvedValue(detail),
@@ -170,12 +203,19 @@ describe('M6 resource routes', () => {
 
     app = moduleFixture.createNestApplication();
     await app.init();
+    jwtTokens = moduleFixture.get(JwtTokenService);
 
-    const login = await request(app.getHttpServer())
+    const adminLogin = await request(app.getHttpServer())
       .post('/api/auth/login')
-      .send({ username: repository.user.username, password });
-    expect(login.status).toBe(200);
-    token = login.body.accessToken as string;
+      .send({ username: 'SIM-ADMIN-01', password });
+    expect(adminLogin.status).toBe(200);
+    adminToken = adminLogin.body.accessToken as string;
+
+    const operatorLogin = await request(app.getHttpServer())
+      .post('/api/auth/login')
+      .send({ username: 'SIM-OP-01', password });
+    expect(operatorLogin.status).toBe(200);
+    operatorToken = operatorLogin.body.accessToken as string;
   });
 
   afterEach(async () => {
@@ -200,26 +240,26 @@ describe('M6 resource routes', () => {
     ]);
   });
 
-  it('returns inventory reads and accepts the stock operation routes for a resource manager', async () => {
+  it('returns inventory reads and accepts the stock operation routes for an ADMIN', async () => {
     const reads = await Promise.all([
       request(app.getHttpServer())
         .get('/api/resources/inventory')
-        .set('Authorization', `Bearer ${token}`),
+        .set('Authorization', `Bearer ${adminToken}`),
       request(app.getHttpServer())
         .get('/api/resources/inventory/201')
-        .set('Authorization', `Bearer ${token}`),
+        .set('Authorization', `Bearer ${adminToken}`),
       request(app.getHttpServer())
         .get('/api/resources/inventory/201/movements')
-        .set('Authorization', `Bearer ${token}`),
+        .set('Authorization', `Bearer ${adminToken}`),
     ]);
 
     expect(reads[0].status).toBe(200);
-    expect(reads[1].status).not.toBe(401);
-    expect(reads[2].status).not.toBe(401);
+    expect(reads[1].status).toBe(200);
+    expect(reads[2].status).toBe(200);
 
     const receive = await request(app.getHttpServer())
       .post('/api/resources/receive')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .send({
         inventoryId: 201,
         quantity: 1,
@@ -227,7 +267,7 @@ describe('M6 resource routes', () => {
       });
     const issue = await request(app.getHttpServer())
       .post('/api/resources/issue')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .send({
         inventoryId: 201,
         quantity: 1,
@@ -235,7 +275,7 @@ describe('M6 resource routes', () => {
       });
     const transfer = await request(app.getHttpServer())
       .post('/api/resources/transfer')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .send({
         sourceInventoryId: 201,
         destinationInventoryId: 202,
@@ -251,7 +291,7 @@ describe('M6 resource routes', () => {
   it('publishes inventory events for receive, issue, and deterministically ordered transfer mutations', async () => {
     await request(app.getHttpServer())
       .post('/api/resources/receive')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .set('X-Correlation-Id', 'resource-event-receive-001')
       .send({
         inventoryId: 201,
@@ -261,7 +301,7 @@ describe('M6 resource routes', () => {
       .expect(200);
     await request(app.getHttpServer())
       .post('/api/resources/issue')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .set('X-Correlation-Id', 'resource-event-issue-001')
       .send({
         inventoryId: 201,
@@ -271,7 +311,7 @@ describe('M6 resource routes', () => {
       .expect(200);
     const transfer = await request(app.getHttpServer())
       .post('/api/resources/transfer')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .set('X-Correlation-Id', 'resource-event-transfer-001')
       .send({
         sourceInventoryId: 202,
@@ -327,32 +367,30 @@ describe('M6 resource routes', () => {
   it('emits no operational event for resource reads, rejected commands, invalid input, or forbidden actors', async () => {
     await request(app.getHttpServer())
       .get('/api/resources/inventory')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .expect(200);
     await request(app.getHttpServer())
       .get('/api/resources/inventory/201')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .expect(200);
     await request(app.getHttpServer())
       .get('/api/resources/inventory/201/movements')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .expect(200);
 
-    repository.user.roleCode = 'OPERATOR';
     const forbidden = await request(app.getHttpServer())
       .post('/api/resources/receive')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${operatorToken}`)
       .send({
         inventoryId: 201,
         quantity: 1,
         movementReference: 'E2E-EVENT-FORBIDDEN-001',
       });
     expect(forbidden.status).toBe(403);
-    repository.user.roleCode = 'RESOURCE_MANAGER';
 
     const invalid = await request(app.getHttpServer())
       .post('/api/resources/receive')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .send({
         inventoryId: 201,
         quantity: 1,
@@ -367,7 +405,7 @@ describe('M6 resource routes', () => {
     });
     const failed = await request(app.getHttpServer())
       .post('/api/resources/receive')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .set('X-Correlation-Id', 'resource-event-failed-001')
       .send({
         inventoryId: 201,
@@ -379,29 +417,58 @@ describe('M6 resource routes', () => {
     expect(eventTransport.events).toHaveLength(0);
   });
 
-  it('allows operators to read inventory but restricts stock mutations to resource managers', async () => {
-    repository.user.roleCode = 'OPERATOR';
+  it('allows operators to read inventory, restricts stock mutations to ADMIN, and rejects RESOURCE_MANAGER', async () => {
     const read = await request(app.getHttpServer())
       .get('/api/resources/inventory')
-      .set('Authorization', `Bearer ${token}`);
-    const forbidden = await request(app.getHttpServer())
+      .set('Authorization', `Bearer ${operatorToken}`);
+    const forbiddenReceive = await request(app.getHttpServer())
       .post('/api/resources/receive')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${operatorToken}`)
       .send({
         inventoryId: 201,
         quantity: 1,
         movementReference: 'E2E-FORBIDDEN-001',
       });
+    const forbiddenIssue = await request(app.getHttpServer())
+      .post('/api/resources/issue')
+      .set('Authorization', `Bearer ${operatorToken}`)
+      .send({
+        inventoryId: 201,
+        quantity: 1,
+        movementReference: 'E2E-FORBIDDEN-002',
+      });
+    const forbiddenTransfer = await request(app.getHttpServer())
+      .post('/api/resources/transfer')
+      .set('Authorization', `Bearer ${operatorToken}`)
+      .send({
+        sourceInventoryId: 201,
+        destinationInventoryId: 202,
+        quantity: 1,
+        transferReference: 'E2E-FORBIDDEN-003',
+      });
 
     expect(read.status).toBe(200);
-    expect(forbidden.status).toBe(403);
+    expect(forbiddenReceive.status).toBe(403);
+    expect(forbiddenIssue.status).toBe(403);
+    expect(forbiddenTransfer.status).toBe(403);
     expect(resourcesRepository.receiveStock).not.toHaveBeenCalled();
+
+    const rmLogin = await request(app.getHttpServer())
+      .post('/api/auth/login')
+      .send({ username: 'SIM-RM-01', password });
+    expect(rmLogin.status).toBe(401);
+
+    const forgedRmToken = await jwtTokens.sign(9, 1);
+    const rmRead = await request(app.getHttpServer())
+      .get('/api/resources/inventory')
+      .set('Authorization', `Bearer ${forgedRmToken}`);
+    expect(rmRead.status).toBe(401);
   });
 
   it('rejects caller-supplied actor identity before a stock package is invoked', async () => {
     const response = await request(app.getHttpServer())
       .post('/api/resources/receive')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .send({
         inventoryId: 201,
         quantity: 1,
@@ -421,7 +488,7 @@ describe('M6 resource routes', () => {
     });
     const response = await request(app.getHttpServer())
       .post('/api/resources/receive')
-      .set('Authorization', `Bearer ${token}`)
+      .set('Authorization', `Bearer ${adminToken}`)
       .set('X-Correlation-Id', 'resource-conflict-001')
       .send({
         inventoryId: 201,

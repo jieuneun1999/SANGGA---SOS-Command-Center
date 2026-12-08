@@ -9,19 +9,26 @@ import { AppModule } from './../src/app.module.js';
 import { OracleAuthRepository } from './../src/auth/oracle-auth.repository.js';
 import type { AuthRepository } from './../src/auth/auth.service.js';
 import type { AuthUserRecord } from './../src/auth/auth.types.js';
+import { JwtTokenService } from './../src/auth/jwt-token.service.js';
 import { ASSETS_REPOSITORY, type AssetsRepository } from './../src/assets/assets.types.js';
 
 class InMemoryAuthRepository implements AuthRepository {
-  constructor(public readonly user: AuthUserRecord) {}
+  constructor(public readonly users: AuthUserRecord[]) {}
+
+  get user(): AuthUserRecord {
+    return this.users[0];
+  }
 
   async findByUsername(username: string): Promise<AuthUserRecord | null> {
-    return this.user.username === username ? { ...this.user } : null;
+    return this.users.find((u) => u.username === username) ?? null;
   }
 
   async findActiveById(userId: number): Promise<AuthUserRecord | null> {
-    return this.user.userId === userId && this.user.statusCode === 'ACTIVE'
-      ? { ...this.user }
-      : null;
+    return (
+      this.users.find(
+        (u) => u.userId === userId && u.statusCode === 'ACTIVE',
+      ) ?? null
+    );
   }
 
   async updateLastLogin(): Promise<void> {}
@@ -31,6 +38,7 @@ describe('M6 asset read routes', () => {
   let app: INestApplication;
   let password: string;
   let repository: InMemoryAuthRepository;
+  let jwtTokens: JwtTokenService;
   let assetsRepository: AssetsRepository;
   let token: string;
 
@@ -39,15 +47,39 @@ describe('M6 asset read routes', () => {
     vi.stubEnv('RESQCITY_JWT_SECRET', randomBytes(32).toString('base64url'));
     vi.stubEnv('RESQCITY_JWT_TTL_SECONDS', '300');
     password = randomUUID();
-    repository = new InMemoryAuthRepository({
-      userId: 7,
-      username: 'SIM-OP-01',
-      email: 'operator@example.test',
-      displayName: 'Synthetic Operator',
-      roleCode: 'OPERATOR',
-      statusCode: 'ACTIVE',
-      passwordHash: await bcrypt.hash(password, 4),
-    });
+    const hash = await bcrypt.hash(password, 4);
+    repository = new InMemoryAuthRepository([
+      {
+        userId: 7,
+        username: 'SIM-OP-01',
+        email: 'operator@example.test',
+        displayName: 'Synthetic Operator',
+        roleCode: 'OPERATOR',
+        statusCode: 'ACTIVE',
+        passwordHash: hash,
+        tokenVersion: 1,
+      },
+      {
+        userId: 8,
+        username: 'SIM-RM-01',
+        email: 'rm@example.test',
+        displayName: 'Legacy RM',
+        roleCode: 'RESOURCE_MANAGER',
+        statusCode: 'ACTIVE',
+        passwordHash: hash,
+        tokenVersion: 1,
+      },
+      {
+        userId: 9,
+        username: 'SIM-CITIZEN-01',
+        email: 'citizen@example.test',
+        displayName: 'Citizen',
+        roleCode: 'CITIZEN',
+        statusCode: 'ACTIVE',
+        passwordHash: hash,
+        tokenVersion: 1,
+      },
+    ]);
     assetsRepository = {
       listTeams: vi.fn().mockResolvedValue([]),
       listResponders: vi.fn().mockResolvedValue([]),
@@ -67,6 +99,7 @@ describe('M6 asset read routes', () => {
 
     app = moduleFixture.createNestApplication();
     await app.init();
+    jwtTokens = moduleFixture.get(JwtTokenService);
 
     const login = await request(app.getHttpServer())
       .post('/api/auth/login')
@@ -121,18 +154,24 @@ describe('M6 asset read routes', () => {
     expect(responses.every((response) => Array.isArray(response.body))).toBe(true);
   });
 
-  it('allows resource managers to read operational assets but rejects citizens', async () => {
-    repository.user.roleCode = 'RESOURCE_MANAGER';
-    const manager = await request(app.getHttpServer())
+  it('allows ADMIN and OPERATOR but rejects RESOURCE_MANAGER and CITIZEN', async () => {
+    repository.user.roleCode = 'ADMIN';
+    const adminRes = await request(app.getHttpServer())
       .get('/api/assets/teams')
       .set('Authorization', `Bearer ${token}`);
-    expect(manager.status).toBe(200);
+    expect(adminRes.status).toBe(200);
 
-    repository.user.roleCode = 'CITIZEN';
-    const citizen = await request(app.getHttpServer())
+    const forgedRmToken = await jwtTokens.sign(8, 1);
+    const rmRes = await request(app.getHttpServer())
       .get('/api/assets/teams')
-      .set('Authorization', `Bearer ${token}`);
-    expect(citizen.status).toBe(403);
+      .set('Authorization', `Bearer ${forgedRmToken}`);
+    expect(rmRes.status).toBe(401);
+
+    const forgedCitizenToken = await jwtTokens.sign(9, 1);
+    const citizenRes = await request(app.getHttpServer())
+      .get('/api/assets/teams')
+      .set('Authorization', `Bearer ${forgedCitizenToken}`);
+    expect(citizenRes.status).toBe(401);
     expect(assetsRepository.listTeams).toHaveBeenCalledTimes(1);
   });
 });

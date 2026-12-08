@@ -5,6 +5,17 @@ export enum Role {
   RESOURCE_MANAGER = 'RESOURCE_MANAGER',
 }
 
+export type StaffRole = Role.ADMIN | Role.OPERATOR;
+
+export const STAFF_ROLES: readonly StaffRole[] = [
+  Role.ADMIN,
+  Role.OPERATOR,
+] as const;
+
+export function isStaffRole(role: Role): role is StaffRole {
+  return role === Role.ADMIN || role === Role.OPERATOR;
+}
+
 export interface AuthUserRecord {
   userId: number;
   username: string;
@@ -13,6 +24,7 @@ export interface AuthUserRecord {
   roleCode: string;
   statusCode: string;
   passwordHash: string | null;
+  tokenVersion?: number;
 }
 
 export interface AuthenticatedActor {
@@ -45,6 +57,7 @@ export interface LoginResponse {
 export interface VerifiedToken {
   expiresAt: number;
   issuedAt: number;
+  tokenVersion: number;
   userId: number;
 }
 
