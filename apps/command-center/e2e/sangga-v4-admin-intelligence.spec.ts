@@ -55,13 +55,14 @@ test("Administrator accesses /admin tabs, passes accessibility, and never leaks 
   await expect(adminLink).toHaveAttribute("href", "/admin");
   await adminLink.click();
 
+  const adminSection = page.locator('section[aria-labelledby="admin-title"]');
   await expect(page.locator("#admin-title")).toHaveText("Administration");
   await expect(page.getByText("@e2e-dispatcher")).toBeVisible();
 
   // Verify 409 conflict surfacing on staff mutation
   await page.getByLabel("Status").nth(1).selectOption("DISABLED");
   await page.getByRole("button", { name: "Save account changes", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("Cannot disable the last active administrator.");
+  await expect(adminSection.getByRole("alert")).toContainText("Cannot disable the last active administrator.");
 
   // Verify password reset clears inputs and never displays plaintext secret
   await page.getByRole("button", { name: /E2E Dispatcher/ }).click();
@@ -69,13 +70,14 @@ test("Administrator accesses /admin tabs, passes accessibility, and never leaks 
   await page.getByLabel("New password *", { exact: true }).fill(secretValue);
   await page.getByLabel("Confirm password *", { exact: true }).fill(secretValue);
   await page.getByRole("button", { name: "Reset password & revoke tokens", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Password reset for @e2e-dispatcher");
+  await expect(adminSection.getByRole("status")).toContainText("Password reset for @e2e-dispatcher");
   await expect(page.getByLabel("New password *", { exact: true })).toHaveValue("");
   await expect(page.locator("body")).not.toContainText(secretValue);
 
   // Check Master Data & Audit tabs
   await page.getByRole("tab", { name: "Resource Master Data" }).click();
-  await expect(page.getByText("TEAM-E2E-01")).toBeVisible();
+  await expect(page.getByRole("button", { name: /TEAM-E2E-01/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Edit team TEAM-E2E-01" })).toBeVisible();
   await page.getByRole("button", { name: /Stock Movements/ }).click();
   await expect(page.getByRole("button", { name: "Receive stock", exact: true })).toBeVisible();
 
@@ -132,14 +134,93 @@ test("Operations Drawer displays advisory intelligence, separate authority badge
   await expect(drawer).toContainText("Automated Assessment (Advisory)");
   await expect(drawer).toContainText("Human Verification");
   await expect(drawer).toContainText("Approved Dispatch");
-  await expect(drawer).toContainText("sangga-verify-v1.0.0");
+  await expect(drawer).toContainText("sangga-verify-v2.0.0");
+  await expect(drawer).toContainText("deepseek/deepseek-v4.1-flash");
   await expect(drawer).toContainText("Open-Meteo");
+  await expect(drawer).toContainText("GloFAS");
+  await expect(drawer).toContainText("GDACS");
+  await expect(drawer).toContainText("NO_MATCHING_ALERT");
   await expect(drawer).toContainText("QC DRRMO Flood SOP");
+  await expect(drawer).toContainText("Academic Adaptation");
 
   const teamCandidate = drawer.getByRole("button", { name: /TEAM #4101 · Pansol Response Unit/ });
   await expect(teamCandidate).toBeVisible();
   await teamCandidate.click();
   await expect(teamCandidate).toHaveAttribute("aria-pressed", "true");
   await expect(drawer).toContainText("Advisory candidate #4101 (Pansol Response Unit) pre-filled");
+
+  for (const [width, height] of [
+    [1920, 1080],
+    [1680, 945],
+    [1440, 900],
+    [1024, 768],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    const hasDrawerOverflow = await drawer.evaluate((el) => {
+      const body = el.querySelector<HTMLElement>('[class*="drawerBody"]') ?? el;
+      return body.scrollWidth > body.clientWidth + 1;
+    });
+    expect(hasDrawerOverflow, `Operations Drawer overflowed horizontally at ${width}x${height}`).toBe(
+      false,
+    );
+  }
+
   expect(writes).toEqual([]);
+});
+
+test("Operations Drawer surfaces active lease concurrency notice on alreadyProcessing direct fallback", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "live-operations-1680");
+  await installResQCityFixture(page, { operatorSession: ADMIN_SESSION });
+
+  await page.route("**/api/intelligence/reports/*/run-once", async (route) => {
+    const request = route.request();
+    const headers = {
+      "access-control-allow-origin": request.headers().origin || "http://localhost:3100",
+      "access-control-allow-methods": "POST, OPTIONS",
+      "access-control-allow-headers":
+        "Accept, Authorization, Content-Type, Idempotency-Key, X-Correlation-Id",
+    };
+    if (request.method() === "OPTIONS") {
+      return route.fulfill({ status: 204, headers });
+    }
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers,
+      body: JSON.stringify({
+        executionMode: "DIRECT_FALLBACK",
+        deduplicated: true,
+        alreadyProcessing: true,
+        workItem: {
+          workItemId: 8001,
+          workKey: "sos-assess:7001",
+          sosReportId: 7001,
+          statusCode: "PROCESSING",
+          attemptCount: 1,
+          maxAttempts: 3,
+          leaseToken: "lease-e2e-1",
+          leaseOwner: "n8n-worker",
+          leaseExpiresAt: "2026-09-21T10:05:00.000Z",
+          nextRetryAt: null,
+          lastError: null,
+          correlationId: "corr-e2e-7001",
+          completedAt: null,
+          createdAt: "2026-09-21T10:00:00.000Z",
+          updatedAt: "2026-09-21T10:00:30.000Z",
+        },
+        assessment: null,
+      }),
+    });
+  });
+
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "OPEN OPERATIONS", exact: true }).click();
+  const drawer = page.getByRole("dialog", { name: "Operations", exact: true });
+  await expect(drawer).toBeVisible();
+  await drawer.getByRole("button", { name: "Run Direct Assessment", exact: true }).click();
+  await expect(drawer).toContainText(
+    "Active intelligence worker lease in progress; showing latest queued state.",
+  );
 });

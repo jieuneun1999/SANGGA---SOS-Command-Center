@@ -12,12 +12,38 @@ import type {
   CreateAdminStaffInput,
   CreateAdminTeamInput,
   CreateAdminVehicleInput,
+  ExternalFloodEvidence,
+  ExternalFloodFacts,
+  ExternalGdacsEvidence,
+  ExternalGdacsFacts,
+  ExternalSeismicEvidence,
+  ExternalSeismicFacts,
+  ExternalSyntheticSensorEvidence,
+  ExternalSyntheticSensorFacts,
+  ExternalWeatherEvidence,
+  ExternalWeatherFacts,
+  GdacsAlertSummary,
+  IntelligenceAiAssessmentEnvelope,
+  IntelligenceAiKnowledgeCitationRef,
+  IntelligenceAssessmentRecord,
+  IntelligenceCorroborationDetail,
+  IntelligenceEligibleResourceCandidate,
+  IntelligenceEvidenceItem,
+  IntelligenceEvidenceQuality,
+  IntelligenceExternalEvidence,
+  IntelligenceRagCitation,
+  IntelligenceRuleResult,
+  IntelligenceSpatialContext,
+  IntelligenceStructuredAiAssessment,
+  IntelligenceSubtypeConfidence,
+  IntelligenceVerification,
   IntelligenceWorkItem,
   OperationalBarangayResolution,
   OperationalDispatchDetail,
   OperationalIncidentDetail,
   OperationalNearbyHospital,
   OperationalNearbyIncident,
+  OperationalNearbyReport,
   OperationalSuitableEvacuationCenter,
   OperationalSuitableTeam,
   OperatorSession,
@@ -27,6 +53,8 @@ import type {
   ResourceReceiveIssueInput,
   ResourceTransferInput,
   RunDirectIntelligenceResponse,
+  SeismicEventSummary,
+  SyntheticSensorReading,
   UpdateAdminResourceInput,
   UpdateAdminStaffInput,
   UpdateAdminStaffResult,
@@ -213,6 +241,773 @@ function sanitizeServerMessage(body: unknown): string | null {
     return null;
   }
   return raw;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function asNonEmptyString(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed ? trimmed : null;
+}
+
+function asFiniteNumber(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function asSafeBoolean(value: unknown): boolean {
+  if (value === true) return true;
+  if (typeof value === "string") {
+    const normalized = value.trim().toUpperCase();
+    return normalized === "TRUE" || normalized === "Y";
+  }
+  return false;
+}
+
+function asStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const items: string[] = [];
+  for (const entry of value) {
+    const text = asNonEmptyString(entry);
+    if (text) items.push(text);
+  }
+  return items;
+}
+
+function asEnumValue<T extends string>(
+  value: unknown,
+  allowed: readonly T[],
+): T | null {
+  const str = asNonEmptyString(value);
+  if (!str) return null;
+  return (allowed as readonly string[]).includes(str) ? (str as T) : null;
+}
+
+export function normalizeWorkItem(raw: unknown): IntelligenceWorkItem {
+  if (!isRecord(raw)) {
+    throw new OperationsClientError("The intelligence work item payload was invalid.");
+  }
+  const statusCode = asNonEmptyString(raw.statusCode) ?? asNonEmptyString(raw.status) ?? "PENDING";
+  return {
+    workItemId: asFiniteNumber(raw.workItemId) ?? undefined,
+    workKey: asNonEmptyString(raw.workKey),
+    sosReportId: asFiniteNumber(raw.sosReportId) ?? undefined,
+    statusCode,
+    status: statusCode,
+    attemptCount: asFiniteNumber(raw.attemptCount) ?? 0,
+    maxAttempts: asFiniteNumber(raw.maxAttempts) ?? 3,
+    leaseToken: asNonEmptyString(raw.leaseToken),
+    leaseOwner: asNonEmptyString(raw.leaseOwner),
+    leaseExpiresAt: asNonEmptyString(raw.leaseExpiresAt),
+    nextRetryAt: asNonEmptyString(raw.nextRetryAt),
+    lastError: asNonEmptyString(raw.lastError),
+    correlationId: asNonEmptyString(raw.correlationId),
+    completedAt: asNonEmptyString(raw.completedAt),
+    createdAt: asNonEmptyString(raw.createdAt),
+    updatedAt: asNonEmptyString(raw.updatedAt),
+    executionMode: asNonEmptyString(raw.executionMode),
+  };
+}
+
+function normalizeVerification(
+  raw: unknown,
+  fallbackRuleVersion: string,
+): IntelligenceVerification | null {
+  if (!isRecord(raw)) return null;
+  const priorityIndicator = asNonEmptyString(raw.priorityIndicator) ?? "MEDIUM";
+  const ruleResults: IntelligenceRuleResult[] = Array.isArray(raw.ruleResults)
+    ? raw.ruleResults
+        .filter(isRecord)
+        .map((rule) => {
+          const ruleId =
+            asNonEmptyString(rule.ruleId) ??
+            asNonEmptyString(rule.ruleCode) ??
+            "RULE";
+          const label =
+            asNonEmptyString(rule.label) ??
+            asNonEmptyString(rule.ruleCode) ??
+            ruleId;
+          const outcome = asNonEmptyString(rule.outcome) ?? "INDETERMINATE";
+          const detail =
+            asNonEmptyString(rule.detail) ??
+            asNonEmptyString(rule.explanation) ??
+            "";
+          return { ruleId, label, outcome, detail };
+        })
+    : [];
+
+  let corroborationDetail: IntelligenceCorroborationDetail | null = null;
+  if (isRecord(raw.corroborationDetail)) {
+    corroborationDetail = {
+      compatibleNearbyReports:
+        asFiniteNumber(raw.corroborationDetail.compatibleNearbyReports) ?? 0,
+      ignoredUnrelatedReports:
+        asFiniteNumber(raw.corroborationDetail.ignoredUnrelatedReports) ?? 0,
+      deduplicatedReports:
+        asFiniteNumber(raw.corroborationDetail.deduplicatedReports) ?? 0,
+      independenceNote:
+        asNonEmptyString(raw.corroborationDetail.independenceNote) ?? "",
+    };
+  }
+
+  return {
+    ruleVersion: asNonEmptyString(raw.ruleVersion) ?? fallbackRuleVersion,
+    assessedAt: asNonEmptyString(raw.assessedAt),
+    verificationState: asNonEmptyString(raw.verificationState) ?? "NEEDS_REVIEW",
+    priorityIndicator,
+    urgencyLevel: asNonEmptyString(raw.urgencyLevel) ?? priorityIndicator,
+    credibilityLevel: asNonEmptyString(raw.credibilityLevel) ?? "INDETERMINATE",
+    abuseRiskLevel: asNonEmptyString(raw.abuseRiskLevel) ?? "LOW",
+    evidenceQuality: asEnumValue<IntelligenceEvidenceQuality>(raw.evidenceQuality, [
+      "STRONG",
+      "MODERATE",
+      "LIMITED",
+      "INSUFFICIENT",
+    ]),
+    inferredHazardSubtype: asNonEmptyString(raw.inferredHazardSubtype),
+    subtypeConfidence: asEnumValue<IntelligenceSubtypeConfidence>(
+      raw.subtypeConfidence,
+      ["EXPLICIT", "INFERRED", "UNCERTAIN"],
+    ),
+    corroborationDetail,
+    ruleResults,
+    supportingReasons: asStringArray(raw.supportingReasons),
+    missingEvidence: asStringArray(raw.missingEvidence),
+    limitations: asStringArray(raw.limitations),
+    autoVerified: false,
+  };
+}
+
+function normalizeWeatherFacts(raw: Record<string, unknown>): ExternalWeatherFacts {
+  return {
+    temperatureC: asFiniteNumber(raw.temperatureC),
+    precipitationMm: asFiniteNumber(raw.precipitationMm),
+    rainMm: asFiniteNumber(raw.rainMm),
+    weatherCode: asFiniteNumber(raw.weatherCode),
+    weatherDescription:
+      asNonEmptyString(raw.weatherDescription) ?? asNonEmptyString(raw.condition),
+    windSpeedKmh: asFiniteNumber(raw.windSpeedKmh),
+    windGustsKmh: asFiniteNumber(raw.windGustsKmh),
+    past1hPrecipitationMm: asFiniteNumber(raw.past1hPrecipitationMm),
+    past3hPrecipitationMm: asFiniteNumber(raw.past3hPrecipitationMm),
+    past6hPrecipitationMm: asFiniteNumber(raw.past6hPrecipitationMm),
+    past24hPrecipitationMm: asFiniteNumber(raw.past24hPrecipitationMm),
+    forecast3hPrecipitationMm: asFiniteNumber(raw.forecast3hPrecipitationMm),
+    forecast6hPrecipitationMm: asFiniteNumber(raw.forecast6hPrecipitationMm),
+    forecast24hPrecipitationMm: asFiniteNumber(raw.forecast24hPrecipitationMm),
+    maxForecastWindKmh: asFiniteNumber(raw.maxForecastWindKmh),
+    maxForecastGustKmh: asFiniteNumber(raw.maxForecastGustKmh),
+  };
+}
+
+function normalizeWeatherEvidence(raw: unknown): ExternalWeatherEvidence | null {
+  if (!isRecord(raw)) return null;
+  const isStructured =
+    "status" in raw || "normalizedFacts" in raw || "provider" in raw;
+  if (!isStructured) {
+    return {
+      status: "AVAILABLE",
+      provider: "Open-Meteo",
+      sourceClass: "WEATHER_MODEL",
+      synthetic: false,
+      cached: false,
+      sourceUrl: null,
+      observationTime: null,
+      retrievalTime: null,
+      freshness: "UNKNOWN",
+      normalizedFacts: normalizeWeatherFacts(raw),
+      limitations: [],
+    };
+  }
+  return {
+    status:
+      asNonEmptyString(raw.status) === "AVAILABLE" ? "AVAILABLE" : "UNAVAILABLE",
+    provider: asNonEmptyString(raw.provider) ?? "Open-Meteo",
+    sourceClass: asNonEmptyString(raw.sourceClass) ?? "WEATHER_MODEL",
+    synthetic: asSafeBoolean(raw.synthetic),
+    cached: typeof raw.cached === "boolean" ? raw.cached : undefined,
+    sourceUrl: asNonEmptyString(raw.sourceUrl),
+    observationTime: asNonEmptyString(raw.observationTime),
+    retrievalTime: asNonEmptyString(raw.retrievalTime),
+    freshness: asNonEmptyString(raw.freshness) ?? "UNKNOWN",
+    normalizedFacts: isRecord(raw.normalizedFacts)
+      ? normalizeWeatherFacts(raw.normalizedFacts)
+      : null,
+    limitations: asStringArray(raw.limitations),
+  };
+}
+
+function normalizeFloodEvidence(raw: unknown): ExternalFloodEvidence | null {
+  if (!isRecord(raw)) return null;
+  let normalizedFacts: ExternalFloodFacts | null = null;
+  if (isRecord(raw.normalizedFacts)) {
+    const f = raw.normalizedFacts;
+    normalizedFacts = {
+      latestDischargeM3s: asFiniteNumber(f.latestDischargeM3s),
+      previousDischargeM3s: asFiniteNumber(f.previousDischargeM3s),
+      forecastPeakDischargeM3s: asFiniteNumber(f.forecastPeakDischargeM3s),
+      ensembleMeanM3s: asFiniteNumber(f.ensembleMeanM3s),
+      ensembleMaxM3s: asFiniteNumber(f.ensembleMaxM3s),
+      ensembleMinM3s: asFiniteNumber(f.ensembleMinM3s),
+      trend: asNonEmptyString(f.trend) ?? "INSUFFICIENT_DATA",
+      units: asNonEmptyString(f.units) ?? "m³/s",
+      modelResolution: asNonEmptyString(f.modelResolution) ?? "GloFAS",
+      latestDate: asNonEmptyString(f.latestDate),
+      forecastPeakDate: asNonEmptyString(f.forecastPeakDate),
+    };
+  }
+  return {
+    status:
+      asNonEmptyString(raw.status) === "AVAILABLE" ? "AVAILABLE" : "UNAVAILABLE",
+    provider: asNonEmptyString(raw.provider) ?? "Open-Meteo Flood / GloFAS",
+    sourceClass: asNonEmptyString(raw.sourceClass) ?? "WEATHER_MODEL",
+    synthetic: asSafeBoolean(raw.synthetic),
+    sourceUrl: asNonEmptyString(raw.sourceUrl),
+    observationTime: asNonEmptyString(raw.observationTime),
+    retrievalTime: asNonEmptyString(raw.retrievalTime),
+    freshness: asNonEmptyString(raw.freshness) ?? "UNKNOWN",
+    normalizedFacts,
+    limitations: asStringArray(raw.limitations),
+  };
+}
+
+function normalizeGdacsEvidence(raw: unknown): ExternalGdacsEvidence | null {
+  if (!isRecord(raw)) return null;
+  let normalizedFacts: ExternalGdacsFacts | null = null;
+  if (isRecord(raw.normalizedFacts)) {
+    const alerts: GdacsAlertSummary[] = Array.isArray(raw.normalizedFacts.alerts)
+      ? raw.normalizedFacts.alerts
+          .filter(isRecord)
+          .map((alert) => ({
+            eventId: asNonEmptyString(alert.eventId) ?? "",
+            eventType: asNonEmptyString(alert.eventType) ?? "",
+            eventName: asNonEmptyString(alert.eventName) ?? "GDACS Alert",
+            alertLevel: asNonEmptyString(alert.alertLevel) ?? "Unknown",
+            fromDate: asNonEmptyString(alert.fromDate),
+            toDate: asNonEmptyString(alert.toDate),
+            dateModified: asNonEmptyString(alert.dateModified),
+            country: asNonEmptyString(alert.country),
+            distanceKm: asFiniteNumber(alert.distanceKm),
+            severityText: asNonEmptyString(alert.severityText),
+            reportUrl: asNonEmptyString(alert.reportUrl),
+          }))
+      : [];
+    normalizedFacts = {
+      alertCount: asFiniteNumber(raw.normalizedFacts.alertCount) ?? alerts.length,
+      alerts,
+    };
+  }
+  return {
+    status:
+      asNonEmptyString(raw.status) === "AVAILABLE" ? "AVAILABLE" : "UNAVAILABLE",
+    matchStatus: asNonEmptyString(raw.matchStatus) ?? "UNAVAILABLE",
+    provider: asNonEmptyString(raw.provider) ?? "GDACS",
+    sourceClass: asNonEmptyString(raw.sourceClass) ?? "INTERNATIONAL_AUTH",
+    synthetic: asSafeBoolean(raw.synthetic),
+    sourceUrl: asNonEmptyString(raw.sourceUrl),
+    observationTime: asNonEmptyString(raw.observationTime),
+    retrievalTime: asNonEmptyString(raw.retrievalTime),
+    freshness: asNonEmptyString(raw.freshness) ?? "UNKNOWN",
+    normalizedFacts,
+    limitations: asStringArray(raw.limitations),
+  };
+}
+
+function normalizeSeismicEvidence(raw: unknown): ExternalSeismicEvidence | null {
+  if (!isRecord(raw)) return null;
+  const isStructured =
+    "status" in raw || "normalizedFacts" in raw || "provider" in raw;
+  if (!isStructured) {
+    const legacyMax = asFiniteNumber(raw.maxMagnitudeNearby);
+    return {
+      status: "AVAILABLE",
+      provider: "USGS Earthquake Hazards Program",
+      sourceClass: "INTERNATIONAL_AUTH",
+      synthetic: false,
+      sourceUrl: null,
+      observationTime: null,
+      retrievalTime: null,
+      freshness: "RECENT_7D",
+      normalizedFacts: {
+        eventCount: legacyMax !== null ? 1 : 0,
+        maxMagnitude: legacyMax,
+        events: [],
+      },
+      limitations: [],
+    };
+  }
+
+  let normalizedFacts: ExternalSeismicFacts | null = null;
+  if (isRecord(raw.normalizedFacts)) {
+    const events: SeismicEventSummary[] = Array.isArray(raw.normalizedFacts.events)
+      ? raw.normalizedFacts.events
+          .filter(isRecord)
+          .map((event) => ({
+            eventId: asNonEmptyString(event.eventId) ?? "",
+            magnitude: asFiniteNumber(event.magnitude) ?? 0,
+            place: asNonEmptyString(event.place) ?? "Nearby region",
+            time: asNonEmptyString(event.time) ?? "",
+            distanceKm: asFiniteNumber(event.distanceKm),
+            depthKm: asFiniteNumber(event.depthKm),
+            hoursBeforeReport: asFiniteNumber(event.hoursBeforeReport),
+            correlationTier:
+              asNonEmptyString(event.correlationTier) ?? "BACKGROUND_HISTORY",
+          }))
+      : [];
+    normalizedFacts = {
+      eventCount: asFiniteNumber(raw.normalizedFacts.eventCount) ?? events.length,
+      maxMagnitude: asFiniteNumber(raw.normalizedFacts.maxMagnitude),
+      events,
+    };
+  }
+
+  return {
+    status:
+      asNonEmptyString(raw.status) === "AVAILABLE" ? "AVAILABLE" : "UNAVAILABLE",
+    provider: asNonEmptyString(raw.provider) ?? "USGS Earthquake Hazards Program",
+    sourceClass: asNonEmptyString(raw.sourceClass) ?? "INTERNATIONAL_AUTH",
+    synthetic: asSafeBoolean(raw.synthetic),
+    sourceUrl: asNonEmptyString(raw.sourceUrl),
+    observationTime: asNonEmptyString(raw.observationTime),
+    retrievalTime: asNonEmptyString(raw.retrievalTime),
+    freshness: asNonEmptyString(raw.freshness) ?? "UNKNOWN",
+    normalizedFacts,
+    limitations: asStringArray(raw.limitations),
+  };
+}
+
+function normalizeSyntheticSensors(
+  raw: unknown,
+): ExternalSyntheticSensorEvidence | null {
+  if (!isRecord(raw)) return null;
+  let normalizedFacts: ExternalSyntheticSensorFacts | null = null;
+  if (isRecord(raw.normalizedFacts)) {
+    const readings: SyntheticSensorReading[] = Array.isArray(
+      raw.normalizedFacts.readings,
+    )
+      ? raw.normalizedFacts.readings
+          .filter(isRecord)
+          .map((reading) => ({
+            sensorId: asNonEmptyString(reading.sensorId) ?? "SYN-SENSOR",
+            locationLabel:
+              asNonEmptyString(reading.locationLabel) ?? "Simulated QC Station",
+            barangayName: asNonEmptyString(reading.barangayName) ?? "",
+            latitude: asFiniteNumber(reading.latitude),
+            longitude: asFiniteNumber(reading.longitude),
+            distanceKm: asFiniteNumber(reading.distanceKm),
+            observationTime: asNonEmptyString(reading.observationTime),
+            waterLevelMeters: asFiniteNumber(reading.waterLevelMeters) ?? 0,
+            rainGaugeMmHr: asFiniteNumber(reading.rainGaugeMmHr),
+            unit: asNonEmptyString(reading.unit) ?? "m",
+            sensorStatus: asNonEmptyString(reading.sensorStatus) ?? "ONLINE",
+            illustrativeThresholdMeters:
+              asFiniteNumber(reading.illustrativeThresholdMeters) ?? 0,
+            illustrativeThresholdLabel:
+              asNonEmptyString(reading.illustrativeThresholdLabel) ??
+              "Illustrative academic threshold",
+            sourceClass: asNonEmptyString(reading.sourceClass) ?? "LOCAL_SENSOR",
+            synthetic: true,
+          }))
+      : [];
+    normalizedFacts = {
+      readingCount:
+        asFiniteNumber(raw.normalizedFacts.readingCount) ?? readings.length,
+      readings,
+    };
+  }
+  return {
+    status:
+      asNonEmptyString(raw.status) === "AVAILABLE" ? "AVAILABLE" : "UNAVAILABLE",
+    enabled: asSafeBoolean(raw.enabled),
+    provider:
+      asNonEmptyString(raw.provider) ??
+      "SANGGA Academic Simulated QC Sensor Feed",
+    sourceClass: asNonEmptyString(raw.sourceClass) ?? "LOCAL_SENSOR",
+    synthetic: true,
+    sourceUrl: asNonEmptyString(raw.sourceUrl),
+    observationTime: asNonEmptyString(raw.observationTime),
+    retrievalTime: asNonEmptyString(raw.retrievalTime),
+    freshness: asNonEmptyString(raw.freshness) ?? "SYNTHETIC_FIXTURE",
+    normalizedFacts,
+    limitations: asStringArray(raw.limitations),
+  };
+}
+
+function normalizeExternalEvidence(
+  raw: unknown,
+): IntelligenceExternalEvidence | null {
+  if (!isRecord(raw)) return null;
+  const evidenceItems: IntelligenceEvidenceItem[] = Array.isArray(raw.evidenceItems)
+    ? raw.evidenceItems
+        .filter(isRecord)
+        .map((item) => ({
+          evidenceId: asNonEmptyString(item.evidenceId) ?? "",
+          provider: asNonEmptyString(item.provider) ?? "",
+          sourceClass: asNonEmptyString(item.sourceClass) ?? "",
+          sourceUrl: asNonEmptyString(item.sourceUrl),
+          hazardType: asNonEmptyString(item.hazardType) ?? "",
+          observationTime: asNonEmptyString(item.observationTime),
+          retrievalTime: asNonEmptyString(item.retrievalTime),
+          freshness: asNonEmptyString(item.freshness) ?? "UNKNOWN",
+          relevanceToSos: asNonEmptyString(item.relevanceToSos) ?? "UNAVAILABLE",
+          availabilityStatus:
+            asNonEmptyString(item.availabilityStatus) ?? "UNAVAILABLE",
+          limitations: asStringArray(item.limitations),
+          synthetic: asSafeBoolean(item.synthetic),
+        }))
+    : [];
+
+  return {
+    status: asNonEmptyString(raw.status) ?? "UNAVAILABLE",
+    sosReportId: asFiniteNumber(raw.sosReportId),
+    retrievalTime: asNonEmptyString(raw.retrievalTime),
+    weather: normalizeWeatherEvidence(raw.weather),
+    flood: normalizeFloodEvidence(raw.flood),
+    gdacs: normalizeGdacsEvidence(raw.gdacs),
+    seismic: normalizeSeismicEvidence(raw.seismic),
+    syntheticSensors: normalizeSyntheticSensors(raw.syntheticSensors),
+    evidenceItems,
+    limitations: asStringArray(raw.limitations),
+  };
+}
+
+function normalizeSpatialContext(
+  raw: unknown,
+): IntelligenceSpatialContext | null {
+  if (!isRecord(raw)) return null;
+  let barangayResolution: OperationalBarangayResolution | null = null;
+  if (isRecord(raw.barangayResolution)) {
+    const b = raw.barangayResolution;
+    const matchStatus =
+      asEnumValue<OperationalBarangayResolution["matchStatus"]>(b.matchStatus, [
+        "MATCH",
+        "NO_MATCH",
+        "NO_BOUNDARY_DATA",
+      ]) ?? (asNonEmptyString(b.barangayDisplayName) ? "MATCH" : "NO_BOUNDARY_DATA");
+    barangayResolution = {
+      matchStatus,
+      barangayId: asFiniteNumber(b.barangayId),
+      barangayDisplayName: asNonEmptyString(b.barangayDisplayName),
+      districtNo: asFiniteNumber(b.districtNo),
+    };
+  }
+
+  const nearbyReports: OperationalNearbyReport[] = Array.isArray(raw.nearbyReports)
+    ? raw.nearbyReports
+        .filter(isRecord)
+        .map((r) => ({
+          sosReportId: asFiniteNumber(r.sosReportId) ?? 0,
+          sosReference: asNonEmptyString(r.sosReference) ?? "",
+          emergencyType: asNonEmptyString(r.emergencyType) ?? "OTHER",
+          statusCode: asNonEmptyString(r.statusCode) ?? "RECEIVED",
+          reportedAt: asNonEmptyString(r.reportedAt),
+          distanceMeters: asFiniteNumber(r.distanceMeters) ?? 0,
+        }))
+        .filter((r) => r.sosReportId > 0)
+    : [];
+
+  const nearbyIncidents: OperationalNearbyIncident[] = Array.isArray(
+    raw.nearbyIncidents,
+  )
+    ? raw.nearbyIncidents
+        .filter(isRecord)
+        .map((inc) => ({
+          incidentId: asFiniteNumber(inc.incidentId) ?? 0,
+          incidentReference: asNonEmptyString(inc.incidentReference) ?? "",
+          statusCode: asNonEmptyString(inc.statusCode) ?? "OPEN",
+          priorityCode: asNonEmptyString(inc.priorityCode) ?? "MEDIUM",
+          linkedReportCount: asFiniteNumber(inc.linkedReportCount) ?? 0,
+          distanceMeters: asFiniteNumber(inc.distanceMeters) ?? 0,
+        }))
+        .filter((inc) => inc.incidentId > 0)
+    : [];
+
+  const suitableTeams: OperationalSuitableTeam[] = Array.isArray(raw.suitableTeams)
+    ? raw.suitableTeams
+        .filter(isRecord)
+        .map((team) => ({
+          teamId: asFiniteNumber(team.teamId) ?? 0,
+          teamCode: asNonEmptyString(team.teamCode) ?? "",
+          teamName: asNonEmptyString(team.teamName) ?? "Response Team",
+          statusCode: asNonEmptyString(team.statusCode) ?? "ACTIVE",
+          distanceMeters: asFiniteNumber(team.distanceMeters) ?? 0,
+          availableResponderCount:
+            asFiniteNumber(team.availableResponderCount) ?? 0,
+          capabilityCode: asNonEmptyString(team.capabilityCode),
+        }))
+        .filter((team) => team.teamId > 0)
+    : [];
+
+  const nearbyHospitals: OperationalNearbyHospital[] = Array.isArray(
+    raw.nearbyHospitals,
+  )
+    ? raw.nearbyHospitals
+        .filter(isRecord)
+        .map((hospital) => ({
+          hospitalId: asFiniteNumber(hospital.hospitalId) ?? 0,
+          hospitalCode: asNonEmptyString(hospital.hospitalCode) ?? "",
+          hospitalName: asNonEmptyString(hospital.hospitalName) ?? "Hospital",
+          ownershipCode: asNonEmptyString(hospital.ownershipCode) ?? "PUBLIC",
+          addressText: asNonEmptyString(hospital.addressText) ?? "",
+          barangayDisplayName: asNonEmptyString(hospital.barangayDisplayName),
+          distanceMeters: asFiniteNumber(hospital.distanceMeters) ?? 0,
+        }))
+        .filter((hospital) => hospital.hospitalId > 0)
+    : [];
+
+  const suitableEvacuationCenters: OperationalSuitableEvacuationCenter[] =
+    Array.isArray(raw.suitableEvacuationCenters)
+      ? raw.suitableEvacuationCenters
+          .filter(isRecord)
+          .map((center) => ({
+            evacuationCenterId: asFiniteNumber(center.evacuationCenterId) ?? 0,
+            centerCode: asNonEmptyString(center.centerCode) ?? "",
+            centerName:
+              asNonEmptyString(center.centerName) ?? "Evacuation Center",
+            statusCode: asNonEmptyString(center.statusCode) ?? "OPEN",
+            capacity: asFiniteNumber(center.capacity) ?? 0,
+            occupiedCapacity: asFiniteNumber(center.occupiedCapacity) ?? 0,
+            availableCapacity: asFiniteNumber(center.availableCapacity) ?? 0,
+            addressText: asNonEmptyString(center.addressText) ?? "",
+            barangayDisplayName: asNonEmptyString(center.barangayDisplayName),
+            operationalValuesSynthetic: asSafeBoolean(
+              center.operationalValuesSynthetic,
+            ),
+            distanceMeters: asFiniteNumber(center.distanceMeters) ?? 0,
+          }))
+          .filter((center) => center.evacuationCenterId > 0)
+      : [];
+
+  return {
+    queryMode: asNonEmptyString(raw.queryMode),
+    barangayResolution,
+    nearbyReportCount:
+      asFiniteNumber(raw.nearbyReportCount) ?? nearbyReports.length,
+    nearbyReports,
+    nearbyIncidents,
+    suitableTeams,
+    teamCapabilityFilter: asNonEmptyString(raw.teamCapabilityFilter),
+    teamFilterFallbackUsed: asSafeBoolean(raw.teamFilterFallbackUsed),
+    nearbyHospitals,
+    suitableEvacuationCenters,
+    limitations: asStringArray(raw.limitations),
+  };
+}
+
+function normalizeRagCitations(raw: unknown): IntelligenceRagCitation[] {
+  if (!Array.isArray(raw)) return [];
+  const citations: IntelligenceRagCitation[] = [];
+  for (let idx = 0; idx < raw.length; idx += 1) {
+    const entry = raw[idx];
+    if (!isRecord(entry)) continue;
+    const title =
+      asNonEmptyString(entry.title) ??
+      asNonEmptyString(entry.documentTitle) ??
+      "SOP Reference";
+    const chunkText =
+      asNonEmptyString(entry.chunkText) ?? asNonEmptyString(entry.excerpt) ?? "";
+    const sourceName =
+      asNonEmptyString(entry.sourceName) ??
+      asNonEmptyString(entry.sourceRef) ??
+      "QC DRRMO Corpus";
+    const chunkIdRaw = entry.chunkId;
+    const chunkId =
+      typeof chunkIdRaw === "number" || typeof chunkIdRaw === "string"
+        ? chunkIdRaw
+        : idx + 1;
+    const chunkKey =
+      asNonEmptyString(entry.chunkKey) ??
+      (chunkIdRaw !== undefined && chunkIdRaw !== null
+        ? String(chunkIdRaw)
+        : `chunk-${idx + 1}`);
+    const matchQuality = asEnumValue<"STRONG" | "MODERATE" | "WEAK">(
+      entry.matchQuality,
+      ["STRONG", "MODERATE", "WEAK"],
+    );
+    const isAcademicAdaptation =
+      typeof entry.isAcademicAdaptation === "boolean"
+        ? entry.isAcademicAdaptation
+        : /academic adaptation/i.test(sourceName);
+
+    citations.push({
+      chunkId,
+      chunkKey,
+      chunkIndex: asFiniteNumber(entry.chunkIndex) ?? idx,
+      chunkText,
+      documentId: asFiniteNumber(entry.documentId),
+      documentKey: asNonEmptyString(entry.documentKey),
+      title,
+      categoryCode: asNonEmptyString(entry.categoryCode),
+      sourceName,
+      sourceUrl: asNonEmptyString(entry.sourceUrl),
+      versionTag: asNonEmptyString(entry.versionTag),
+      distance: asFiniteNumber(entry.distance),
+      similarityScore:
+        asFiniteNumber(entry.similarityScore) ?? asFiniteNumber(entry.score),
+      embeddingModel: asNonEmptyString(entry.embeddingModel),
+      embeddingDimensions: asFiniteNumber(entry.embeddingDimensions),
+      matchQuality,
+      isAcademicAdaptation,
+      sectionTitle: asNonEmptyString(entry.sectionTitle),
+    });
+  }
+  return citations;
+}
+
+function normalizeAiAssessment(
+  raw: unknown,
+): IntelligenceAiAssessmentEnvelope | null {
+  if (!isRecord(raw)) return null;
+  let assessment: IntelligenceStructuredAiAssessment | null = null;
+  if (isRecord(raw.assessment)) {
+    const p = raw.assessment;
+    const eligibleResourceCandidates: IntelligenceEligibleResourceCandidate[] =
+      Array.isArray(p.eligibleResourceCandidates)
+        ? p.eligibleResourceCandidates
+            .filter(isRecord)
+            .map((cand) => ({
+              resourceKind:
+                asNonEmptyString(cand.resourceKind) ??
+                asNonEmptyString(cand.candidateType) ??
+                "TEAM",
+              candidateId:
+                asFiniteNumber(cand.candidateId) ??
+                asFiniteNumber(cand.id) ??
+                0,
+              label:
+                asNonEmptyString(cand.label) ??
+                asNonEmptyString(cand.name) ??
+                "Candidate",
+              rationale: asNonEmptyString(cand.rationale) ?? "",
+            }))
+            .filter((cand) => cand.candidateId > 0)
+        : [];
+
+    const knowledgeCitations: IntelligenceAiKnowledgeCitationRef[] =
+      Array.isArray(p.knowledgeCitations)
+        ? p.knowledgeCitations
+            .map((ref): IntelligenceAiKnowledgeCitationRef | null => {
+              if (typeof ref === "string") {
+                const chunkKey = ref.trim();
+                return chunkKey ? { chunkKey, relevanceNote: "" } : null;
+              }
+              if (isRecord(ref)) {
+                const chunkKey = asNonEmptyString(ref.chunkKey);
+                if (!chunkKey) return null;
+                return {
+                  chunkKey,
+                  relevanceNote: asNonEmptyString(ref.relevanceNote) ?? "",
+                };
+              }
+              return null;
+            })
+            .filter((ref): ref is IntelligenceAiKnowledgeCitationRef => ref !== null)
+        : [];
+
+    assessment = {
+      incidentSummary: asNonEmptyString(p.incidentSummary) ?? "",
+      suggestedPriority: asNonEmptyString(p.suggestedPriority) ?? "MEDIUM",
+      supportingReasons: asStringArray(p.supportingReasons),
+      relevantEvidence: asStringArray(p.relevantEvidence),
+      uncertainty: asStringArray(p.uncertainty),
+      recommendedConsiderations: asStringArray(p.recommendedConsiderations),
+      eligibleResourceCandidates,
+      knowledgeCitations,
+      limitations: asStringArray(p.limitations),
+    };
+  }
+
+  let usage: IntelligenceAiAssessmentEnvelope["usage"] = null;
+  if (isRecord(raw.usage)) {
+    usage = {
+      promptTokens: asFiniteNumber(raw.usage.promptTokens),
+      completionTokens: asFiniteNumber(raw.usage.completionTokens),
+      totalTokens: asFiniteNumber(raw.usage.totalTokens),
+    };
+  }
+
+  return {
+    status: asNonEmptyString(raw.status) ?? "UNAVAILABLE",
+    advisoryOnly: true,
+    modelProvider: asNonEmptyString(raw.modelProvider),
+    modelName: asNonEmptyString(raw.modelName),
+    requestedModel: asNonEmptyString(raw.requestedModel),
+    promptVersion: asNonEmptyString(raw.promptVersion),
+    assessedAt: asNonEmptyString(raw.assessedAt),
+    assessment,
+    limitations: asStringArray(raw.limitations),
+    usage,
+    reason: asNonEmptyString(raw.reason),
+  };
+}
+
+function normalizeAssessment(raw: unknown): IntelligenceAssessmentRecord | null {
+  if (!isRecord(raw)) return null;
+  const fallbackRuleVersion =
+    asNonEmptyString(raw.ruleVersion) ??
+    (isRecord(raw.verification) ? asNonEmptyString(raw.verification.ruleVersion) : null) ??
+    "sangga-verify-v2.0.0";
+  return {
+    assessmentId: asFiniteNumber(raw.assessmentId) ?? undefined,
+    workItemId: asFiniteNumber(raw.workItemId) ?? undefined,
+    sosReportId: asFiniteNumber(raw.sosReportId) ?? undefined,
+    assessmentStatus: asNonEmptyString(raw.assessmentStatus) ?? "UNAVAILABLE",
+    ruleVersion: fallbackRuleVersion,
+    verification: normalizeVerification(raw.verification, fallbackRuleVersion),
+    externalEvidence: normalizeExternalEvidence(raw.externalEvidence),
+    spatialContext: normalizeSpatialContext(raw.spatialContext),
+    ragCitations: normalizeRagCitations(raw.ragCitations),
+    aiAssessment: normalizeAiAssessment(raw.aiAssessment),
+    limitations: asStringArray(raw.limitations),
+    modelProvider: asNonEmptyString(raw.modelProvider),
+    modelName: asNonEmptyString(raw.modelName),
+    assessedAt: asNonEmptyString(raw.assessedAt),
+    createdAt: asNonEmptyString(raw.createdAt),
+    updatedAt: asNonEmptyString(raw.updatedAt),
+  };
+}
+
+export function normalizeReportIntelligence(
+  raw: unknown,
+): ReportIntelligenceResponse {
+  if (!isRecord(raw)) {
+    throw new OperationsClientError("The intelligence response payload was invalid.");
+  }
+  const workItem = isRecord(raw.workItem) ? normalizeWorkItem(raw.workItem) : null;
+  const assessment = normalizeAssessment(raw.assessment);
+  const status =
+    asNonEmptyString(raw.status) ??
+    assessment?.assessmentStatus ??
+    workItem?.statusCode ??
+    "NOT_QUEUED";
+
+  return {
+    sosReportId: asFiniteNumber(raw.sosReportId) ?? 0,
+    sosReference: asNonEmptyString(raw.sosReference) ?? "",
+    sosStatus: asNonEmptyString(raw.sosStatus) ?? "RECEIVED",
+    status,
+    workItem,
+    assessment,
+  };
+}
+
+export function normalizeDirectIntelligence(
+  raw: unknown,
+): RunDirectIntelligenceResponse {
+  if (!isRecord(raw)) {
+    throw new OperationsClientError(
+      "The direct intelligence response payload was invalid.",
+    );
+  }
+  return {
+    executionMode: asNonEmptyString(raw.executionMode) ?? "DIRECT_FALLBACK",
+    deduplicated: asSafeBoolean(raw.deduplicated),
+    alreadyProcessing: raw.alreadyProcessing ? true : undefined,
+    workItem: isRecord(raw.workItem) ? normalizeWorkItem(raw.workItem) : null,
+    assessment: normalizeAssessment(raw.assessment),
+  };
 }
 
 export function createOperationsClient(): OperationsClient {
@@ -469,28 +1264,31 @@ export function createOperationsClient(): OperationsClient {
     },
     async fetchReportIntelligence(sosReportId) {
       await requireSession();
-      return requestJson<ReportIntelligenceResponse>(
+      const raw = await requestJson<unknown>(
         `/api/intelligence/reports/${positiveId(sosReportId)}`,
         {},
         true,
         { useServerErrorMessage: true },
       );
+      return normalizeReportIntelligence(raw);
     },
     async retryReportIntelligence(sosReportId) {
-      return command<IntelligenceWorkItem>(
+      const raw = await command<unknown>(
         `/api/intelligence/reports/${positiveId(sosReportId)}/retry`,
         {},
         "POST",
         true,
       );
+      return normalizeWorkItem(raw);
     },
     async runReportIntelligenceOnce(sosReportId, force = false) {
-      return command<RunDirectIntelligenceResponse>(
+      const raw = await command<unknown>(
         `/api/intelligence/reports/${positiveId(sosReportId)}/run-once`,
         { force },
         "POST",
         true,
       );
+      return normalizeDirectIntelligence(raw);
     },
     async fetchAdminStaff(query = {}) {
       await requireSession();

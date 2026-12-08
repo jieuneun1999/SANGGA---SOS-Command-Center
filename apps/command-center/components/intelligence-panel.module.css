@@ -4,6 +4,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .headerRow {
@@ -12,12 +14,19 @@
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
+  min-width: 0;
+}
+
+.headerIdentity {
+  min-width: 0;
+  flex: 1 1 14rem;
 }
 
 .headerMeta {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: 0 0 auto;
 }
 
 .headerTitle {
@@ -33,12 +42,14 @@
   font-size: 11.5px;
   color: var(--rc-text-muted, #b6c1d0);
   margin-top: 2px;
+  overflow-wrap: anywhere;
 }
 
 .authorityStrip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
+  min-width: 0;
 }
 
 .authorityBadge {
@@ -63,6 +74,7 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--rc-text, #f5f7fb);
+  overflow-wrap: anywhere;
 }
 
 .authorityAdvisory {
@@ -88,7 +100,7 @@
 }
 
 .actionButton {
-  min-height: 34px;
+  min-height: 36px;
   padding: 6px 11px;
   border-radius: 6px;
   border: 1px solid rgb(255 255 255 / 0.14);
@@ -127,38 +139,74 @@
   font-size: 11px;
   color: var(--rc-text-muted, #b6c1d0);
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
-.statusPill {
+.concurrencyNotice {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid rgb(217 163 74 / 0.42);
+  background: rgb(217 163 74 / 0.12);
+  color: #f4c678;
+  font-size: 11.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.statusPill,
+.badgePill {
   display: inline-flex;
   align-items: center;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
   border: 1px solid rgb(255 255 255 / 0.16);
   background: rgb(255 255 255 / 0.05);
   color: var(--rc-text, #f5f7fb);
+  max-width: 100%;
+  white-space: nowrap;
 }
 
-.statusAvailable {
-  border-color: rgb(85 184 150 / 0.4);
+.statusPill {
+  padding: 3px 8px;
+  font-size: 10.5px;
+}
+
+.statusAvailable,
+.toneGood {
+  border-color: rgb(85 184 150 / 0.42);
   background: rgb(85 184 150 / 0.14);
   color: #8ee5c6;
 }
 
 .statusPartial,
-.statusPending {
+.statusPending,
+.toneWarn {
   border-color: rgb(217 163 74 / 0.42);
   background: rgb(217 163 74 / 0.12);
   color: #f4c678;
 }
 
-.statusFailed {
+.statusFailed,
+.toneBad {
   border-color: rgb(255 70 80 / 0.42);
   background: rgb(226 56 66 / 0.14);
   color: #ffb2b7;
+}
+
+.toneInfo {
+  border-color: rgb(96 165 250 / 0.42);
+  background: rgb(38 140 255 / 0.15);
+  color: #9dc4ff;
+}
+
+.toneNeutral {
+  border-color: rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--rc-text-muted, #b6c1d0);
 }
 
 .sectionBox {
@@ -168,19 +216,23 @@
   padding: 10px 11px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sectionTitle {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--rc-text, #f5f7fb);
+  min-width: 0;
 }
 
 .sectionTitle small {
@@ -188,6 +240,16 @@
   text-transform: none;
   letter-spacing: 0;
   color: var(--rc-text-muted, #b6c1d0);
+  overflow-wrap: anywhere;
+}
+
+.subHeading {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rc-text-subtle, #8594a7);
 }
 
 .kvGrid {
@@ -195,12 +257,14 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px 10px;
   margin: 0;
+  min-width: 0;
 }
 
 .kvGrid div {
   display: flex;
   flex-direction: column;
   gap: 1px;
+  min-width: 0;
 }
 
 .kvGrid dt {
@@ -214,6 +278,145 @@
   color: var(--rc-text, #f5f7fb);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.advisorySubtypeBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: 1px solid rgb(96 165 250 / 0.25);
+  background: rgb(14 24 38 / 0.65);
+  min-width: 0;
+}
+
+.advisorySubtypeLabel {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--rc-text, #f5f7fb);
+  overflow-wrap: anywhere;
+}
+
+.advisorySubtypeCaveat {
+  font-size: 10.5px;
+  color: #9dc4ff;
+  overflow-wrap: anywhere;
+}
+
+.ruleList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.ruleRow {
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: 5px;
+  background: rgb(14 21 30 / 0.6);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ruleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ruleTitle {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--rc-text, #f5f7fb);
+  overflow-wrap: anywhere;
+}
+
+.ruleId {
+  font-size: 10px;
+  color: var(--rc-text-subtle, #8594a7);
+  margin-left: 5px;
+}
+
+.ruleDetail {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--rc-text-muted, #b6c1d0);
+  overflow-wrap: anywhere;
+}
+
+.evidenceGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.evidenceCard {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 5px;
+  background: rgb(14 21 30 / 0.68);
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.syntheticCard {
+  border-color: rgb(217 163 74 / 0.45);
+  background: rgb(28 22 12 / 0.72);
+}
+
+.evidenceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.evidenceHeader strong {
+  font-size: 12px;
+  color: var(--rc-text, #f5f7fb);
+  overflow-wrap: anywhere;
+}
+
+.pillGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.evidenceFacts {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--rc-text, #f5f7fb);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.evidenceMeta {
+  margin: 0;
+  font-size: 10.5px;
+  color: var(--rc-text-subtle, #8594a7);
+  overflow-wrap: anywhere;
 }
 
 .bulletList {
@@ -224,12 +427,18 @@
   font-size: 12px;
   line-height: 1.4;
   color: var(--rc-text-muted, #b6c1d0);
+  min-width: 0;
+}
+
+.bulletList li {
+  overflow-wrap: anywhere;
 }
 
 .teamCandidates {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .teamCandidateButton {
@@ -245,6 +454,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .teamCandidateButton:hover {
@@ -262,7 +472,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.teamCandidateTitle span,
+.teamCandidateMeta {
+  overflow-wrap: anywhere;
 }
 
 .teamCandidateMeta {
@@ -274,12 +491,29 @@
   border-left: 2px solid rgb(38 140 255 / 0.45);
   padding-left: 8px;
   display: grid;
-  gap: 2px;
+  gap: 3px;
+  min-width: 0;
+}
+
+.citationHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
 }
 
 .citationItem strong {
   font-size: 12px;
   color: var(--rc-text, #f5f7fb);
+  overflow-wrap: anywhere;
+}
+
+.citationMeta {
+  font-size: 10.5px;
+  color: var(--rc-text-subtle, #8594a7);
+  overflow-wrap: anywhere;
 }
 
 .citationItem p {
@@ -287,6 +521,7 @@
   font-size: 11.5px;
   line-height: 1.4;
   color: var(--rc-text-muted, #b6c1d0);
+  overflow-wrap: anywhere;
 }
 
 .summaryCopy {
@@ -294,6 +529,7 @@
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--rc-text, #f5f7fb);
+  overflow-wrap: anywhere;
 }
 
 .limitationNote {
@@ -301,11 +537,16 @@
   font-size: 11.5px;
   line-height: 1.4;
   color: #f0be6e;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 640px) {
   .authorityStrip,
   .kvGrid {
     grid-template-columns: 1fr;
+  }
+
+  .actionButton {
+    min-height: 44px;
   }
 }

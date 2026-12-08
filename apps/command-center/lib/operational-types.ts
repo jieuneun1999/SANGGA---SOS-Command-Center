@@ -361,43 +361,84 @@ export type ResourceTransferInput = {
   transferReference?: string;
 };
 
-export type IntelligenceLifecycleStatus =
+export type IntelligenceWorkItemStatus =
+  | "PENDING"
+  | "PROCESSING"
+  | "COMPLETED"
+  | "RETRYABLE"
+  | "FAILED";
+
+export type IntelligenceAssessmentStatus =
   | "AVAILABLE"
   | "PARTIAL_EVIDENCE"
   | "UNAVAILABLE"
-  | "FAILED"
-  | "PENDING"
-  | "PROCESSING"
-  | "RETRYABLE"
+  | "FAILED";
+
+export type IntelligenceLifecycleStatus =
+  | IntelligenceAssessmentStatus
+  | IntelligenceWorkItemStatus
   | "NOT_QUEUED";
 
 export type IntelligenceWorkItem = {
   workItemId?: number;
+  workKey?: string | null;
   sosReportId?: number;
+  statusCode: IntelligenceWorkItemStatus | string;
+  /** Legacy compatibility alias normalized from statusCode/status. */
   status?: string;
-  attemptCount?: number;
-  maxAttempts?: number;
+  attemptCount: number;
+  maxAttempts: number;
+  leaseToken: string | null;
+  leaseOwner: string | null;
+  leaseExpiresAt: string | null;
+  nextRetryAt: string | null;
+  lastError: string | null;
+  correlationId: string | null;
+  completedAt: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
   executionMode?: string | null;
-  lastError?: string | null;
-  queuedAt?: string | null;
-  startedAt?: string | null;
-  completedAt?: string | null;
-  updatedAt?: string | null;
 };
 
+export type IntelligenceRuleOutcome = "PASS" | "WARN" | "FAIL" | "INDETERMINATE";
+
 export type IntelligenceRuleResult = {
-  ruleCode: string;
-  outcome: string;
-  weight?: number;
-  explanation: string;
+  ruleId: string;
+  label: string;
+  outcome: IntelligenceRuleOutcome | string;
+  detail: string;
+};
+
+export type IntelligenceEvidenceQuality =
+  | "STRONG"
+  | "MODERATE"
+  | "LIMITED"
+  | "INSUFFICIENT";
+
+export type IntelligenceSubtypeConfidence =
+  | "EXPLICIT"
+  | "INFERRED"
+  | "UNCERTAIN";
+
+export type IntelligenceCorroborationDetail = {
+  compatibleNearbyReports: number;
+  ignoredUnrelatedReports: number;
+  deduplicatedReports: number;
+  independenceNote: string;
 };
 
 export type IntelligenceVerification = {
+  ruleVersion: string;
+  assessedAt: string | null;
   verificationState: string;
   priorityIndicator: string;
   urgencyLevel: string;
   credibilityLevel: string;
   abuseRiskLevel: string;
+  evidenceQuality: IntelligenceEvidenceQuality | null;
+  inferredHazardSubtype: string | null;
+  subtypeConfidence: IntelligenceSubtypeConfidence | null;
+  corroborationDetail: IntelligenceCorroborationDetail | null;
   ruleResults: IntelligenceRuleResult[];
   supportingReasons: string[];
   missingEvidence: string[];
@@ -405,56 +446,275 @@ export type IntelligenceVerification = {
   autoVerified: false;
 };
 
-export type IntelligenceExternalEvidence = {
-  status: string;
-  weather: Record<string, unknown> | null;
-  seismic: Record<string, unknown> | null;
+export type ExternalWeatherFacts = {
+  temperatureC: number | null;
+  precipitationMm: number | null;
+  rainMm: number | null;
+  weatherCode: number | null;
+  weatherDescription: string | null;
+  windSpeedKmh: number | null;
+  windGustsKmh: number | null;
+  past1hPrecipitationMm: number | null;
+  past3hPrecipitationMm: number | null;
+  past6hPrecipitationMm: number | null;
+  past24hPrecipitationMm: number | null;
+  forecast3hPrecipitationMm: number | null;
+  forecast6hPrecipitationMm: number | null;
+  forecast24hPrecipitationMm: number | null;
+  maxForecastWindKmh: number | null;
+  maxForecastGustKmh: number | null;
+};
+
+export type ExternalWeatherEvidence = {
+  status: "AVAILABLE" | "UNAVAILABLE";
+  provider: string;
+  sourceClass: string;
+  synthetic: boolean;
+  cached?: boolean;
+  sourceUrl: string | null;
+  observationTime: string | null;
+  retrievalTime: string | null;
+  freshness: "CURRENT" | "CACHED" | "UNKNOWN" | string;
+  normalizedFacts: ExternalWeatherFacts | null;
   limitations: string[];
 };
 
+export type FloodDischargeTrend =
+  | "RISING"
+  | "FALLING"
+  | "STABLE"
+  | "INSUFFICIENT_DATA";
+
+export type ExternalFloodFacts = {
+  latestDischargeM3s: number | null;
+  previousDischargeM3s: number | null;
+  forecastPeakDischargeM3s: number | null;
+  ensembleMeanM3s: number | null;
+  ensembleMaxM3s: number | null;
+  ensembleMinM3s: number | null;
+  trend: FloodDischargeTrend | string;
+  units: string;
+  modelResolution: string;
+  latestDate: string | null;
+  forecastPeakDate: string | null;
+};
+
+export type ExternalFloodEvidence = {
+  status: "AVAILABLE" | "UNAVAILABLE";
+  provider: string;
+  sourceClass: string;
+  synthetic: boolean;
+  sourceUrl: string | null;
+  observationTime: string | null;
+  retrievalTime: string | null;
+  freshness: "CURRENT" | "UNKNOWN" | string;
+  normalizedFacts: ExternalFloodFacts | null;
+  limitations: string[];
+};
+
+export type GdacsAlertSummary = {
+  eventId: string;
+  eventType: string;
+  eventName: string;
+  alertLevel: string;
+  fromDate: string | null;
+  toDate: string | null;
+  dateModified: string | null;
+  country: string | null;
+  distanceKm: number | null;
+  severityText: string | null;
+  reportUrl: string | null;
+};
+
+export type ExternalGdacsFacts = {
+  alertCount: number;
+  alerts: GdacsAlertSummary[];
+};
+
+export type GdacsMatchStatus =
+  | "MATCH_FOUND"
+  | "NO_MATCHING_ALERT"
+  | "UNAVAILABLE"
+  | "INSUFFICIENT_GEOGRAPHIC_INFO";
+
+export type ExternalGdacsEvidence = {
+  status: "AVAILABLE" | "UNAVAILABLE";
+  matchStatus: GdacsMatchStatus | string;
+  provider: string;
+  sourceClass: string;
+  synthetic: boolean;
+  sourceUrl: string | null;
+  observationTime: string | null;
+  retrievalTime: string | null;
+  freshness: "CURRENT" | "UNKNOWN" | string;
+  normalizedFacts: ExternalGdacsFacts | null;
+  limitations: string[];
+};
+
+export type SeismicCorrelationTier =
+  | "STRONG_CORRELATION"
+  | "POTENTIALLY_RELEVANT"
+  | "BACKGROUND_HISTORY";
+
+export type SeismicEventSummary = {
+  eventId: string;
+  magnitude: number;
+  place: string;
+  time: string;
+  distanceKm: number | null;
+  depthKm: number | null;
+  hoursBeforeReport: number | null;
+  correlationTier: SeismicCorrelationTier | string;
+};
+
+export type ExternalSeismicFacts = {
+  eventCount: number;
+  maxMagnitude: number | null;
+  events: SeismicEventSummary[];
+};
+
+export type ExternalSeismicEvidence = {
+  status: "AVAILABLE" | "UNAVAILABLE";
+  provider: string;
+  sourceClass: string;
+  synthetic: boolean;
+  sourceUrl: string | null;
+  observationTime: string | null;
+  retrievalTime: string | null;
+  freshness: "RECENT_7D" | "UNKNOWN" | string;
+  normalizedFacts: ExternalSeismicFacts | null;
+  limitations: string[];
+};
+
+export type SyntheticSensorReading = {
+  sensorId: string;
+  locationLabel: string;
+  barangayName: string;
+  latitude: number | null;
+  longitude: number | null;
+  distanceKm: number | null;
+  observationTime: string | null;
+  waterLevelMeters: number;
+  rainGaugeMmHr: number | null;
+  unit: string;
+  sensorStatus: "ONLINE" | "ALERT_DEMO" | string;
+  illustrativeThresholdMeters: number;
+  illustrativeThresholdLabel: string;
+  sourceClass: string;
+  synthetic: true;
+};
+
+export type ExternalSyntheticSensorFacts = {
+  readingCount: number;
+  readings: SyntheticSensorReading[];
+};
+
+export type ExternalSyntheticSensorEvidence = {
+  status: "AVAILABLE" | "UNAVAILABLE";
+  enabled: boolean;
+  provider: string;
+  sourceClass: string;
+  synthetic: true;
+  sourceUrl: string | null;
+  observationTime: string | null;
+  retrievalTime: string | null;
+  freshness: "SYNTHETIC_FIXTURE" | string;
+  normalizedFacts: ExternalSyntheticSensorFacts | null;
+  limitations: string[];
+};
+
+export type IntelligenceEvidenceItem = {
+  evidenceId: string;
+  provider: string;
+  sourceClass: string;
+  sourceUrl: string | null;
+  hazardType: string;
+  observationTime: string | null;
+  retrievalTime: string | null;
+  freshness: string;
+  relevanceToSos: string;
+  availabilityStatus: string;
+  limitations: string[];
+  synthetic: boolean;
+};
+
+export type IntelligenceExternalEvidence = {
+  status: "AVAILABLE" | "PARTIAL_EVIDENCE" | "UNAVAILABLE" | string;
+  sosReportId: number | null;
+  retrievalTime: string | null;
+  weather: ExternalWeatherEvidence | null;
+  flood: ExternalFloodEvidence | null;
+  gdacs: ExternalGdacsEvidence | null;
+  seismic: ExternalSeismicEvidence | null;
+  syntheticSensors: ExternalSyntheticSensorEvidence | null;
+  evidenceItems: IntelligenceEvidenceItem[];
+  limitations: string[];
+};
+
+export type OperationalNearbyReport = {
+  sosReportId: number;
+  sosReference: string;
+  emergencyType: string;
+  statusCode: string;
+  reportedAt: string | null;
+  distanceMeters: number;
+};
+
 export type IntelligenceSpatialContext = {
-  queryMode: string | null;
-  barangayResolution: Record<string, unknown> | null;
+  queryMode:
+    | "LINKED_INCIDENT_SPATIAL"
+    | "REPORT_COORDINATES_SPATIAL"
+    | "COORDINATES_MISSING"
+    | string
+    | null;
+  barangayResolution: OperationalBarangayResolution | null;
   nearbyReportCount: number;
-  suitableTeams: Array<{
-    teamId: number;
-    teamCode?: string;
-    teamName: string;
-    distanceMeters?: number | null;
-    availableResponderCount?: number | null;
-    statusCode?: string | null;
-  }>;
-  nearbyHospitals: Array<{
-    hospitalId: number;
-    hospitalName: string;
-    distanceMeters?: number | null;
-  }>;
-  suitableEvacuationCenters: Array<{
-    evacuationCenterId: number;
-    centerName: string;
-    availableCapacity?: number | null;
-    distanceMeters?: number | null;
-  }>;
+  nearbyReports: OperationalNearbyReport[];
+  nearbyIncidents: OperationalNearbyIncident[];
+  suitableTeams: OperationalSuitableTeam[];
+  teamCapabilityFilter: string | null;
+  teamFilterFallbackUsed: boolean;
+  nearbyHospitals: OperationalNearbyHospital[];
+  suitableEvacuationCenters: OperationalSuitableEvacuationCenter[];
   limitations: string[];
 };
 
 export type IntelligenceRagCitation = {
-  chunkId?: string | number;
-  documentTitle?: string;
+  chunkId: number | string;
+  chunkKey: string;
+  chunkIndex: number;
+  chunkText: string;
+  documentId: number | null;
+  documentKey: string | null;
+  title: string;
+  categoryCode: string | null;
+  sourceName: string;
+  sourceUrl: string | null;
+  versionTag: string | null;
+  distance: number | null;
+  similarityScore: number | null;
+  embeddingModel: string | null;
+  embeddingDimensions: number | null;
+  matchQuality: "STRONG" | "MODERATE" | "WEAK" | null;
+  isAcademicAdaptation: boolean;
   sectionTitle?: string | null;
-  excerpt: string;
-  score?: number | null;
-  sourceRef?: string | null;
 };
 
+export type IntelligenceEligibleResourceKind =
+  | "TEAM"
+  | "HOSPITAL"
+  | "EVACUATION_CENTER";
+
 export type IntelligenceEligibleResourceCandidate = {
-  candidateType: "TEAM" | "INVENTORY" | string;
-  id: number;
-  name: string;
-  statusCode?: string | null;
-  rationale?: string | null;
-  distanceMeters?: number | null;
-  availableQuantity?: number | null;
+  resourceKind: IntelligenceEligibleResourceKind | string;
+  candidateId: number;
+  label: string;
+  rationale: string;
+};
+
+export type IntelligenceAiKnowledgeCitationRef = {
+  chunkKey: string;
+  relevanceNote: string;
 };
 
 export type IntelligenceStructuredAiAssessment = {
@@ -465,22 +725,32 @@ export type IntelligenceStructuredAiAssessment = {
   uncertainty: string[];
   recommendedConsiderations: string[];
   eligibleResourceCandidates: IntelligenceEligibleResourceCandidate[];
-  knowledgeCitations: string[];
+  knowledgeCitations: IntelligenceAiKnowledgeCitationRef[];
   limitations: string[];
 };
 
 export type IntelligenceAiAssessmentEnvelope = {
-  status: string;
+  status: "AVAILABLE" | "UNAVAILABLE" | string;
   advisoryOnly: true;
   modelProvider: string | null;
   modelName: string | null;
+  requestedModel: string | null;
+  promptVersion: string | null;
   assessedAt: string | null;
   assessment: IntelligenceStructuredAiAssessment | null;
   limitations: string[];
+  usage: {
+    promptTokens: number | null;
+    completionTokens: number | null;
+    totalTokens: number | null;
+  } | null;
   reason?: string | null;
 };
 
 export type IntelligenceAssessmentRecord = {
+  assessmentId?: number;
+  workItemId?: number;
+  sosReportId?: number;
   assessmentStatus: string;
   ruleVersion: string;
   verification: IntelligenceVerification | null;
@@ -492,13 +762,15 @@ export type IntelligenceAssessmentRecord = {
   modelProvider: string | null;
   modelName: string | null;
   assessedAt: string | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
 };
 
 export type ReportIntelligenceResponse = {
   sosReportId: number;
   sosReference: string;
   sosStatus: string;
-  status: IntelligenceLifecycleStatus;
+  status: IntelligenceLifecycleStatus | string;
   workItem: IntelligenceWorkItem | null;
   assessment: IntelligenceAssessmentRecord | null;
 };
@@ -506,6 +778,7 @@ export type ReportIntelligenceResponse = {
 export type RunDirectIntelligenceResponse = {
   executionMode: "DIRECT_FALLBACK" | string;
   deduplicated: boolean;
+  alreadyProcessing?: boolean;
   workItem: IntelligenceWorkItem | null;
   assessment: IntelligenceAssessmentRecord | null;
 };
