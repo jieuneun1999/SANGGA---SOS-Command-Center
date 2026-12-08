@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import {
+  BadRequestException,
+  ConflictException,
   Inject,
   Injectable,
   Logger,
@@ -23,7 +25,11 @@ import { AiAssessmentService } from './ai-assessment.service.js';
 import { DeterministicVerificationService } from './deterministic-verification.service.js';
 import { EmbeddingService } from './embedding.service.js';
 import { ExternalEvidenceService } from './external-evidence.service.js';
-import { isPlainObject, loadCuratedCorpus } from './intelligence.contract.js';
+import {
+  extractLeaseClaim,
+  isPlainObject,
+  loadCuratedCorpus,
+} from './intelligence.contract.js';
 import {
   INTELLIGENCE_REPOSITORY,
   type AiAssessmentResult,
@@ -32,16 +38,20 @@ import {
   type CompleteAssessmentResult,
   type CuratedCorpusPayload,
   type DeterministicVerificationResult,
+  type DirectFallbackResult,
   type ExternalEvidenceBundle,
   type FailWorkItemInput,
   type IntelligenceRepository,
   type IntelligenceWorkContext,
   type IntelligenceWorkItem,
+  type RagCitation,
   type RagQueryInput,
   type RagSearchResult,
+  type RenewLeaseInput,
   type ReportIntelligenceResponse,
   type UpsertKnowledgeChunkInput,
   type UpsertKnowledgeResult,
+  type WorkItemLeaseClaim,
 } from './intelligence.types.js';
 
 const INTELLIGENCE_UPDATED_EVENT =
@@ -79,6 +89,263 @@ function mergeUniqueStrings(...lists: Array<readonly string[] | undefined>): str
   return result;
 }
 
+function parseCallbackLeaseClaim(
+  record: Record<string, unknown>,
+): WorkItemLeaseClaim | undefined {
+  if (record.leaseToken !== undefined && record.leaseToken !== null) {
+    if (
+      typeof record.leaseToken !== 'string' ||
+      record.leaseToken.trim().length === 0 ||
+      record.leaseToken.trim().length > 64
+    ) {
+      throw new BadRequestException(
+        'leaseToken must be a non-empty string up to 64 characters',
+      );
+    }
+  }
+  if (record.attemptCount !== undefined && record.attemptCount !== null) {
+    if (
+      typeof record.attemptCount !== 'number' ||
+      !Number.isSafeInteger(record.attemptCount) ||
+      record.attemptCount < 1
+    ) {
+      throw new BadRequestException(
+        'attemptCount must be a positive safe integer',
+      );
+    }
+  }
+  return extractLeaseClaim(record);
+}
+
+function assertContextCoherence(
+  record: Record<string, unknown>,
+  context: IntelligenceWorkContext,
+): void {
+  if (record.context === undefined || record.context === null) return;
+  if (!isPlainObject(record.context)) {
+    throw new BadRequestException('context must be a JSON object');
+  }
+  if (isPlainObject(record.context.workItem)) {
+    const suppliedWorkId = record.context.workItem.workItemId;
+    if (
+      typeof suppliedWorkId === 'number' &&
+      suppliedWorkId !== context.workItem.workItemId
+    ) {
+      throw new BadRequestException('context.workItem.workItemId mismatch');
+    }
+    const suppliedWorkReportId = record.context.workItem.sosReportId;
+    if (
+      typeof suppliedWorkReportId === 'number' &&
+      suppliedWorkReportId !== context.report.sosReportId
+    ) {
+      throw new BadRequestException('context.workItem.sosReportId mismatch');
+    }
+  }
+  if (isPlainObject(record.context.report)) {
+    const suppliedReportId = record.context.report.sosReportId;
+    if (
+      typeof suppliedReportId === 'number' &&
+      suppliedReportId !== context.report.sosReportId
+    ) {
+      throw new BadRequestException('context.report.sosReportId mismatch');
+    }
+  }
+}
+
+function extractValidatedExternalEvidence(
+  record: Record<string, unknown>,
+  context: IntelligenceWorkContext,
+): ExternalEvidenceBundle | null {
+  if (record.externalEvidence === undefined || record.externalEvidence === null) {
+    return null;
+  }
+  if (!isPlainObject(record.externalEvidence)) {
+    throw new BadRequestException('externalEvidence must be a JSON object');
+  }
+  if (record.externalEvidence.sosReportId !== context.report.sosReportId) {
+    throw new BadRequestException('externalEvidence.sosReportId mismatch');
+  }
+  if (Array.isArray(record.externalEvidence.evidenceItems)) {
+    for (const item of record.externalEvidence.evidenceItems) {
+      if (!isPlainObject(item)) continue;
+      if (
+        typeof item.sosReportId === 'number' &&
+        item.sosReportId !== context.report.sosReportId
+      ) {
+        throw new BadRequestException(
+          'externalEvidence.evidenceItems sosReportId mismatch',
+        );
+      }
+      if (
+        typeof item.workItemId === 'number' &&
+        item.workItemId !== context.workItem.workItemId
+      ) {
+        throw new BadRequestException(
+          'externalEvidence.evidenceItems workItemId mismatch',
+        );
+      }
+    }
+  }
+  return record.externalEvidence as unknown as ExternalEvidenceBundle;
+}
+
+function extractValidatedVerification(
+  record: Record<string, unknown>,
+): DeterministicVerificationResult | null {
+  if (record.verification === undefined || record.verification === null) {
+    return null;
+  }
+  if (!isPlainObject(record.verification)) {
+    throw new BadRequestException('verification must be a JSON object');
+  }
+  if (record.verification.autoVerified !== false) {
+    throw new BadRequestException('verification.autoVerified must be false');
+  }
+  if (
+    typeof record.verification.ruleVersion !== 'string' ||
+    !record.verification.ruleVersion.trim() ||
+    typeof record.verification.verificationState !== 'string' ||
+    typeof record.verification.priorityIndicator !== 'string' ||
+    !Array.isArray(record.verification.ruleResults)
+  ) {
+    throw new BadRequestException('verification payload is incomplete');
+  }
+  return record.verification as unknown as DeterministicVerificationResult;
+}
+
+function extractValidatedRagContext(record: Record<string, unknown>): {
+  ragResult: RagSearchResult | null;
+  ragCitations: RagCitation[];
+} {
+  if (
+    record.ragResult !== undefined &&
+    record.ragResult !== null &&
+    !isPlainObject(record.ragResult)
+  ) {
+    throw new BadRequestException('ragResult must be a JSON object');
+  }
+  const ragResult = isPlainObject(record.ragResult)
+    ? (record.ragResult as unknown as RagSearchResult)
+    : null;
+  if (
+    ragResult &&
+    ragResult.citations !== undefined &&
+    !Array.isArray(ragResult.citations)
+  ) {
+    throw new BadRequestException('ragResult.citations must be an array');
+  }
+  if (
+    record.ragCitations !== undefined &&
+    record.ragCitations !== null &&
+    !Array.isArray(record.ragCitations)
+  ) {
+    throw new BadRequestException('ragCitations must be an array');
+  }
+  const rawCitations = Array.isArray(ragResult?.citations)
+    ? ragResult.citations
+    : Array.isArray(record.ragCitations)
+      ? record.ragCitations
+      : [];
+  for (const entry of rawCitations) {
+    if (
+      !isPlainObject(entry) ||
+      typeof entry.chunkKey !== 'string' ||
+      !entry.chunkKey.trim() ||
+      typeof entry.title !== 'string' ||
+      !entry.title.trim()
+    ) {
+      throw new BadRequestException('Invalid ragCitations entry');
+    }
+  }
+  return { ragResult, ragCitations: rawCitations as RagCitation[] };
+}
+
+function extractValidatedAiAssessment(
+  record: Record<string, unknown>,
+  context: IntelligenceWorkContext,
+  ragCitations: RagCitation[],
+): AiAssessmentResult | null {
+  const raw =
+    record.aiResult !== undefined ? record.aiResult : record.aiAssessment;
+  if (raw === undefined || raw === null) {
+    return null;
+  }
+  if (!isPlainObject(raw)) {
+    throw new BadRequestException('aiResult must be a JSON object');
+  }
+  if (raw.advisoryOnly !== true) {
+    throw new BadRequestException('aiAssessment.advisoryOnly must be true');
+  }
+  if (raw.status !== 'AVAILABLE' && raw.status !== 'UNAVAILABLE') {
+    throw new BadRequestException(
+      'aiAssessment.status must be AVAILABLE or UNAVAILABLE',
+    );
+  }
+  if (raw.assessment !== null && raw.assessment !== undefined) {
+    if (!isPlainObject(raw.assessment)) {
+      throw new BadRequestException(
+        'aiAssessment.assessment must be an object or null',
+      );
+    }
+    if (Array.isArray(raw.assessment.eligibleResourceCandidates)) {
+      const teamIds = new Set(
+        context.spatialContext.suitableTeams.map((t) => t.teamId),
+      );
+      const hospitalIds = new Set(
+        context.spatialContext.nearbyHospitals.map((h) => h.hospitalId),
+      );
+      const evacIds = new Set(
+        context.spatialContext.suitableEvacuationCenters.map(
+          (e) => e.evacuationCenterId,
+        ),
+      );
+      for (const cand of raw.assessment.eligibleResourceCandidates) {
+        if (!isPlainObject(cand)) {
+          throw new BadRequestException(
+            'Invalid eligibleResourceCandidates entry',
+          );
+        }
+        const id = cand.candidateId;
+        if (typeof id !== 'number' || !Number.isSafeInteger(id)) {
+          throw new BadRequestException(
+            'aiAssessment.eligibleResourceCandidates candidateId must be an integer',
+          );
+        }
+        if (cand.resourceKind === 'TEAM' && !teamIds.has(id)) {
+          throw new BadRequestException(
+            'aiAssessment.eligibleResourceCandidates contains ungrounded TEAM candidateId',
+          );
+        }
+        if (cand.resourceKind === 'HOSPITAL' && !hospitalIds.has(id)) {
+          throw new BadRequestException(
+            'aiAssessment.eligibleResourceCandidates contains ungrounded HOSPITAL candidateId',
+          );
+        }
+        if (cand.resourceKind === 'EVACUATION_CENTER' && !evacIds.has(id)) {
+          throw new BadRequestException(
+            'aiAssessment.eligibleResourceCandidates contains ungrounded EVACUATION_CENTER candidateId',
+          );
+        }
+      }
+    }
+    if (Array.isArray(raw.assessment.knowledgeCitations)) {
+      const validChunkKeys = new Set(ragCitations.map((c) => c.chunkKey));
+      for (const ref of raw.assessment.knowledgeCitations) {
+        if (
+          !isPlainObject(ref) ||
+          typeof ref.chunkKey !== 'string' ||
+          !validChunkKeys.has(ref.chunkKey)
+        ) {
+          throw new BadRequestException(
+            'aiAssessment.knowledgeCitations contains ungrounded chunkKey',
+          );
+        }
+      }
+    }
+  }
+  return raw as unknown as AiAssessmentResult;
+}
+
 @Injectable()
 export class IntelligenceService {
   private readonly logger = new Logger(IntelligenceService.name);
@@ -111,6 +378,17 @@ export class IntelligenceService {
     };
   }
 
+  renewWorkItemLease(
+    workItemId: number,
+    input: RenewLeaseInput,
+  ): Promise<IntelligenceWorkItem> {
+    return this.repository.renewWorkItemLease(
+      workItemId,
+      input.leaseToken,
+      input.leaseSeconds,
+    );
+  }
+
   getWorkItemContext(workItemId: number): Promise<IntelligenceWorkContext> {
     return this.repository.getWorkItemContext(workItemId);
   }
@@ -120,12 +398,18 @@ export class IntelligenceService {
     body?: unknown,
   ): Promise<DeterministicVerificationResult> {
     const record = isPlainObject(body) ? body : {};
-    const context = isPlainObject(record.context)
-      ? (record.context as unknown as IntelligenceWorkContext)
-      : await this.repository.getWorkItemContext(workItemId);
-    const external = isPlainObject(record.externalEvidence)
-      ? (record.externalEvidence as unknown as ExternalEvidenceBundle)
-      : null;
+    const lease = parseCallbackLeaseClaim(record);
+    if (lease) {
+      await this.repository.verifyActiveLease(
+        workItemId,
+        lease.leaseToken,
+        lease.attemptCount,
+      );
+    }
+
+    const context = await this.repository.getWorkItemContext(workItemId);
+    assertContextCoherence(record, context);
+    const external = extractValidatedExternalEvidence(record, context);
 
     return this.deterministic.evaluate(context, external);
   }
@@ -135,24 +419,31 @@ export class IntelligenceService {
     body?: unknown,
   ): Promise<ExternalEvidenceBundle> {
     const record = isPlainObject(body) ? body : {};
-    const hasExplicitCoords =
-      typeof record.latitude === 'number' &&
-      typeof record.longitude === 'number' &&
-      typeof record.sosReportId === 'number';
-
-    if (hasExplicitCoords) {
-      return this.externalEvidence.fetchEvidence({
-        sosReportId: record.sosReportId as number,
-        latitude: record.latitude as number,
-        longitude: record.longitude as number,
-      });
+    const lease = parseCallbackLeaseClaim(record);
+    if (lease) {
+      await this.repository.verifyActiveLease(
+        workItemId,
+        lease.leaseToken,
+        lease.attemptCount,
+      );
     }
 
     const context = await this.repository.getWorkItemContext(workItemId);
+    if (
+      record.sosReportId !== undefined &&
+      record.sosReportId !== null &&
+      record.sosReportId !== context.report.sosReportId
+    ) {
+      throw new BadRequestException('sosReportId mismatch for work item');
+    }
+
     return this.externalEvidence.fetchEvidence({
       sosReportId: context.report.sosReportId,
+      workItemId,
       latitude: context.report.latitude,
       longitude: context.report.longitude,
+      emergencyType: context.report.emergencyType,
+      reportedAt: context.report.reportedAt,
     });
   }
 
@@ -160,6 +451,14 @@ export class IntelligenceService {
     workItemId: number,
     input: RagQueryInput,
   ): Promise<RagSearchResult> {
+    if (input.leaseToken) {
+      await this.repository.verifyActiveLease(
+        workItemId,
+        input.leaseToken,
+        input.attemptCount,
+      );
+    }
+
     let queryText = input.queryText?.trim() ?? '';
     if (!queryText && !input.queryVector) {
       const context = await this.repository.getWorkItemContext(workItemId);
@@ -172,7 +471,11 @@ export class IntelligenceService {
       queryText: queryText || 'Quezon City emergency response SOP',
     });
 
-    if (resolved.status !== 'AVAILABLE' || !resolved.vector || !resolved.dimensions) {
+    if (
+      resolved.status !== 'AVAILABLE' ||
+      !resolved.vector ||
+      !resolved.dimensions
+    ) {
       const reason =
         resolved.reason ??
         'No query embedding vector available; Oracle Vector Search skipped.';
@@ -181,6 +484,8 @@ export class IntelligenceService {
         retrievalMethod: 'ORACLE_VECTOR_COSINE',
         queryEmbeddingModel: resolved.model,
         queryDimensions: null,
+        storedModels: [],
+        droppedWeakCount: 0,
         citations: [],
         limitations: [reason],
         reason,
@@ -190,9 +495,12 @@ export class IntelligenceService {
     const search = await this.repository.searchKnowledgeVectors(
       resolved.vector,
       resolved.dimensions,
+      resolved.model,
       input.categoryCode ?? null,
       input.topK,
     );
+    const storedModels = search.storedModels ?? [];
+    const droppedWeakCount = search.droppedWeakCount ?? 0;
 
     if (search.embeddedChunkCount === 0) {
       const reason =
@@ -202,6 +510,27 @@ export class IntelligenceService {
         retrievalMethod: 'ORACLE_VECTOR_COSINE',
         queryEmbeddingModel: resolved.model,
         queryDimensions: resolved.dimensions,
+        storedModels,
+        droppedWeakCount: 0,
+        citations: [],
+        limitations: [reason],
+        reason,
+      };
+    }
+
+    if (
+      storedModels.length > 0 &&
+      resolved.model !== null &&
+      !storedModels.includes(resolved.model)
+    ) {
+      const reason = `Query embedding model (${resolved.model}) does not match stored Oracle knowledge model(s) (${storedModels.join(', ')}).`;
+      return {
+        status: 'UNAVAILABLE',
+        retrievalMethod: 'ORACLE_VECTOR_COSINE',
+        queryEmbeddingModel: resolved.model,
+        queryDimensions: resolved.dimensions,
+        storedModels,
+        droppedWeakCount: 0,
         citations: [],
         limitations: [reason],
         reason,
@@ -218,10 +547,24 @@ export class IntelligenceService {
         retrievalMethod: 'ORACLE_VECTOR_COSINE',
         queryEmbeddingModel: resolved.model,
         queryDimensions: resolved.dimensions,
+        storedModels,
+        droppedWeakCount: 0,
         citations: [],
         limitations: [reason],
         reason,
       };
+    }
+
+    const limitations: string[] = [];
+    if (droppedWeakCount > 0) {
+      limitations.push(
+        `Dropped ${droppedWeakCount} weak RAG chunk(s) exceeding cosine distance threshold (0.65).`,
+      );
+    }
+    if (search.citations.length === 0) {
+      limitations.push(
+        'No active Quezon City SOP chunks met the cosine similarity threshold (distance <= 0.65).',
+      );
     }
 
     return {
@@ -229,8 +572,10 @@ export class IntelligenceService {
       retrievalMethod: 'ORACLE_VECTOR_COSINE',
       queryEmbeddingModel: resolved.model,
       queryDimensions: resolved.dimensions,
+      storedModels,
+      droppedWeakCount,
       citations: search.citations,
-      limitations: [],
+      limitations,
     };
   }
 
@@ -239,30 +584,34 @@ export class IntelligenceService {
     body?: unknown,
   ): Promise<AiAssessmentResult> {
     const record = isPlainObject(body) ? body : {};
-    const context = isPlainObject(record.context)
-      ? (record.context as unknown as IntelligenceWorkContext)
-      : await this.repository.getWorkItemContext(workItemId);
+    const lease = parseCallbackLeaseClaim(record);
+    if (lease) {
+      await this.repository.verifyActiveLease(
+        workItemId,
+        lease.leaseToken,
+        lease.attemptCount,
+      );
+    }
 
-    const external = isPlainObject(record.externalEvidence)
-      ? (record.externalEvidence as unknown as ExternalEvidenceBundle)
-      : await this.externalEvidence.fetchEvidence({
-          sosReportId: context.report.sosReportId,
-          latitude: context.report.latitude,
-          longitude: context.report.longitude,
-        });
+    const context = await this.repository.getWorkItemContext(workItemId);
+    assertContextCoherence(record, context);
 
-    const verification = isPlainObject(record.verification)
-      ? (record.verification as unknown as DeterministicVerificationResult)
-      : this.deterministic.evaluate(context, external);
+    const external =
+      extractValidatedExternalEvidence(record, context) ??
+      (await this.externalEvidence.fetchEvidence({
+        sosReportId: context.report.sosReportId,
+        workItemId,
+        latitude: context.report.latitude,
+        longitude: context.report.longitude,
+        emergencyType: context.report.emergencyType,
+        reportedAt: context.report.reportedAt,
+      }));
 
-    const ragResult = isPlainObject(record.ragResult)
-      ? (record.ragResult as unknown as RagSearchResult)
-      : null;
-    const ragCitations = Array.isArray(ragResult?.citations)
-      ? ragResult.citations
-      : Array.isArray(record.ragCitations)
-        ? (record.ragCitations as RagSearchResult['citations'])
-        : [];
+    const verification =
+      extractValidatedVerification(record) ??
+      this.deterministic.evaluate(context, external);
+
+    const { ragCitations } = extractValidatedRagContext(record);
 
     return this.aiAssessment.assess({
       context,
@@ -277,41 +626,68 @@ export class IntelligenceService {
     body?: unknown,
   ): Promise<CompleteAssessmentResult> {
     const record = isPlainObject(body) ? body : {};
-    const context = isPlainObject(record.context)
-      ? (record.context as unknown as IntelligenceWorkContext)
-      : await this.repository.getWorkItemContext(workItemId);
+    const lease = parseCallbackLeaseClaim(record);
 
-    const externalEvidence = isPlainObject(record.externalEvidence)
-      ? (record.externalEvidence as unknown as ExternalEvidenceBundle)
-      : await this.externalEvidence.fetchEvidence({
-          sosReportId: context.report.sosReportId,
-          latitude: context.report.latitude,
-          longitude: context.report.longitude,
-        });
+    const context = await this.repository.getWorkItemContext(workItemId);
+    assertContextCoherence(record, context);
 
-    const verification = isPlainObject(record.verification)
-      ? (record.verification as unknown as DeterministicVerificationResult)
-      : this.deterministic.evaluate(context, externalEvidence);
+    if (context.workItem.statusCode === 'COMPLETED') {
+      if (
+        lease &&
+        (lease.attemptCount === undefined ||
+          context.workItem.attemptCount !== lease.attemptCount)
+      ) {
+        throw new ConflictException('STALE_WORKER_COMPLETION');
+      }
+      if (
+        record.externalEvidence === undefined &&
+        record.aiResult === undefined &&
+        record.aiAssessment === undefined
+      ) {
+        const existing = await this.repository.findAssessmentByReportId(
+          context.report.sosReportId,
+        );
+        if (existing?.assessment && existing.assessment.workItemId === workItemId) {
+          return {
+            assessment: existing.assessment,
+            workItem: context.workItem,
+            deduplicated: true,
+          };
+        }
+      }
+    } else if (lease) {
+      await this.repository.verifyActiveLease(
+        workItemId,
+        lease.leaseToken,
+        lease.attemptCount,
+      );
+    }
 
-    const ragResult = isPlainObject(record.ragResult)
-      ? (record.ragResult as unknown as RagSearchResult)
-      : null;
-    const ragCitations = Array.isArray(ragResult?.citations)
-      ? ragResult.citations
-      : Array.isArray(record.ragCitations)
-        ? (record.ragCitations as RagSearchResult['citations'])
-        : [];
+    const externalEvidence =
+      extractValidatedExternalEvidence(record, context) ??
+      (await this.externalEvidence.fetchEvidence({
+        sosReportId: context.report.sosReportId,
+        workItemId,
+        latitude: context.report.latitude,
+        longitude: context.report.longitude,
+        emergencyType: context.report.emergencyType,
+        reportedAt: context.report.reportedAt,
+      }));
 
-    const aiAssessment = isPlainObject(record.aiResult)
-      ? (record.aiResult as unknown as AiAssessmentResult)
-      : isPlainObject(record.aiAssessment)
-        ? (record.aiAssessment as unknown as AiAssessmentResult)
-        : await this.aiAssessment.assess({
-            context,
-            verification,
-            externalEvidence,
-            ragCitations,
-          });
+    const verification =
+      extractValidatedVerification(record) ??
+      this.deterministic.evaluate(context, externalEvidence);
+
+    const { ragResult, ragCitations } = extractValidatedRagContext(record);
+
+    const aiAssessment =
+      extractValidatedAiAssessment(record, context, ragCitations) ??
+      (await this.aiAssessment.assess({
+        context,
+        verification,
+        externalEvidence,
+        ragCitations,
+      }));
 
     const extraLimitations = Array.isArray(record.limitations)
       ? record.limitations.filter((x): x is string => typeof x === 'string')
@@ -342,19 +718,23 @@ export class IntelligenceService {
         ? 'UNAVAILABLE'
         : 'PARTIAL_EVIDENCE';
 
-    const result = await this.repository.completeAssessment(workItemId, {
-      assessmentStatus,
-      ruleVersion: verification.ruleVersion,
-      verification,
-      externalEvidence,
-      spatialContext: context.spatialContext,
-      ragCitations,
-      aiAssessment,
-      limitations: allLimitations,
-      modelProvider: aiAssessment.modelProvider,
-      modelName: aiAssessment.modelName,
-      assessedAt: aiAssessment.assessedAt,
-    });
+    const result = await this.repository.completeAssessment(
+      workItemId,
+      {
+        assessmentStatus,
+        ruleVersion: verification.ruleVersion,
+        verification,
+        externalEvidence,
+        spatialContext: context.spatialContext,
+        ragCitations,
+        aiAssessment,
+        limitations: allLimitations,
+        modelProvider: aiAssessment.modelProvider,
+        modelName: aiAssessment.modelName,
+        assessedAt: aiAssessment.assessedAt,
+      },
+      lease,
+    );
 
     if (!result.deduplicated) {
       await this.publishIntelligenceUpdated(result);
@@ -367,10 +747,19 @@ export class IntelligenceService {
     workItemId: number,
     input: FailWorkItemInput,
   ): Promise<IntelligenceWorkItem> {
+    const lease: WorkItemLeaseClaim | undefined = input.leaseToken
+      ? {
+          leaseToken: input.leaseToken,
+          ...(input.attemptCount !== undefined
+            ? { attemptCount: input.attemptCount }
+            : {}),
+        }
+      : undefined;
     return this.repository.failWorkItem(
       workItemId,
       input.errorMessage,
       input.retryable,
+      lease,
     );
   }
 
@@ -402,12 +791,7 @@ export class IntelligenceService {
   async runOnceDirectFallback(
     sosReportId: number,
     force = false,
-  ): Promise<{
-    executionMode: 'DIRECT_FALLBACK';
-    deduplicated: boolean;
-    workItem: IntelligenceWorkItem;
-    assessment: CompleteAssessmentResult['assessment'];
-  }> {
+  ): Promise<DirectFallbackResult> {
     const correlationId = this.correlation.current() ?? randomUUID();
     const workItem = force
       ? await this.repository.retryByReportId(sosReportId, correlationId)
@@ -419,7 +803,7 @@ export class IntelligenceService {
         return {
           executionMode: 'DIRECT_FALLBACK',
           deduplicated: true,
-          workItem,
+          workItem: existing.workItem ?? workItem,
           assessment: existing.assessment,
         };
       }
@@ -440,20 +824,40 @@ export class IntelligenceService {
           assessment: existing.assessment,
         };
       }
+      return {
+        executionMode: 'DIRECT_FALLBACK',
+        deduplicated: true,
+        alreadyProcessing: true,
+        workItem: existing?.workItem ?? workItem,
+        assessment: null,
+      };
     }
 
-    const activeWorkItemId = claimed?.workItemId ?? workItem.workItemId;
+    const lease: WorkItemLeaseClaim | undefined = claimed.leaseToken
+      ? {
+          leaseToken: claimed.leaseToken,
+          attemptCount: claimed.attemptCount,
+          leaseOwner: claimed.leaseOwner ?? 'api-direct-fallback',
+        }
+      : undefined;
+
     try {
-      const context = await this.repository.getWorkItemContext(activeWorkItemId);
+      const context = await this.repository.getWorkItemContext(claimed.workItemId);
       const externalEvidence = await this.externalEvidence.fetchEvidence({
         sosReportId: context.report.sosReportId,
+        workItemId: claimed.workItemId,
         latitude: context.report.latitude,
         longitude: context.report.longitude,
+        emergencyType: context.report.emergencyType,
+        reportedAt: context.report.reportedAt,
       });
       const verification = this.deterministic.evaluate(context, externalEvidence);
-      const ragResult = await this.searchRagForWorkItem(activeWorkItemId, {
+      const ragResult = await this.searchRagForWorkItem(claimed.workItemId, {
         topK: 5,
         queryText: buildRagQueryText(context),
+        ...(lease
+          ? { leaseToken: lease.leaseToken, attemptCount: lease.attemptCount }
+          : {}),
       });
       const aiResult = await this.aiAssessment.assess({
         context,
@@ -462,12 +866,15 @@ export class IntelligenceService {
         ragCitations: ragResult.citations,
       });
 
-      const completed = await this.completeWorkItemResult(activeWorkItemId, {
+      const completed = await this.completeWorkItemResult(claimed.workItemId, {
         context,
         externalEvidence,
         verification,
         ragResult,
         aiResult,
+        ...(lease
+          ? { leaseToken: lease.leaseToken, attemptCount: lease.attemptCount }
+          : {}),
         limitations: [
           'Executed in DIRECT_FALLBACK mode via API endpoint while n8n worker was bypassed or offline.',
         ],
@@ -482,9 +889,10 @@ export class IntelligenceService {
     } catch (error) {
       try {
         await this.repository.failWorkItem(
-          activeWorkItemId,
+          claimed.workItemId,
           error instanceof Error ? error.message : 'Direct fallback pipeline failed',
           true,
+          lease,
         );
       } catch {
         // Preserve original failure.

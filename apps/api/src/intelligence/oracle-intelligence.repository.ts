@@ -1,4 +1,7 @@
+import { randomUUID } from 'node:crypto';
 import {
+  BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
   ServiceUnavailableException,
@@ -40,6 +43,7 @@ import type {
   ReportIntelligenceResponse,
   UpsertKnowledgeChunkInput,
   UpsertKnowledgeResult,
+  WorkItemLeaseClaim,
   WorkItemStatus,
 } from './intelligence.types.js';
 
@@ -102,6 +106,7 @@ export const WORK_ITEM_SELECT_COLUMNS = `
   ATTEMPT_COUNT AS "attemptCount",
   MAX_ATTEMPTS AS "maxAttempts",
   LEASE_OWNER AS "leaseOwner",
+  LEASE_TOKEN AS "leaseToken",
   LEASE_EXPIRES_AT AS "leaseExpiresAt",
   NEXT_RETRY_AT AS "nextRetryAt",
   LAST_ERROR AS "lastError",
@@ -154,20 +159,61 @@ SELECT ${WORK_ITEM_SELECT_COLUMNS}
  FOR UPDATE SKIP LOCKED`;
 
 export const LOCK_SPECIFIC_WORK_ITEM_SQL = `
-SELECT ${WORK_ITEM_SELECT_COLUMNS}
+SELECT ${WORK_ITEM_SELECT_COLUMNS},
+       CASE
+         WHEN LEASE_EXPIRES_AT IS NULL OR LEASE_EXPIRES_AT < SYSTIMESTAMP THEN 1
+         ELSE 0
+       END AS "leaseExpired"
   FROM RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
  WHERE WORK_ITEM_ID = :workItemId
  FOR UPDATE`;
+
+export const VERIFY_ACTIVE_LEASE_SQL = `
+SELECT ${WORK_ITEM_SELECT_COLUMNS},
+       CASE
+         WHEN LEASE_EXPIRES_AT IS NULL OR LEASE_EXPIRES_AT < SYSTIMESTAMP THEN 1
+         ELSE 0
+       END AS "leaseExpired"
+  FROM RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
+ WHERE WORK_ITEM_ID = :workItemId`;
 
 export const CLAIM_UPDATE_SQL = `
 UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
    SET STATUS_CODE = 'PROCESSING',
        ATTEMPT_COUNT = ATTEMPT_COUNT + 1,
        LEASE_OWNER = :leaseOwner,
+       LEASE_TOKEN = :leaseToken,
        LEASE_EXPIRES_AT = SYSTIMESTAMP + NUMTODSINTERVAL(:leaseSeconds, 'SECOND'),
        NEXT_RETRY_AT = NULL,
        UPDATED_AT = SYSTIMESTAMP
  WHERE WORK_ITEM_ID = :workItemId`;
+
+export const CLAIM_SPECIFIC_UPDATE_SQL = `
+UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
+   SET STATUS_CODE = 'PROCESSING',
+       ATTEMPT_COUNT = ATTEMPT_COUNT + 1,
+       LEASE_OWNER = :leaseOwner,
+       LEASE_TOKEN = :leaseToken,
+       LEASE_EXPIRES_AT = SYSTIMESTAMP + NUMTODSINTERVAL(:leaseSeconds, 'SECOND'),
+       NEXT_RETRY_AT = NULL,
+       UPDATED_AT = SYSTIMESTAMP
+ WHERE WORK_ITEM_ID = :workItemId
+   AND STATUS_CODE <> 'COMPLETED'
+   AND ATTEMPT_COUNT < MAX_ATTEMPTS
+   AND (
+     STATUS_CODE <> 'PROCESSING'
+     OR (LEASE_EXPIRES_AT IS NOT NULL AND LEASE_EXPIRES_AT < SYSTIMESTAMP)
+   )`;
+
+export const RENEW_WORK_ITEM_LEASE_SQL = `
+UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
+   SET LEASE_EXPIRES_AT = SYSTIMESTAMP + NUMTODSINTERVAL(:leaseSeconds, 'SECOND'),
+       UPDATED_AT = SYSTIMESTAMP
+ WHERE WORK_ITEM_ID = :workItemId
+   AND STATUS_CODE = 'PROCESSING'
+   AND LEASE_TOKEN = :leaseToken
+   AND LEASE_EXPIRES_AT IS NOT NULL
+   AND LEASE_EXPIRES_AT >= SYSTIMESTAMP`;
 
 export const REPORT_FACT_BY_ID_SQL = `
 SELECT s.SOS_REPORT_ID AS "sosReportId",
@@ -400,14 +446,26 @@ INSERT INTO RESQCITY_APP.KNOWLEDGE_CHUNKS (
   SYSTIMESTAMP
 )`;
 
+export const ACTIVE_KNOWLEDGE_CHUNK_MODELS_SQL = `
+SELECT c.CHUNK_KEY AS "chunkKey",
+       c.EMBEDDING_MODEL AS "embeddingModel",
+       c.EMBEDDING_DIMENSIONS AS "embeddingDimensions"
+  FROM RESQCITY_APP.KNOWLEDGE_CHUNKS c
+  JOIN RESQCITY_APP.KNOWLEDGE_DOCUMENTS d
+    ON d.DOCUMENT_ID = c.DOCUMENT_ID
+ WHERE d.IS_ACTIVE = 'Y'
+   AND c.EMBEDDING IS NOT NULL`;
+
 export const KNOWLEDGE_VECTOR_STATS_SQL = `
 SELECT COUNT(*) AS "embeddedCount",
-       MAX(c.EMBEDDING_DIMENSIONS) AS "storedDimensions"
+       c.EMBEDDING_DIMENSIONS AS "storedDimensions",
+       c.EMBEDDING_MODEL AS "embeddingModel"
   FROM RESQCITY_APP.KNOWLEDGE_CHUNKS c
   JOIN RESQCITY_APP.KNOWLEDGE_DOCUMENTS d
     ON d.DOCUMENT_ID = c.DOCUMENT_ID
  WHERE c.EMBEDDING IS NOT NULL
-   AND d.IS_ACTIVE = 'Y'`;
+   AND d.IS_ACTIVE = 'Y'
+ GROUP BY c.EMBEDDING_DIMENSIONS, c.EMBEDDING_MODEL`;
 
 export const SEARCH_KNOWLEDGE_VECTORS_SQL = `
 SELECT c.CHUNK_ID AS "chunkId",
@@ -433,6 +491,7 @@ SELECT c.CHUNK_ID AS "chunkId",
     ON d.DOCUMENT_ID = c.DOCUMENT_ID
  WHERE c.EMBEDDING IS NOT NULL
    AND c.EMBEDDING_DIMENSIONS = :dimensions
+   AND (:embeddingModel IS NULL OR c.EMBEDDING_MODEL = :embeddingModel)
    AND d.IS_ACTIVE = 'Y'
    AND (:categoryCode IS NULL OR d.CATEGORY_CODE = :categoryCode)
  ORDER BY "distance" ASC, c.CHUNK_ID ASC
@@ -528,6 +587,7 @@ INSERT INTO RESQCITY_APP.INTELLIGENCE_ASSESSMENTS (
 export const COMPLETE_WORK_ITEM_SQL = `
 UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
    SET STATUS_CODE = 'COMPLETED',
+       LEASE_TOKEN = NULL,
        LEASE_OWNER = NULL,
        LEASE_EXPIRES_AT = NULL,
        NEXT_RETRY_AT = NULL,
@@ -536,9 +596,27 @@ UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
        UPDATED_AT = SYSTIMESTAMP
  WHERE WORK_ITEM_ID = :workItemId`;
 
+export const COMPLETE_WORK_ITEM_WITH_LEASE_SQL = `
+UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
+   SET STATUS_CODE = 'COMPLETED',
+       LEASE_TOKEN = NULL,
+       LEASE_OWNER = NULL,
+       LEASE_EXPIRES_AT = NULL,
+       NEXT_RETRY_AT = NULL,
+       LAST_ERROR = NULL,
+       COMPLETED_AT = SYSTIMESTAMP,
+       UPDATED_AT = SYSTIMESTAMP
+ WHERE WORK_ITEM_ID = :workItemId
+   AND STATUS_CODE = 'PROCESSING'
+   AND LEASE_TOKEN = :leaseToken
+   AND LEASE_EXPIRES_AT IS NOT NULL
+   AND LEASE_EXPIRES_AT >= SYSTIMESTAMP
+   AND (:attemptCount IS NULL OR ATTEMPT_COUNT = :attemptCount)`;
+
 export const FAIL_WORK_ITEM_RETRYABLE_SQL = `
 UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
    SET STATUS_CODE = 'RETRYABLE',
+       LEASE_TOKEN = NULL,
        LEASE_OWNER = NULL,
        LEASE_EXPIRES_AT = NULL,
        NEXT_RETRY_AT = SYSTIMESTAMP + NUMTODSINTERVAL(:backoffSeconds, 'SECOND'),
@@ -546,9 +624,26 @@ UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
        UPDATED_AT = SYSTIMESTAMP
  WHERE WORK_ITEM_ID = :workItemId`;
 
+export const FAIL_WORK_ITEM_RETRYABLE_WITH_LEASE_SQL = `
+UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
+   SET STATUS_CODE = 'RETRYABLE',
+       LEASE_TOKEN = NULL,
+       LEASE_OWNER = NULL,
+       LEASE_EXPIRES_AT = NULL,
+       NEXT_RETRY_AT = SYSTIMESTAMP + NUMTODSINTERVAL(:backoffSeconds, 'SECOND'),
+       LAST_ERROR = :errorMessage,
+       UPDATED_AT = SYSTIMESTAMP
+ WHERE WORK_ITEM_ID = :workItemId
+   AND STATUS_CODE = 'PROCESSING'
+   AND LEASE_TOKEN = :leaseToken
+   AND LEASE_EXPIRES_AT IS NOT NULL
+   AND LEASE_EXPIRES_AT >= SYSTIMESTAMP
+   AND (:attemptCount IS NULL OR ATTEMPT_COUNT = :attemptCount)`;
+
 export const FAIL_WORK_ITEM_TERMINAL_SQL = `
 UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
    SET STATUS_CODE = 'FAILED',
+       LEASE_TOKEN = NULL,
        LEASE_OWNER = NULL,
        LEASE_EXPIRES_AT = NULL,
        NEXT_RETRY_AT = NULL,
@@ -556,10 +651,27 @@ UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
        UPDATED_AT = SYSTIMESTAMP
  WHERE WORK_ITEM_ID = :workItemId`;
 
+export const FAIL_WORK_ITEM_TERMINAL_WITH_LEASE_SQL = `
+UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
+   SET STATUS_CODE = 'FAILED',
+       LEASE_TOKEN = NULL,
+       LEASE_OWNER = NULL,
+       LEASE_EXPIRES_AT = NULL,
+       NEXT_RETRY_AT = NULL,
+       LAST_ERROR = :errorMessage,
+       UPDATED_AT = SYSTIMESTAMP
+ WHERE WORK_ITEM_ID = :workItemId
+   AND STATUS_CODE = 'PROCESSING'
+   AND LEASE_TOKEN = :leaseToken
+   AND LEASE_EXPIRES_AT IS NOT NULL
+   AND LEASE_EXPIRES_AT >= SYSTIMESTAMP
+   AND (:attemptCount IS NULL OR ATTEMPT_COUNT = :attemptCount)`;
+
 export const RESET_WORK_ITEM_PENDING_SQL = `
 UPDATE RESQCITY_APP.INTELLIGENCE_WORK_ITEMS
    SET STATUS_CODE = 'PENDING',
        ATTEMPT_COUNT = 0,
+       LEASE_TOKEN = NULL,
        LEASE_OWNER = NULL,
        LEASE_EXPIRES_AT = NULL,
        NEXT_RETRY_AT = NULL,
@@ -636,6 +748,61 @@ function nnParams(limit: number): string {
   return `sdo_batch_size=${Math.max(25, Math.min(250, limit * 10))} unit=M`;
 }
 
+const RAG_MAX_COSINE_DISTANCE = 0.65;
+
+function classifyRagMatchQuality(
+  distance: number,
+): 'STRONG' | 'MODERATE' | 'WEAK' {
+  if (distance <= 0.35) return 'STRONG';
+  if (distance <= 0.5) return 'MODERATE';
+  return 'WEAK';
+}
+
+function isLeaseExpiredOrInvalid(
+  leaseExpiresAt: string | null,
+  sqlLeaseExpired: unknown,
+): boolean {
+  const flag = toSafeNumber(sqlLeaseExpired);
+  if (flag !== null) {
+    return flag === 1;
+  }
+  if (!leaseExpiresAt) return true;
+  const parsed = Date.parse(leaseExpiresAt);
+  return !Number.isFinite(parsed) || parsed < Date.now();
+}
+
+function isClaimableSpecificRow(
+  current: IntelligenceWorkItem,
+  sqlLeaseExpired: unknown,
+): boolean {
+  if (current.statusCode === 'COMPLETED') return false;
+  if (current.attemptCount >= current.maxAttempts) return false;
+  if (current.statusCode !== 'PROCESSING') return true;
+  if (!current.leaseExpiresAt) return false;
+  return isLeaseExpiredOrInvalid(current.leaseExpiresAt, sqlLeaseExpired);
+}
+
+function hasActiveLeaseMatch(
+  workItem: IntelligenceWorkItem,
+  lease: WorkItemLeaseClaim,
+  sqlLeaseExpired: unknown,
+): boolean {
+  if (workItem.statusCode !== 'PROCESSING') return false;
+  if (!workItem.leaseToken || workItem.leaseToken !== lease.leaseToken) {
+    return false;
+  }
+  if (isLeaseExpiredOrInvalid(workItem.leaseExpiresAt, sqlLeaseExpired)) {
+    return false;
+  }
+  if (
+    lease.attemptCount !== undefined &&
+    workItem.attemptCount !== lease.attemptCount
+  ) {
+    return false;
+  }
+  return true;
+}
+
 function mapWorkItem(row: Row): IntelligenceWorkItem {
   return {
     workItemId: requiredId(row.workItemId, 'workItemId'),
@@ -644,6 +811,7 @@ function mapWorkItem(row: Row): IntelligenceWorkItem {
     statusCode: requiredString(row.statusCode, 'statusCode') as WorkItemStatus,
     attemptCount: requiredInt(row.attemptCount, 'attemptCount'),
     maxAttempts: requiredInt(row.maxAttempts, 'maxAttempts'),
+    leaseToken: toSafeString(row.leaseToken),
     leaseOwner: toSafeString(row.leaseOwner),
     leaseExpiresAt: toSafeTimestamp(row.leaseExpiresAt),
     nextRetryAt: toSafeTimestamp(row.nextRetryAt),
@@ -775,9 +943,11 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
           const lockedRow = locked.rows?.[0];
           if (!lockedRow) continue;
 
+          const leaseToken = randomUUID();
           await connection.execute(CLAIM_UPDATE_SQL, {
             workItemId: candidateId,
             leaseOwner,
+            leaseToken,
             leaseSeconds,
           });
 
@@ -816,15 +986,20 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
           throw new NotFoundException('Intelligence work item was not found');
         }
         const current = mapWorkItem(row);
-        if (current.statusCode === 'COMPLETED') {
+        if (!isClaimableSpecificRow(current, row.leaseExpired)) {
           return null;
         }
 
-        await connection.execute(CLAIM_UPDATE_SQL, {
+        const leaseToken = randomUUID();
+        const claimRes = await connection.execute(CLAIM_SPECIFIC_UPDATE_SQL, {
           workItemId,
           leaseOwner,
+          leaseToken,
           leaseSeconds,
         });
+        if (claimRes.rowsAffected === 0) {
+          return null;
+        }
 
         const updated = await connection.execute<Row>(
           WORK_ITEM_BY_ID_SQL,
@@ -834,6 +1009,87 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
         return updated.rows?.[0] ? mapWorkItem(updated.rows[0]) : null;
       },
     );
+  }
+
+  renewWorkItemLease(
+    workItemId: number,
+    leaseToken: string,
+    leaseSeconds: number,
+  ): Promise<IntelligenceWorkItem> {
+    return this.transactions.runInTransaction(
+      {
+        correlationId: `renew:${workItemId}`,
+        module: 'INTELLIGENCE',
+        operation: 'RENEW_WORK_ITEM_LEASE',
+      },
+      async (connection) => {
+        const locked = await connection.execute<Row>(
+          LOCK_SPECIFIC_WORK_ITEM_SQL,
+          { workItemId },
+          { outFormat: OUT_FORMAT_OBJECT },
+        );
+        const row = locked.rows?.[0];
+        if (!row) {
+          throw new NotFoundException('Intelligence work item was not found');
+        }
+        const current = mapWorkItem(row);
+        if (!hasActiveLeaseMatch(current, { leaseToken }, row.leaseExpired)) {
+          throw new ConflictException('STALE_OR_EXPIRED_LEASE');
+        }
+
+        const updatedRes = await connection.execute(RENEW_WORK_ITEM_LEASE_SQL, {
+          workItemId,
+          leaseToken,
+          leaseSeconds,
+        });
+        if (updatedRes.rowsAffected === 0) {
+          throw new ConflictException('STALE_OR_EXPIRED_LEASE');
+        }
+
+        const refreshed = await connection.execute<Row>(
+          WORK_ITEM_BY_ID_SQL,
+          { workItemId },
+          { outFormat: OUT_FORMAT_OBJECT },
+        );
+        const refreshedRow = refreshed.rows?.[0];
+        if (!refreshedRow) {
+          throw new NotFoundException('Intelligence work item was not found');
+        }
+        return mapWorkItem(refreshedRow);
+      },
+    );
+  }
+
+  verifyActiveLease(
+    workItemId: number,
+    leaseToken: string,
+    attemptCount?: number,
+  ): Promise<IntelligenceWorkItem> {
+    return this.withConnection(async (connection) => {
+      const result = await connection.execute<Row>(
+        VERIFY_ACTIVE_LEASE_SQL,
+        { workItemId },
+        { outFormat: OUT_FORMAT_OBJECT },
+      );
+      const row = result.rows?.[0];
+      if (!row) {
+        throw new NotFoundException('Intelligence work item was not found');
+      }
+      const workItem = mapWorkItem(row);
+      if (
+        !hasActiveLeaseMatch(
+          workItem,
+          {
+            leaseToken,
+            ...(attemptCount !== undefined ? { attemptCount } : {}),
+          },
+          row.leaseExpired,
+        )
+      ) {
+        throw new ConflictException('STALE_OR_EXPIRED_LEASE');
+      }
+      return workItem;
+    });
   }
 
   async getWorkItemContext(
@@ -952,9 +1208,51 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
     });
   }
 
-  upsertKnowledgeChunks(
+  async upsertKnowledgeChunks(
     chunks: UpsertKnowledgeChunkInput[],
   ): Promise<UpsertKnowledgeResult> {
+    if (chunks.length === 0) {
+      return {
+        upsertedDocuments: 0,
+        upsertedChunks: 0,
+        embeddingModels: [],
+        embeddingDimensions: [],
+      };
+    }
+
+    const incomingModels = new Set<string>();
+    const incomingDims = new Set<number>();
+    const incomingChunkKeys = new Set<string>();
+    for (const chunk of chunks) {
+      const model = chunk.embeddingModel.trim();
+      if (!model) {
+        throw new BadRequestException(
+          `Knowledge chunk ${chunk.chunkKey} must include embeddingModel`,
+        );
+      }
+      if (
+        !Array.isArray(chunk.embedding) ||
+        chunk.embedding.length === 0 ||
+        chunk.embedding.some((value) => !Number.isFinite(value))
+      ) {
+        throw new BadRequestException(
+          `Knowledge chunk ${chunk.chunkKey} has an invalid embedding vector`,
+        );
+      }
+      incomingModels.add(model);
+      incomingDims.add(chunk.embedding.length);
+      incomingChunkKeys.add(chunk.chunkKey);
+    }
+
+    if (incomingModels.size > 1 || incomingDims.size > 1) {
+      throw new ConflictException(
+        'Knowledge upsert batch must use a single consistent embeddingModel and vector dimension',
+      );
+    }
+
+    const [batchModel] = [...incomingModels];
+    const [batchDimensions] = [...incomingDims];
+
     return this.transactions.runInTransaction(
       {
         correlationId: 'knowledge-upsert',
@@ -962,6 +1260,28 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
         operation: 'UPSERT_KNOWLEDGE_CHUNKS',
       },
       async (connection) => {
+        const existingModelsRes = await connection.execute<Row>(
+          ACTIVE_KNOWLEDGE_CHUNK_MODELS_SQL,
+          {},
+          { outFormat: OUT_FORMAT_OBJECT },
+        );
+        for (const existingRow of existingModelsRes.rows ?? []) {
+          const existingKey = toSafeString(existingRow.chunkKey);
+          if (existingKey && incomingChunkKeys.has(existingKey)) {
+            continue;
+          }
+          const existingModel = toSafeString(existingRow.embeddingModel);
+          const existingDims = toSafeNumber(existingRow.embeddingDimensions);
+          if (
+            (existingModel && existingModel !== batchModel) ||
+            (existingDims !== null && existingDims !== batchDimensions)
+          ) {
+            throw new ConflictException(
+              `Incompatible active knowledge embedding model/dimensions (${existingModel ?? 'unknown'}/${existingDims ?? 'unknown'}) cannot be mixed with ${batchModel}/${batchDimensions}`,
+            );
+          }
+        }
+
         const byDocument = new Map<string, UpsertKnowledgeChunkInput[]>();
         for (const chunk of chunks) {
           const list = byDocument.get(chunk.documentKey) ?? [];
@@ -1010,7 +1330,8 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
             const contentHash = chunk.contentHash ?? sha256Hex(chunk.text);
             const dimensions = chunk.embedding.length;
             const embeddingJson = JSON.stringify(chunk.embedding);
-            models.add(chunk.embeddingModel);
+            const embeddingModel = chunk.embeddingModel.trim();
+            models.add(embeddingModel);
             dims.add(dimensions);
 
             const existingChunk = await connection.execute<Row>(
@@ -1024,7 +1345,7 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
               const sameContent =
                 toSafeString(row.contentHash) === contentHash &&
                 toSafeNumber(row.embeddingDimensions) === dimensions &&
-                toSafeString(row.embeddingModel) === chunk.embeddingModel &&
+                toSafeString(row.embeddingModel) === embeddingModel &&
                 toSafeNumber(row.hasEmbedding) === 1;
               if (!sameContent) {
                 await connection.execute(UPDATE_KNOWLEDGE_CHUNK_SQL, {
@@ -1035,7 +1356,7 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
                   contentHash,
                   embeddingJson: clobBind(embeddingJson),
                   dimensions,
-                  embeddingModel: chunk.embeddingModel,
+                  embeddingModel,
                 });
               }
             } else {
@@ -1047,7 +1368,7 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
                 contentHash,
                 embeddingJson: clobBind(embeddingJson),
                 dimensions,
-                embeddingModel: chunk.embeddingModel,
+                embeddingModel,
               });
             }
             upsertedChunks += 1;
@@ -1067,32 +1388,60 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
   searchKnowledgeVectors(
     queryVector: number[],
     dimensions: number,
+    embeddingModel: string | null,
     categoryCode: KnowledgeCategoryCode | null,
     topK: number,
   ): Promise<{
     citations: RagCitation[];
     embeddedChunkCount: number;
     storedDimensions: number | null;
+    storedModels: string[];
+    droppedWeakCount: number;
   }> {
     return this.withConnection(async (connection) => {
+      const normalizedModel = embeddingModel?.trim() || null;
       const statsResult = await connection.execute<Row>(
         KNOWLEDGE_VECTOR_STATS_SQL,
         {},
         { outFormat: OUT_FORMAT_OBJECT },
       );
-      const statsRow = statsResult.rows?.[0];
-      const embeddedChunkCount =
-        toSafeNumber(statsRow?.embeddedCount) ?? 0;
-      const storedDimensions = toSafeNumber(statsRow?.storedDimensions);
+      const statsRows = statsResult.rows ?? [];
+      let embeddedChunkCount = 0;
+      const storedModelsSet = new Set<string>();
+      const storedDimsSet = new Set<number>();
+      for (const row of statsRows) {
+        embeddedChunkCount += toSafeNumber(row.embeddedCount) ?? 0;
+        const model = toSafeString(row.embeddingModel);
+        if (model) storedModelsSet.add(model);
+        const dim = toSafeNumber(row.storedDimensions);
+        if (dim !== null) storedDimsSet.add(dim);
+      }
+
+      const storedModels = [...storedModelsSet];
+      const matchingModelRow = normalizedModel
+        ? statsRows.find(
+            (row) => toSafeString(row.embeddingModel) === normalizedModel,
+          )
+        : undefined;
+      const storedDimensions = matchingModelRow
+        ? toSafeNumber(matchingModelRow.storedDimensions)
+        : storedDimsSet.has(dimensions)
+          ? dimensions
+          : ([...storedDimsSet][0] ?? null);
 
       if (
         embeddedChunkCount === 0 ||
+        (storedModels.length > 0 &&
+          normalizedModel !== null &&
+          !storedModels.includes(normalizedModel)) ||
         (storedDimensions !== null && storedDimensions !== dimensions)
       ) {
         return {
           citations: [],
           embeddedChunkCount,
           storedDimensions,
+          storedModels,
+          droppedWeakCount: 0,
         };
       }
 
@@ -1101,6 +1450,7 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
         {
           queryVector: clobBind(JSON.stringify(queryVector)),
           dimensions,
+          embeddingModel: normalizedModel,
           categoryCode,
           topK,
         },
@@ -1108,9 +1458,15 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
       );
 
       const citations: RagCitation[] = [];
+      let droppedWeakCount = 0;
       for (const row of result.rows ?? []) {
-        const chunkText = (await readTextField(row.chunkText)) ?? '';
         const distance = toSafeNumber(row.distance) ?? 1;
+        if (distance > RAG_MAX_COSINE_DISTANCE) {
+          droppedWeakCount += 1;
+          continue;
+        }
+        const chunkText = (await readTextField(row.chunkText)) ?? '';
+        const sourceName = requiredString(row.sourceName, 'sourceName');
         const rawCategory = requiredString(row.categoryCode, 'categoryCode');
         const category: KnowledgeCategoryCode = isKnowledgeCategoryCode(
           rawCategory,
@@ -1127,7 +1483,7 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
           documentKey: requiredString(row.documentKey, 'documentKey'),
           title: requiredString(row.title, 'title'),
           categoryCode: category,
-          sourceName: requiredString(row.sourceName, 'sourceName'),
+          sourceName,
           sourceUrl: toSafeString(row.sourceUrl),
           versionTag: requiredString(row.versionTag, 'versionTag'),
           distance,
@@ -1137,6 +1493,8 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
             row.embeddingDimensions,
             'embeddingDimensions',
           ),
+          matchQuality: classifyRagMatchQuality(distance),
+          isAcademicAdaptation: /academic adaptation/i.test(sourceName),
         });
       }
 
@@ -1144,6 +1502,8 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
         citations,
         embeddedChunkCount,
         storedDimensions,
+        storedModels,
+        droppedWeakCount,
       };
     });
   }
@@ -1151,6 +1511,7 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
   completeAssessment(
     workItemId: number,
     input: CompleteAssessmentInput,
+    lease?: WorkItemLeaseClaim,
   ): Promise<CompleteAssessmentResult> {
     return this.transactions.runInTransaction(
       {
@@ -1177,13 +1538,26 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
             { outFormat: OUT_FORMAT_OBJECT },
           );
           const existingRow = existingResult.rows?.[0];
-          if (existingRow) {
+          const canDeduplicate =
+            existingRow !== undefined &&
+            (!lease ||
+              (lease.attemptCount !== undefined &&
+                currentWorkItem.attemptCount === lease.attemptCount));
+          if (canDeduplicate && existingRow) {
             return {
               assessment: await mapAssessment(existingRow),
               workItem: currentWorkItem,
               deduplicated: true,
             };
           }
+          if (lease) {
+            throw new ConflictException('STALE_WORKER_COMPLETION');
+          }
+        } else if (
+          lease &&
+          !hasActiveLeaseMatch(currentWorkItem, lease, workRow.leaseExpired)
+        ) {
+          throw new ConflictException('STALE_WORKER_COMPLETION');
         }
 
         const existingAssessment = await connection.execute<Row>(
@@ -1224,7 +1598,21 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
           });
         }
 
-        await connection.execute(COMPLETE_WORK_ITEM_SQL, { workItemId });
+        if (lease) {
+          const completeRes = await connection.execute(
+            COMPLETE_WORK_ITEM_WITH_LEASE_SQL,
+            {
+              workItemId,
+              leaseToken: lease.leaseToken,
+              attemptCount: lease.attemptCount ?? null,
+            },
+          );
+          if (completeRes.rowsAffected === 0) {
+            throw new ConflictException('STALE_WORKER_COMPLETION');
+          }
+        } else {
+          await connection.execute(COMPLETE_WORK_ITEM_SQL, { workItemId });
+        }
 
         const [savedAssessmentRes, savedWorkRes] = await Promise.all([
           connection.execute<Row>(
@@ -1260,6 +1648,7 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
     workItemId: number,
     errorMessage: string,
     retryable: boolean,
+    lease?: WorkItemLeaseClaim,
   ): Promise<IntelligenceWorkItem> {
     const safeError = errorMessage.trim().slice(0, 1000) || 'Unknown intelligence pipeline failure';
     return this.transactions.runInTransaction(
@@ -1279,7 +1668,11 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
           throw new NotFoundException('Intelligence work item was not found');
         }
         const current = mapWorkItem(row);
-        if (current.statusCode === 'COMPLETED') {
+        if (lease) {
+          if (!hasActiveLeaseMatch(current, lease, row.leaseExpired)) {
+            throw new ConflictException('STALE_WORKER_FAILURE');
+          }
+        } else if (current.statusCode === 'COMPLETED') {
           return current;
         }
 
@@ -1290,11 +1683,40 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
             300,
             15 * 2 ** Math.max(0, current.attemptCount - 1),
           );
-          await connection.execute(FAIL_WORK_ITEM_RETRYABLE_SQL, {
-            workItemId,
-            backoffSeconds,
-            errorMessage: safeError,
-          });
+          if (lease) {
+            const failRes = await connection.execute(
+              FAIL_WORK_ITEM_RETRYABLE_WITH_LEASE_SQL,
+              {
+                workItemId,
+                backoffSeconds,
+                errorMessage: safeError,
+                leaseToken: lease.leaseToken,
+                attemptCount: lease.attemptCount ?? null,
+              },
+            );
+            if (failRes.rowsAffected === 0) {
+              throw new ConflictException('STALE_WORKER_FAILURE');
+            }
+          } else {
+            await connection.execute(FAIL_WORK_ITEM_RETRYABLE_SQL, {
+              workItemId,
+              backoffSeconds,
+              errorMessage: safeError,
+            });
+          }
+        } else if (lease) {
+          const failRes = await connection.execute(
+            FAIL_WORK_ITEM_TERMINAL_WITH_LEASE_SQL,
+            {
+              workItemId,
+              errorMessage: safeError,
+              leaseToken: lease.leaseToken,
+              attemptCount: lease.attemptCount ?? null,
+            },
+          );
+          if (failRes.rowsAffected === 0) {
+            throw new ConflictException('STALE_WORKER_FAILURE');
+          }
         } else {
           await connection.execute(FAIL_WORK_ITEM_TERMINAL_SQL, {
             workItemId,
@@ -1408,8 +1830,10 @@ export class OracleIntelligenceRepository implements IntelligenceRepository {
         const lockedItem = locked.rows?.[0] ? mapWorkItem(locked.rows[0]) : workItem;
         const hasActiveLease =
           lockedItem.statusCode === 'PROCESSING' &&
-          lockedItem.leaseExpiresAt !== null &&
-          Date.parse(lockedItem.leaseExpiresAt) > Date.now();
+          !isLeaseExpiredOrInvalid(
+            lockedItem.leaseExpiresAt,
+            locked.rows?.[0]?.leaseExpired,
+          );
 
         if (lockedItem.statusCode !== 'PENDING' && !hasActiveLease) {
           await connection.execute(RESET_WORK_ITEM_PENDING_SQL, {

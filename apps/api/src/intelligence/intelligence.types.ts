@@ -54,6 +54,8 @@ export interface IntelligenceWorkItem {
   statusCode: WorkItemStatus;
   attemptCount: number;
   maxAttempts: number;
+  /** Unique per-claim lease token issued on CLAIM UPDATE and cleared on completion/failure. */
+  leaseToken: string | null;
   leaseOwner: string | null;
   leaseExpiresAt: string | null;
   nextRetryAt: string | null;
@@ -117,6 +119,59 @@ export interface IntelligenceWorkContext {
   spatialContext: IntelligenceSpatialContext;
 }
 
+export const EVIDENCE_SOURCE_CLASSES = [
+  'WEATHER_MODEL',
+  'INTERNATIONAL_AUTH',
+  'OFFICIAL_PH',
+  'OFFICIAL_LOCAL_QC',
+  'LOCAL_SENSOR',
+  'CITIZEN_REPORT',
+  'PUBLIC_SUPPORTING',
+] as const;
+
+export type EvidenceSourceClass = (typeof EVIDENCE_SOURCE_CLASSES)[number];
+
+export const HAZARD_SUBTYPES = [
+  'FLOOD',
+  'HEAVY_RAIN_STORM',
+  'EARTHQUAKE',
+  'FIRE',
+  'TRAPPED_RESCUE',
+  'MEDICAL',
+  'TRAFFIC',
+  'POLICE_CRIME',
+  'UTILITY_OUTAGE',
+  'OTHER',
+  'UNCERTAIN',
+] as const;
+
+export type HazardSubtype = (typeof HAZARD_SUBTYPES)[number];
+
+export interface NormalizedEvidenceItem {
+  evidenceId: string;
+  provider: string;
+  sourceClass: EvidenceSourceClass;
+  sourceUrl: string;
+  hazardType: string;
+  observationTime: string | null;
+  retrievalTime: string;
+  geographicScope: Record<string, unknown> | null;
+  normalizedFacts: Record<string, unknown> | null;
+  units: Record<string, string>;
+  freshness: string;
+  relevanceToSos:
+    | 'SUPPORTING'
+    | 'CONTEXTUAL'
+    | 'BACKGROUND'
+    | 'NO_MATCH'
+    | 'UNAVAILABLE';
+  availabilityStatus: 'AVAILABLE' | 'NO_MATCH' | 'UNAVAILABLE';
+  limitations: string[];
+  synthetic: boolean;
+  sosReportId: number;
+  workItemId?: number | null;
+}
+
 export interface DeterministicRuleCheck {
   ruleId: string;
   label: string;
@@ -124,8 +179,15 @@ export interface DeterministicRuleCheck {
   detail: string;
 }
 
+export interface DeterministicCorroborationDetail {
+  compatibleNearbyReports: number;
+  ignoredUnrelatedReports: number;
+  deduplicatedReports: number;
+  independenceNote: string;
+}
+
 export interface DeterministicVerificationResult {
-  ruleVersion: 'sangga-verify-v1.0.0';
+  ruleVersion: 'sangga-verify-v2.0.0';
   assessedAt: string;
   verificationState:
     | 'CORROBORATED'
@@ -136,6 +198,10 @@ export interface DeterministicVerificationResult {
   urgencyLevel: PriorityIndicator;
   credibilityLevel: 'HIGH' | 'MEDIUM' | 'LOW' | 'INDETERMINATE';
   abuseRiskLevel: 'LOW' | 'ELEVATED' | 'HIGH';
+  evidenceQuality: 'STRONG' | 'MODERATE' | 'LIMITED' | 'INSUFFICIENT';
+  inferredHazardSubtype: HazardSubtype;
+  subtypeConfidence: 'EXPLICIT' | 'INFERRED' | 'UNCERTAIN';
+  corroborationDetail?: DeterministicCorroborationDetail;
   ruleResults: DeterministicRuleCheck[];
   supportingReasons: string[];
   missingEvidence: string[];
@@ -148,12 +214,26 @@ export interface ExternalWeatherFacts {
   precipitationMm: number | null;
   rainMm: number | null;
   weatherCode: number | null;
+  weatherDescription: string | null;
   windSpeedKmh: number | null;
+  windGustsKmh: number | null;
+  past1hPrecipitationMm: number | null;
+  past3hPrecipitationMm: number | null;
+  past6hPrecipitationMm: number | null;
+  past24hPrecipitationMm: number | null;
+  forecast3hPrecipitationMm: number | null;
+  forecast6hPrecipitationMm: number | null;
+  forecast24hPrecipitationMm: number | null;
+  maxForecastWindKmh: number | null;
+  maxForecastGustKmh: number | null;
 }
 
 export interface ExternalWeatherEvidence {
   status: 'AVAILABLE' | 'UNAVAILABLE';
   provider: 'Open-Meteo';
+  sourceClass: 'WEATHER_MODEL';
+  synthetic: false;
+  cached?: boolean;
   sourceUrl: string;
   observationTime: string | null;
   retrievalTime: string;
@@ -163,9 +243,96 @@ export interface ExternalWeatherEvidence {
     timezone: string;
   } | null;
   normalizedFacts: ExternalWeatherFacts | null;
+  freshness: 'CURRENT' | 'CACHED' | 'UNKNOWN';
+  limitations: string[];
+}
+
+export type FloodDischargeTrend =
+  | 'RISING'
+  | 'FALLING'
+  | 'STABLE'
+  | 'INSUFFICIENT_DATA';
+
+export interface ExternalFloodFacts {
+  latestDischargeM3s: number | null;
+  previousDischargeM3s: number | null;
+  forecastPeakDischargeM3s: number | null;
+  ensembleMeanM3s: number | null;
+  ensembleMaxM3s: number | null;
+  ensembleMinM3s: number | null;
+  trend: FloodDischargeTrend;
+  units: 'm³/s';
+  modelResolution: string;
+  latestDate: string | null;
+  forecastPeakDate: string | null;
+}
+
+export interface ExternalFloodEvidence {
+  status: 'AVAILABLE' | 'UNAVAILABLE';
+  provider: 'Open-Meteo Flood / GloFAS';
+  sourceClass: 'WEATHER_MODEL';
+  synthetic: false;
+  sourceUrl: string;
+  observationTime: string | null;
+  retrievalTime: string;
+  geographicScope: {
+    latitude: number;
+    longitude: number;
+    pastDays: number;
+    forecastDays: number;
+  } | null;
+  normalizedFacts: ExternalFloodFacts | null;
   freshness: 'CURRENT' | 'UNKNOWN';
   limitations: string[];
 }
+
+export interface GdacsAlertSummary {
+  eventId: string;
+  eventType: string;
+  eventName: string;
+  alertLevel: 'Green' | 'Orange' | 'Red' | string;
+  fromDate: string | null;
+  toDate: string | null;
+  dateModified: string | null;
+  country: string | null;
+  distanceKm: number | null;
+  severityText: string | null;
+  reportUrl: string | null;
+}
+
+export interface ExternalGdacsFacts {
+  alertCount: number;
+  alerts: GdacsAlertSummary[];
+}
+
+export interface ExternalGdacsEvidence {
+  status: 'AVAILABLE' | 'UNAVAILABLE';
+  matchStatus:
+    | 'MATCH_FOUND'
+    | 'NO_MATCHING_ALERT'
+    | 'UNAVAILABLE'
+    | 'INSUFFICIENT_GEOGRAPHIC_INFO';
+  provider: 'GDACS';
+  sourceClass: 'INTERNATIONAL_AUTH';
+  synthetic: false;
+  sourceUrl: string;
+  observationTime: string | null;
+  retrievalTime: string;
+  geographicScope: {
+    latitude: number;
+    longitude: number;
+    country: string;
+    eventTypes: string[];
+  } | null;
+  normalizedFacts: ExternalGdacsFacts | null;
+  freshness: 'CURRENT' | 'UNKNOWN';
+  limitations: string[];
+}
+
+export type SeismicCorrelationTier =
+  | 'STRONG_CORRELATION'
+  | 'POTENTIALLY_RELEVANT'
+  | 'BACKGROUND_HISTORY';
 
 export interface SeismicEventSummary {
   eventId: string;
@@ -174,6 +341,8 @@ export interface SeismicEventSummary {
   time: string;
   distanceKm: number | null;
   depthKm: number | null;
+  hoursBeforeReport: number | null;
+  correlationTier: SeismicCorrelationTier;
 }
 
 export interface ExternalSeismicFacts {
@@ -185,6 +354,8 @@ export interface ExternalSeismicFacts {
 export interface ExternalSeismicEvidence {
   status: 'AVAILABLE' | 'UNAVAILABLE';
   provider: 'USGS Earthquake Hazards Program';
+  sourceClass: 'INTERNATIONAL_AUTH';
+  synthetic: false;
   sourceUrl: string;
   observationTime: string | null;
   retrievalTime: string;
@@ -200,12 +371,58 @@ export interface ExternalSeismicEvidence {
   limitations: string[];
 }
 
+export interface SyntheticSensorReading {
+  sensorId: string;
+  locationLabel: string;
+  barangayName: string;
+  latitude: number;
+  longitude: number;
+  distanceKm: number;
+  observationTime: string;
+  waterLevelMeters: number;
+  rainGaugeMmHr: number | null;
+  unit: string;
+  sensorStatus: 'ONLINE' | 'ALERT_DEMO';
+  illustrativeThresholdMeters: number;
+  illustrativeThresholdLabel: string;
+  sourceClass: 'LOCAL_SENSOR';
+  synthetic: true;
+}
+
+export interface ExternalSyntheticSensorFacts {
+  readingCount: number;
+  readings: SyntheticSensorReading[];
+}
+
+export interface ExternalSyntheticSensorEvidence {
+  status: 'AVAILABLE' | 'UNAVAILABLE';
+  enabled: boolean;
+  provider: 'SANGGA Academic Simulated QC Sensor Feed';
+  sourceClass: 'LOCAL_SENSOR';
+  synthetic: true;
+  sourceUrl: string;
+  observationTime: string | null;
+  retrievalTime: string;
+  geographicScope: {
+    latitude: number;
+    longitude: number;
+    mode: 'ACADEMIC_SIMULATION';
+  } | null;
+  normalizedFacts: ExternalSyntheticSensorFacts | null;
+  freshness: 'SYNTHETIC_FIXTURE';
+  limitations: string[];
+}
+
 export interface ExternalEvidenceBundle {
   status: 'AVAILABLE' | 'PARTIAL_EVIDENCE' | 'UNAVAILABLE';
   sosReportId: number;
   retrievalTime: string;
   weather: ExternalWeatherEvidence;
+  flood: ExternalFloodEvidence;
+  gdacs: ExternalGdacsEvidence;
   seismic: ExternalSeismicEvidence;
+  syntheticSensors: ExternalSyntheticSensorEvidence | null;
+  evidenceItems: NormalizedEvidenceItem[];
   limitations: string[];
 }
 
@@ -287,6 +504,8 @@ export interface RagCitation {
   similarityScore: number;
   embeddingModel: string | null;
   embeddingDimensions: number;
+  matchQuality?: 'STRONG' | 'MODERATE' | 'WEAK';
+  isAcademicAdaptation?: boolean;
 }
 
 export interface RagSearchResult {
@@ -294,6 +513,8 @@ export interface RagSearchResult {
   retrievalMethod: 'ORACLE_VECTOR_COSINE';
   queryEmbeddingModel: string | null;
   queryDimensions: number | null;
+  storedModels?: string[];
+  droppedWeakCount?: number;
   citations: RagCitation[];
   limitations: string[];
   reason?: string;
@@ -328,9 +549,16 @@ export interface AiAssessmentResult {
   advisoryOnly: true;
   modelProvider: string;
   modelName: string;
+  requestedModel?: string;
+  promptVersion?: string;
   assessedAt: string;
   assessment: AiAssessmentPayload | null;
   limitations: string[];
+  usage?: {
+    promptTokens: number | null;
+    completionTokens: number | null;
+    totalTokens: number | null;
+  } | null;
   reason?: string;
 }
 
@@ -400,14 +628,27 @@ export interface BatchEmbeddingResolution {
   reason?: string;
 }
 
+export interface WorkItemLeaseClaim {
+  leaseToken: string;
+  attemptCount?: number;
+  leaseOwner?: string;
+}
+
 export interface ClaimWorkItemInput {
   leaseOwner: string;
+  leaseSeconds: number;
+}
+
+export interface RenewLeaseInput {
+  leaseToken: string;
   leaseSeconds: number;
 }
 
 export interface FailWorkItemInput {
   errorMessage: string;
   retryable: boolean;
+  leaseToken?: string;
+  attemptCount?: number;
 }
 
 export interface RagQueryInput {
@@ -416,6 +657,16 @@ export interface RagQueryInput {
   categoryCode?: KnowledgeCategoryCode;
   topK: number;
   queryText?: string;
+  leaseToken?: string;
+  attemptCount?: number;
+}
+
+export interface DirectFallbackResult {
+  executionMode: 'DIRECT_FALLBACK';
+  deduplicated: boolean;
+  alreadyProcessing?: boolean;
+  workItem: IntelligenceWorkItem;
+  assessment: CompleteAssessmentResult['assessment'] | null;
 }
 
 export interface IntelligenceRepository {
@@ -427,6 +678,16 @@ export interface IntelligenceRepository {
     leaseOwner: string,
     leaseSeconds: number,
   ): Promise<IntelligenceWorkItem | null>;
+  renewWorkItemLease(
+    workItemId: number,
+    leaseToken: string,
+    leaseSeconds: number,
+  ): Promise<IntelligenceWorkItem>;
+  verifyActiveLease(
+    workItemId: number,
+    leaseToken: string,
+    attemptCount?: number,
+  ): Promise<IntelligenceWorkItem>;
   getWorkItemContext(workItemId: number): Promise<IntelligenceWorkContext>;
   getReportCoordinates(sosReportId: number): Promise<{
     sosReportId: number;
@@ -440,21 +701,26 @@ export interface IntelligenceRepository {
   searchKnowledgeVectors(
     queryVector: number[],
     dimensions: number,
+    embeddingModel: string | null,
     categoryCode: KnowledgeCategoryCode | null,
     topK: number,
   ): Promise<{
     citations: RagCitation[];
     embeddedChunkCount: number;
     storedDimensions: number | null;
+    storedModels: string[];
+    droppedWeakCount: number;
   }>;
   completeAssessment(
     workItemId: number,
     input: CompleteAssessmentInput,
+    lease?: WorkItemLeaseClaim,
   ): Promise<CompleteAssessmentResult>;
   failWorkItem(
     workItemId: number,
     errorMessage: string,
     retryable: boolean,
+    lease?: WorkItemLeaseClaim,
   ): Promise<IntelligenceWorkItem>;
   findAssessmentByReportId(
     sosReportId: number,

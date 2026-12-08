@@ -14,8 +14,12 @@ import {
   type FailWorkItemInput,
   type KnowledgeCategoryCode,
   type RagQueryInput,
+  type RenewLeaseInput,
   type UpsertKnowledgeChunkInput,
+  type WorkItemLeaseClaim,
 } from './intelligence.types.js';
+
+export const DEFAULT_EMBEDDING_MODEL = 'nvidia/nemotron-3.5-embed-8b' as const;
 
 export type IntelligenceValidationResult<T> =
   | { success: true; data: T }
@@ -120,6 +124,62 @@ export function validateClaimWorkItemPayload(
     : { success: true, data: { leaseOwner, leaseSeconds } };
 }
 
+export function extractLeaseClaim(
+  body: unknown,
+): WorkItemLeaseClaim | undefined {
+  if (!isPlainObject(body)) return undefined;
+  const leaseToken =
+    typeof body.leaseToken === 'string' && body.leaseToken.trim().length > 0
+      ? body.leaseToken.trim()
+      : undefined;
+  if (!leaseToken) return undefined;
+  const attemptCount =
+    typeof body.attemptCount === 'number' &&
+    Number.isSafeInteger(body.attemptCount) &&
+    body.attemptCount >= 1
+      ? body.attemptCount
+      : undefined;
+  const leaseOwner =
+    typeof body.leaseOwner === 'string' && body.leaseOwner.trim().length > 0
+      ? body.leaseOwner.trim()
+      : undefined;
+  return {
+    leaseToken,
+    ...(attemptCount !== undefined ? { attemptCount } : {}),
+    ...(leaseOwner !== undefined ? { leaseOwner } : {}),
+  };
+}
+
+export function validateRenewLeasePayload(
+  body: unknown,
+): IntelligenceValidationResult<RenewLeaseInput> {
+  if (!isPlainObject(body)) {
+    return { success: false, errors: ['body must be a JSON object'] };
+  }
+  const errors: string[] = [];
+  const leaseToken =
+    typeof body.leaseToken === 'string' ? body.leaseToken.trim() : '';
+  if (!leaseToken || leaseToken.length > 64) {
+    errors.push('leaseToken must be a non-empty string up to 64 characters');
+  }
+  let leaseSeconds = 120;
+  if (body.leaseSeconds !== undefined) {
+    if (
+      typeof body.leaseSeconds !== 'number' ||
+      !Number.isSafeInteger(body.leaseSeconds) ||
+      body.leaseSeconds < 10 ||
+      body.leaseSeconds > 3600
+    ) {
+      errors.push('leaseSeconds must be an integer between 10 and 3600');
+    } else {
+      leaseSeconds = body.leaseSeconds;
+    }
+  }
+  return errors.length > 0
+    ? { success: false, errors }
+    : { success: true, data: { leaseToken, leaseSeconds } };
+}
+
 export function validateFailWorkItemPayload(
   body: unknown,
 ): IntelligenceValidationResult<FailWorkItemInput> {
@@ -139,12 +199,38 @@ export function validateFailWorkItemPayload(
       retryable = body.retryable;
     }
   }
+  let leaseToken: string | undefined;
+  if (body.leaseToken !== undefined && body.leaseToken !== null) {
+    if (
+      typeof body.leaseToken !== 'string' ||
+      body.leaseToken.trim().length === 0 ||
+      body.leaseToken.trim().length > 64
+    ) {
+      errors.push('leaseToken must be a non-empty string up to 64 characters');
+    } else {
+      leaseToken = body.leaseToken.trim();
+    }
+  }
+  let attemptCount: number | undefined;
+  if (body.attemptCount !== undefined && body.attemptCount !== null) {
+    if (
+      typeof body.attemptCount !== 'number' ||
+      !Number.isSafeInteger(body.attemptCount) ||
+      body.attemptCount < 1
+    ) {
+      errors.push('attemptCount must be a positive safe integer');
+    } else {
+      attemptCount = body.attemptCount;
+    }
+  }
   if (errors.length > 0) return { success: false, errors };
   return {
     success: true,
     data: {
       errorMessage: (rawMessage as string).trim().slice(0, 1000),
       retryable,
+      ...(leaseToken !== undefined ? { leaseToken } : {}),
+      ...(attemptCount !== undefined ? { attemptCount } : {}),
     },
   };
 }
@@ -222,6 +308,31 @@ export function validateRagQueryPayload(
     }
   }
 
+  let leaseToken: string | undefined;
+  if (body.leaseToken !== undefined && body.leaseToken !== null) {
+    if (
+      typeof body.leaseToken !== 'string' ||
+      body.leaseToken.trim().length === 0 ||
+      body.leaseToken.trim().length > 64
+    ) {
+      errors.push('leaseToken must be a non-empty string up to 64 characters');
+    } else {
+      leaseToken = body.leaseToken.trim();
+    }
+  }
+  let attemptCount: number | undefined;
+  if (body.attemptCount !== undefined && body.attemptCount !== null) {
+    if (
+      typeof body.attemptCount !== 'number' ||
+      !Number.isSafeInteger(body.attemptCount) ||
+      body.attemptCount < 1
+    ) {
+      errors.push('attemptCount must be a positive safe integer');
+    } else {
+      attemptCount = body.attemptCount;
+    }
+  }
+
   return errors.length > 0
     ? { success: false, errors }
     : {
@@ -232,6 +343,8 @@ export function validateRagQueryPayload(
           ...(categoryCode ? { categoryCode } : {}),
           topK,
           ...(queryText ? { queryText } : {}),
+          ...(leaseToken ? { leaseToken } : {}),
+          ...(attemptCount !== undefined ? { attemptCount } : {}),
         },
       };
 }

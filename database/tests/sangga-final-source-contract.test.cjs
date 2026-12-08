@@ -94,6 +94,8 @@ test('SANGGA migration 004 fails closed in preflight before schema includes and 
 
   assert.match(source.slice(ownerPrompt, versionPrompt), /WHERE\s+VERSION\s*=\s*3/i);
   assert.match(source.slice(ownerPrompt, versionPrompt), /WHERE\s+VERSION\s*=\s*4/i);
+  assert.match(source, /SELECT\s+'INTELLIGENCE_WORK_ITEMS'\s*,\s*15\s+FROM\s+DUAL/i);
+  assert.match(source, /COLUMN_NAME\s*=\s*'LEASE_TOKEN'/i);
   assert.match(source.slice(ledgerInsert), /VALUES\s*\(\s*4\s*,\s*'SANGGA_FINAL_INTEGRATION'/is);
 });
 
@@ -140,6 +142,7 @@ test('Schema 011 defines durable intelligence ledger, assessments, and flexible 
 
   assert.match(source, /CREATE\s+TABLE\s+RESQCITY_APP\.INTELLIGENCE_WORK_ITEMS/i);
   assert.match(source, /WORK_KEY\s+VARCHAR2\(128\s+CHAR\)/i);
+  assert.match(source, /LEASE_TOKEN\s+VARCHAR2\(64\s+CHAR\)/i);
   assert.match(
     source,
     /STATUS_CODE\s+IN\s*\(\s*'PENDING'\s*,\s*'PROCESSING'\s*,\s*'COMPLETED'\s*,\s*'RETRYABLE'\s*,\s*'FAILED'\s*\)/is,
@@ -193,5 +196,6 @@ test('Contract 008 stays read-only, uses local OS auth, and preserves Oracle tim
     (source.match(/TIMESTAMP\(6\) WITH TIME ZONE/gi) ?? []).length >= 10,
     'contract 008 must validate all TIMESTAMP(6) WITH TIME ZONE columns',
   );
+  assert.match(source, /INTELLIGENCE_WORK_ITEMS.*LEASE_TOKEN.*VARCHAR2/i);
   assert.match(source, /EXIT\s+SUCCESS\s+ROLLBACK/i);
 });

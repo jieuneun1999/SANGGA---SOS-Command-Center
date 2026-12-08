@@ -16,6 +16,7 @@ import {
   validateClaimWorkItemPayload,
   validateFailWorkItemPayload,
   validateRagQueryPayload,
+  validateRenewLeasePayload,
   validateUpsertKnowledgePayload,
   type IntelligenceValidationResult,
 } from './intelligence.contract.js';
@@ -66,6 +67,19 @@ export class IntelligenceIntegrationController {
       'Invalid claim payload',
     );
     return this.service.claimWorkItem(input);
+  }
+
+  @Post('work/:workItemId/renew-lease')
+  @HttpCode(HttpStatus.OK)
+  renewLease(@Param('workItemId') workItemId: string, @Body() body: unknown) {
+    const input = requireValid(
+      validateRenewLeasePayload(body),
+      'Invalid renew-lease payload',
+    );
+    return this.service.renewWorkItemLease(
+      requireWorkItemId(workItemId),
+      input,
+    );
   }
 
   @Get('work/:workItemId/context')

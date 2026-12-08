@@ -1073,6 +1073,8 @@ describe('Independent RBAC, Session Revocation, and Citizen Tracking Security (e
       enqueueWorkItem: vi.fn(),
       claimNextWorkItem: vi.fn().mockResolvedValue(null),
       claimSpecificWorkItem: vi.fn().mockResolvedValue(null),
+      renewWorkItemLease: vi.fn(),
+      verifyActiveLease: vi.fn(),
       getWorkItemContext: vi.fn(),
       getReportCoordinates: vi.fn().mockResolvedValue(null),
       upsertKnowledgeChunks: vi.fn(),

@@ -63,8 +63,9 @@ describe('Intelligence HTTP Controllers (machine, staff, and admin)', () => {
     statusCode: 'PROCESSING',
     attemptCount: 1,
     maxAttempts: 5,
+    leaseToken: 'lease-token-10',
     leaseOwner: 'n8n-sangga-worker',
-    leaseExpiresAt: '2026-12-02T06:30:00.000Z',
+    leaseExpiresAt: '2026-12-09T06:30:00.000Z',
     nextRetryAt: null,
     lastError: null,
     correlationId: '11111111-1111-4111-8111-111111111111',
@@ -179,18 +180,39 @@ describe('Intelligence HTTP Controllers (machine, staff, and admin)', () => {
 
     const fetchMock = vi.fn<typeof fetch>(async (input) => {
       const url = typeof input === 'string' ? input : input.toString();
-      if (url.includes('open-meteo.com')) {
+      if (url.includes('flood-api.open-meteo.com')) {
+        return new Response(
+          JSON.stringify({
+            daily: {
+              time: ['2026-12-01', '2026-12-02', '2026-12-03'],
+              river_discharge: [1.1, 1.2, 1.5],
+              river_discharge_mean: [1.1, 1.2, 1.4],
+              river_discharge_max: [1.3, 1.4, 1.9],
+              river_discharge_min: [0.9, 1.0, 1.1],
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (url.includes('api.open-meteo.com')) {
         return new Response(
           JSON.stringify({
             current: {
-              time: '2026-12-02T14:15',
+              time: '2026-12-02T14:00',
               temperature_2m: 27,
               precipitation: 15,
               rain: 15,
               weather_code: 65,
               wind_speed_10m: 30,
+              wind_gusts_10m: 45,
             },
           }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (url.includes('gdacs.org')) {
+        return new Response(
+          JSON.stringify({ type: 'FeatureCollection', features: [] }),
           { status: 200, headers: { 'Content-Type': 'application/json' } },
         );
       }
@@ -212,6 +234,8 @@ describe('Intelligence HTTP Controllers (machine, staff, and admin)', () => {
       }),
       claimNextWorkItem: vi.fn().mockResolvedValue(sampleWorkItem),
       claimSpecificWorkItem: vi.fn().mockResolvedValue(sampleWorkItem),
+      renewWorkItemLease: vi.fn().mockResolvedValue(sampleWorkItem),
+      verifyActiveLease: vi.fn().mockResolvedValue(sampleWorkItem),
       getWorkItemContext: vi.fn().mockResolvedValue(sampleContext),
       getReportCoordinates: vi.fn().mockResolvedValue({
         sosReportId: 101,
@@ -243,10 +267,14 @@ describe('Intelligence HTTP Controllers (machine, staff, and admin)', () => {
             similarityScore: 0.9,
             embeddingModel: 'nvidia/nemotron-3.5-embed-8b',
             embeddingDimensions: 3,
+            matchQuality: 'STRONG',
+            isAcademicAdaptation: false,
           },
         ],
         embeddedChunkCount: 24,
         storedDimensions: 3,
+        storedModels: ['nvidia/nemotron-3.5-embed-8b'],
+        droppedWeakCount: 0,
       }),
       completeAssessment: vi.fn(
         async (workItemId, input): Promise<CompleteAssessmentResult> => ({
