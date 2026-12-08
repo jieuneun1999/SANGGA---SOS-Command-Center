@@ -1,13 +1,13 @@
 {
   "name": "SANGGA — Knowledge Ingestion (NVIDIA Nemotron)",
   "id": "9c5d0f21-4b83-4e6f-ad20-3b9c7f5e2d02",
-  "description": "Fetches the curated Quezon City emergency SOP corpus from NestJS, generates passage embeddings via NVIDIA Nemotron (nvidia/nemotron-3.5-embed-8b), and idempotently upserts chunks and FLOAT32 vectors into Oracle 26ai.",
+  "description": "Fetches the curated Quezon City emergency SOP corpus from NestJS on port 4400 via SANGGA Runtime Config, generates passage embeddings via NVIDIA Nemotron (nvidia/nemotron-3.5-embed-8b), and idempotently upserts chunks and FLOAT32 vectors into Oracle 26ai.",
   "nodes": [
     {
       "parameters": {
-        "content": "### SANGGA — Knowledge Ingestion (NVIDIA Nemotron)\nManual workflow to embed and upsert the 12 curated Quezon City SOP documents into Oracle 26ai (`KNOWLEDGE_DOCUMENTS` and `KNOWLEDGE_CHUNKS`).\nUses your n8n Header Auth (`X-Sangga-Service-Token`) and NVIDIA Bearer Auth credentials.",
-        "height": 160,
-        "width": 380,
+        "content": "### SANGGA — Knowledge Ingestion (NVIDIA Nemotron)\nManual workflow to embed and upsert the 12 curated Quezon City SOP documents into Oracle 26ai (`KNOWLEDGE_DOCUMENTS` and `KNOWLEDGE_CHUNKS`).\nUses `SANGGA Runtime Config` (`http://host.docker.internal:4400`), Header Auth (`X-Sangga-Service-Token`), and NVIDIA Bearer Auth credentials.",
+        "height": 180,
+        "width": 420,
         "color": 4
       },
       "id": "9c5d0f21-0001-4000-8000-000000000001",
@@ -15,8 +15,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        160,
-        80
+        140,
+        60
       ]
     },
     {
@@ -26,14 +26,63 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        180,
+        160,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-api-base-url",
+              "name": "apiBaseUrl",
+              "value": "http://host.docker.internal:4400",
+              "type": "string"
+            },
+            {
+              "id": "cfg-nvidia-embed-model",
+              "name": "nvidiaEmbedModel",
+              "value": "nvidia/nemotron-3.5-embed-8b",
+              "type": "string"
+            },
+            {
+              "id": "cfg-lease-owner",
+              "name": "leaseOwner",
+              "value": "n8n-sangga-worker",
+              "type": "string"
+            },
+            {
+              "id": "cfg-lease-seconds",
+              "name": "leaseSeconds",
+              "value": 120,
+              "type": "number"
+            },
+            {
+              "id": "cfg-top-k",
+              "name": "topK",
+              "value": 5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9c5d0f21-0007-4000-8000-000000000007",
+      "name": "SANGGA Runtime Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        380,
         300
       ]
     },
     {
       "parameters": {
         "method": "GET",
-        "url": "http://host.docker.internal:3000/api/integration/intelligence/knowledge/corpus",
+        "url": "={{ $('SANGGA Runtime Config').first().json.apiBaseUrl + '/api/integration/intelligence/knowledge/corpus' }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendQuery": false,
@@ -53,7 +102,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        420,
+        620,
         300
       ],
       "credentials": {
@@ -77,7 +126,7 @@
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [
-        660,
+        860,
         300
       ]
     },
@@ -92,7 +141,7 @@
         "sendBody": true,
         "contentType": "json",
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ input: [$('Split Out Chunks').item.json.text], model: 'nvidia/nemotron-3.5-embed-8b', input_type: 'passage', encoding_format: 'float', truncate: 'END' }) }}",
+        "jsonBody": "={{ JSON.stringify({ input: [$('Split Out Chunks').item.json.text], model: $('SANGGA Runtime Config').first().json.nvidiaEmbedModel || 'nvidia/nemotron-3.5-embed-8b', input_type: 'passage', encoding_format: 'float', truncate: 'END' }) }}",
         "options": {
           "timeout": 20000,
           "response": {
@@ -107,7 +156,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        900,
+        1100,
         300
       ],
       "credentials": {
@@ -123,7 +172,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://host.docker.internal:3000/api/integration/intelligence/knowledge/upsert",
+        "url": "={{ $('SANGGA Runtime Config').first().json.apiBaseUrl + '/api/integration/intelligence/knowledge/upsert' }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendQuery": false,
@@ -131,7 +180,7 @@
         "sendBody": true,
         "contentType": "json",
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ chunks: [{ documentKey: $('Split Out Chunks').item.json.documentKey, title: $('Split Out Chunks').item.json.title, categoryCode: $('Split Out Chunks').item.json.categoryCode, sourceName: $('Split Out Chunks').item.json.sourceName, sourceUrl: $('Split Out Chunks').item.json.sourceUrl, versionTag: $('Split Out Chunks').item.json.versionTag, documentContentHash: $('Split Out Chunks').item.json.documentContentHash, chunkKey: $('Split Out Chunks').item.json.chunkKey, chunkIndex: $('Split Out Chunks').item.json.chunkIndex, text: $('Split Out Chunks').item.json.text, contentHash: $('Split Out Chunks').item.json.contentHash, embedding: $('NVIDIA Nemotron Embed Passage').item.json.data[0].embedding, embeddingModel: $('NVIDIA Nemotron Embed Passage').item.json.model || 'nvidia/nemotron-3.5-embed-8b' }] }) }}",
+        "jsonBody": "={{ JSON.stringify({ chunks: [{ documentKey: $('Split Out Chunks').item.json.documentKey, title: $('Split Out Chunks').item.json.title, categoryCode: $('Split Out Chunks').item.json.categoryCode, sourceName: $('Split Out Chunks').item.json.sourceName, sourceUrl: $('Split Out Chunks').item.json.sourceUrl, versionTag: $('Split Out Chunks').item.json.versionTag, documentContentHash: $('Split Out Chunks').item.json.documentContentHash, chunkKey: $('Split Out Chunks').item.json.chunkKey, chunkIndex: $('Split Out Chunks').item.json.chunkIndex, text: $('Split Out Chunks').item.json.text, contentHash: $('Split Out Chunks').item.json.contentHash, embedding: $('NVIDIA Nemotron Embed Passage').item.json.data[0].embedding, embeddingModel: $('NVIDIA Nemotron Embed Passage').item.json.model || $('SANGGA Runtime Config').first().json.nvidiaEmbedModel || 'nvidia/nemotron-3.5-embed-8b' }] }) }}",
         "options": {
           "timeout": 15000,
           "response": {
@@ -146,7 +195,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1140,
+        1340,
         300
       ],
       "credentials": {
@@ -162,6 +211,17 @@
   ],
   "connections": {
     "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "SANGGA Runtime Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SANGGA Runtime Config": {
       "main": [
         [
           {

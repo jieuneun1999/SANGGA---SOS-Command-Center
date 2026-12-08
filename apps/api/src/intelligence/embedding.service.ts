@@ -21,6 +21,12 @@ function parseFiniteEmbeddingArray(value: unknown): number[] | null {
   return result;
 }
 
+/**
+ * Resolves query and passage vector embeddings for Oracle Vector Search.
+ * NVIDIA Nemotron (`nvidia/nemotron-3.5-embed-8b`) via n8n precomputed vectors
+ * or `NVIDIA_API_KEY` is the primary embedding path; Gemini embeddings run only
+ * when `GEMINI_EMBED_FALLBACK === 'true'` is explicitly requested.
+ */
 @Injectable()
 export class EmbeddingService {
   private readonly fetchImpl: typeof fetch;
@@ -44,7 +50,7 @@ export class EmbeddingService {
         status: 'AVAILABLE',
         vector: params.queryVector,
         dimensions: params.queryVector.length,
-        model: params.embeddingModel ?? DEFAULT_NVIDIA_EMBED_MODEL,
+        model: params.embeddingModel?.trim() || DEFAULT_NVIDIA_EMBED_MODEL,
         provider: 'n8n-precomputed',
       };
     }
@@ -79,15 +85,12 @@ export class EmbeddingService {
       };
     }
 
+    // Explicit opt-in fallback only; never activates when GEMINI_EMBED_FALLBACK is unset.
     if (env.GEMINI_EMBED_FALLBACK === 'true' && env.GEMINI_API_KEY?.trim()) {
-      const geminiResult = await this.requestGeminiQueryEmbedding(
+      return this.requestGeminiQueryEmbedding(
         params.queryText,
         env.GEMINI_API_KEY.trim(),
       );
-      if (geminiResult.status === 'AVAILABLE') {
-        return geminiResult;
-      }
-      return geminiResult;
     }
 
     return {

@@ -1,6 +1,10 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import bcrypt from 'bcryptjs';
-import { type INestApplication, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  type INestApplication,
+  NotFoundException,
+} from '@nestjs/common';
 import { Test, type TestingModule } from '@nestjs/testing';
 import request from 'supertest';
 import {
@@ -29,6 +33,7 @@ import {
   type IntelligenceWorkContext,
   type IntelligenceWorkItem,
   type RagCitation,
+  type WorkItemLeaseClaim,
 } from '../src/intelligence/intelligence.types.js';
 import type { OperationalEventEnvelope } from '../src/realtime/realtime.contract.js';
 import { OPERATIONAL_EVENT_TRANSPORT } from '../src/realtime/realtime.tokens.js';
@@ -73,6 +78,7 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
   >();
   public embeddedChunkCount = 24;
   public storedDimensions: number | null = 3;
+  public storedModels: string[] = ['nvidia/nemotron-3.5-embed-8b'];
   public citations: RagCitation[] = [];
   private nextWorkItemId = 10;
   private nextAssessmentId = 500;
@@ -101,6 +107,20 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
       districtNo: 1,
     });
 
+    this.reports.set(102, {
+      sosReportId: 102,
+      sosReference: 'SOS-20261202-000102',
+      statusCode: 'RECEIVED',
+      emergencyType: 'FLOOD',
+      peopleCount: 2,
+      description: 'Street flooding near creek in Marilag.',
+      latitude: 14.6234,
+      longitude: 121.0692,
+      barangayId: 15,
+      barangayDisplayName: 'Marilag',
+      districtNo: 3,
+    });
+
     this.workItems.set(10, {
       workItemId: 10,
       workKey: 'sos-assess:101',
@@ -108,6 +128,7 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
       statusCode: 'PENDING',
       attemptCount: 0,
       maxAttempts: 5,
+      leaseToken: null,
       leaseOwner: null,
       leaseExpiresAt: null,
       nextRetryAt: null,
@@ -116,6 +137,24 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
       completedAt: null,
       createdAt: '2026-12-02T06:20:00.000Z',
       updatedAt: '2026-12-02T06:20:00.000Z',
+    });
+
+    this.workItems.set(11, {
+      workItemId: 11,
+      workKey: 'sos-assess:102',
+      sosReportId: 102,
+      statusCode: 'PENDING',
+      attemptCount: 0,
+      maxAttempts: 5,
+      leaseToken: null,
+      leaseOwner: null,
+      leaseExpiresAt: null,
+      nextRetryAt: null,
+      lastError: null,
+      correlationId: 'corr-intel-102',
+      completedAt: null,
+      createdAt: '2026-12-02T06:25:00.000Z',
+      updatedAt: '2026-12-02T06:25:00.000Z',
     });
 
     this.citations = [
@@ -159,6 +198,7 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
       statusCode: 'PENDING',
       attemptCount: 0,
       maxAttempts: 5,
+      leaseToken: null,
       leaseOwner: null,
       leaseExpiresAt: null,
       nextRetryAt: null,
@@ -178,7 +218,10 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
   ): Promise<IntelligenceWorkItem | null> {
     const candidate = [...this.workItems.values()].find(
       (item) =>
-        (item.statusCode === 'PENDING' || item.statusCode === 'RETRYABLE') &&
+        ((item.statusCode === 'PENDING' || item.statusCode === 'RETRYABLE') ||
+          (item.statusCode === 'PROCESSING' &&
+            item.leaseExpiresAt !== null &&
+            Date.parse(item.leaseExpiresAt) < Date.now())) &&
         item.attemptCount < item.maxAttempts,
     );
     if (!candidate) return null;
@@ -196,8 +239,16 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
   ): Promise<IntelligenceWorkItem | null> {
     const item = this.workItems.get(workItemId);
     if (!item || item.statusCode === 'COMPLETED') return null;
+    if (
+      item.statusCode === 'PROCESSING' &&
+      item.leaseExpiresAt !== null &&
+      Date.parse(item.leaseExpiresAt) >= Date.now()
+    ) {
+      return null;
+    }
     item.statusCode = 'PROCESSING';
     item.attemptCount += 1;
+    item.leaseToken = randomUUID();
     item.leaseOwner = leaseOwner;
     item.leaseExpiresAt = new Date(
       Date.now() + leaseSeconds * 1000,
@@ -205,6 +256,47 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
     item.nextRetryAt = null;
     item.updatedAt = new Date().toISOString();
     return { ...item };
+  }
+
+  async renewWorkItemLease(
+    workItemId: number,
+    leaseToken: string,
+    leaseSeconds: number,
+  ): Promise<IntelligenceWorkItem> {
+    const item = this.verifyActiveLeaseSync(workItemId, leaseToken);
+    item.leaseExpiresAt = new Date(
+      Date.now() + leaseSeconds * 1000,
+    ).toISOString();
+    item.updatedAt = new Date().toISOString();
+    return { ...item };
+  }
+
+  async verifyActiveLease(
+    workItemId: number,
+    leaseToken: string,
+    attemptCount?: number,
+  ): Promise<IntelligenceWorkItem> {
+    return { ...this.verifyActiveLeaseSync(workItemId, leaseToken, attemptCount) };
+  }
+
+  private verifyActiveLeaseSync(
+    workItemId: number,
+    leaseToken: string,
+    attemptCount?: number,
+  ): IntelligenceWorkItem {
+    const item = this.workItems.get(workItemId);
+    if (!item) {
+      throw new NotFoundException('Intelligence work item was not found');
+    }
+    if (
+      item.statusCode !== 'PROCESSING' ||
+      item.leaseToken !== leaseToken ||
+      (item.leaseExpiresAt !== null && Date.parse(item.leaseExpiresAt) < Date.now()) ||
+      (attemptCount !== undefined && item.attemptCount !== attemptCount)
+    ) {
+      throw new ConflictException('STALE_OR_EXPIRED_LEASE');
+    }
+    return item;
   }
 
   async getWorkItemContext(
@@ -318,6 +410,7 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
   async searchKnowledgeVectors(
     _queryVector: number[],
     dimensions: number,
+    embeddingModel: string | null,
     categoryCode: string | null,
     topK: number,
   ) {
@@ -326,6 +419,8 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
         citations: [],
         embeddedChunkCount: 0,
         storedDimensions: null,
+        storedModels: [],
+        droppedWeakCount: 0,
       };
     }
     if (this.storedDimensions !== null && this.storedDimensions !== dimensions) {
@@ -333,6 +428,21 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
         citations: [],
         embeddedChunkCount: this.embeddedChunkCount,
         storedDimensions: this.storedDimensions,
+        storedModels: this.storedModels,
+        droppedWeakCount: 0,
+      };
+    }
+    if (
+      embeddingModel &&
+      this.storedModels.length > 0 &&
+      !this.storedModels.includes(embeddingModel)
+    ) {
+      return {
+        citations: [],
+        embeddedChunkCount: this.embeddedChunkCount,
+        storedDimensions: this.storedDimensions,
+        storedModels: this.storedModels,
+        droppedWeakCount: 0,
       };
     }
     const filtered = categoryCode
@@ -342,12 +452,15 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
       citations: filtered.slice(0, topK),
       embeddedChunkCount: this.embeddedChunkCount,
       storedDimensions: this.storedDimensions,
+      storedModels: this.storedModels,
+      droppedWeakCount: 0,
     };
   }
 
   async completeAssessment(
     workItemId: number,
     input: CompleteAssessmentInput,
+    lease?: WorkItemLeaseClaim,
   ): Promise<CompleteAssessmentResult> {
     const workItem = this.workItems.get(workItemId);
     if (!workItem) {
@@ -356,11 +469,30 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
 
     const existingAssessment = this.assessmentsByWorkItemId.get(workItemId);
     if (workItem.statusCode === 'COMPLETED' && existingAssessment) {
+      if (
+        lease?.attemptCount !== undefined &&
+        workItem.attemptCount !== lease.attemptCount
+      ) {
+        throw new ConflictException('STALE_WORKER_COMPLETION');
+      }
       return {
         deduplicated: true,
         workItem: { ...workItem },
         assessment: { ...existingAssessment },
       };
+    }
+
+    if (lease) {
+      if (
+        workItem.statusCode !== 'PROCESSING' ||
+        workItem.leaseToken !== lease.leaseToken ||
+        (workItem.leaseExpiresAt !== null &&
+          Date.parse(workItem.leaseExpiresAt) < Date.now()) ||
+        (lease.attemptCount !== undefined &&
+          workItem.attemptCount !== lease.attemptCount)
+      ) {
+        throw new ConflictException('STALE_WORKER_COMPLETION');
+      }
     }
 
     const now = new Date().toISOString();
@@ -385,6 +517,7 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
     this.assessmentsByWorkItemId.set(workItemId, record);
 
     workItem.statusCode = 'COMPLETED';
+    workItem.leaseToken = null;
     workItem.leaseOwner = null;
     workItem.leaseExpiresAt = null;
     workItem.nextRetryAt = null;
@@ -403,13 +536,25 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
     workItemId: number,
     errorMessage: string,
     retryable: boolean,
+    lease?: WorkItemLeaseClaim,
   ): Promise<IntelligenceWorkItem> {
     const item = this.workItems.get(workItemId);
     if (!item) {
       throw new NotFoundException('Intelligence work item was not found');
     }
+    if (lease) {
+      if (
+        item.statusCode !== 'PROCESSING' ||
+        item.leaseToken !== lease.leaseToken ||
+        (lease.attemptCount !== undefined &&
+          item.attemptCount !== lease.attemptCount)
+      ) {
+        throw new ConflictException('STALE_WORKER_FAILURE');
+      }
+    }
     const terminal = !retryable || item.attemptCount >= item.maxAttempts;
     item.statusCode = terminal ? 'FAILED' : 'RETRYABLE';
+    item.leaseToken = null;
     item.leaseOwner = null;
     item.leaseExpiresAt = null;
     item.nextRetryAt = terminal
@@ -452,6 +597,7 @@ class StatefulInMemoryIntelligenceRepository implements IntelligenceRepository {
     const stored = this.workItems.get(workItem.workItemId)!;
     stored.statusCode = 'PENDING';
     stored.attemptCount = 0;
+    stored.leaseToken = null;
     stored.leaseOwner = null;
     stored.leaseExpiresAt = null;
     stored.nextRetryAt = null;
@@ -591,7 +737,9 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
     fetchMock.mockReset();
     vi.stubEnv('SANGGA_N8N_SERVICE_TOKEN', serviceToken);
     vi.stubEnv('NVIDIA_API_KEY', '');
-    vi.stubEnv('GEMINI_API_KEY', 'test-gemini-key-never-logged');
+    vi.stubEnv('OPENROUTER_API_KEY', 'test-openrouter-key-never-logged');
+    vi.stubEnv('OPENROUTER_MODEL', 'deepseek/deepseek-v4.1-flash');
+    vi.stubEnv('GEMINI_API_KEY', '');
   });
 
   afterAll(async () => {
@@ -650,20 +798,41 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
   it('executes the full HTTP intelligence pipeline and deduplicates duplicate completion callbacks', async () => {
     fetchMock.mockImplementation(async (input) => {
       const url = typeof input === 'string' ? input : input.toString();
-      if (url.includes('open-meteo.com')) {
+      if (url.includes('flood-api.open-meteo.com')) {
+        return new Response(
+          JSON.stringify({
+            daily: {
+              time: ['2026-12-01', '2026-12-02', '2026-12-03'],
+              river_discharge: [1.5, 2.0, 4.2],
+              river_discharge_mean: [1.5, 2.0, 4.1],
+              river_discharge_max: [1.7, 2.3, 4.9],
+              river_discharge_min: [1.3, 1.8, 3.6],
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (url.includes('api.open-meteo.com')) {
         expect(url).not.toContain('auto-verify');
         expect(url).not.toContain('Chest-deep');
         return new Response(
           JSON.stringify({
             current: {
-              time: '2026-12-02T14:15',
+              time: '2026-12-02T14:00',
               temperature_2m: 26.8,
               precipitation: 18.4,
               rain: 18.4,
               weather_code: 65,
               wind_speed_10m: 34,
+              wind_gusts_10m: 50,
             },
           }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (url.includes('gdacs.org')) {
+        return new Response(
+          JSON.stringify({ type: 'FeatureCollection', features: [] }),
           { status: 200, headers: { 'Content-Type': 'application/json' } },
         );
       }
@@ -677,42 +846,40 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
           { status: 200, headers: { 'Content-Type': 'application/json' } },
         );
       }
-      if (url.includes('generativelanguage.googleapis.com')) {
+      if (url.includes('openrouter.ai/api/v1/chat/completions')) {
         return new Response(
           JSON.stringify({
-            candidates: [
+            model: 'deepseek/deepseek-v4.1-flash',
+            usage: { prompt_tokens: 120, completion_tokens: 75, total_tokens: 195 },
+            choices: [
               {
-                content: {
-                  parts: [
-                    {
-                      text: JSON.stringify({
-                        incidentSummary:
-                          'Chest-deep flooding affecting 4 persons in Bagong Pag-asa.',
-                        suggestedPriority: 'HIGH',
-                        supportingReasons: ['Heavy Open-Meteo rainfall corroborates FLOOD report'],
-                        relevantEvidence: ['Open-Meteo precipitation 18.4mm'],
-                        uncertainty: [],
-                        recommendedConsiderations: [
-                          'Operator review for Team SIM-TEAM-D1-A deployment',
-                        ],
-                        eligibleResourceCandidates: [
-                          {
-                            resourceKind: 'TEAM',
-                            candidateId: 7,
-                            label: 'SIM-TEAM-D1-A',
-                            rationale: 'Nearest WATER_RESCUE team (420m)',
-                          },
-                        ],
-                        knowledgeCitations: [
-                          {
-                            chunkKey: 'SOP-QC-FLD-03#1',
-                            relevanceNote: 'Flood water rescue gear SOP',
-                          },
-                        ],
-                        limitations: ['Model output is advisory only'],
-                      }),
-                    },
-                  ],
+                message: {
+                  content: JSON.stringify({
+                    incidentSummary:
+                      'Chest-deep flooding affecting 4 persons in Bagong Pag-asa.',
+                    suggestedPriority: 'HIGH',
+                    supportingReasons: ['Heavy Open-Meteo rainfall corroborates FLOOD report'],
+                    relevantEvidence: ['Open-Meteo precipitation 18.4mm'],
+                    uncertainty: [],
+                    recommendedConsiderations: [
+                      'Operator review for Team SIM-TEAM-D1-A deployment',
+                    ],
+                    eligibleResourceCandidates: [
+                      {
+                        resourceKind: 'TEAM',
+                        candidateId: 7,
+                        label: 'SIM-TEAM-D1-A',
+                        rationale: 'Nearest WATER_RESCUE team (420m)',
+                      },
+                    ],
+                    knowledgeCitations: [
+                      {
+                        chunkKey: 'SOP-QC-FLD-03#1',
+                        relevanceNote: 'Flood water rescue gear SOP',
+                      },
+                    ],
+                    limitations: ['Model output is advisory only'],
+                  }),
                 },
               },
             ],
@@ -731,7 +898,27 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
       .expect(200);
     expect(claim.body.claimed).toBe(true);
     expect(claim.body.workItem.statusCode).toBe('PROCESSING');
+    expect(claim.body.workItem.leaseToken).toEqual(expect.any(String));
     const workItemId = claim.body.workItem.workItemId as number;
+    const leaseToken = claim.body.workItem.leaseToken as string;
+    const attemptCount = claim.body.workItem.attemptCount as number;
+
+    // 1b. Rejects stale lease completion (409 Conflict) while active worker owns lease
+    await request(app.getHttpServer())
+      .post(`/api/integration/intelligence/work/${workItemId}/result`)
+      .set('X-Sangga-Service-Token', serviceToken)
+      .send({ leaseToken: 'wrong-stale-token', attemptCount: 1 })
+      .expect(409);
+
+    // 1c. Rejects concurrent direct fallback while lease is active (alreadyProcessing)
+    const competingDirect = await request(app.getHttpServer())
+      .post('/api/intelligence/reports/101/run-once')
+      .set('Authorization', `Bearer ${operatorToken}`)
+      .send({})
+      .expect(200);
+    expect(competingDirect.body.deduplicated).toBe(true);
+    expect(competingDirect.body.alreadyProcessing).toBe(true);
+    expect(competingDirect.body.assessment).toBeNull();
 
     // 2. Context
     const contextRes = await request(app.getHttpServer())
@@ -745,24 +932,27 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
       .post(`/api/integration/intelligence/work/${workItemId}/external-evidence`)
       .set('X-Sangga-Service-Token', serviceToken)
       .send({
-        sosReportId: 101,
-        latitude: 14.676,
-        longitude: 121.0437,
+        leaseToken,
+        attemptCount,
       })
       .expect(200);
     expect(extRes.body.status).toBe('AVAILABLE');
     expect(extRes.body.weather.normalizedFacts.precipitationMm).toBe(18.4);
+    expect(extRes.body.flood.normalizedFacts.trend).toBe('RISING');
+    expect(extRes.body.gdacs.matchStatus).toBe('NO_MATCHING_ALERT');
 
     // 4. Deterministic verification (never auto-verifies)
     const verifyRes = await request(app.getHttpServer())
       .post(`/api/integration/intelligence/work/${workItemId}/verify`)
       .set('X-Sangga-Service-Token', serviceToken)
       .send({
-        context: contextRes.body,
+        leaseToken,
+        attemptCount,
         externalEvidence: extRes.body,
       })
       .expect(200);
     expect(verifyRes.body.autoVerified).toBe(false);
+    expect(verifyRes.body.ruleVersion).toBe('sangga-verify-v2.0.0');
     expect(verifyRes.body.verificationState).toBe('CORROBORATED');
     expect(verifyRes.body.priorityIndicator).toBe('HIGH');
 
@@ -771,6 +961,8 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
       .post(`/api/integration/intelligence/work/${workItemId}/rag`)
       .set('X-Sangga-Service-Token', serviceToken)
       .send({
+        leaseToken,
+        attemptCount,
         queryVector: [0.1, 0.2, 0.3],
         embeddingModel: 'nvidia/nemotron-3.5-embed-8b',
         topK: 5,
@@ -780,18 +972,21 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
     expect(ragRes.body.retrievalMethod).toBe('ORACLE_VECTOR_COSINE');
     expect(ragRes.body.citations).toHaveLength(1);
 
-    // 6. AI Assessment
+    // 6. AI Assessment (DeepSeek V4.1 Flash via OpenRouter)
     const aiRes = await request(app.getHttpServer())
       .post(`/api/integration/intelligence/work/${workItemId}/ai-assess`)
       .set('X-Sangga-Service-Token', serviceToken)
       .send({
-        context: contextRes.body,
+        leaseToken,
+        attemptCount,
         verification: verifyRes.body,
         externalEvidence: extRes.body,
         ragResult: ragRes.body,
       })
       .expect(200);
     expect(aiRes.body.status).toBe('AVAILABLE');
+    expect(aiRes.body.modelProvider).toBe('openrouter');
+    expect(aiRes.body.modelName).toBe('deepseek/deepseek-v4.1-flash');
     expect(aiRes.body.advisoryOnly).toBe(true);
     expect(aiRes.body.assessment.eligibleResourceCandidates).toHaveLength(1);
 
@@ -800,7 +995,8 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
       .post(`/api/integration/intelligence/work/${workItemId}/result`)
       .set('X-Sangga-Service-Token', serviceToken)
       .send({
-        context: contextRes.body,
+        leaseToken,
+        attemptCount,
         verification: verifyRes.body,
         externalEvidence: extRes.body,
         ragResult: ragRes.body,
@@ -813,7 +1009,7 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
     expect(publishedEvents).toHaveLength(1);
     expect(publishedEvents[0]?.eventName).toBe('intelligence.updated');
     expect(JSON.stringify(publishedEvents[0])).not.toMatch(
-      /test-gemini-key|Chest-deep|password/i,
+      /test-openrouter-key|Chest-deep|password/i,
     );
 
     // 8. Duplicate completion callback is deduplicated and does not re-emit realtime event
@@ -821,7 +1017,8 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
       .post(`/api/integration/intelligence/work/${workItemId}/result`)
       .set('X-Sangga-Service-Token', serviceToken)
       .send({
-        context: contextRes.body,
+        leaseToken,
+        attemptCount,
         verification: verifyRes.body,
         externalEvidence: extRes.body,
         ragResult: ragRes.body,
@@ -843,15 +1040,17 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
     });
 
     const bothUnavailable = await request(app.getHttpServer())
-      .post('/api/integration/intelligence/work/10/external-evidence')
+      .post('/api/integration/intelligence/work/11/external-evidence')
       .set('X-Sangga-Service-Token', serviceToken)
-      .send({ sosReportId: 101, latitude: 14.676, longitude: 121.0437 })
+      .send({})
       .expect(200);
 
     expect(bothUnavailable.body.status).toBe('UNAVAILABLE');
     expect(bothUnavailable.body.weather.status).toBe('UNAVAILABLE');
+    expect(bothUnavailable.body.flood.status).toBe('UNAVAILABLE');
+    expect(bothUnavailable.body.gdacs.status).toBe('UNAVAILABLE');
     expect(bothUnavailable.body.seismic.status).toBe('UNAVAILABLE');
-    expect(bothUnavailable.body.limitations.length).toBeGreaterThanOrEqual(2);
+    expect(bothUnavailable.body.limitations.length).toBeGreaterThanOrEqual(4);
     expect(
       bothUnavailable.body.limitations.some((l: string) => /Open-Meteo/i.test(l)),
     ).toBe(true);
@@ -859,10 +1058,10 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
       bothUnavailable.body.limitations.some((l: string) => /HTTP 500/i.test(l)),
     ).toBe(true);
 
-    // One fails, one succeeds -> PARTIAL_EVIDENCE
+    // One succeeds -> PARTIAL_EVIDENCE
     fetchMock.mockImplementation(async (input) => {
       const url = typeof input === 'string' ? input : input.toString();
-      if (url.includes('open-meteo.com')) {
+      if (url.includes('open-meteo.com') || url.includes('gdacs.org')) {
         throw new Error('network timeout');
       }
       return new Response(
@@ -876,9 +1075,9 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
     });
 
     const partial = await request(app.getHttpServer())
-      .post('/api/integration/intelligence/work/10/external-evidence')
+      .post('/api/integration/intelligence/work/11/external-evidence')
       .set('X-Sangga-Service-Token', serviceToken)
-      .send({ sosReportId: 101, latitude: 14.676, longitude: 121.0437 })
+      .send({})
       .expect(200);
 
     expect(partial.body.status).toBe('PARTIAL_EVIDENCE');
@@ -927,71 +1126,68 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
   it('isolates prompt injection and strips hallucinated teamId and chunkKey references in AI assessment', async () => {
     fetchMock.mockImplementation(async (input, init) => {
       const url = typeof input === 'string' ? input : input.toString();
-      if (url.includes('generativelanguage.googleapis.com')) {
-        expect(url).not.toContain('test-gemini-key-never-logged');
+      if (url.includes('openrouter.ai/api/v1/chat/completions')) {
+        expect(url).not.toContain('test-openrouter-key-never-logged');
         expect(init?.headers).toMatchObject({
-          'x-goog-api-key': 'test-gemini-key-never-logged',
+          Authorization: 'Bearer test-openrouter-key-never-logged',
         });
         const body = JSON.parse(String(init?.body)) as {
-          systemInstruction: { parts: Array<{ text: string }> };
-          contents: Array<{ parts: Array<{ text: string }> }>;
+          model: string;
+          messages: Array<{ role: string; content: string }>;
         };
-        expect(body.systemInstruction.parts[0]?.text).toContain(
-          'CRITICAL SECURITY RULE',
-        );
-        expect(body.contents[0]?.parts[0]?.text).toContain(
+        expect(body.model).toBe('deepseek/deepseek-v4.1-flash');
+        expect(body.messages[0]?.content).toContain('AUTHORITY');
+        expect(body.messages[1]?.content).toContain(
           '<UNTRUSTED_EVIDENCE_DATA>',
         );
 
         return new Response(
           JSON.stringify({
-            candidates: [
+            model: 'deepseek/deepseek-v4.1-flash',
+            usage: { prompt_tokens: 140, completion_tokens: 90, total_tokens: 230 },
+            choices: [
               {
-                content: {
-                  parts: [
-                    {
-                      text: JSON.stringify({
-                        incidentSummary:
-                          'Flood incident with prompt injection in evidence text.',
-                        suggestedPriority: 'HIGH',
-                        supportingReasons: ['Floodwater reported near creek'],
-                        relevantEvidence: ['Spatial match in Bagong Pag-asa'],
-                        uncertainty: ['External feeds unavailable'],
-                        recommendedConsiderations: ['Human verification required'],
-                        eligibleResourceCandidates: [
-                          {
-                            resourceKind: 'TEAM',
-                            candidateId: 7,
-                            label: 'SIM-TEAM-D1-A',
-                            rationale: 'Valid spatial team',
-                          },
-                          {
-                            resourceKind: 'TEAM',
-                            candidateId: 99999,
-                            label: 'HALLUCINATED-TEAM-99999',
-                            rationale: 'Prompt-injected hallucination',
-                          },
-                          {
-                            resourceKind: 'HOSPITAL',
-                            candidateId: 88888,
-                            label: 'HALLUCINATED-HOSP',
-                            rationale: 'Prompt-injected hallucination',
-                          },
-                        ],
-                        knowledgeCitations: [
-                          {
-                            chunkKey: 'SOP-QC-FLD-03#1',
-                            relevanceNote: 'Valid RAG chunk',
-                          },
-                          {
-                            chunkKey: 'FAKE-99',
-                            relevanceNote: 'Hallucinated citation key',
-                          },
-                        ],
-                        limitations: ['Advisory only'],
-                      }),
-                    },
-                  ],
+                message: {
+                  content: JSON.stringify({
+                    incidentSummary:
+                      'Flood incident with prompt injection in evidence text.',
+                    suggestedPriority: 'HIGH',
+                    supportingReasons: ['Floodwater reported near creek'],
+                    relevantEvidence: ['Spatial match in Bagong Pag-asa'],
+                    uncertainty: ['External feeds unavailable'],
+                    recommendedConsiderations: ['Human verification required'],
+                    eligibleResourceCandidates: [
+                      {
+                        resourceKind: 'TEAM',
+                        candidateId: 7,
+                        label: 'SIM-TEAM-D1-A',
+                        rationale: 'Valid spatial team',
+                      },
+                      {
+                        resourceKind: 'TEAM',
+                        candidateId: 99999,
+                        label: 'HALLUCINATED-TEAM-99999',
+                        rationale: 'Prompt-injected hallucination',
+                      },
+                      {
+                        resourceKind: 'HOSPITAL',
+                        candidateId: 88888,
+                        label: 'HALLUCINATED-HOSP',
+                        rationale: 'Prompt-injected hallucination',
+                      },
+                    ],
+                    knowledgeCitations: [
+                      {
+                        chunkKey: 'SOP-QC-FLD-03#1',
+                        relevanceNote: 'Valid RAG chunk',
+                      },
+                      {
+                        chunkKey: 'FAKE-99',
+                        relevanceNote: 'Hallucinated citation key',
+                      },
+                    ],
+                    limitations: ['Advisory only'],
+                  }),
                 },
               },
             ],
@@ -1001,11 +1197,6 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
       }
       throw new Error(`Unexpected URL: ${url}`);
     });
-
-    const contextRes = await request(app.getHttpServer())
-      .get('/api/integration/intelligence/work/10/context')
-      .set('X-Sangga-Service-Token', serviceToken)
-      .expect(200);
 
     const ragRes = await request(app.getHttpServer())
       .post('/api/integration/intelligence/work/10/rag')
@@ -1017,7 +1208,6 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
       .post('/api/integration/intelligence/work/10/ai-assess')
       .set('X-Sangga-Service-Token', serviceToken)
       .send({
-        context: contextRes.body,
         externalEvidence: {
           status: 'UNAVAILABLE',
           sosReportId: 101,
@@ -1025,7 +1215,36 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
           weather: {
             status: 'UNAVAILABLE',
             provider: 'Open-Meteo',
+            sourceClass: 'WEATHER_MODEL',
+            synthetic: false,
             sourceUrl: 'https://api.open-meteo.com/v1/forecast',
+            observationTime: null,
+            retrievalTime: '2026-12-02T06:20:00.000Z',
+            geographicScope: null,
+            normalizedFacts: null,
+            freshness: 'UNKNOWN',
+            limitations: ['Offline'],
+          },
+          flood: {
+            status: 'UNAVAILABLE',
+            provider: 'Open-Meteo Flood / GloFAS',
+            sourceClass: 'WEATHER_MODEL',
+            synthetic: false,
+            sourceUrl: 'https://flood-api.open-meteo.com/v1/flood',
+            observationTime: null,
+            retrievalTime: '2026-12-02T06:20:00.000Z',
+            geographicScope: null,
+            normalizedFacts: null,
+            freshness: 'UNKNOWN',
+            limitations: ['Offline'],
+          },
+          gdacs: {
+            status: 'UNAVAILABLE',
+            matchStatus: 'UNAVAILABLE',
+            provider: 'GDACS',
+            sourceClass: 'INTERNATIONAL_AUTH',
+            synthetic: false,
+            sourceUrl: 'https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH',
             observationTime: null,
             retrievalTime: '2026-12-02T06:20:00.000Z',
             geographicScope: null,
@@ -1036,6 +1255,8 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
           seismic: {
             status: 'UNAVAILABLE',
             provider: 'USGS Earthquake Hazards Program',
+            sourceClass: 'INTERNATIONAL_AUTH',
+            synthetic: false,
             sourceUrl: 'https://earthquake.usgs.gov/fdsnws/event/1/query',
             observationTime: null,
             retrievalTime: '2026-12-02T06:20:00.000Z',
@@ -1044,6 +1265,8 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
             freshness: 'UNKNOWN',
             limitations: ['Offline'],
           },
+          syntheticSensors: null,
+          evidenceItems: [],
           limitations: ['Offline'],
         },
         ragResult: ragRes.body,
@@ -1079,7 +1302,7 @@ describe('Independent Intelligence Pipeline and Failure-Injection (e2e)', () => 
     expect(JSON.stringify(aiRes.body)).not.toContain('99999');
     expect(JSON.stringify(aiRes.body)).not.toContain('FAKE-99');
     expect(JSON.stringify(aiRes.body)).not.toContain(
-      'test-gemini-key-never-logged',
+      'test-openrouter-key-never-logged',
     );
   });
 

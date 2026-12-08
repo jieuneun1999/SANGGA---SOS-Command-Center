@@ -219,13 +219,17 @@ $envNames = @(
   'RESQCITY_JWT_SECRET',
   'RESQCITY_TRACKING_SECRET',
   'SANGGA_N8N_SERVICE_TOKEN',
-  'GEMINI_API_KEY',
-  'NVIDIA_API_KEY'
+  'OPENROUTER_API_KEY',
+  'OPENROUTER_MODEL',
+  'OPENROUTER_BASE_URL',
+  'NVIDIA_API_KEY',
+  'NVIDIA_EMBED_MODEL',
+  'SANGGA_ENABLE_SYNTHETIC_SENSORS'
 )
 foreach ($name in $envNames) {
   $val = [Environment]::GetEnvironmentVariable($name, 'Process')
   $state = if ([string]::IsNullOrWhiteSpace($val)) { 'UNSET' } else { 'SET' }
-  Write-Host ("env {0,-26}: {1}" -f $name, $state)
+  Write-Host ("env {0,-32}: {1}" -f $name, $state)
 }
 
 Write-Section '2. Port & Windows Reserved Range Check'
@@ -242,8 +246,8 @@ foreach ($pair in @(
     Write-Warning "Port $($pair.Port) falls in Windows reserved TCP range (e.g. 2926-3225). Prefer ports >= 4400."
   }
 }
-if ($ApiPort -ne 3000) {
-  Write-Host "Note: n8n workflows default to http://host.docker.internal:3000; update workflow URL or bind API on a non-reserved port if using n8n." -ForegroundColor Yellow
+if ($ApiPort -ne 4400) {
+  Write-Host "Note: n8n SANGGA Runtime Config defaults to http://host.docker.internal:4400; update SANGGA Runtime Config if binding API on port $ApiPort." -ForegroundColor Yellow
 }
 
 Write-Section '3. Docker, Oracle 26ai & n8n Non-Destructive Health'
@@ -357,11 +361,12 @@ if ($CheckOnly -and -not $StartServices) {
   $ccProbe = Invoke-HttpProbe -Url "http://127.0.0.1:$CommandCenterPort" -TimeoutSeconds 2
   $mobProbe = Invoke-HttpProbe -Url "http://127.0.0.1:$MobilePort" -TimeoutSeconds 2
 
-  Write-Host ("API /health                : {0}" -f ($(if ($apiHealth.Reachable) { "HTTP $($apiHealth.StatusCode)" } else { 'STOPPED' })))
-  Write-Host ("API /oracle/health         : {0}" -f ($(if ($apiOracle.Reachable) { "HTTP $($apiOracle.StatusCode)" } else { 'UNAVAILABLE' })))
-  Write-Host ("API /api/public/facilities : {0}" -f ($(if ($apiPublic.Reachable) { "HTTP $($apiPublic.StatusCode)" } else { 'STOPPED' })))
+  Write-Host ("API /health                : {0}" -f ($(if ($apiHealth.Reachable) { "HTTP $($apiHealth.StatusCode) (http://127.0.0.1:$ApiPort/health)" } else { 'STOPPED' })))
+  Write-Host ("API /oracle/health         : {0}" -f ($(if ($apiOracle.Reachable) { "HTTP $($apiOracle.StatusCode) (http://127.0.0.1:$ApiPort/oracle/health)" } else { 'UNAVAILABLE' })))
+  Write-Host ("API /api/public/facilities : {0}" -f ($(if ($apiPublic.Reachable) { "HTTP $($apiPublic.StatusCode) (http://127.0.0.1:$ApiPort/api/public/facilities)" } else { 'STOPPED' })))
   Write-Host ("Command Center             : {0}" -f ($(if ($ccProbe.Reachable) { "HTTP $($ccProbe.StatusCode) (http://127.0.0.1:$CommandCenterPort)" } else { 'STOPPED' })))
   Write-Host ("Mobile Web                 : {0}" -f ($(if ($mobProbe.Reachable) { "HTTP $($mobProbe.StatusCode) (http://127.0.0.1:$MobilePort)" } else { 'STOPPED' })))
+  Write-Host ("n8n Editor /healthz        : {0}" -f ($(if ($n8nHealth.Reachable) { "HTTP $($n8nHealth.StatusCode) (http://127.0.0.1:15679/)" } else { 'STOPPED' })))
   Write-Host ''
   Write-Host 'Run with -StartServices to build (unless -SkipBuild) and start API, Command Center, and Mobile Web.'
   exit 0
@@ -518,6 +523,7 @@ $finalOracleHealth = Invoke-HttpProbe -Url "$apiUrl/oracle/health" -TimeoutSecon
 $finalPublicFacilities = Invoke-HttpProbe -Url "$apiUrl/api/public/facilities" -TimeoutSeconds 3
 $finalCc = Invoke-HttpProbe -Url $ccUrl -TimeoutSeconds 3
 $finalMob = Invoke-HttpProbe -Url $mobileUrl -TimeoutSeconds 3
+$finalN8n = Invoke-HttpProbe -Url 'http://127.0.0.1:15679/healthz' -TimeoutSeconds 3
 $lanIp = Get-PrimaryLanIpv4
 
 Write-Host "API Health        : $apiUrl/health -> $(if ($finalApiHealth.Reachable) { "HTTP $($finalApiHealth.StatusCode)" } else { 'UNAVAILABLE' })"
@@ -525,7 +531,8 @@ Write-Host "Oracle Health     : $apiUrl/oracle/health -> $(if ($finalOracleHealt
 Write-Host "Public Facilities : $apiUrl/api/public/facilities -> $(if ($finalPublicFacilities.Reachable) { "HTTP $($finalPublicFacilities.StatusCode)" } else { 'UNAVAILABLE' })"
 Write-Host "Command Center    : $ccUrl -> $(if ($finalCc.Reachable) { "HTTP $($finalCc.StatusCode)" } else { 'UNAVAILABLE' })"
 Write-Host "Mobile Web        : $mobileUrl -> $(if ($finalMob.Reachable) { "HTTP $($finalMob.StatusCode)" } else { 'UNAVAILABLE' })"
-Write-Host "n8n Editor        : http://127.0.0.1:15679/ -> $(if ($n8nHealth.Reachable) { "HTTP $($n8nHealth.StatusCode)" } else { 'STOPPED' })"
+Write-Host "n8n Editor        : http://127.0.0.1:15679/ -> $(if ($finalN8n.Reachable) { "HTTP $($finalN8n.StatusCode)" } else { 'STOPPED' })"
+Write-Host "n8n API Base URL  : http://host.docker.internal:$ApiPort"
 Write-Host ''
 Write-Host "Metro LAN Hint (physical Expo Go device):"
 Write-Host "  `$env:EXPO_PUBLIC_API_URL = `"http://${lanIp}:${ApiPort}`""

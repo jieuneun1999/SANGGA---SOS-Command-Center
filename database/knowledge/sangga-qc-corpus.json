@@ -1,5 +1,5 @@
 {
-  "corpusVersion": "sangga-qc-corpus-v1.0.0",
+  "corpusVersion": "sangga-qc-corpus-v1.1.0",
   "jurisdiction": "Quezon City, Metro Manila, Philippines",
   "documents": [
     {
@@ -126,14 +126,14 @@
       "documentKey": "SOP-QC-DSP-07",
       "title": "Human-Supervised Dispatch Authorization and Resource Eligibility SOP",
       "categoryCode": "GENERAL",
-      "sourceName": "ResQCity SANGGA Governance and Command Center SOP",
+      "sourceName": "ResQCity SANGGA Governance and Command Center SOP (Academic Adaptation)",
       "sourceUrl": "https://quezoncity.gov.ph/",
-      "versionTag": "1.0.0",
+      "versionTag": "1.1.0",
       "chunks": [
         {
           "chunkKey": "SOP-QC-DSP-07#1",
           "chunkIndex": 0,
-          "text": "All deterministic verification rules, external hazard feeds, Oracle Vector RAG citations, and Gemini AI situation summaries are strictly advisory. Neither n8n workflows nor AI models may auto-verify an SOS report, auto-create or escalate an incident, auto-approve a dispatch, or reserve inventory. Human operators (OPERATOR or ADMIN) retain sole authority to acknowledge SOS reports, link incidents, and approve dispatches."
+          "text": "All deterministic verification rules, external hazard feeds, Oracle Vector RAG citations, and advisory AI situation summaries (DeepSeek V4.1 Flash via OpenRouter) are strictly advisory. Neither n8n workflows nor AI models may auto-verify an SOS report, auto-create or escalate an incident, auto-approve a dispatch, or reserve inventory. Human operators (OPERATOR or ADMIN) retain sole authority to acknowledge SOS reports, link incidents, and approve dispatches."
         },
         {
           "chunkKey": "SOP-QC-DSP-07#2",
@@ -206,9 +206,9 @@
       "documentKey": "SOP-QC-COM-11",
       "title": "Communication Outage, Degraded Network, and Offline SOS Continuity SOP",
       "categoryCode": "GENERAL",
-      "sourceName": "ResQCity SANGGA Resilient Dispatch & Comms Continuity SOP",
+      "sourceName": "ResQCity SANGGA Resilient Dispatch & Comms Continuity SOP (Academic Adaptation)",
       "sourceUrl": "https://quezoncity.gov.ph/",
-      "versionTag": "1.0.0",
+      "versionTag": "1.1.0",
       "chunks": [
         {
           "chunkKey": "SOP-QC-COM-11#1",
@@ -218,7 +218,7 @@
         {
           "chunkKey": "SOP-QC-COM-11#2",
           "chunkIndex": 1,
-          "text": "When primary cellular data links degrade in an affected barangay, deploy responders holding COMMUNICATIONS capability and Handheld Radio units to establish VHF/UHF relay coverage between the incident site, Barangay Hall action desk, and the Quezon City Command Center. Keep core SOS persistence and dispatch operations running locally even if external weather APIs, n8n, or Gemini AI services are unreachable."
+          "text": "When primary cellular data links degrade in an affected barangay, deploy responders holding COMMUNICATIONS capability and Handheld Radio units to establish VHF/UHF relay coverage between the incident site, Barangay Hall action desk, and the Quezon City Command Center. Keep core SOS persistence and dispatch operations running locally even if external weather APIs, n8n, or advisory AI services (DeepSeek V4.1 Flash via OpenRouter) are unreachable."
         }
       ]
     },
