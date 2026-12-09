@@ -25,6 +25,30 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $pidStatePath = Join-Path $env:TEMP 'sangga-demo-pids.json'
 $logDir = Join-Path $env:TEMP 'sangga-demo-logs'
 
+function Import-LocalApiEnv {
+  $envFile = Join-Path $repoRoot 'apps/api/.env'
+  if (-not (Test-Path $envFile)) { return }
+  foreach ($rawLine in (Get-Content -Path $envFile -Encoding UTF8)) {
+    $line = $rawLine.Trim()
+    if (-not $line -or $line.StartsWith('#')) { continue }
+    $eqIndex = $line.IndexOf('=')
+    if ($eqIndex -le 0) { continue }
+    $key = $line.Substring(0, $eqIndex).Trim()
+    if (-not $key) { continue }
+    $existing = [Environment]::GetEnvironmentVariable($key, 'Process')
+    if (-not [string]::IsNullOrWhiteSpace($existing)) { continue }
+    $value = $line.Substring($eqIndex + 1).Trim()
+    if (($value.StartsWith('"') -and $value.EndsWith('"')) -or ($value.StartsWith("'") -and $value.EndsWith("'"))) {
+      $value = $value.Substring(1, $value.Length - 2)
+    }
+    if (-not [string]::IsNullOrWhiteSpace($value)) {
+      [Environment]::SetEnvironmentVariable($key, $value, 'Process')
+    }
+  }
+}
+
+Import-LocalApiEnv
+
 function Write-Section([string]$Title) {
   Write-Host ''
   Write-Host "=== $Title ===" -ForegroundColor Cyan
@@ -256,7 +280,7 @@ $oracleRunning = $false
 $n8nRunning = $false
 
 if ($hasDocker) {
-  $dockerInfo = Invoke-BoundedExternal -FilePath 'docker' -ArgumentList @('info', '--format', '{{.ServerVersion}}') -TimeoutMs 5000
+  $dockerInfo = Invoke-BoundedExternal -FilePath 'docker' -ArgumentList @('version', '--format', '{{.Server.Version}}') -TimeoutMs 10000
   if (-not $dockerInfo.TimedOut -and $dockerInfo.ExitCode -eq 0) {
     $dockerUp = $true
     Write-Host "Docker daemon : RUNNING (server $($dockerInfo.StdOut))"
@@ -342,8 +366,15 @@ const oracledb = req('oracledb');
   Push-Location $repoRoot
   try {
     $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($nodeCheckScript))
-    $oracleOut = & node -e "eval(Buffer.from('$encoded','base64').toString('utf8'))" 2>&1
-    Write-Host "Oracle Migration 004 readback: $oracleOut"
+    $oracleProbe = Invoke-BoundedExternal -FilePath 'node' -ArgumentList @('-e', "eval(Buffer.from('$encoded','base64').toString('utf8'))") -TimeoutMs 10000
+    if ($oracleProbe.TimedOut) {
+      Write-Warning 'Oracle Migration 004 readback timed out.'
+    } elseif ($oracleProbe.ExitCode -eq 0) {
+      Write-Host "Oracle Migration 004 readback: $($oracleProbe.StdOut)"
+    } else {
+      $errDetail = if ($oracleProbe.StdErr) { $oracleProbe.StdErr } else { $oracleProbe.StdOut }
+      Write-Warning "Oracle Migration 004 readback failed: $errDetail"
+    }
   } finally {
     Pop-Location
   }
