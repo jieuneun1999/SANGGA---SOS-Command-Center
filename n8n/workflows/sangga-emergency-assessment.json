@@ -533,7 +533,7 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ context: $('Fetch Work Context').item.json, verification: $('Run Deterministic Verification').item.json, externalEvidence: $('Resolve External Evidence').item.json, ragResult: $('Resolve RAG Context').item.json, leaseToken: $('Claim Intelligence Work Item').item.json.workItem.leaseToken, attemptCount: $('Claim Intelligence Work Item').item.json.workItem.attemptCount }) }}",
         "options": {
-          "timeout": 25000,
+          "timeout": 50000,
           "response": {
             "response": {
               "responseFormat": "json"

@@ -19,8 +19,8 @@ export const DEFAULT_OPENROUTER_MODEL = 'deepseek/deepseek-v4.1-flash';
 export const DEFAULT_OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
 export const SANGGA_PROMPT_VERSION = 'sangga-prompt-v2.0.0';
 
-const DEFAULT_TIMEOUT_MS = 20_000;
-const DEFAULT_MAX_TOKENS = 900;
+const DEFAULT_TIMEOUT_MS = 45_000;
+const DEFAULT_MAX_TOKENS = 3500;
 const DEFAULT_MAX_RETRIES = 1;
 const DEFAULT_MAX_CONCURRENT = 2;
 const RETRY_BACKOFF_MS = 300;
@@ -755,6 +755,7 @@ export class AiAssessmentService {
       model: requestedModel,
       temperature: 0.1,
       max_tokens: maxTokens,
+      reasoning: { enabled: false },
       provider: { require_parameters: true },
       response_format: {
         type: 'json_schema',

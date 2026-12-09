@@ -415,7 +415,7 @@ UPDATE RESQCITY_APP.KNOWLEDGE_CHUNKS
        CHUNK_INDEX = :chunkIndex,
        CHUNK_TEXT = :chunkText,
        CONTENT_HASH = :contentHash,
-       EMBEDDING = TO_VECTOR(:embeddingJson, :dimensions, FLOAT32),
+       EMBEDDING = TO_VECTOR(:embeddingJson, *, FLOAT32),
        EMBEDDING_DIMENSIONS = :dimensions,
        EMBEDDING_MODEL = :embeddingModel,
        UPDATED_AT = SYSTIMESTAMP
@@ -439,7 +439,7 @@ INSERT INTO RESQCITY_APP.KNOWLEDGE_CHUNKS (
   :chunkIndex,
   :chunkText,
   :contentHash,
-  TO_VECTOR(:embeddingJson, :dimensions, FLOAT32),
+  TO_VECTOR(:embeddingJson, *, FLOAT32),
   :dimensions,
   :embeddingModel,
   SYSTIMESTAMP,
@@ -483,7 +483,7 @@ SELECT c.CHUNK_ID AS "chunkId",
        d.VERSION_TAG AS "versionTag",
        VECTOR_DISTANCE(
          c.EMBEDDING,
-         TO_VECTOR(:queryVector, :dimensions, FLOAT32),
+         TO_VECTOR(:queryVector, *, FLOAT32),
          COSINE
        ) AS "distance"
   FROM RESQCITY_APP.KNOWLEDGE_CHUNKS c

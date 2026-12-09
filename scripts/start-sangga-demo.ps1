@@ -518,8 +518,8 @@ if (Test-PortListening -Port $MobilePort) {
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const root = process.argv[2];
-const port = Number(process.argv[3]);
+const root = process.argv[1];
+const port = Number(process.argv[2]);
 const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
 http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];

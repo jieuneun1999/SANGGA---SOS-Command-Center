@@ -77,7 +77,7 @@ describe('OracleIntelligenceRepository', () => {
 
     expect(SEARCH_KNOWLEDGE_VECTORS_SQL).toContain('VECTOR_DISTANCE(');
     expect(SEARCH_KNOWLEDGE_VECTORS_SQL).toContain(
-      'TO_VECTOR(:queryVector, :dimensions, FLOAT32)',
+      'TO_VECTOR(:queryVector, *, FLOAT32)',
     );
     expect(SEARCH_KNOWLEDGE_VECTORS_SQL).toContain('COSINE');
     expect(SEARCH_KNOWLEDGE_VECTORS_SQL).toContain(

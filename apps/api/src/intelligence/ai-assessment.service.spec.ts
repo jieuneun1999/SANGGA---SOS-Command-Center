@@ -335,6 +335,7 @@ describe('AiAssessmentService (OpenRouter + DeepSeek V4.1 Flash + System Prompt 
         model: string;
         temperature: number;
         max_tokens: number;
+        reasoning: { enabled: boolean };
         provider: { require_parameters: boolean };
         response_format: {
           type: string;
@@ -352,7 +353,8 @@ describe('AiAssessmentService (OpenRouter + DeepSeek V4.1 Flash + System Prompt 
 
       expect(body.model).toBe('deepseek/deepseek-v4.1-flash');
       expect(body.temperature).toBe(0.1);
-      expect(body.max_tokens).toBe(900);
+      expect(body.max_tokens).toBe(3500);
+      expect(body.reasoning).toEqual({ enabled: false });
       expect(body.provider).toEqual({ require_parameters: true });
       expect(body.response_format.type).toBe('json_schema');
       expect(body.response_format.json_schema.name).toBe(
