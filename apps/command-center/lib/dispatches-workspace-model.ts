@@ -30,9 +30,9 @@ export type DispatchLifecycleStep = {
 };
 
 export type DispatchAction = {
-  action: "en-route" | "arrived" | "complete";
+  action: "approve" | "en-route" | "arrived" | "complete";
   label: string;
-  targetStatus: "EN_ROUTE" | "ARRIVED" | "COMPLETED";
+  targetStatus: "APPROVED" | "EN_ROUTE" | "ARRIVED" | "COMPLETED";
 } | null;
 
 export type DispatchProjection = {
@@ -236,6 +236,8 @@ export function nextDispatchAction(
   statusCode: string | null | undefined,
 ): DispatchAction {
   switch (normalized(statusCode)) {
+    case "RECOMMENDED":
+      return { action: "approve", label: "Approve Dispatch", targetStatus: "APPROVED" };
     case "APPROVED":
       return { action: "en-route", label: "Mark En Route", targetStatus: "EN_ROUTE" };
     case "EN_ROUTE":
@@ -245,6 +247,12 @@ export function nextDispatchAction(
     default:
       return null;
   }
+}
+
+const CANCELLABLE_DISPATCH_STATUSES = new Set(["RECOMMENDED", "APPROVED", "EN_ROUTE", "ARRIVED"]);
+
+export function canCancelDispatch(statusCode: string | null | undefined): boolean {
+  return CANCELLABLE_DISPATCH_STATUSES.has(normalized(statusCode));
 }
 
 function firstText(values: readonly (string | null | undefined)[]): string {

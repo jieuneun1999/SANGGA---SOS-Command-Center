@@ -9,6 +9,7 @@ import {
   dispatchStepTimestamp,
   filterDispatches,
   nextDispatchAction,
+  canCancelDispatch,
   type DispatchAction,
 } from "./dispatches-workspace-model";
 
@@ -172,7 +173,7 @@ describe("dispatches workspace model", () => {
 
   it("maps only supported forward lifecycle actions", () => {
     const expectedActions: Array<[string, DispatchAction]> = [
-      ["RECOMMENDED", null],
+      ["RECOMMENDED", { action: "approve", label: "Approve Dispatch", targetStatus: "APPROVED" }],
       ["APPROVED", { action: "en-route", label: "Mark En Route", targetStatus: "EN_ROUTE" }],
       ["EN_ROUTE", { action: "arrived", label: "Mark Arrived", targetStatus: "ARRIVED" }],
       ["ARRIVED", { action: "complete", label: "Mark Complete", targetStatus: "COMPLETED" }],
@@ -183,6 +184,8 @@ describe("dispatches workspace model", () => {
     for (const [status, expected] of expectedActions) {
       expect(nextDispatchAction(status)).toEqual(expected);
     }
+    expect(["RECOMMENDED", "APPROVED", "EN_ROUTE", "ARRIVED"].every(canCancelDispatch)).toBe(true);
+    expect(["COMPLETED", "CANCELLED", "", null].some(canCancelDispatch)).toBe(false);
     expect(buildDispatchLifecycle("ARRIVED")).toEqual([
       { code: "RECOMMENDED", label: "Recommended", state: "complete" },
       { code: "APPROVED", label: "Approved", state: "complete" },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CaretRight, CheckCircle, MagnifyingGlass, WarningCircle } from "@phosphor-icons/react";
+import { ArrowCounterClockwise, ArrowRight, CaretRight, CheckCircle, MagnifyingGlass, WarningCircle } from "@phosphor-icons/react";
 
 import { OperationsClientError } from "../lib/operations-client";
 import type {
@@ -16,6 +16,8 @@ import {
   humanizeIncidentCode,
   formatIncidentTimestamp,
   nextIncidentStatus,
+  previousIncidentStatus,
+  hasActiveDispatch,
   type IncidentFilters,
   type IncidentLifecycleCode,
 } from "../lib/incidents-workspace-model";
@@ -24,6 +26,14 @@ import { useOperations } from "./operations-provider";
 import { IncidentBadge, IncidentCategoryMark, IncidentControlsHeading, IncidentNotice, IncidentOverview, IncidentRecordTime, IncidentReports, IncidentTimeline, IncidentUnits, incidentTypeLabel } from "./incident-detail-sections";
 import styles from "./incidents-workspace.module.css";
 import { compactReferences } from "../lib/display-format";
+import { StageConfirmDialog, type StageConfirmRequest } from "./stage-confirm-dialog";
+
+const ADVANCE_COPY: Record<string, string> = {
+  ACKNOWLEDGED: "Confirms an operator has reviewed the incident.",
+  IN_PROGRESS: "Marks the response as under way.",
+  RESOLVED: "Marks the emergency as handled. Priority is locked after this.",
+  CLOSED: "Closes the record. It stays available in History.",
+};
 
 type IncidentTab = "overview" | "timeline" | "units" | "reports";
 type ActionKind = "status" | "priority" | null;
@@ -62,8 +72,7 @@ export function IncidentsWorkspace() {
     incidentId: number;
     message: string;
   } | null>(null);
-  const [statusTarget, setStatusTarget] = useState<IncidentLifecycleCode | "">("");
-  const [statusTargetIncidentId, setStatusTargetIncidentId] = useState<number | null>(null);
+  const [confirmRequest, setConfirmRequest] = useState<StageConfirmRequest | null>(null);
   const [priorityTarget, setPriorityTarget] = useState("");
   const [priorityTargetIncidentId, setPriorityTargetIncidentId] = useState<number | null>(null);
   const [actionKind, setActionKind] = useState<ActionKind>(null);
@@ -143,10 +152,8 @@ export function IncidentsWorkspace() {
     : model.lifecycle;
   const nextStatusCode = nextIncidentStatus(selectedStatus);
   const priorityLocked = selectedStatus === "RESOLVED" || selectedStatus === "CLOSED";
-  const effectiveStatusTarget =
-    statusTargetIncidentId === model.selectedIncidentId
-      ? statusTarget
-      : nextStatusCode ?? "";
+  const previousStatusCode = previousIncidentStatus(selectedStatus);
+  const revertBlocked = Boolean(selectedDetail && selectedStatus === "IN_PROGRESS" && hasActiveDispatch(selectedDetail.incidentId, dispatches));
   const effectivePriorityTarget =
     priorityTargetIncidentId === model.selectedIncidentId
       ? priorityTarget
@@ -165,36 +172,61 @@ export function IncidentsWorkspace() {
     await loadOperational();
   }
 
-  async function updateStatus(): Promise<void> {
-    if (
-      !selectedDetail ||
-      !operatorSession ||
-      actionKind !== null ||
-      effectiveStatusTarget !== nextIncidentStatus(selectedDetail.statusCode) ||
-      !effectiveStatusTarget ||
-      effectiveStatusTarget === selectedDetail.statusCode
-    ) {
+  async function changeStatus(target: IncidentLifecycleCode, changeReason: string, revert: boolean): Promise<void> {
+    if (!selectedDetail || !operatorSession || actionKind !== null) {
       if (!operatorSession) openLogin();
       return;
     }
+    const incidentId = selectedDetail.incidentId;
     setActionKind("status");
-    setActionIncidentId(selectedDetail.incidentId);
+    setActionIncidentId(incidentId);
     setActionMessage(null);
     setActionError(null);
     try {
-      await client.transitionStatus(selectedDetail.incidentId, {
-        statusCode: effectiveStatusTarget,
-        changeReason: "Operator advanced incident status from the Incidents workspace.",
-      });
-      await refreshIncident(selectedDetail.incidentId);
-      setStatusTarget("");
-      setStatusTargetIncidentId(selectedDetail.incidentId);
-      setActionMessage("Incident status updated.");
+      await client.transitionStatus(incidentId, { statusCode: target, changeReason });
+      await refreshIncident(incidentId);
+      setActionMessage(`Incident ${revert ? "reverted" : "moved"} to ${humanizeIncidentCode(target)}. Recorded in the timeline and history.`);
     } catch (error: unknown) {
       setActionError(actionErrorMessage(error));
     } finally {
       setActionKind(null);
+      setConfirmRequest(null);
     }
+  }
+
+  function confirmAdvance(): void {
+    if (!selectedDetail || !nextStatusCode) return;
+    const target = nextStatusCode;
+    setConfirmRequest({
+      title: `Move incident to ${humanizeIncidentCode(target)}?`,
+      body: <p>{compactReferences(selectedDetail.incidentReference)}: {humanizeIncidentCode(selectedDetail.statusCode)} → {humanizeIncidentCode(target)}. {ADVANCE_COPY[target]}</p>,
+      confirmLabel: `Move to ${humanizeIncidentCode(target)}`,
+      reason: { label: "Note for the timeline", required: false, placeholder: "What changed?" },
+      run: reason => changeStatus(target, reason || `Operator moved incident to ${humanizeIncidentCode(target)}.`, false),
+    });
+  }
+
+  function confirmRevert(): void {
+    if (!selectedDetail || !previousStatusCode) return;
+    const target = previousStatusCode;
+    setConfirmRequest({
+      title: `Revert incident to ${humanizeIncidentCode(target)}?`,
+      body: <p>{compactReferences(selectedDetail.incidentReference)}: {humanizeIncidentCode(selectedDetail.statusCode)} → {humanizeIncidentCode(target)}. Use this to correct a status set by mistake. The revert and its reason are kept in the timeline and history.</p>,
+      confirmLabel: `Revert to ${humanizeIncidentCode(target)}`,
+      tone: "danger",
+      reason: { label: "Reason for reverting", required: true, placeholder: "e.g. Marked resolved by mistake" },
+      run: reason => changeStatus(target, `Reverted: ${reason}`.slice(0, 1000), true),
+    });
+  }
+
+  function confirmPriority(): void {
+    if (!selectedDetail || !effectivePriorityTarget || effectivePriorityTarget === selectedDetail.priorityCode) return;
+    setConfirmRequest({
+      title: `Set priority to ${humanizeIncidentCode(effectivePriorityTarget)}?`,
+      body: <p>{compactReferences(selectedDetail.incidentReference)}: {humanizeIncidentCode(selectedDetail.priorityCode)} → {humanizeIncidentCode(effectivePriorityTarget)}.</p>,
+      confirmLabel: "Set priority",
+      run: () => updatePriority(),
+    });
   }
 
   async function updatePriority(): Promise<void> {
@@ -222,6 +254,7 @@ export function IncidentsWorkspace() {
       setActionError(actionErrorMessage(error));
     } finally {
       setActionKind(null);
+      setConfirmRequest(null);
     }
   }
 
@@ -306,17 +339,17 @@ export function IncidentsWorkspace() {
                   : tab.key === "timeline" ? <IncidentTimeline detail={selectedDetail} /> : tab.key === "units" ? <IncidentUnits units={model.units} /> : <IncidentReports detail={selectedDetail} /> : null}
               </div>)}
             </div>
+              <StageConfirmDialog request={confirmRequest} busy={actionKind !== null} onClose={() => setConfirmRequest(null)} />
               <section className={styles.controls} aria-labelledby="incident-actions-title">
                 <IncidentControlsHeading />
                 <div className={styles.controlsGrid}>
-                  <div className={styles.currentState}><span>Current status</span><IncidentBadge value={selectedStatus} /></div>
-                  <div className={styles.actionGroup}><label htmlFor="incident-status-target">Update status to</label><div><select id="incident-status-target" value={effectiveStatusTarget} disabled={!selectedDetail || Boolean(detailError) || !nextStatusCode || actionKind !== null} onChange={event => { setStatusTargetIncidentId(model.selectedIncidentId); setStatusTarget(event.target.value as IncidentLifecycleCode | ""); }}>
-                    <option value="">{nextStatusCode ? "Select next status" : "No further transition"}</option>{nextStatusCode && <option value={nextStatusCode}>{humanizeIncidentCode(nextStatusCode)}</option>}
-                  </select><button className={styles.primaryButton} type="button" disabled={!selectedDetail || Boolean(detailError) || !effectiveStatusTarget || effectiveStatusTarget === selectedDetail.statusCode || actionKind !== null} onClick={() => void updateStatus()}>{actionKind === "status" && actionIncidentId === model.selectedIncidentId ? "Updating…" : "Update Status"}</button></div></div>
-                  <div className={styles.currentState}><span>Current priority</span><IncidentBadge value={selectedPriority} priority /></div>
+                  <div className={styles.actionGroup}><span className={styles.groupLabel}>Change status</span><div>
+                    <button className={styles.primaryButton} type="button" disabled={!selectedDetail || Boolean(detailError) || actionKind !== null || !nextStatusCode} onClick={confirmAdvance}>{actionKind === "status" && actionIncidentId === model.selectedIncidentId ? "Updating…" : nextStatusCode ? <>Move to {humanizeIncidentCode(nextStatusCode)}<ArrowRight size={15} aria-hidden="true" /></> : "No further stage"}</button>
+                    {previousStatusCode && <button className={styles.secondaryButton} type="button" disabled={!selectedDetail || Boolean(detailError) || actionKind !== null || revertBlocked} onClick={confirmRevert} title={revertBlocked ? "A team is still deployed. Complete or cancel its dispatch first." : undefined}><ArrowCounterClockwise size={15} aria-hidden="true" />Revert to {humanizeIncidentCode(previousStatusCode)}</button>}
+                  </div>{revertBlocked && <small className={styles.controlHint}>Revert is unavailable while a team is deployed. Complete or cancel its dispatch first.</small>}</div>
                   <div className={styles.actionGroup}><label htmlFor="incident-priority-target">Set priority to</label><div><select id="incident-priority-target" value={priorityLocked ? "" : effectivePriorityTarget} disabled={!selectedDetail || Boolean(detailError) || priorityLocked || actionKind !== null} onChange={event => { setPriorityTargetIncidentId(model.selectedIncidentId); setPriorityTarget(event.target.value); }}>
                     <option value="">{priorityLocked ? "Locked after resolution" : "Select priority"}</option>{INCIDENT_PRIORITY_CODES.map(priority => <option key={priority} value={priority}>{humanizeIncidentCode(priority)}</option>)}
-                  </select><button className={styles.secondaryButton} type="button" disabled={!selectedDetail || Boolean(detailError) || priorityLocked || !effectivePriorityTarget || effectivePriorityTarget === selectedDetail.priorityCode || actionKind !== null} onClick={() => void updatePriority()}>{actionKind === "priority" && actionIncidentId === model.selectedIncidentId ? "Updating…" : "Set Priority"}</button></div></div>
+                  </select><button className={styles.secondaryButton} type="button" disabled={!selectedDetail || Boolean(detailError) || priorityLocked || !effectivePriorityTarget || effectivePriorityTarget === selectedDetail.priorityCode || actionKind !== null} onClick={confirmPriority}>{actionKind === "priority" && actionIncidentId === model.selectedIncidentId ? "Updating…" : "Set Priority"}</button></div></div>
                 </div>
                 {actionIncidentId === model.selectedIncidentId && actionMessage && <p className={styles.success} role="status"><CheckCircle size={17} aria-hidden="true" />{actionMessage}</p>}
                 {actionIncidentId === model.selectedIncidentId && actionError && <IncidentNotice error>{actionError}</IncidentNotice>}

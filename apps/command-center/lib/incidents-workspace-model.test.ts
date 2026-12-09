@@ -11,6 +11,8 @@ import {
   deriveIncidentsWorkspaceModel,
   filterIncidents,
   nextIncidentStatus,
+  previousIncidentStatus,
+  hasActiveDispatch,
   sumKnownPeopleAffected,
   formatIncidentTimestamp,
   incidentCoordinates,
@@ -151,6 +153,12 @@ describe("incidents workspace model", () => {
     ]);
     expect(nextIncidentStatus("IN_PROGRESS")).toBe("RESOLVED");
     expect(nextIncidentStatus("CLOSED")).toBeNull();
+    expect(previousIncidentStatus("OPEN")).toBeNull();
+    expect(previousIncidentStatus("ACKNOWLEDGED")).toBe("OPEN");
+    expect(previousIncidentStatus("closed")).toBe("RESOLVED");
+    const dispatch = (incidentId: number, statusCode: string) => ({ incidentId, statusCode }) as Parameters<typeof hasActiveDispatch>[1][number];
+    expect(hasActiveDispatch(7, [dispatch(7, "EN_ROUTE")])).toBe(true);
+    expect(hasActiveDispatch(7, [dispatch(7, "COMPLETED"), dispatch(7, "CANCELLED"), dispatch(8, "APPROVED")])).toBe(false);
     expect(buildIncidentLifecycle("CLOSED").every((step) => step.state !== "upcoming")).toBe(true);
   });
 

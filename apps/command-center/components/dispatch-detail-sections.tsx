@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowRight, Check, Cube, FileText, LinkSimple, Path, Truck, Users } from "@phosphor-icons/react";
 import type { OperationalDispatchDetail, OperationalIncident, OperationalSnapshot } from "../lib/operational-types";
-import { buildDispatchLifecycle, buildDispatchProjection, dispatchStepTimestamp, humanizeDispatchCode } from "../lib/dispatches-workspace-model";
+import { buildDispatchLifecycle, buildDispatchProjection, dispatchStepTimestamp, humanizeDispatchCode, type DispatchAction } from "../lib/dispatches-workspace-model";
 import { formatIncidentTimestamp, humanizeIncidentCode } from "../lib/incidents-workspace-model";
 import { MOBILE_INCIDENT_ICONS, mobileIncidentIcon } from "../lib/mobile-incident-icons";
 import { WorkspaceLink as Link } from "./workspace-motion";
@@ -45,18 +45,20 @@ export function AssignedResponse({ detail, snapshot, incident }: { detail: Opera
   return <DispatchSection title="Assigned Response" icon={<Users size={21} />} description="Team and assets assigned to this dispatch." className={styles.assignment}><dl className={styles.facts}>{fields.map(field => <div key={field.label}><dt>{field.label}</dt><dd><span className={styles.factIcon} aria-hidden="true">{field.icon}</span><span><strong>{field.value}</strong>{field.context && <small>{field.context}</small>}</span></dd></div>)}</dl></DispatchSection>;
 }
 
-export function DispatchLifecycle({ detail }: { detail: OperationalDispatchDetail }) {
+export function DispatchLifecycle({ detail, nextAction = null, busy = false, onAdvance }: { detail: OperationalDispatchDetail; nextAction?: DispatchAction; busy?: boolean; onAdvance?: () => void }) {
   return <DispatchSection title="Dispatch Lifecycle" icon={<Path size={21} />} className={styles.lifecyclePanel}>{detail.statusCode === "CANCELLED" && <p className={styles.empty}>Cancelled. No further progression is available.</p>}<ol className={styles.lifecycle} aria-label="Dispatch lifecycle">{buildDispatchLifecycle(detail.statusCode).filter(step => step.code !== "CANCELLED").map(step => {
     const timestamp = dispatchStepTimestamp(detail, step.code);
-    return <li key={step.code} data-state={step.state} aria-current={step.state === "current" ? "step" : undefined}><span className={styles.lifecyclePoint} aria-hidden="true">{step.state === "complete" ? <Check size={17} weight="bold" /> : <Truck size={17} />}</span><strong>{step.label}</strong>{step.state !== "upcoming" && timestamp ? <DispatchTime value={timestamp} /> : <small>{step.state === "upcoming" ? "Awaiting" : "Time not recorded"}</small>}</li>;
+    const isNext = Boolean(onAdvance && nextAction && nextAction.targetStatus === step.code);
+    const point = <span className={styles.lifecyclePoint} aria-hidden="true">{step.state === "complete" ? <Check size={17} weight="bold" /> : <Truck size={17} />}</span>;
+    return <li key={step.code} data-state={isNext ? "next" : step.state} aria-current={step.state === "current" ? "step" : undefined}>{isNext ? <button type="button" className={styles.lifecycleNext} disabled={busy} onClick={onAdvance} title={nextAction!.label}>{point}<strong>{step.label}</strong><small>{nextAction!.label}</small></button> : <>{point}<strong>{step.label}</strong>{step.state !== "upcoming" && timestamp ? <DispatchTime value={timestamp} /> : <small>{step.state === "upcoming" ? "Awaiting" : "Time not recorded"}</small>}</>}</li>;
   })}</ol></DispatchSection>;
 }
 
-export function DispatchAllocations({ detail, snapshot }: { detail: OperationalDispatchDetail; snapshot: OperationalSnapshot }) {
+export function DispatchAllocations({ detail, snapshot, busy = false, onRelease }: { detail: OperationalDispatchDetail; snapshot: OperationalSnapshot; busy?: boolean; onRelease?: (allocationId: number) => void }) {
   return <DispatchSection title={`Resource Allocations (${detail.resourceAllocations.length})`} icon={<Cube size={21} />} description="Recorded reserved and issued resources." className={styles.allocations} action={<Link className={styles.textLink} href="/resources">View resources <ArrowRight size={15} aria-hidden="true" /></Link>}>
     {detail.resourceAllocations.length ? <ul className={styles.allocationList}>{detail.resourceAllocations.map(allocation => {
       const resource = snapshot.inventory.find(item => item.inventoryId === allocation.inventoryId);
-      return <li key={allocation.allocationId}><span className={styles.resourceIcon} aria-hidden="true"><Cube size={25} /></span><div><strong>{resource?.resourceName || `Inventory #${allocation.inventoryId}`}</strong><small>{resource?.resourceCode || "Inventory name unavailable"}</small><p>{allocation.quantityReserved} reserved · {allocation.quantityIssued} issued</p><DispatchBadge code={allocation.statusCode} /></div></li>;
+      return <li key={allocation.allocationId}><span className={styles.resourceIcon} aria-hidden="true"><Cube size={25} /></span><div><strong>{resource?.resourceName || `Inventory #${allocation.inventoryId}`}</strong><small>{resource?.resourceCode || "Inventory name unavailable"}</small><p>{allocation.quantityReserved} reserved · {allocation.quantityIssued} issued</p><DispatchBadge code={allocation.statusCode} />{onRelease && allocation.statusCode === "RESERVED" && <button type="button" className={styles.releaseButton} disabled={busy} onClick={() => onRelease(allocation.allocationId)}>Release to stock</button>}</div></li>;
     })}</ul> : <p className={styles.empty}>No resource allocations recorded for this dispatch.</p>}
   </DispatchSection>;
 }

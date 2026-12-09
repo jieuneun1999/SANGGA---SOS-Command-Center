@@ -1,15 +1,23 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ArrowsClockwise, CaretRight, Lightning, MagnifyingGlass, Truck, WarningCircle } from "@phosphor-icons/react";
+import { ArrowRight, ArrowsClockwise, CaretRight, CheckCircle, Lightning, MagnifyingGlass, Truck, WarningCircle, XCircle } from "@phosphor-icons/react";
 import type { OperationalDispatch, OperationalDispatchDetail, OperationalIncident } from "../lib/operational-types";
 import { OperationsClientError } from "../lib/operations-client";
-import { DEFAULT_DISPATCH_FILTERS, deriveDispatchesWorkspaceModel, nextDispatchAction, type DispatchFilters } from "../lib/dispatches-workspace-model";
+import { canCancelDispatch, DEFAULT_DISPATCH_FILTERS, deriveDispatchesWorkspaceModel, nextDispatchAction, type DispatchFilters } from "../lib/dispatches-workspace-model";
 import { useOperations } from "./operations-provider";
 import { WorkspaceLink as Link } from "./workspace-motion";
 import { AssignedResponse, DispatchAllocations, DispatchBadge, DispatchCategory, DispatchContext, DispatchLifecycle, DispatchSection, DispatchTime, dispatchTypeLabel } from "./dispatch-detail-sections";
 import styles from "./dispatches-workspace.module.css";
 import { compactReferences } from "../lib/display-format";
+import { StageConfirmDialog, type StageConfirmRequest } from "./stage-confirm-dialog";
+
+const STEP_CONFIRM_COPY: Record<string, string> = {
+  approve: "The recommended team is deployed and the incident moves to In progress.",
+  "en-route": "Confirm the team has left for the scene.",
+  arrived: "Confirm the team has reached the scene.",
+  complete: "Confirm the response is finished. The team becomes available again.",
+};
 
 const EMPTY_DISPATCHES: readonly OperationalDispatch[] = [];
 type ActionState = { kind: "idle" } | { kind: "pending" | "success" | "error"; dispatchId: number; message: string };
@@ -39,6 +47,7 @@ export function DispatchesWorkspace() {
   const [detailFailure, setDetailFailure] = useState<{ dispatchId: number; message: string } | null>(null);
   const [refreshVersion, setRefreshVersion] = useState(0);
   const [action, setAction] = useState<ActionState>({ kind: "idle" });
+  const [confirmRequest, setConfirmRequest] = useState<StageConfirmRequest | null>(null);
   const busyRef = useRef(false);
   const selectedRef = useRef<number | null>(null);
   const detailScrollRef = useRef<HTMLDivElement>(null);
@@ -71,17 +80,17 @@ export function DispatchesWorkspace() {
     return () => { current = false; };
   }, [client, model.selectedDispatchId, selected?.statusCode, selected?.updatedAt, operatorSession, refreshVersion]);
 
-  async function handleProgress() {
+  async function runCommand(pendingMessage: string, successMessage: string, command: (dispatchId: number) => Promise<unknown>) {
     const id = model.selectedDispatchId;
-    if (!operatorSession || id === null || !selectedDetail || !nextAction || busyRef.current) return;
+    if (!operatorSession || id === null || !selectedDetail || busyRef.current) return;
     busyRef.current = true;
-    setAction({ kind: "pending", dispatchId: id, message: "Updating dispatch…" });
+    setAction({ kind: "pending", dispatchId: id, message: pendingMessage });
     try {
-      await client.progressDispatch(id, nextAction.action);
+      await command(id);
       const refreshed = await client.fetchDispatchDetail(id);
       if (selectedRef.current === id) setDetail(refreshed);
       await loadOperational();
-      setAction({ kind: "success", dispatchId: id, message: `${nextAction.label} completed. The dispatch record has been refreshed.` });
+      setAction({ kind: "success", dispatchId: id, message: successMessage });
     } catch (error: unknown) {
       const conflict = error instanceof OperationsClientError && (error.status === 409 || error.status === 423);
       setAction({ kind: "error", dispatchId: id, message: conflict ? "The dispatch changed before this action completed. Refreshing authoritative state; review it before trying again." : errorMessage(error) });
@@ -92,7 +101,43 @@ export function DispatchesWorkspace() {
       } catch {
         if (selectedRef.current === id) setDetailFailure({ dispatchId: id, message: "The latest dispatch state could not be refreshed. Refresh the record before another action." });
       }
-    } finally { busyRef.current = false; }
+    } finally { busyRef.current = false; setConfirmRequest(null); }
+  }
+
+  function handleAdvance() {
+    if (!nextAction || !selectedDetail) return;
+    const action = nextAction;
+    setConfirmRequest({
+      title: `${action.label}?`,
+      body: <p>{compactReferences(selectedDetail.dispatchReference)} · {selectedDetail.teamCode || "Assigned team"}. {STEP_CONFIRM_COPY[action.action]}</p>,
+      confirmLabel: action.label,
+      run: () => runCommand("Updating dispatch…", `${action.label} completed. The dispatch record has been refreshed.`, id =>
+        action.action === "approve" ? client.approveDispatch(id, []) : client.progressDispatch(id, action.action)),
+    });
+  }
+
+  function handleCancel() {
+    if (!selectedDetail) return;
+    const reserved = selectedDetail.resourceAllocations.filter(allocation => allocation.statusCode === "RESERVED");
+    setConfirmRequest({
+      title: "Cancel this dispatch?",
+      body: <p>{compactReferences(selectedDetail.dispatchReference)} · {selectedDetail.teamCode || "Assigned team"}. The team is freed{reserved.length ? " and reserved supplies return to stock" : ""}. This cannot be undone.</p>,
+      confirmLabel: "Cancel dispatch",
+      tone: "danger",
+      run: () => runCommand("Cancelling dispatch…", reserved.length ? "Dispatch cancelled. Reserved supplies were returned to stock and the team is available again." : "Dispatch cancelled. The team is available again.", async id => {
+        for (const allocation of reserved) await client.releaseReserved(id, allocation.allocationId);
+        await client.progressDispatch(id, "cancel");
+      }),
+    });
+  }
+
+  function handleRelease(allocationId: number) {
+    setConfirmRequest({
+      title: "Release reserved supplies?",
+      body: <p>The reserved quantity goes back to available stock and is no longer held for this dispatch.</p>,
+      confirmLabel: "Release to stock",
+      run: () => runCommand("Releasing supplies…", "Reserved supplies were returned to stock.", id => client.releaseReserved(id, allocationId)),
+    });
   }
 
   const registerHeader = <><header className={styles.registerHeader}><span className={styles.registerIcon} aria-hidden="true"><Truck size={29} weight="duotone" /></span><div><h1 id="dispatches-title">Dispatches</h1><p>Monitor and manage response assignments.</p></div><div className={styles.count}><strong>{operationalSnapshot ? dispatches.length : "—"}</strong><small>Total dispatches</small></div></header>
@@ -101,6 +146,7 @@ export function DispatchesWorkspace() {
   if (!operatorSession || !operationalSnapshot) return <section className={styles.page} aria-labelledby="dispatches-title"><div className={styles.register}>{registerHeader}</div><div className={styles.unavailable} role="status"><WarningCircle size={28} aria-hidden="true" /><h2>{!operatorSession ? "Operator access required" : operationalLoading ? "Loading dispatches" : "Dispatch data unavailable"}</h2><p>{!operatorSession ? "Sign in to inspect dispatch assignments and authorized actions." : "The authenticated operational snapshot is required."}</p><button className={styles.secondaryButton} type="button" onClick={() => !operatorSession ? openLogin() : void loadOperational()}>{!operatorSession ? "Sign in" : "Try again"}</button></div></section>;
 
   return <section className={styles.page} aria-labelledby="dispatches-title">
+    <StageConfirmDialog request={confirmRequest} busy={actionBusy} onClose={() => setConfirmRequest(null)} />
     <div className={styles.register}>{registerHeader}<div className={styles.registerScroll}>
       <DispatchGroup title="Pending / Recommended" description="Recommendations awaiting operator review." records={model.pending} incidents={operationalSnapshot.incidents} selectedId={model.selectedDispatchId} onSelect={setSelectedDispatchId} />
       <DispatchGroup title="Active Assignments" description="Approved and in-progress dispatches." records={model.active} incidents={operationalSnapshot.incidents} selectedId={model.selectedDispatchId} onSelect={setSelectedDispatchId} />
@@ -114,12 +160,13 @@ export function DispatchesWorkspace() {
           {selectedDetail ? <div className={styles.detailGrid}>
             <AssignedResponse detail={selectedDetail} snapshot={operationalSnapshot} incident={incident} />
             <DispatchContext detail={selectedDetail} incident={incident} />
-            <DispatchLifecycle detail={selectedDetail} />
+            <DispatchLifecycle detail={selectedDetail} nextAction={nextAction} busy={actionBusy || Boolean(detailError)} onAdvance={handleAdvance} />
             <DispatchSection title="Next Authorized Action" icon={<Lightning size={21} />} className={styles.actionPanel}><div className={styles.actionBody}>
-              {nextAction ? <><p>Confirm the team’s actual progress before updating this dispatch.</p><button type="button" className={styles.primaryButton} disabled={actionBusy || Boolean(detailError)} onClick={() => void handleProgress()}><Truck size={19} aria-hidden="true" />{actionForSelection?.kind === "pending" ? "Updating dispatch…" : nextAction.label}</button><small>Records {nextAction.targetStatus.replaceAll("_", " ")} in the dispatch lifecycle.</small></> : record.statusCode === "RECOMMENDED" ? <><p>Approval and resource reservation are managed in Live Operations deep controls.</p><Link className={styles.secondaryButton} href="/">Open Live Operations <ArrowRight size={16} aria-hidden="true" /></Link></> : <p>{["COMPLETED", "CANCELLED"].includes(record.statusCode) ? "This dispatch is terminal and read-only here." : "No supported forward action is available for this status."}</p>}
+              {nextAction ? <><p>{nextAction.action === "approve" ? "Approve the recommended team to deploy it. Supplies can be reserved from the Live Operations drawer." : "Confirm the team’s actual progress before updating this dispatch."}</p><button type="button" className={styles.primaryButton} disabled={actionBusy || Boolean(detailError)} onClick={handleAdvance}>{nextAction.action === "approve" ? <CheckCircle size={19} aria-hidden="true" /> : <Truck size={19} aria-hidden="true" />}{actionForSelection?.kind === "pending" ? "Updating dispatch…" : nextAction.label}</button><small>Records {nextAction.targetStatus.replaceAll("_", " ")} in the dispatch lifecycle.</small></> : <p>{["COMPLETED", "CANCELLED"].includes(record.statusCode) ? "This dispatch is finished and read-only." : "No supported forward action is available for this status."}</p>}
+              {canCancelDispatch(record.statusCode) && <button type="button" className={styles.cancelLink} disabled={actionBusy || Boolean(detailError)} onClick={handleCancel}><XCircle size={15} aria-hidden="true" />Cancel dispatch</button>}
               {actionForSelection && <p className={actionForSelection.kind === "error" ? styles.error : styles.feedback} role={actionForSelection.kind === "error" ? "alert" : "status"}>{actionForSelection.message}</p>}
             </div></DispatchSection>
-            <DispatchAllocations detail={selectedDetail} snapshot={operationalSnapshot} />
+            <DispatchAllocations detail={selectedDetail} snapshot={operationalSnapshot} busy={actionBusy} onRelease={canCancelDispatch(selectedDetail.statusCode) ? handleRelease : undefined} />
           </div> : !detailError && <div className={styles.loading} role="status" aria-label="Loading dispatch detail"><span /><span /><span /><p>Loading assignment and allocation records…</p></div>}
         </div>
       </> : <div className={styles.unavailable}><Truck size={30} aria-hidden="true" /><h2>No dispatch selected</h2><p>Select a dispatch from the register, or clear the current filters.</p></div>}

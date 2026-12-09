@@ -84,12 +84,12 @@ export function HistoryRecordInspector({ record, detail, source, snapshot }: {
   return <div className={styles.detailBody} key={record.key}>
     <div className={styles.identity}>
       <HistoryCategoryMark type={historyRecordType(record, snapshot)} audit={record.kind === "audit"} large />
-      <div><strong className={styles.identityReference}>{reference}</strong><h3>{title}</h3><p>{record.kind === "incident" ? typeLabel(record.incidentTypeCode) : record.kind === "dispatch" ? "Terminal dispatch" : record.kind === "audit" ? `Audit event #${record.eventId}` : "Returned SOS event"}</p></div>
+      <div><strong className={styles.identityReference} title={reference}>{compactReferences(reference)}</strong><h3>{title}</h3><p>{record.kind === "incident" ? typeLabel(record.incidentTypeCode) : record.kind === "dispatch" ? "Terminal dispatch" : record.kind === "audit" ? `Audit event #${record.eventId}` : "Returned SOS event"}</p></div>
       <div className={styles.identityStatus}><HistoryBadge value={historyRecordStatus(record)} /><HistoryTime value={record.timestamp} /></div>
     </div>
     {record.kind === "event" && <>
       <Section title="Event Information"><dl className={styles.facts}>
-        <Fact label="Reference" value={reference} /><Fact label="Emergency type" value={typeLabel(record.emergencyType)} />
+        <Fact label="Reference" value={compactReferences(reference)} /><Fact label="Emergency type" value={emergencyTypeLabel(record.emergencyType)} />
         <Fact label="People reported" value={record.peopleCount ?? "Not recorded"} /><Fact label="Reported at" value={formatHistoryTimestamp(record.reportedAt)} /><Fact label="Received at" value={formatHistoryTimestamp(record.receivedAt)} />
         <Fact label="Barangay" value={record.barangayDisplayName ?? "Not recorded"} /><Fact label="District" value={record.districtNo ?? "Not recorded"} /><Fact label="Coordinates" value={coordinates(record.coordinates)} />
       </dl><p className={styles.description}>{record.description || "No description recorded."}</p></Section>
@@ -97,7 +97,7 @@ export function HistoryRecordInspector({ record, detail, source, snapshot }: {
     </>}
     {record.kind === "incident" && <>
       <Section title="Incident Information"><dl className={styles.facts}>
-        <Fact label="Reference" value={reference} /><Fact label="Incident type" value={typeLabel(incident?.incidentTypeCode ?? record.incidentTypeCode)} />
+        <Fact label="Reference" value={compactReferences(reference)} /><Fact label="Incident type" value={typeLabel(incident?.incidentTypeCode ?? record.incidentTypeCode)} />
         <Fact label="Terminal status" value={historyHumanize(incident?.statusCode ?? record.statusCode)} /><Fact label="Priority" value={historyHumanize(incident?.priorityCode ?? record.priorityCode)} />
         <Fact label="Linked SOS reports" value={incident?.linkedReports.length ?? record.linkedReportCount} /><Fact label="Last status change" value={formatHistoryTimestamp(incident?.latestStatusChangeAt ?? record.timestamp)} />
         {incident && <Fact label="Coordinates" value={coordinates(incident.coordinates)} />}
@@ -111,7 +111,7 @@ export function HistoryRecordInspector({ record, detail, source, snapshot }: {
     </>}
     {record.kind === "dispatch" && <>
       <Section title="Dispatch Information" icon={<Truck size={16} />}><dl className={styles.facts}>
-        <Fact label="Reference" value={reference} /><Fact label="Linked incident" value={dispatch?.incidentReference ?? record.incidentReference} />
+        <Fact label="Reference" value={compactReferences(reference)} /><Fact label="Linked incident" value={dispatch?.incidentReference ?? record.incidentReference} />
         <Fact label="Terminal status" value={historyHumanize(dispatch?.statusCode ?? record.statusCode)} /><Fact label="Assigned team" value={dispatch?.teamCode ?? record.teamCode ?? "Unassigned"} />
         <Fact label="Responder / unit" value={dispatch?.responderCode ?? record.responderCode ?? "Unassigned"} /><Fact label="Vehicle" value={dispatch?.vehicleCode ?? record.vehicleCode ?? "Unassigned"} />
         <Fact label="Requested" value={formatHistoryTimestamp(dispatch?.requestedAt ?? record.requestedAt)} /><Fact label="Updated" value={formatHistoryTimestamp(dispatch?.updatedAt ?? record.updatedAt)} />

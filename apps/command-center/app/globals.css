@@ -50,6 +50,12 @@
   padding: 0;
 }
 
+/* Themed default for every scroll area; component rules can still override it. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #294154 transparent;
+}
+
 /* The reset above removes the UA margin:auto that centers modal dialogs. */
 dialog:modal {
   margin: auto;

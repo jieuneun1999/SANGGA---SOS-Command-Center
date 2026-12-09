@@ -160,3 +160,19 @@
 .row { grid-template-columns: 36px minmax(0,1fr) 68px 132px 12px; }
 @media (max-width: 1700px) { .row { grid-template-columns: 36px minmax(0,1fr) 64px 132px 10px; } }
 @media (max-width: 1450px) { .row { grid-template-columns: 36px minmax(0,1fr) 132px; } }
+
+/* Clickable next lifecycle step */
+.lifecycleNext { display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.lifecycleNext:disabled { cursor: not-allowed; opacity: .6; }
+.lifecycleNext .lifecyclePoint { border: 1px dashed #6ab6ff; color: #9fd0ff; transition: background-color .15s ease, box-shadow .15s ease; }
+.lifecycleNext:hover:not(:disabled) .lifecyclePoint, .lifecycleNext:focus-visible .lifecyclePoint { background: #123c72; box-shadow: 0 0 0 4px rgb(38 140 255 / .16); }
+.lifecycleNext:focus-visible { outline: none; }
+.lifecycleNext small { font-size: 10.5px; color: #9fd0ff; font-weight: 600; }
+
+/* Cancel and release controls */
+.cancelLink { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 4px 0; border: 0; background: none; color: #f0a3a3; font-size: 12px; cursor: pointer; }
+.cancelLink:hover:not(:disabled) { color: #ffc4c4; text-decoration: underline; }
+.cancelLink:disabled { opacity: .5; cursor: not-allowed; }
+.releaseButton { margin-top: 8px; padding: 5px 10px; border: 1px solid #285383; border-radius: 4px; background: transparent; color: #9fd0ff; font-size: 11.5px; cursor: pointer; }
+.releaseButton:hover:not(:disabled) { background: #123c72; }
+.releaseButton:disabled { opacity: .5; cursor: not-allowed; }

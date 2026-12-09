@@ -237,6 +237,28 @@ export function nextIncidentStatus(
     : null;
 }
 
+/** One step back in the lifecycle, used for operator corrections. */
+export function previousIncidentStatus(
+  statusCode: string | null | undefined,
+): IncidentLifecycleCode | null {
+  const index = INCIDENT_LIFECYCLE_CODES.indexOf(
+    normalized(statusCode) as IncidentLifecycleCode,
+  );
+  return index > 0 ? INCIDENT_LIFECYCLE_CODES[index - 1] : null;
+}
+
+const ACTIVE_DISPATCH_STATUSES = new Set(["APPROVED", "EN_ROUTE", "ARRIVED"]);
+
+/** Reverting In progress is blocked while a team is still deployed on the incident. */
+export function hasActiveDispatch(
+  incidentId: number,
+  dispatches: readonly OperationalDispatch[],
+): boolean {
+  return dispatches.some(
+    (dispatch) => dispatch.incidentId === incidentId && ACTIVE_DISPATCH_STATUSES.has(normalized(dispatch.statusCode)),
+  );
+}
+
 function dispatchTimestamp(dispatch: OperationalDispatch): string | null {
   return dispatch.updatedAt?.trim() || dispatch.requestedAt?.trim() || null;
 }

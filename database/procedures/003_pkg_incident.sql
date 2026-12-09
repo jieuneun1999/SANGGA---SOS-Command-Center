@@ -454,6 +454,8 @@ CREATE OR REPLACE PACKAGE BODY RESQCITY_APP.PKG_INCIDENT AS
     l_current      RESQCITY_APP.INCIDENTS.STATUS_CODE%TYPE;
     l_changed_at   TIMESTAMP(6) WITH TIME ZONE := SYSTIMESTAMP;
     l_reason       VARCHAR2(1000 CHAR) := TRIM(p_change_reason);
+    l_is_revert    BOOLEAN;
+    l_active       NUMBER;
   BEGIN
     REQUIRE_INCIDENT_ID(p_incident_id);
     REQUIRE_ACTOR(p_actor_user_id);
@@ -468,11 +470,20 @@ CREATE OR REPLACE PACKAGE BODY RESQCITY_APP.PKG_INCIDENT AS
      WHERE INCIDENT_ID = p_incident_id
        FOR UPDATE;
 
+    -- One step back is allowed as an operator correction; it needs a reason and is
+    -- recorded in status history and the audit log like any forward transition.
+    l_is_revert :=
+      (l_current = 'ACKNOWLEDGED' AND l_new_status = 'OPEN')
+      OR (l_current = 'IN_PROGRESS' AND l_new_status = 'ACKNOWLEDGED')
+      OR (l_current = 'RESOLVED' AND l_new_status = 'IN_PROGRESS')
+      OR (l_current = 'CLOSED' AND l_new_status = 'RESOLVED');
+
     IF NOT (
       (l_current = 'OPEN' AND l_new_status = 'ACKNOWLEDGED')
       OR (l_current = 'ACKNOWLEDGED' AND l_new_status = 'IN_PROGRESS')
       OR (l_current = 'IN_PROGRESS' AND l_new_status = 'RESOLVED')
       OR (l_current = 'RESOLVED' AND l_new_status = 'CLOSED')
+      OR l_is_revert
     ) THEN
       RAISE_APPLICATION_ERROR(
         -20325,
@@ -480,7 +491,34 @@ CREATE OR REPLACE PACKAGE BODY RESQCITY_APP.PKG_INCIDENT AS
       );
     END IF;
 
-    IF l_new_status = 'ACKNOWLEDGED' THEN
+    IF l_is_revert AND l_reason IS NULL THEN
+      RAISE_APPLICATION_ERROR(-20324, 'PKG_INCIDENT status revert requires a change reason');
+    END IF;
+
+    IF l_is_revert AND l_current = 'IN_PROGRESS' THEN
+      SELECT COUNT(*)
+        INTO l_active
+        FROM RESQCITY_APP.DISPATCHES
+       WHERE INCIDENT_ID = p_incident_id
+         AND STATUS_CODE IN ('APPROVED', 'EN_ROUTE', 'ARRIVED');
+      IF l_active > 0 THEN
+        RAISE_APPLICATION_ERROR(
+          -20325,
+          'PKG_INCIDENT invalid status transition IN_PROGRESS -> ACKNOWLEDGED while a dispatch is active'
+        );
+      END IF;
+    END IF;
+
+    IF l_is_revert THEN
+      UPDATE RESQCITY_APP.INCIDENTS
+         SET STATUS_CODE = l_new_status,
+             ACKNOWLEDGED_AT = CASE WHEN l_new_status = 'OPEN' THEN NULL ELSE ACKNOWLEDGED_AT END,
+             RESOLVED_AT = CASE WHEN l_new_status = 'IN_PROGRESS' THEN NULL ELSE RESOLVED_AT END,
+             CLOSED_AT = CASE WHEN l_new_status = 'RESOLVED' THEN NULL ELSE CLOSED_AT END,
+             UPDATED_AT = l_changed_at,
+             UPDATED_BY_USER_ID = p_actor_user_id
+       WHERE INCIDENT_ID = p_incident_id;
+    ELSIF l_new_status = 'ACKNOWLEDGED' THEN
       UPDATE RESQCITY_APP.INCIDENTS
          SET STATUS_CODE = l_new_status,
              ACKNOWLEDGED_AT = l_changed_at,

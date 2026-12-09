@@ -109,11 +109,11 @@
 .reportSummary small { color: #b6c1d0; display: block; font-size: 11px; margin-top: 4px; }
 .sosMark { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; color: #ff5663; background: #28151e; border-radius: 6px; font-size: 12px; font-weight: 650; }
 .controls { flex: 0 0 auto; margin-top: 12px; padding-bottom: 12px; }
-.controlsGrid { display: grid; grid-template-columns: 100px minmax(0,1fr) 100px minmax(0,1fr); padding: 12px 14px 0; gap: 12px; align-items: start; }
+.controlsGrid { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); padding: 12px 14px 0; gap: 12px; align-items: start; }
 .controlsGrid > div + div { border-left: 1px solid #152334; padding-left: 12px; }
 .currentState { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 12px; color: #b6c1d0; }
 .currentState > span:first-child { white-space: nowrap; }
-.actionGroup > div { display: flex; gap: 10px; margin-top: 7px; }
+.actionGroup > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
 .actionGroup select { width: 100%; flex: 1; }
 .primaryButton, .secondaryButton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; white-space: nowrap; color: #f5f7fb; border: 1px solid #1b4265; background: #0a1521; padding: 9px 16px; border-radius: 5px; font-size: 12px !important; font-weight: 600 !important; }
 .primaryButton { background: #123c72; border-color: #2460a4; }
@@ -197,7 +197,7 @@
   .rowIdentity { grid-column: 2; grid-row: 1; } .rowBadges { grid-column: 2 / 4; grid-row: 2; grid-template-columns: 64px 104px; }
   .registerRow .recordTime { grid-column: 3; grid-row: 1; font-size: 11px; } .registerRow > svg { grid-column: 4; grid-row: 1 / span 2; }
   .overviewGrid { grid-template-columns: 1fr; grid-template-areas: "facts" "summary" "lifecycle" "location" "reports"; } .tab { min-width: 0; padding: 10px 18px; flex: 1; }
-  .controlsGrid { grid-template-columns: 100px minmax(0,1fr); } .controlsGrid > div + div { border: 0; padding-left: 0; }
+  .controlsGrid { grid-template-columns: minmax(0,1fr); } .controlsGrid > div + div { border: 0; padding-left: 0; }
   .timelineHeading { flex-direction: column; gap: 8px; }
 }
 @media (max-width: 800px) {
@@ -236,4 +236,8 @@
 .facts .badge { letter-spacing: 0; font-weight: 500; font-size: 13px; }
 @media (max-width: 1675px) { .rowBadges, .registerRow .rowBadges { grid-template-columns: minmax(0, 1fr); row-gap: 5px; } }
 @media (min-width: 1676px) { .registerRow { grid-template-columns: 36px minmax(0,1fr) 232px 64px 12px; } }
-@media (max-width: 1675px) { .registerRow { grid-template-columns: 36px minmax(0,1fr) 130px 56px 10px; } }
+@media (min-width: 1151px) and (max-width: 1675px) { .registerRow { grid-template-columns: 36px minmax(0,1fr) 130px 56px 10px; } }
+
+.groupLabel { display: block; color: #b6c1d0; font-size: 12px; }
+.actionGroup > div > .secondaryButton { gap: 6px; }
+.controlHint { display: block; margin-top: 6px; font-size: 11px; color: #96a9bc; line-height: 1.4; }
