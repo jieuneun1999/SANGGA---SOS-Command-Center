@@ -152,7 +152,8 @@ export function IncidentsWorkspace() {
     : model.lifecycle;
   const nextStatusCode = nextIncidentStatus(selectedStatus);
   const priorityLocked = selectedStatus === "RESOLVED" || selectedStatus === "CLOSED";
-  const previousStatusCode = previousIncidentStatus(selectedStatus);
+  const canRevert = operatorSession?.user.role === "ADMIN";
+  const previousStatusCode = canRevert ? previousIncidentStatus(selectedStatus) : null;
   const revertBlocked = Boolean(selectedDetail && selectedStatus === "IN_PROGRESS" && hasActiveDispatch(selectedDetail.incidentId, dispatches));
   const effectivePriorityTarget =
     priorityTargetIncidentId === model.selectedIncidentId

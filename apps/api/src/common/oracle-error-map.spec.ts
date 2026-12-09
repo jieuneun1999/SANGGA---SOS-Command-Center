@@ -105,6 +105,12 @@ describe('mapOracleError', () => {
         message: 'PKG_INCIDENT invalid status transition OPEN -> CLOSED',
       }),
     ).toMatchObject({ code: 'INVALID_STATE_TRANSITION', status: 409 });
+    expect(
+      mapOracleError({ errorNum: 20327, message: 'PKG_INCIDENT status revert requires an administrator' }),
+    ).toMatchObject({ code: 'FORBIDDEN', status: 403, message: 'Only an administrator can revert an incident status.' });
+    expect(
+      mapOracleError({ errorNum: 20328, message: 'PKG_INCIDENT revert blocked while a dispatch is active' }),
+    ).toMatchObject({ code: 'INVALID_STATE_TRANSITION', status: 409 });
   });
 
   it('maps resource package stock and allocation failures without leaking Oracle details', () => {

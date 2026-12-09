@@ -157,6 +157,21 @@ describe("operations client", () => {
     });
   });
 
+  it("shows why Oracle refused an incident status revert", async () => {
+    const reason = "Only an administrator can revert an incident status.";
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(session))
+      .mockResolvedValueOnce(jsonResponse({ error: { code: "FORBIDDEN", correlationId: "c-3", message: reason, retryable: false } }, 403));
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createOperationsClient();
+    await client.login("operator", "secret");
+
+    await expect(
+      client.transitionStatus(11, { statusCode: "ACKNOWLEDGED", changeReason: "Reverted: wrong stage" }),
+    ).rejects.toMatchObject({ status: 403, message: reason });
+  });
+
   it("calls POST /api/auth/logout with the bearer token and clears the local session", async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(session));
     vi.stubGlobal("fetch", fetchMock);

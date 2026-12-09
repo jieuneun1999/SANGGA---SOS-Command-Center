@@ -456,6 +456,7 @@ CREATE OR REPLACE PACKAGE BODY RESQCITY_APP.PKG_INCIDENT AS
     l_reason       VARCHAR2(1000 CHAR) := TRIM(p_change_reason);
     l_is_revert    BOOLEAN;
     l_active       NUMBER;
+    l_actor_role   RESQCITY_APP.USERS.ROLE_CODE%TYPE;
   BEGIN
     REQUIRE_INCIDENT_ID(p_incident_id);
     REQUIRE_ACTOR(p_actor_user_id);
@@ -491,6 +492,13 @@ CREATE OR REPLACE PACKAGE BODY RESQCITY_APP.PKG_INCIDENT AS
       );
     END IF;
 
+    IF l_is_revert THEN
+      SELECT ROLE_CODE INTO l_actor_role FROM RESQCITY_APP.USERS WHERE USER_ID = p_actor_user_id;
+      IF l_actor_role <> 'ADMIN' THEN
+        RAISE_APPLICATION_ERROR(-20327, 'PKG_INCIDENT status revert requires an administrator');
+      END IF;
+    END IF;
+
     IF l_is_revert AND l_reason IS NULL THEN
       RAISE_APPLICATION_ERROR(-20324, 'PKG_INCIDENT status revert requires a change reason');
     END IF;
@@ -503,8 +511,8 @@ CREATE OR REPLACE PACKAGE BODY RESQCITY_APP.PKG_INCIDENT AS
          AND STATUS_CODE IN ('APPROVED', 'EN_ROUTE', 'ARRIVED');
       IF l_active > 0 THEN
         RAISE_APPLICATION_ERROR(
-          -20325,
-          'PKG_INCIDENT invalid status transition IN_PROGRESS -> ACKNOWLEDGED while a dispatch is active'
+          -20328,
+          'PKG_INCIDENT revert blocked while a dispatch is active'
         );
       END IF;
     END IF;

@@ -1257,7 +1257,7 @@ export function createOperationsClient(): OperationsClient {
       return command<OperationalIncidentDetail>(`/api/incidents/${positiveId(incidentId)}/priority`, { priorityCode });
     },
     async transitionStatus(incidentId, input) {
-      return command<OperationalIncidentDetail>(`/api/incidents/${positiveId(incidentId)}/status`, input);
+      return command<OperationalIncidentDetail>(`/api/incidents/${positiveId(incidentId)}/status`, input, "POST", true);
     },
     async createDispatch(input) {
       const response = await command<{ dispatch: OperationalDispatchDetail }>("/api/dispatches", {

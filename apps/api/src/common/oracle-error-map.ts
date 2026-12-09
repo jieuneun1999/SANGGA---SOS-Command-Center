@@ -60,6 +60,24 @@ export function mapOracleError(error: unknown): SafeErrorMapping | null {
     };
   }
 
+  if (number === 20327) {
+    return {
+      code: 'FORBIDDEN',
+      message: 'Only an administrator can revert an incident status.',
+      retryable: false,
+      status: HttpStatus.FORBIDDEN,
+    };
+  }
+
+  if (number === 20328) {
+    return {
+      code: 'INVALID_STATE_TRANSITION',
+      message: 'A team is still deployed on this incident. Complete or cancel its dispatch before reverting.',
+      retryable: false,
+      status: HttpStatus.CONFLICT,
+    };
+  }
+
   if (
     number === 20325 ||
     number === 20519 ||
