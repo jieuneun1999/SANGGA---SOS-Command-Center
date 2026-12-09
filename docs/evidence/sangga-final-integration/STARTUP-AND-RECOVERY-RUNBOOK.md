@@ -16,7 +16,7 @@ Target worktree: `C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity-sangga-v
 
 ## 3. Local Environment Secrets (`apps/api/.env` — gitignored)
 `apps/api/src/main.ts` and `scripts/start-sangga-demo.ps1` auto-load `apps/api/.env` automatically. Generated `RESQCITY_JWT_SECRET`, `RESQCITY_TRACKING_SECRET`, and `SANGGA_N8N_SERVICE_TOKEN` are already written locally in gitignored `apps/api/.env`. Fill only:
-- `ORACLE_PASSWORD`: exact existing password for `RESQCITY_APP` (or run owner-authorized `ALTER USER RESQCITY_APP IDENTIFIED BY ...;` if `ORA-01017` occurs)
+- `ORACLE_PASSWORD`: pre-populated for `RESQCITY_APP` in local gitignored `apps/api/.env` (keep UTF-8 without BOM; never commit)
 - `OPENROUTER_API_KEY`: OpenRouter API key (`OPENROUTER_MODEL=deepseek/deepseek-v4.1-flash`)
 - `NVIDIA_API_KEY`: NVIDIA API key (`nvidia/nemotron-3.5-embed-8b`) for API-host fallback alongside n8n
 
