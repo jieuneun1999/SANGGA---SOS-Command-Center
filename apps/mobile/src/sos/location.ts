@@ -11,8 +11,20 @@ export interface LocationSnapshot {
   longitude: number;
   accuracyMeters: number | null;
   isDemo: boolean;
+  /** Set by the reporter on the map instead of measured by the device. */
+  isPinned?: boolean;
   label: string;
 }
+
+export const pinnedLocationSnapshot = (latitude: number, longitude: number): LocationSnapshot => ({
+  status: 'ready',
+  latitude,
+  longitude,
+  accuracyMeters: null,
+  isDemo: false,
+  isPinned: true,
+  label: 'Pinned on map',
+});
 
 export const demoLocationSnapshot = (): LocationSnapshot => ({
   status: 'unavailable',

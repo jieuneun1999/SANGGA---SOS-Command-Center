@@ -131,23 +131,45 @@ test("Operations Drawer displays advisory intelligence, separate authority badge
   const drawer = page.getByRole("dialog", { name: "Operations", exact: true });
   await expect(drawer).toBeVisible();
 
+  const apiGets: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/") && request.method() === "GET") apiGets.push(new URL(request.url()).pathname);
+  });
+
+  await expect(drawer.getByRole("tab", { name: "Assessment" })).toHaveAttribute("aria-selected", "true");
   await expect(drawer).toContainText("Automated Assessment (Advisory)");
   await expect(drawer).toContainText("Human Verification");
   await expect(drawer).toContainText("Approved Dispatch");
   await expect(drawer).toContainText("sangga-verify-v2.0.0");
   await expect(drawer).toContainText("deepseek/deepseek-v4.1-flash");
+  await expect(drawer).toContainText("Deterministic urgency");
+  await expect(drawer).toContainText("AI suggested priority");
+  await expect(drawer).toContainText("Committed incident priority");
+  await expect(drawer.getByText("Rule checks", { exact: false })).toBeVisible();
+  await expect(drawer.getByRole("button", { name: "Run Direct Assessment", exact: true })).toBeHidden();
+  await testInfo.attach("drawer-assessment", { body: await drawer.screenshot(), contentType: "image/png" });
+
+  const getsBeforeTabs = apiGets.length;
+  await drawer.getByRole("tab", { name: "Evidence" }).click();
   await expect(drawer).toContainText("Open-Meteo");
   await expect(drawer).toContainText("GloFAS");
   await expect(drawer).toContainText("GDACS");
   await expect(drawer).toContainText("NO_MATCHING_ALERT");
   await expect(drawer).toContainText("QC DRRMO Flood SOP");
   await expect(drawer).toContainText("Academic Adaptation");
+  await testInfo.attach("drawer-evidence", { body: await drawer.screenshot(), contentType: "image/png" });
+  await drawer.getByRole("tab", { name: "Dispatch" }).click();
+  await testInfo.attach("drawer-dispatch", { body: await drawer.screenshot(), contentType: "image/png" });
+  await drawer.getByRole("tab", { name: "Assessment" }).click();
+  expect(apiGets.slice(getsBeforeTabs).filter((path) => path.includes("/intelligence/")), "Tab switches must not refetch intelligence").toEqual([]);
 
   const teamCandidate = drawer.getByRole("button", { name: /TEAM #4101 · Pansol Response Unit/ });
   await expect(teamCandidate).toBeVisible();
   await teamCandidate.click();
+  await expect(drawer.getByRole("tab", { name: "Dispatch" })).toHaveAttribute("aria-selected", "true");
+  await expect(drawer).toContainText("Advisory candidate Pansol Response Unit pre-filled");
+  await drawer.getByRole("tab", { name: "Assessment" }).click();
   await expect(teamCandidate).toHaveAttribute("aria-pressed", "true");
-  await expect(drawer).toContainText("Advisory candidate #4101 (Pansol Response Unit) pre-filled");
 
   for (const [width, height] of [
     [1920, 1080],
@@ -219,6 +241,7 @@ test("Operations Drawer surfaces active lease concurrency notice on alreadyProce
   await page.getByRole("button", { name: "OPEN OPERATIONS", exact: true }).click();
   const drawer = page.getByRole("dialog", { name: "Operations", exact: true });
   await expect(drawer).toBeVisible();
+  await drawer.getByText("Technical diagnostics", { exact: true }).click();
   await drawer.getByRole("button", { name: "Run Direct Assessment", exact: true }).click();
   await expect(drawer).toContainText(
     "Active intelligence worker lease in progress; showing latest queued state.",

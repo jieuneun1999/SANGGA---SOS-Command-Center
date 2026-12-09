@@ -108,3 +108,25 @@ nextjs-portal {
     font-size: clamp(16px, 0.86vw, 22px);
   }
 }
+
+/* Short, calm entrance for tab and section switches. */
+.rc-view-enter {
+  animation: rc-view-enter 180ms ease-out;
+}
+
+@keyframes rc-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-view-enter {
+    animation: none;
+  }
+}

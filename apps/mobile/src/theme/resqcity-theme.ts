@@ -108,10 +108,12 @@ export const RC_V4 = {
   waiting: '#D9A34A',
   failed: '#FF6A72',
   inProgress: '#5AA9FF',
-  sosDome: 'radial-gradient(circle at 50% 30%, #F0525D 0%, #DC2F3C 42%, #B81C2A 78%, #8F1220 100%)',
-  sosDomeFallback: '#D02A37',
-  sosHousing: 'radial-gradient(circle at 50% 45%, #141B24 0%, #0C1118 70%, #090D12 100%)',
-  sosRim: 'conic-gradient(from 200deg, rgba(38, 140, 255, 0.85), rgba(225, 236, 250, 0.9), rgba(38, 140, 255, 0.35), rgba(225, 236, 250, 0.75), rgba(38, 140, 255, 0.85))',
+  // Refined crimson core: deep, low-gloss red that keeps white SOS type legible edge to edge.
+  sosDome: 'radial-gradient(circle at 50% 30%, #DE3D49 0%, #C6283A 46%, #A51B2C 80%, #8C1523 100%)',
+  sosDomeFallback: '#C2283A',
+  // Restrained matte housing; the ring is a hairline in the same crimson family, not a contrasting chrome rim.
+  sosHousing: 'radial-gradient(circle at 50% 42%, #151B23 0%, #0D1218 72%, #0A0E13 100%)',
+  sosRim: 'linear-gradient(180deg, rgba(255, 128, 136, 0.55) 0%, rgba(150, 28, 42, 0.85) 55%, rgba(92, 14, 24, 0.95) 100%)',
   type: {
     title: { fontSize: 28, lineHeight: 34, fontWeight: '600', letterSpacing: -0.56 },
     body: { fontSize: 15, lineHeight: 22 },

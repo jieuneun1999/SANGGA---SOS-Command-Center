@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { getLocationMapViewport, LOCATION_MAP_SNAPSHOT } from './location-map';
+import {
+  coordinatesAtMapPoint,
+  getLocationMapViewport,
+  LOCATION_MAP_SNAPSHOT,
+  mapPointForCoordinates,
+  randomMapCoordinates,
+} from './location-map';
 
 describe('bundled location map coverage', () => {
   it('centers the real demo coordinate on its geographic snapshot', () => {
@@ -21,4 +27,33 @@ describe('bundled location map coverage', () => {
       expect(getLocationMapViewport(lat, lon, width, height)).toBeNull();
     },
   );
+});
+
+describe('manual location pinning on the bundled map', () => {
+  it('maps the image center back to the snapshot center', () => {
+    const half = LOCATION_MAP_SNAPSHOT.size / 2;
+    expect(coordinatesAtMapPoint(half, half)).toEqual({ latitude: 14.676, longitude: 121.0437 });
+  });
+
+  it('round-trips a tapped point through coordinates', () => {
+    const pinned = coordinatesAtMapPoint(200, 780)!;
+    const point = mapPointForCoordinates(pinned.latitude, pinned.longitude)!;
+    expect(point.x).toBeCloseTo(200, 0);
+    expect(point.y).toBeCloseTo(780, 0);
+    expect(pinned.latitude).toBeLessThan(14.676);
+    expect(pinned.longitude).toBeLessThan(121.0437);
+  });
+
+  it('rejects taps and coordinates outside the snapshot', () => {
+    expect(coordinatesAtMapPoint(-1, 10)).toBeNull();
+    expect(coordinatesAtMapPoint(10, LOCATION_MAP_SNAPSHOT.size + 1)).toBeNull();
+    expect(mapPointForCoordinates(14.5, 121.0437)).toBeNull();
+  });
+
+  it('keeps random spots inside the map', () => {
+    for (const r of [0, 0.5, 0.999]) {
+      const spot = randomMapCoordinates(() => r);
+      expect(mapPointForCoordinates(spot.latitude, spot.longitude)).not.toBeNull();
+    }
+  });
 });

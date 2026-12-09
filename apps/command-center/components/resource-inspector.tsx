@@ -6,6 +6,15 @@ import type { OperationalResponder } from "../lib/operational-types";
 import styles from "./resources-workspace.module.css";
 import { StatusTag } from "./v4-tags";
 
+function notReadyReason(asset: { statusCode: string; statusLabel: string; readyResponderCount: number; activeDispatchCount: number }): string {
+  const reasons: string[] = [];
+  if (asset.statusCode.toUpperCase() !== "ACTIVE") reasons.push(`team status is ${asset.statusLabel || asset.statusCode}`);
+  if (asset.activeDispatchCount > 0) reasons.push(`busy with ${asset.activeDispatchCount} active dispatch${asset.activeDispatchCount === 1 ? "" : "es"}`);
+  if (asset.readyResponderCount === 0) reasons.push("no available responders");
+  const text = reasons.join("; ") || "readiness could not be confirmed";
+  return text.charAt(0).toUpperCase() + text.slice(1) + ".";
+}
+
 export function coordinates(location: { latitude: number | null; longitude: number | null }): string {
   return location.latitude !== null && location.longitude !== null && Number.isFinite(location.latitude) && Number.isFinite(location.longitude)
     ? `${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)}` : "Coordinates unavailable";
@@ -74,8 +83,8 @@ export function ResourceInspector({ asset, responders }: { asset: ResourceAssetP
     </Section>
     {asset.kind === "team" && <>
       <Section title="Assignment Readiness" icon={<ShieldCheck size={20} aria-hidden="true" />}>
-        <div className={styles.readiness} data-ready={asset.ready}><ReadinessIcon size={24} aria-hidden="true" /><div><strong>{asset.ready ? "Ready for assignment" : "Not ready for assignment"}</strong><p>{asset.readyResponderCount} available responders · {asset.activeDispatchCount} active dispatches</p></div></div>
-        <p className={styles.note}>Readiness considers team state, available responders and active dispatches.</p>
+        <div className={styles.readiness} data-ready={asset.ready}><ReadinessIcon size={24} aria-hidden="true" /><div><strong>{asset.ready ? "Ready for assignment" : "Not ready for assignment"}</strong><p>{asset.ready ? `${asset.readyResponderCount} available responder${asset.readyResponderCount === 1 ? "" : "s"}, no active dispatch` : notReadyReason(asset)}</p></div></div>
+        <p className={styles.note}>Ready means the team is Active, has an available responder and has no active dispatch.</p>
         {asset.activeDispatchCount > 0 && <WorkspaceLink className={styles.contextLink} href="/dispatches">Inspect dispatches<ArrowRight size={15} aria-hidden="true" /></WorkspaceLink>}
       </Section>
       {listedResponders.length > 0 && <Section title="Returned Responders" icon={<UsersThree size={20} aria-hidden="true" />}>

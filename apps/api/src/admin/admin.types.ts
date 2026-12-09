@@ -27,6 +27,7 @@ export type AdminResourceCategory = (typeof ADMIN_RESOURCE_CATEGORIES)[number];
 export const ADMIN_AUDIT_ENTITY_TYPES = [
   'USER',
   'RESPONDER_TEAM',
+  'RESPONDER',
   'VEHICLE',
   'RESOURCE',
   'RESOURCE_INVENTORY',

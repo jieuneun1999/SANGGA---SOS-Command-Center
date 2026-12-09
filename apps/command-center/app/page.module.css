@@ -4973,3 +4973,137 @@
     right: 21.8rem;
   }
 }
+
+/* Operations drawer: Assessment | Evidence | Dispatch views */
+.workspaceTabs {
+  border-bottom: 1px solid var(--uxp02-border);
+  display: flex;
+  gap: 0.2rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: inherit;
+}
+
+.workspaceTab {
+  align-items: baseline;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #8fa9b2;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.66rem;
+  font-weight: 650;
+  gap: 0.3rem;
+  margin-bottom: -1px;
+  min-height: 2rem;
+  padding: 0.35rem 0.6rem;
+}
+
+.workspaceTab small {
+  color: #d9b07a;
+  font-size: 0.55rem;
+  font-weight: 600;
+}
+
+.workspaceTab:hover {
+  color: #d7e9eb;
+}
+
+.workspaceTab[aria-selected="true"] {
+  border-bottom-color: #64d9d3;
+  color: #e4f1f2;
+}
+
+.workspaceTab:focus-visible {
+  outline: 2px solid #64d9d3;
+  outline-offset: -2px;
+}
+
+.controlField {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.controlField > span {
+  color: #9fb7bf;
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+.controlField > span em {
+  color: #7f9ca6;
+  font-style: normal;
+  font-weight: 500;
+  margin-left: 0.3rem;
+}
+
+.controlField > select {
+  background: #0b1d2a;
+  border: 1px solid var(--uxp02-border);
+  border-radius: 0.25rem;
+  color: #d7e9eb;
+  font: inherit;
+  font-size: 0.62rem;
+  min-height: 1.95rem;
+  min-width: 0;
+  padding: 0.32rem 0.38rem;
+}
+
+.controlField > select:focus-visible {
+  border-color: #64d9d3;
+  outline: 2px solid #64d9d3;
+  outline-offset: 1px;
+}
+
+.controlRow > select:disabled {
+  opacity: 0.55;
+}
+
+.allocationFacts {
+  display: grid;
+  gap: 0.3rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+.allocationFacts div {
+  border: 1px solid var(--uxp02-border);
+  border-radius: 0.22rem;
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.3rem 0.4rem;
+}
+
+.allocationFacts dt {
+  color: #7f9ca6;
+  font-size: 0.55rem;
+}
+
+.allocationFacts dd {
+  color: #e0eef0;
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  margin: 0;
+}
+
+.controlDisclosure > summary {
+  color: #9fb7bf;
+  cursor: pointer;
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 0.2rem 0;
+}
+
+.controlDisclosure > summary:focus-visible {
+  outline: 2px solid #64d9d3;
+  outline-offset: 2px;
+}
+
+.controlDisclosure[open] > summary {
+  color: #e0eef0;
+  margin-bottom: 0.35rem;
+}

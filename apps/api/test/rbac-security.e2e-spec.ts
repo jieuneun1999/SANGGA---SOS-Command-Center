@@ -1245,6 +1245,32 @@ describe('Independent RBAC, Session Revocation, and Citizen Tracking Security (e
     expect(JSON.stringify(publicJson)).not.toMatch(/09171234567|SOS-99|citizen/i);
   });
 
+  it('denies OPERATOR every master-data delete, archive-adjacent and relationship endpoint, and denies anonymous callers', async () => {
+    const calls: [string, string][] = [
+      ['get', '/api/admin/reference'],
+      ['get', '/api/admin/responders'],
+      ['post', '/api/admin/responders'],
+      ['patch', '/api/admin/responders/1'],
+      ['delete', '/api/admin/responders/1'],
+      ['put', '/api/admin/responders/1/capabilities/WATER_RESCUE'],
+      ['delete', '/api/admin/responders/1/capabilities/WATER_RESCUE'],
+      ['delete', '/api/admin/teams/1'],
+      ['delete', '/api/admin/vehicles/1'],
+      ['delete', '/api/admin/resources/1'],
+      ['post', '/api/admin/inventory-holdings'],
+      ['delete', '/api/admin/inventory-holdings/1'],
+    ];
+    const send = (method: string, path: string, token?: string) => {
+      const server = request(app.getHttpServer()) as unknown as Record<string, (p: string) => request.Test>;
+      const call = server[method](path);
+      return token ? call.set('Authorization', `Bearer ${token}`).send({}) : call.send({});
+    };
+    const asOperator = await Promise.all(calls.map(([m, p]) => send(m, p, operatorToken)));
+    expect(asOperator.map((r) => r.status)).toEqual(calls.map(() => 403));
+    const anonymous = await Promise.all(calls.map(([m, p]) => send(m, p)));
+    expect(anonymous.map((r) => r.status)).toEqual(calls.map(() => 401));
+  });
+
   it('enforces 403 Forbidden for OPERATOR on admin, stock mutation, knowledge ingestion, and Oracle read-write endpoints', async () => {
     const forbiddenForOperator = await Promise.all([
       request(app.getHttpServer())

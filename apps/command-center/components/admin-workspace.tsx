@@ -157,6 +157,8 @@ export function AdminWorkspace() {
       </header>
 
       <div
+        key={activeTab}
+        className="rc-view-enter"
         id={`admin-panel-${activeTab}`}
         role="tabpanel"
         aria-labelledby={`admin-tab-${activeTab}`}

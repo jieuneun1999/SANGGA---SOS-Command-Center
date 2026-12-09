@@ -491,4 +491,37 @@ describe("IntelligencePanel authority boundaries and backend wire rendering", ()
       "Active intelligence worker lease in progress (n8n-worker); showing latest queued state.",
     );
   });
+
+  it("splits assessment and evidence views without changing the data it renders", () => {
+    const props = {
+      alert: BASE_ALERT,
+      dispatch: null,
+      client: createMockClient(),
+      reconciliationVersion: 0,
+      selectedTeamId: null,
+      onSelectTeam: vi.fn(),
+      initialData: buildBackendIntelligencePayload({ syntheticEnabled: false, gdacsMatch: "NO_MATCHING_ALERT" }),
+    };
+    const assessment = renderToStaticMarkup(
+      React.createElement(IntelligencePanel, {
+        ...props,
+        view: "assessment",
+        committedPriority: null,
+        onUseSuggestedPriority: vi.fn(),
+      }),
+    );
+    expect(assessment).toContain("Deterministic urgency");
+    expect(assessment).toContain("AI suggested priority");
+    expect(assessment).toContain("Committed incident priority");
+    expect(assessment).toContain("No incident linked yet");
+    expect(assessment).toContain("Use suggested priority");
+    expect(assessment).toContain("Technical diagnostics");
+    expect(assessment).not.toContain("Weather (Open-Meteo)");
+
+    const evidence = renderToStaticMarkup(React.createElement(IntelligencePanel, { ...props, view: "evidence" }));
+    expect(evidence).toContain("Weather (Open-Meteo)");
+    expect(evidence).toContain("qc-flood-sop-01");
+    expect(evidence).not.toContain("Run Direct Assessment");
+    expect(evidence).not.toContain("Committed incident priority");
+  });
 });

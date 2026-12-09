@@ -251,7 +251,7 @@ export function HistoryWorkspace() {
           onClick={() => selectTab(tab)} onKeyDown={event => handleTabKeyDown(event, tab)}><Icon size={21} aria-hidden="true" />{HISTORY_TAB_LABELS[tab]}</button>;
       })}
     </div>
-    <div className={styles.tabPanel} id={`history-tabpanel-${activeTab}`} role="tabpanel" aria-labelledby={`history-tab-${activeTab}`} tabIndex={-1}>
+    <div key={activeTab} className={`${styles.tabPanel} rc-view-enter`} id={`history-tabpanel-${activeTab}`} role="tabpanel" aria-labelledby={`history-tab-${activeTab}`} tabIndex={-1}>
       <form className={styles.toolbar} aria-label="Search history records" onSubmit={event => event.preventDefault()}>
         <label className={styles.search} htmlFor="history-search"><MagnifyingGlass size={19} aria-hidden="true" /><span className={styles.srOnly}>Search {HISTORY_TAB_LABELS[activeTab].toLowerCase()}</span>
           <input id="history-search" type="search" value={search} onChange={event => updateSearch(event.target.value)} placeholder="Search reference, type, status or keyword…" /></label>

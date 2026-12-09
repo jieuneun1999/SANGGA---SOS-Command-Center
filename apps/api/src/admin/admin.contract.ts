@@ -582,7 +582,7 @@ export function validateCreateVehiclePayload(
     success: true,
     data: {
       vehicleCode: (vehicleCode.value as string).toUpperCase(),
-      vehicleType: (vehicleType.value as string).toUpperCase(),
+      vehicleType: vehicleType.value as string,
       plateNumber: (plateNumber.value as string).toUpperCase(),
       ...(teamId !== undefined ? { teamId } : {}),
       ...(status.value !== undefined ? { statusCode: status.value } : {}),
@@ -615,7 +615,7 @@ export function validateUpdateVehiclePayload(
   if (hasOwn(value, 'vehicleType')) {
     const parsed = requiredTrimmedString(value.vehicleType, 'vehicleType', 128);
     errors.push(...parsed.errors);
-    vehicleType = parsed.value?.toUpperCase();
+    vehicleType = parsed.value ?? undefined;
   }
 
   let plateNumber: string | undefined;

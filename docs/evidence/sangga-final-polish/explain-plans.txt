@@ -1,0 +1,19 @@
+-- EXPLAIN PLAN SET STATEMENT_ID = 'Q_SOS_RECENT' FOR SELECT sos_report_id, sos_reference, st  (837 ms)
+|   0 | SELECT STATEMENT                       |                      |
+|   1 |  COUNT STOPKEY                         |                      |
+|   2 |   VIEW                                 |                      |
+|   3 |    SORT ORDER BY STOPKEY               |                      |
+|   4 |     TABLE ACCESS BY INDEX ROWID BATCHED| SOS_REPORTS          |
+|   5 |      INDEX RANGE SCAN                  | RQC_M1_SOS_STATUS_IX |
+-- EXPLAIN PLAN SET STATEMENT_ID = 'Q_INV_HOLDER' FOR SELECT inventory_id, quantity_on_hand F  (164 ms)
+|   0 | SELECT STATEMENT                    |                       |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| RESOURCE_INVENTORY    |
+|   2 |   INDEX SKIP SCAN                   | RQC_M1_RINV_HOLDER_IX |
+-- EXPLAIN PLAN SET STATEMENT_ID = 'Q_DISP_INC' FOR SELECT dispatch_id, status_code FROM disp  (166 ms)
+|   0 | SELECT STATEMENT                    |                             |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| DISPATCHES                  |
+|   2 |   INDEX RANGE SCAN                  | RQC_M1_DISPATCH_INCIDENT_IX |
+-- EXPLAIN PLAN SET STATEMENT_ID = 'Q_NN' FOR SELECT h.hospital_name FROM hospitals h WHERE S  (1286 ms)
+|   0 | SELECT STATEMENT                |                              |
+|   1 |  TABLE ACCESS BY INDEX ROWID    | HOSPITALS                    |
+|   2 |   DOMAIN INDEX (SEL: 0.100000 %)| RQC_M7_HOSPITALS_LOCATION_SX |

@@ -4,6 +4,14 @@ import type { OperationsEvent } from "./operations-state";
 import type { OperationsSnapshot } from "./operations-types";
 import type {
   AdminAuditEntry,
+  AdminDeleteResult,
+  AdminReferenceData,
+  AdminResponderRecord,
+  AssignAdminCapabilityInput,
+  CreateAdminHoldingInput,
+  CreateAdminResponderInput,
+  InventoryMovementRecord,
+  UpdateAdminResponderInput,
   AdminResourceRecord,
   AdminStaffUser,
   AdminTeamRecord,
@@ -104,6 +112,16 @@ export class OperationsClientError extends Error {
   }
 }
 
+export type AdminDeletableKind = "team" | "vehicle" | "resource" | "responder" | "holding";
+
+const ADMIN_DELETE_PATHS: Record<AdminDeletableKind, string> = {
+  team: "teams",
+  vehicle: "vehicles",
+  resource: "resources",
+  responder: "responders",
+  holding: "inventory-holdings",
+};
+
 export type OperationsClient = {
   baseUrl: string;
   session(): OperatorSession | null;
@@ -167,6 +185,15 @@ export type OperationsClient = {
   fetchAdminResources(): Promise<AdminResourceRecord[]>;
   createAdminResource(input: CreateAdminResourceInput): Promise<AdminResourceRecord>;
   updateAdminResource(resourceId: number, input: UpdateAdminResourceInput): Promise<AdminResourceRecord>;
+  fetchAdminReference(): Promise<AdminReferenceData>;
+  fetchAdminResponders(): Promise<AdminResponderRecord[]>;
+  createAdminResponder(input: CreateAdminResponderInput): Promise<AdminResponderRecord>;
+  updateAdminResponder(responderId: number, input: UpdateAdminResponderInput): Promise<AdminResponderRecord>;
+  assignAdminCapability(responderId: number, capabilityCode: string, input: AssignAdminCapabilityInput): Promise<AdminResponderRecord>;
+  removeAdminCapability(responderId: number, capabilityCode: string): Promise<AdminResponderRecord>;
+  createAdminHolding(input: CreateAdminHoldingInput): Promise<{ inventoryId: number }>;
+  deleteAdminRecord(kind: AdminDeletableKind, id: number): Promise<AdminDeleteResult>;
+  fetchInventoryMovements(inventoryId: number): Promise<InventoryMovementRecord[]>;
   receiveResourceStock(input: ResourceReceiveIssueInput): Promise<unknown>;
   issueResourceStock(input: ResourceReceiveIssueInput): Promise<unknown>;
   transferResourceStock(input: ResourceTransferInput): Promise<unknown>;
@@ -1074,7 +1101,7 @@ export function createOperationsClient(): OperationsClient {
   async function command<T>(
     path: string,
     body: unknown,
-    method: "POST" | "PATCH" = "POST",
+    method: "POST" | "PATCH" | "PUT" | "DELETE" = "POST",
     useServerErrorMessage = false,
   ): Promise<T> {
     const session = await requireSession();
@@ -1083,7 +1110,7 @@ export function createOperationsClient(): OperationsClient {
       {
         method,
         headers: commandHeaders(session.accessToken),
-        body: JSON.stringify(body),
+        body: body === undefined ? undefined : JSON.stringify(body),
       },
       true,
       { useServerErrorMessage },
@@ -1396,6 +1423,51 @@ export function createOperationsClient(): OperationsClient {
         input,
         "PATCH",
         true,
+      );
+    },
+    async fetchAdminReference() {
+      await requireSession();
+      return requestJson<AdminReferenceData>("/api/admin/reference", {}, true, { useServerErrorMessage: true });
+    },
+    async fetchAdminResponders() {
+      await requireSession();
+      return requestJson<AdminResponderRecord[]>("/api/admin/responders", {}, true, { useServerErrorMessage: true });
+    },
+    async createAdminResponder(input) {
+      return command<AdminResponderRecord>("/api/admin/responders", input, "POST", true);
+    },
+    async updateAdminResponder(responderId, input) {
+      return command<AdminResponderRecord>(`/api/admin/responders/${positiveId(responderId)}`, input, "PATCH", true);
+    },
+    async assignAdminCapability(responderId, capabilityCode, input) {
+      return command<AdminResponderRecord>(
+        `/api/admin/responders/${positiveId(responderId)}/capabilities/${encodeURIComponent(capabilityCode)}`,
+        input,
+        "PUT",
+        true,
+      );
+    },
+    async removeAdminCapability(responderId, capabilityCode) {
+      return command<AdminResponderRecord>(
+        `/api/admin/responders/${positiveId(responderId)}/capabilities/${encodeURIComponent(capabilityCode)}`,
+        undefined,
+        "DELETE",
+        true,
+      );
+    },
+    async createAdminHolding(input) {
+      return command<{ inventoryId: number }>("/api/admin/inventory-holdings", input, "POST", true);
+    },
+    async deleteAdminRecord(kind, id) {
+      return command<AdminDeleteResult>(`/api/admin/${ADMIN_DELETE_PATHS[kind]}/${positiveId(id)}`, undefined, "DELETE", true);
+    },
+    async fetchInventoryMovements(inventoryId) {
+      await requireSession();
+      return requestJson<InventoryMovementRecord[]>(
+        `/api/resources/inventory/${positiveId(inventoryId)}/movements`,
+        {},
+        true,
+        { useServerErrorMessage: true },
       );
     },
     async receiveResourceStock(input) {

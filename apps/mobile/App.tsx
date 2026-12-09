@@ -35,6 +35,7 @@ import { SanggaCitizenLockup } from './src/SanggaBrand';
 import { gradient } from './src/theme/v4-material';
 import { ScreenTransition } from './src/ScreenTransition';
 import { LocationMapPreview } from './src/LocationMapPreview';
+import { LocationPinPicker } from './src/LocationPinPicker';
 import { screenAfterBack, screenAfterDetailsContinue, type AppScreen as Screen } from './src/screen-transitions';
 import { shouldPulseTransmission } from './src/transmission-motion';
 import {
@@ -44,7 +45,7 @@ import {
   mapCategoryToApiType,
   type CategoryKey,
 } from './src/category-options';
-import { captureLocation, demoLocationSnapshot, type LocationSnapshot } from './src/sos/location';
+import { captureLocation, demoLocationSnapshot, pinnedLocationSnapshot, type LocationSnapshot } from './src/sos/location';
 import {
   createClientReportId,
   createSosQueueCoordinator,
@@ -505,6 +506,18 @@ export default function App() {
   const [peopleCount, setPeopleCount] = React.useState(1);
   const [message, setMessage] = React.useState('');
   const [location, setLocation] = React.useState<LocationSnapshot>(demoLocationSnapshot());
+  // Bumped by every location request and every manual pin; a device reading only lands if it is still the latest.
+  const locationVersionRef = React.useRef(0);
+  const refreshDeviceLocation = React.useCallback(() => {
+    const version = ++locationVersionRef.current;
+    void captureLocation().then((snapshot) => {
+      if (version === locationVersionRef.current) setLocation(snapshot);
+    });
+  }, []);
+  const pinLocation = React.useCallback((latitude: number, longitude: number) => {
+    locationVersionRef.current += 1;
+    setLocation(pinnedLocationSnapshot(latitude, longitude));
+  }, []);
   const [isOnline, setIsOnline] = React.useState<boolean | null>(null);
   const [queueRecords, setQueueRecords] = React.useState<QueueRecord[]>([]);
   const [queueReadState, setQueueReadState] = React.useState<QueueReadState>('checking');
@@ -634,8 +647,9 @@ export default function App() {
       void refreshQueue();
     }, 0);
     let mounted = true;
+    const version = ++locationVersionRef.current;
     void captureLocation().then((snapshot) => {
-      if (mounted) setLocation(snapshot);
+      if (mounted && version === locationVersionRef.current) setLocation(snapshot);
     });
     return () => {
       mounted = false;
@@ -728,7 +742,9 @@ export default function App() {
 
   const waitingCount = queueRecords.filter((record) => record.status !== 'SENT').length;
   const welcomeSignals: WelcomeSignal[] = [
-    location.isDemo
+    location.isPinned
+      ? { label: 'Pinned location', color: RC_V4.inProgress }
+      : location.isDemo
       ? { label: 'Demo location', color: RC_V4.waiting }
       : location.accuracyMeters === null
         ? { label: 'Location accuracy unknown', color: RC_V4.waiting }
@@ -832,7 +848,7 @@ export default function App() {
   const openReports = () => openRootTab('reports');
   const openCategory = () => {
     setStoreError('');
-    void captureLocation().then(setLocation);
+    refreshDeviceLocation();
     setScreen('category');
   };
 
@@ -904,7 +920,8 @@ export default function App() {
                     announcement={announcement}
                     onPeopleChange={setPeopleCount}
                     onMessageChange={setMessage}
-                    onUpdateLocation={() => void captureLocation().then(setLocation)}
+                    onUpdateLocation={refreshDeviceLocation}
+                    onPinLocation={pinLocation}
                     onChangeCategory={() => setScreen('category')}
                     onContinue={() => setScreen(screenAfterDetailsContinue())}
                   />
@@ -1028,9 +1045,9 @@ export default function App() {
 const PANEL = gradient(RC_V4.panel, RC_V4.panelFallback);
 const NAV_MATERIAL = gradient('linear-gradient(180deg, rgba(11, 16, 23, 0.78) 0%, rgba(7, 9, 13, 0.94) 100%)', '#0A0E14');
 const SOS_HOUSING = gradient(RC_V4.sosHousing, '#0E141C');
-const SOS_RIM = gradient(RC_V4.sosRim, '#5F86B8');
+const SOS_RIM = gradient(RC_V4.sosRim, '#7A1826');
 const SOS_DOME = gradient(RC_V4.sosDome, RC_V4.sosDomeFallback);
-const SOS_SHEEN = gradient('radial-gradient(ellipse 60% 42% at 50% 18%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0) 100%)', 'transparent');
+const SOS_SHEEN = gradient('radial-gradient(ellipse 72% 36% at 50% 8%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%)', 'transparent');
 const HERO_DISC = gradient('radial-gradient(circle at 50% 35%, #1A2533 0%, #0D131B 75%)', '#111923');
 
 type StepNumber = 1 | 2 | 3;
@@ -1189,7 +1206,9 @@ function HomeScreen({
   const retryCount = queueRecords.filter((record) => record.status === 'ERROR').length;
   const waitingCount = pendingCount + retryCount;
 
-  const gps = location.isDemo
+  const gps = location.isPinned
+    ? { value: 'Pinned', detail: 'Set on map', color: RC_V4.inProgress }
+    : location.isDemo
     ? { value: 'Demo', detail: location.accuracyMeters === null ? 'Not live GPS' : `Not live GPS · ±${Math.round(location.accuracyMeters)} m`, color: HOME.warning }
     : location.accuracyMeters === null
       ? { value: 'Unknown', detail: 'Accuracy unavailable', color: HOME.warning }
@@ -1271,7 +1290,7 @@ function SosCore({ housing, core, onPress }: { housing: number; core: number; on
         onPress={onPress}
         style={({ pressed }) => [styles.sosHousing, SOS_HOUSING, circle(housing), pressed && styles.sosPressed]}
       >
-        <View pointerEvents="none" style={[styles.sosRim, SOS_RIM, circle(core + 10)]} />
+        <View pointerEvents="none" style={[styles.sosRim, SOS_RIM, circle(core + 6)]} />
         <View pointerEvents="none" style={[styles.sosDome, SOS_DOME, circle(core)]}>
           <View style={[styles.sosSheen, SOS_SHEEN, circle(core)]} />
           <Text style={[styles.sosLabel, core < 180 && styles.sosLabelCompact]}>{sosScreenCopy.sosAction}</Text>
@@ -1468,6 +1487,7 @@ function DetailsScreen({
   onPeopleChange,
   onMessageChange,
   onUpdateLocation,
+  onPinLocation,
   onChangeCategory,
   onContinue,
 }: {
@@ -1480,6 +1500,7 @@ function DetailsScreen({
   onPeopleChange: (count: number) => void;
   onMessageChange: (message: string) => void;
   onUpdateLocation: () => void;
+  onPinLocation: (latitude: number, longitude: number) => void;
   onChangeCategory: () => void;
   onContinue: () => void;
 }) {
@@ -1510,7 +1531,10 @@ function DetailsScreen({
     });
     return () => { shown.remove(); hidden.remove(); };
   }, [updateKeyboardInset]);
-  const locationTag = location.isDemo
+  const [pinning, setPinning] = React.useState(false);
+  const locationTag = location.isPinned
+    ? { label: 'Pinned on map', color: RC_V4.inProgress }
+    : location.isDemo
     ? { label: 'Demo · not live GPS', color: HOME.warning }
     : location.accuracyMeters === null
       ? { label: 'Accuracy unknown', color: HOME.warning }
@@ -1541,22 +1565,40 @@ function DetailsScreen({
             </View>
           </View>
           <MobileSurface style={styles.locationPanel}>
-            <LocationMapPreview location={location} compact={compact} />
-            <View style={styles.locationRow}>
-              <View style={styles.flex}>
+            {pinning ? (
+              <LocationPinPicker location={location} onPin={onPinLocation} onDone={() => setPinning(false)} />
+            ) : (
+              <LocationMapPreview location={location} compact={compact} />
+            )}
+            <View style={styles.locationRowStack}>
+              <View>
                 <Text style={styles.locationCoordinates}>{formatCoordinatePair(location.latitude, location.longitude)}</Text>
-                <Text style={styles.locationAccuracy}>{accuracyLine(location.accuracyMeters)}</Text>
+                <Text style={styles.locationAccuracy}>{location.isPinned ? 'Pinned manually · no GPS accuracy' : accuracyLine(location.accuracyMeters)}</Text>
               </View>
+              <View style={styles.locationActions}>
+              {pinning ? null : (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Pin location on map"
+                  accessibilityHint="Choose the report location by tapping a map"
+                  onPress={() => setPinning(true)}
+                  style={({ pressed }) => [styles.pillButton, pressed && styles.pressed]}
+                >
+                  <MaterialCommunityIcons name="map-marker-plus-outline" size={17} color={HOME.text} />
+                  <Text style={styles.pillButtonLabel}>Pin</Text>
+                </Pressable>
+              )}
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Update location"
                 accessibilityHint="Request the current device location again"
-                onPress={onUpdateLocation}
+                onPress={() => { setPinning(false); onUpdateLocation(); }}
                 style={({ pressed }) => [styles.pillButton, pressed && styles.pressed]}
               >
                 <MaterialCommunityIcons name="crosshairs-gps" size={17} color={HOME.text} />
                 <Text style={styles.pillButtonLabel}>Update</Text>
               </Pressable>
+              </View>
             </View>
           </MobileSurface>
           {errors.latitude || errors.longitude ? <FieldError error={errors.latitude ?? errors.longitude!} /> : null}
@@ -1665,7 +1707,7 @@ function ReviewScreen({
     : statusIsOnline(isOnline)
       ? { title: 'Online.', detail: 'Sends immediately, and is saved on this device first.', color: RC_V4.inProgress }
       : { title: 'Offline.', detail: 'Saved on this device and sent automatically when you reconnect.', color: HOME.warning };
-  const accuracy = location.accuracyMeters === null ? 'accuracy unavailable' : `±${Math.round(location.accuracyMeters)} m`;
+  const accuracy = location.isPinned ? 'pinned on map' : location.accuracyMeters === null ? 'accuracy unavailable' : `±${Math.round(location.accuracyMeters)} m`;
   return (
     <View style={styles.flex}>
       <ScrollView contentContainerStyle={styles.stepContent} showsVerticalScrollIndicator={false}>
@@ -2445,16 +2487,16 @@ const styles = StyleSheet.create({
   homeContent: { flexGrow: 1, alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: RC_SPACING.lg, paddingTop: 12, paddingBottom: 16, gap: 10 },
   homeTitle: { color: HOME.text, fontSize: 24, lineHeight: 30, fontWeight: '500', letterSpacing: -0.3, textAlign: 'center', marginTop: 12 },
   sosStage: { alignItems: 'center', justifyContent: 'center' },
-  sosHalo: { position: 'absolute', borderWidth: 1, borderColor: 'rgba(255, 77, 94, 0.07)', backgroundColor: 'rgba(38, 140, 255, 0.015)' },
-  sosHaloInner: { position: 'absolute', borderWidth: 1, borderColor: 'rgba(255, 77, 94, 0.12)' },
-  sosHousing: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.06)', boxShadow: '0 18px 48px rgba(0, 0, 0, 0.55)' },
+  sosHalo: { position: 'absolute', borderWidth: 1, borderColor: 'rgba(255, 77, 94, 0.05)' },
+  sosHaloInner: { position: 'absolute', borderWidth: 1, borderColor: 'rgba(255, 77, 94, 0.09)' },
+  sosHousing: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.05)', boxShadow: '0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04)' },
   sosPressed: { transform: [{ scale: 0.97 }], opacity: 0.94 },
   sosRim: { position: 'absolute' },
-  sosDome: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden', boxShadow: '0 10px 36px rgba(215, 48, 61, 0.38), inset 0 -10px 24px rgba(80, 0, 10, 0.35)' },
+  sosDome: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden', boxShadow: '0 8px 28px rgba(198, 40, 58, 0.28), inset 0 -8px 18px rgba(60, 0, 8, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16)' },
   sosSheen: { position: 'absolute', top: 0, left: 0 },
-  sosLabel: { color: '#FFFFFF', fontSize: 50, lineHeight: 56, fontWeight: '800', letterSpacing: 3 },
+  sosLabel: { color: '#FFFFFF', fontSize: 50, lineHeight: 56, fontWeight: '800', letterSpacing: 4, textShadowColor: 'rgba(70, 0, 10, 0.35)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
   sosLabelCompact: { fontSize: 44, lineHeight: 50 },
-  sosHint: { color: 'rgba(255, 255, 255, 0.86)', fontSize: 11.5, lineHeight: 15, fontWeight: '700', letterSpacing: 2.4, marginTop: 4 },
+  sosHint: { color: 'rgba(255, 255, 255, 0.9)', fontSize: 11.5, lineHeight: 15, fontWeight: '700', letterSpacing: 2.4, marginTop: 4 },
   homeAssurance: { alignItems: 'center', gap: 4 },
   homeAssurancePrimary: { color: HOME.secondary, fontSize: 15, lineHeight: 21, textAlign: 'center' },
   homeAssuranceSecondary: { color: HOME.muted, fontSize: 15, lineHeight: 21, textAlign: 'center' },
@@ -2509,6 +2551,8 @@ const styles = StyleSheet.create({
   inlineTagText: { fontSize: 13, lineHeight: 18, fontWeight: '500' },
   locationPanel: { padding: 10, gap: 4, overflow: 'hidden' },
   locationRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 6, paddingTop: 8, paddingBottom: 4 },
+  locationRowStack: { gap: 10, paddingHorizontal: 6, paddingTop: 8, paddingBottom: 4 },
+  locationActions: { flexDirection: 'row', gap: 8, justifyContent: 'flex-end' },
   locationCoordinates: { color: HOME.text, fontSize: 16, lineHeight: 22, fontWeight: '600', fontVariant: ['tabular-nums'] },
   locationAccuracy: { color: HOME.muted, fontSize: 13, lineHeight: 18 },
   pillButton: { minHeight: 48, paddingHorizontal: 16, borderRadius: 24, flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderColor: RC_V4.secondaryBorder, backgroundColor: RC_V4.secondary },

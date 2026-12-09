@@ -646,6 +646,53 @@ export async function installResQCityFixture(
               isActive: true,
             },
           ];
+        case "/api/admin/reference":
+          return {
+            capabilityTypes: [
+              { code: "MEDICAL", label: "Medical" },
+              { code: "WATER_RESCUE", label: "Water rescue" },
+            ],
+            responderStatuses: [
+              { code: "AVAILABLE", label: "Available" },
+              { code: "OFF_DUTY", label: "Off duty" },
+            ],
+            vehicleTypes: ["Ambulance", "Rescue truck"],
+            unitsOfMeasure: ["KIT", "LITER", "PACK"],
+            evacuationCenters: [{ evacuationCenterId: 5101, centerCode: "EVAC-E2E-01", centerName: "E2E Evacuation Center" }],
+          };
+        case "/api/admin/responders":
+          return [
+            {
+              responderId: 9101,
+              responderCode: "RSP-E2E-01",
+              displayName: "E2E Responder One",
+              teamId: 4101,
+              teamCode: "TEAM-E2E-01",
+              teamName: "Pansol Response Unit",
+              statusCode: "AVAILABLE",
+              contactNumber: null,
+              activeDispatchCount: 0,
+              dispatchHistoryCount: 1,
+              capabilities: [
+                { capabilityCode: "WATER_RESCUE", capabilityLabel: "Water rescue", proficiencyLevel: 4, certifiedAt: ALERT_VERIFIED, expiresAt: null, expired: false },
+              ],
+              updatedAt: ALERT_RECEIVED,
+            },
+            {
+              responderId: 9102,
+              responderCode: "RSP-E2E-02",
+              displayName: "E2E Responder Two",
+              teamId: 4102,
+              teamCode: "TEAM-E2E-02",
+              teamName: "Loyola Medical Unit",
+              statusCode: "OFF_DUTY",
+              contactNumber: null,
+              activeDispatchCount: 0,
+              dispatchHistoryCount: 0,
+              capabilities: [],
+              updatedAt: ALERT_RECEIVED,
+            },
+          ];
         case "/api/admin/audit":
           return [
             {
@@ -1057,6 +1104,9 @@ export async function installResQCityFixture(
                 updatedAt: ALERT_RECEIVED,
               },
             };
+          }
+          if (/^\/api\/resources\/inventory\/\d+\/movements$/.test(url.pathname)) {
+            return [];
           }
           const detailMatch = url.pathname.match(/^\/api\/(incidents|dispatches)\/(\d+)$/);
           if (detailMatch) {

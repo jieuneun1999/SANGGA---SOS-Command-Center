@@ -288,7 +288,7 @@ export type CreateAdminTeamInput = {
   baseLongitude?: number | null;
 };
 
-export type UpdateAdminTeamInput = Partial<CreateAdminTeamInput>;
+export type UpdateAdminTeamInput = Partial<Omit<CreateAdminTeamInput, "teamCode">>;
 
 export type AdminVehicleStatusCode = "AVAILABLE" | "MAINTENANCE" | "OUT_OF_SERVICE";
 
@@ -316,7 +316,7 @@ export type CreateAdminVehicleInput = {
   currentLongitude?: number | null;
 };
 
-export type UpdateAdminVehicleInput = Partial<CreateAdminVehicleInput>;
+export type UpdateAdminVehicleInput = Partial<Omit<CreateAdminVehicleInput, "vehicleCode">>;
 
 export type AdminResourceCategoryCode =
   | "MEDICAL"
@@ -346,7 +346,79 @@ export type CreateAdminResourceInput = {
   isActive?: boolean;
 };
 
-export type UpdateAdminResourceInput = Partial<CreateAdminResourceInput>;
+export type UpdateAdminResourceInput = Partial<Omit<CreateAdminResourceInput, "resourceCode">>;
+
+export type AdminReferenceOption = { code: string; label: string };
+
+export type AdminReferenceData = {
+  capabilityTypes: AdminReferenceOption[];
+  responderStatuses: AdminReferenceOption[];
+  vehicleTypes: string[];
+  unitsOfMeasure: string[];
+  evacuationCenters: { evacuationCenterId: number; centerCode: string; centerName: string }[];
+};
+
+export type AdminResponderCapability = {
+  capabilityCode: string;
+  capabilityLabel: string;
+  proficiencyLevel: number | null;
+  certifiedAt: string | null;
+  expiresAt: string | null;
+  expired: boolean;
+};
+
+export type AdminResponderStatusCode = "AVAILABLE" | "OFF_DUTY";
+
+export type AdminResponderRecord = {
+  responderId: number;
+  responderCode: string;
+  displayName: string;
+  teamId: number | null;
+  teamCode: string | null;
+  teamName: string | null;
+  statusCode: string;
+  contactNumber: string | null;
+  activeDispatchCount: number;
+  dispatchHistoryCount: number;
+  capabilities: AdminResponderCapability[];
+  updatedAt: string | null;
+};
+
+export type CreateAdminResponderInput = {
+  responderCode: string;
+  displayName: string;
+  teamId: number | null;
+  statusCode: AdminResponderStatusCode;
+  contactNumber: string | null;
+};
+
+export type UpdateAdminResponderInput = Partial<Omit<CreateAdminResponderInput, "responderCode">>;
+
+export type AssignAdminCapabilityInput = {
+  proficiencyLevel: number | null;
+  certifiedAt: string | null;
+  expiresAt: string | null;
+};
+
+export type AdminHolderType = "TEAM" | "EVACUATION_CENTER";
+
+export type CreateAdminHoldingInput = { resourceId: number; holderType: AdminHolderType; holderId: number };
+
+export type AdminDeleteResult = { entityType: string; entityId: number; label: string; deleted: true };
+
+export type InventoryMovementRecord = {
+  movementId: number;
+  movementReference: string;
+  resourceId: number;
+  inventoryId: number;
+  movementTypeCode: string;
+  movementTypeLabel: string | null;
+  quantity: number;
+  movedAt: string | null;
+  movedByUserId: number | null;
+  movedByUsername: string | null;
+  notes: string | null;
+};
 
 export type ResourceReceiveIssueInput = {
   inventoryId: number;

@@ -16,7 +16,13 @@ import type {
   SeismicEventSummary,
 } from "../lib/operational-types";
 
+import { formatManilaDateTime, humanizeCode } from "../lib/display-format";
+
 import styles from "./intelligence-panel.module.css";
+
+export type IntelligencePanelView = "assessment" | "evidence" | "all";
+
+const COMMITTABLE_PRIORITIES = new Set(["LOW", "MEDIUM", "HIGH", "CRITICAL"]);
 
 export type IntelligencePanelProps = {
   alert: OperationsAlert;
@@ -28,6 +34,11 @@ export type IntelligencePanelProps = {
   onSelectTeam: (teamId: number, teamName: string) => void;
   initialData?: ReportIntelligenceResponse | null;
   initialNotice?: string | null;
+  /** Which subset to render. Fetching never depends on it, so tab switches cost no request. */
+  view?: IntelligencePanelView;
+  /** Priority currently committed on the linked incident, or null before one exists. */
+  committedPriority?: string | null;
+  onUseSuggestedPriority?: (priorityCode: string) => void;
 };
 
 export function applyDirectRunResult(
@@ -160,6 +171,21 @@ function pickHighlightedSeismicEvent(
   })[0] ?? null;
 }
 
+function AssessmentSkeleton({ label }: { label: string }) {
+  return (
+    <div className={styles.skeleton} role="status" aria-live="polite">
+      <span className={styles.skeletonLabel}>{label}</span>
+      <div className={styles.skeletonRow}>
+        <span className={styles.skeletonBlock} />
+        <span className={styles.skeletonBlock} />
+        <span className={styles.skeletonBlock} />
+      </div>
+      <span className={`${styles.skeletonLine} ${styles.skeletonLineWide}`} />
+      <span className={styles.skeletonLine} />
+    </div>
+  );
+}
+
 export function IntelligencePanel({
   alert,
   dispatch,
@@ -170,6 +196,9 @@ export function IntelligencePanel({
   onSelectTeam,
   initialData = null,
   initialNotice = null,
+  view = "all",
+  committedPriority = null,
+  onUseSuggestedPriority,
 }: IntelligencePanelProps) {
   const [data, setData] = useState<ReportIntelligenceResponse | null>(initialData);
   const [loading, setLoading] = useState(!initialData);
@@ -313,85 +342,54 @@ export function IntelligencePanel({
   );
   const isVerifiedHuman = alert.status.toUpperCase() === "VERIFIED";
   const providerMeta = formatProviderMeta(aiEnvelope, assessment);
+  const showAssessment = view !== "evidence";
+  const showEvidence = view !== "assessment";
+  const suggestedCommittable = ai ? COMMITTABLE_PRIORITIES.has(ai.suggestedPriority) : false;
 
   return (
     <section className={styles.panel} aria-label="Automated intelligence assessment">
       <div className={styles.headerRow}>
         <div className={styles.headerIdentity}>
-          <span className={styles.headerTitle}>00 · Automated Intelligence</span>
+          <span className={styles.headerTitle}>
+            {view === "evidence" ? "Evidence & provenance" : "AI-assisted assessment"}
+          </span>
           <span className={styles.headerSub}>
-            Advisory intake analysis — never auto-verifies or auto-dispatches.
+            Advisory only — an operator verifies and dispatches.
           </span>
         </div>
         <div className={styles.headerMeta}>
           <span className={`${styles.statusPill} ${statusToneClass(data?.status ?? "PENDING")}`}>
-            {loading && !data ? "LOADING" : data?.status ?? "UNAVAILABLE"}
+            {loading && !data ? "Loading" : humanizeCode(data?.status, "Unavailable")}
           </span>
         </div>
       </div>
 
-      <div className={styles.authorityStrip} role="group" aria-label="Decision authority status">
-        <div className={`${styles.authorityBadge} ${styles.authorityAdvisory}`}>
-          <span>Automated Assessment (Advisory)</span>
-          <strong>
-            {verification
-              ? `${verification.priorityIndicator} · Non-binding`
-              : data?.status ?? "Awaiting signal"}
-          </strong>
-        </div>
-        <div
-          className={`${styles.authorityBadge} ${
-            isVerifiedHuman ? styles.authorityVerified : ""
-          }`}
-        >
-          <span>Human Verification</span>
-          <strong>{isVerifiedHuman ? "Confirmed (VERIFIED)" : `Pending (${alert.status})`}</strong>
-        </div>
-        <div
-          className={`${styles.authorityBadge} ${
-            dispatch && ["APPROVED", "EN_ROUTE", "ARRIVED", "COMPLETED"].includes(dispatch.statusCode)
-              ? styles.authorityApproved
-              : ""
-          }`}
-        >
-          <span>Approved Dispatch</span>
-          <strong>{humanDispatchState(dispatch)}</strong>
-        </div>
-      </div>
-
-      {validReportId ? (
-        <div className={styles.actionsBar}>
-          <button
-            type="button"
-            className={styles.actionButton}
-            disabled={loading || actionBusy !== null}
-            onClick={() => void loadIntelligence()}
+      <div key={view} className={styles.viewEnter}>
+      {showAssessment ? (
+        <ul className={styles.authorityChips} aria-label="Decision authority status">
+          <li className={styles.chipAdvisory}>
+            <span>Automated Assessment (Advisory)</span>
+            <strong>Non-binding</strong>
+          </li>
+          <li className={isVerifiedHuman ? styles.chipDone : undefined}>
+            <span>Human Verification</span>
+            <strong>{isVerifiedHuman ? "Confirmed (VERIFIED)" : `Pending (${alert.status})`}</strong>
+          </li>
+          <li
+            className={
+              dispatch && ["APPROVED", "EN_ROUTE", "ARRIVED", "COMPLETED"].includes(dispatch.statusCode)
+                ? styles.chipDone
+                : undefined
+            }
           >
-            <ArrowClockwise size={14} aria-hidden="true" />
-            Refresh
-          </button>
-          <button
-            type="button"
-            className={styles.actionButton}
-            disabled={actionBusy !== null}
-            onClick={() => void handleRetryQueue()}
-          >
-            {actionBusy === "retry" ? "Queuing…" : "Retry Queue"}
-          </button>
-          <button
-            type="button"
-            className={`${styles.actionButton} ${styles.actionButtonPrimary}`}
-            disabled={actionBusy !== null}
-            onClick={() => void handleRunDirect()}
-          >
-            <Lightning size={14} aria-hidden="true" />
-            {actionBusy === "direct" ? "Running Fallback…" : "Run Direct Assessment"}
-          </button>
-        </div>
+            <span>Approved Dispatch</span>
+            <strong>{humanDispatchState(dispatch)}</strong>
+          </li>
+        </ul>
       ) : null}
-      <p className={styles.fallbackHint}>
-        Direct Backend Fallback runs synchronous verification, evidence, spatial, RAG, and advisory AI assessment when n8n is offline.
-      </p>
+
+      {loading && !data ? <AssessmentSkeleton label="Loading the latest assessment…" /> : null}
+      {actionBusy === "direct" ? <AssessmentSkeleton label="AI is assessing this report…" /> : null}
 
       {error ? (
         <p className={styles.limitationNote} role="alert">
@@ -412,80 +410,185 @@ export function IntelligencePanel({
         </p>
       ) : null}
 
-      {workItem || assessment ? (
+      {showAssessment && (verification || ai) ? (
         <div className={styles.sectionBox}>
           <div className={styles.sectionTitle}>
-            <span>Assessment Summary</span>
-            <small>
-              {workItem
-                ? `${workItem.executionMode ?? "QUEUE"} · attempts ${workItem.attemptCount}/${workItem.maxAttempts}`
-                : assessment?.assessmentStatus}
-            </small>
+            <span>Priority</span>
+            <small>Three separate signals — only the committed value drives operations</small>
           </div>
-          <dl className={styles.kvGrid}>
+          <dl className={styles.priorityStrip}>
             <div>
-              <dt>Advisory Priority</dt>
-              <dd>{verification?.priorityIndicator ?? ai?.suggestedPriority ?? "Pending"}</dd>
+              <dt>Deterministic urgency</dt>
+              <dd>{verification ? humanizeCode(verification.urgencyLevel) : "Pending"}</dd>
+              <small>
+                {verification
+                  ? `Rule indicator: ${humanizeCode(verification.priorityIndicator)}`
+                  : "Rules have not run"}
+              </small>
             </div>
             <div>
-              <dt>Pipeline / Assessment</dt>
-              <dd>
-                {workItem
-                  ? `${workItem.statusCode}${assessment ? ` · ${assessment.assessmentStatus}` : ""}`
-                  : assessment?.assessmentStatus ?? data?.status ?? "Unknown"}
-              </dd>
+              <dt>AI suggested priority</dt>
+              <dd>{ai ? humanizeCode(ai.suggestedPriority) : "Unavailable"}</dd>
+              <small>Advisory · non-binding</small>
             </div>
             <div>
-              <dt>Assessed At</dt>
-              <dd>{aiEnvelope?.assessedAt ?? assessment?.assessedAt ?? "Pending"}</dd>
-            </div>
-            <div>
-              <dt>AI Provider &amp; Prompt</dt>
-              <dd>{providerMeta}</dd>
+              <dt>Committed incident priority</dt>
+              <dd>{committedPriority ? humanizeCode(committedPriority) : "Not set"}</dd>
+              <small>{committedPriority ? "Set by an operator" : "No incident linked yet"}</small>
             </div>
           </dl>
-          {ai?.incidentSummary ? (
-            <p className={styles.summaryCopy}>{ai.incidentSummary}</p>
-          ) : null}
-          {workItem?.leaseOwner || workItem?.updatedAt ? (
-            <p className={styles.evidenceMeta}>
-              {workItem.leaseOwner
-                ? `Lease: ${workItem.leaseOwner}${workItem.leaseExpiresAt ? ` (expires ${workItem.leaseExpiresAt})` : ""}`
-                : `Updated: ${workItem.updatedAt ?? "Not recorded"}`}
-            </p>
-          ) : null}
-          {workItem?.lastError ? (
-            <p className={styles.limitationNote}>{workItem.lastError}</p>
+          {suggestedCommittable &&
+          onUseSuggestedPriority &&
+          ai &&
+          ai.suggestedPriority !== committedPriority ? (
+            <button
+              type="button"
+              className={styles.actionButton}
+              onClick={() => onUseSuggestedPriority(ai.suggestedPriority)}
+            >
+              Use suggested priority ({humanizeCode(ai.suggestedPriority)})
+            </button>
           ) : null}
         </div>
       ) : null}
 
-      {verification ? (
+      {showAssessment && aiEnvelope ? (
+        <div className={styles.sectionBox}>
+          <div className={styles.sectionTitle}>
+            <span>AI summary</span>
+            <small>{providerMeta !== "Unavailable" ? providerMeta : aiEnvelope.status}</small>
+          </div>
+          {ai ? (
+            <>
+              <p className={styles.summaryCopy}>{ai.incidentSummary}</p>
+              <p className={styles.evidenceMeta}>
+                Assessed {formatManilaDateTime(aiEnvelope.assessedAt, "time not recorded")}
+              </p>
+              {ai.recommendedConsiderations.length > 0 ? (
+                <>
+                  <h4 className={styles.subHeading}>Recommended review</h4>
+                  <ul className={styles.bulletList}>
+                    {ai.recommendedConsiderations.map((step, idx) => (
+                      <li key={idx}>{step}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+              {ai.uncertainty.length > 0 ? (
+                <p className={styles.limitationNote}>
+                  Uncertainty: {ai.uncertainty.join("; ")}
+                </p>
+              ) : null}
+              {ai.supportingReasons.length > 0 || ai.knowledgeCitations.length > 0 || facilityCandidates.length > 0 || aiEnvelope.limitations.length > 0 ? (
+                <details className={styles.disclosure}>
+                  <summary>Why the model suggested this</summary>
+                  {ai.supportingReasons.length > 0 ? (
+                    <ul className={styles.bulletList}>
+                      {ai.supportingReasons.map((reason, idx) => (
+                        <li key={idx}>{reason}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {ai.knowledgeCitations.length > 0 ? (
+                    <p className={styles.evidenceMeta}>
+                      Grounded SOP refs:{" "}
+                      {ai.knowledgeCitations
+                        .map((ref) => (ref.relevanceNote ? `${ref.chunkKey} (${ref.relevanceNote})` : ref.chunkKey))
+                        .join(" · ")}
+                    </p>
+                  ) : null}
+                  {facilityCandidates.length > 0 ? (
+                    <p className={styles.evidenceMeta}>
+                      Grounded facilities:{" "}
+                      {facilityCandidates.map((cand) => `${cand.resourceKind} #${cand.candidateId} · ${cand.label}`).join(" · ")}
+                    </p>
+                  ) : null}
+                  {aiEnvelope.limitations.map((item, idx) => (
+                    <p key={idx} className={styles.evidenceMeta}>
+                      {item}
+                    </p>
+                  ))}
+                </details>
+              ) : null}
+
+              {teamCandidates.length > 0 ? (
+                <div className={styles.teamCandidates}>
+                  <span className={styles.headerSub}>
+                    Suggested teams — select one to pre-fill Dispatch:
+                  </span>
+                  {teamCandidates.map((candidate) => {
+                    const active = selectedTeamId === candidate.candidateId;
+                    const teamMeta = suitableTeamsById.get(candidate.candidateId);
+                    return (
+                      <button
+                        key={candidate.candidateId}
+                        type="button"
+                        className={styles.teamCandidateButton}
+                        aria-pressed={active}
+                        onClick={() => onSelectTeam(candidate.candidateId, candidate.label)}
+                      >
+                        <span className={styles.teamCandidateTitle}>
+                          <span>
+                            TEAM #{candidate.candidateId} · {candidate.label}
+                          </span>
+                          <small>{active ? "Pre-filled" : "Select team"}</small>
+                        </span>
+                        <span className={styles.teamCandidateMeta}>
+                          {humanizeCode(teamMeta?.statusCode ?? "ACTIVE")}
+                          {teamMeta?.distanceMeters != null
+                            ? ` · ${Math.round(teamMeta.distanceMeters)} m`
+                            : ""}
+                          {candidate.rationale ? ` · ${candidate.rationale}` : ""}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+
+            </>
+          ) : (
+            <>
+              <p className={styles.limitationNote}>
+                {aiEnvelope.reason || "Structured AI output is unavailable for this report."}
+              </p>
+              {aiEnvelope.limitations.map((item, idx) => (
+                <p key={idx} className={styles.limitationNote}>
+                  {item}
+                </p>
+              ))}
+            </>
+          )}
+        </div>
+      ) : null}
+
+      {showAssessment && verification ? (
         <div className={styles.sectionBox}>
           <div className={styles.sectionTitle}>
             <span>Deterministic Verification</span>
             <small>{verification.ruleVersion || assessment?.ruleVersion}</small>
           </div>
-          <dl className={styles.kvGrid}>
+          <dl className={styles.indicatorGrid}>
             <div>
-              <dt>Verification State</dt>
-              <dd>{verification.verificationState}</dd>
+              <dt>Urgency</dt>
+              <dd>{humanizeCode(verification.urgencyLevel)}</dd>
             </div>
             <div>
-              <dt>Evidence Quality</dt>
-              <dd>{verification.evidenceQuality ?? "UNSPECIFIED"}</dd>
+              <dt>Credibility</dt>
+              <dd>{humanizeCode(verification.credibilityLevel)}</dd>
             </div>
             <div>
-              <dt>Urgency / Credibility</dt>
-              <dd>
-                {verification.urgencyLevel} / {verification.credibilityLevel}
-              </dd>
+              <dt>Abuse risk</dt>
+              <dd>{humanizeCode(verification.abuseRiskLevel)}</dd>
             </div>
             <div>
-              <dt>Abuse Risk / Auto-Verify</dt>
-              <dd>{verification.abuseRiskLevel} / Disabled (Advisory)</dd>
+              <dt>Evidence quality</dt>
+              <dd>{humanizeCode(verification.evidenceQuality, "Unspecified")}</dd>
             </div>
           </dl>
+          <p className={styles.evidenceMeta}>
+            Rule verdict: <strong>{humanizeCode(verification.verificationState)}</strong>
+          </p>
 
           {verification.inferredHazardSubtype ? (
             <div className={styles.advisorySubtypeBox}>
@@ -500,17 +603,30 @@ export function IntelligencePanel({
           ) : null}
 
           {verification.corroborationDetail ? (
-            <p className={styles.evidenceMeta}>
-              Corroboration: {verification.corroborationDetail.compatibleNearbyReports} compatible
-              nearby · {verification.corroborationDetail.ignoredUnrelatedReports} unrelated ignored
-              · {verification.corroborationDetail.deduplicatedReports} retries deduplicated.{" "}
-              {verification.corroborationDetail.independenceNote}
+            <details className={styles.disclosure}>
+              <summary>
+                Corroboration · {verification.corroborationDetail.compatibleNearbyReports} compatible nearby report
+                {verification.corroborationDetail.compatibleNearbyReports === 1 ? "" : "s"}
+              </summary>
+              <p className={styles.evidenceMeta}>
+                {verification.corroborationDetail.ignoredUnrelatedReports} unrelated ignored ·{" "}
+                {verification.corroborationDetail.deduplicatedReports} retries deduplicated.{" "}
+                {verification.corroborationDetail.independenceNote}
+              </p>
+            </details>
+          ) : null}
+
+          {verification.missingEvidence.length > 0 ? (
+            <p className={styles.limitationNote}>
+              Missing evidence: {verification.missingEvidence.join("; ")}
             </p>
           ) : null}
 
           {verification.ruleResults.length > 0 ? (
-            <>
-              <h4 className={styles.subHeading}>Rule Checks</h4>
+            <details className={styles.disclosure}>
+              <summary>
+                Rule checks ({verification.ruleResults.length})
+              </summary>
               <ul className={styles.ruleList}>
                 {verification.ruleResults.map((rule, idx) => (
                   <li key={`${rule.ruleId}-${idx}`} className={styles.ruleRow}>
@@ -520,36 +636,30 @@ export function IntelligencePanel({
                         <span className={styles.ruleId}>({rule.ruleId})</span>
                       </span>
                       <span className={`${styles.badgePill} ${pillToneClass(rule.outcome)}`}>
-                        {rule.outcome}
+                        {humanizeCode(rule.outcome)}
                       </span>
                     </div>
                     {rule.detail ? <p className={styles.ruleDetail}>{rule.detail}</p> : null}
                   </li>
                 ))}
               </ul>
-            </>
+            </details>
           ) : null}
 
           {verification.supportingReasons.length > 0 ? (
-            <>
-              <h4 className={styles.subHeading}>Supporting Reasons</h4>
+            <details className={styles.disclosure}>
+              <summary>Supporting reasons ({verification.supportingReasons.length})</summary>
               <ul className={styles.bulletList}>
                 {verification.supportingReasons.map((reason, idx) => (
                   <li key={idx}>{reason}</li>
                 ))}
               </ul>
-            </>
-          ) : null}
-
-          {verification.missingEvidence.length > 0 ? (
-            <p className={styles.limitationNote}>
-              Missing evidence: {verification.missingEvidence.join("; ")}
-            </p>
+            </details>
           ) : null}
         </div>
       ) : null}
 
-      {external ? (
+      {showEvidence && external ? (
         <div className={styles.sectionBox}>
           <div className={styles.sectionTitle}>
             <span>External Hazard Evidence</span>
@@ -791,7 +901,7 @@ export function IntelligencePanel({
         </div>
       ) : null}
 
-      {spatial ? (
+      {showEvidence && spatial ? (
         <div className={styles.sectionBox}>
           <div className={styles.sectionTitle}>
             <span>Geographic Intelligence</span>
@@ -875,7 +985,7 @@ export function IntelligencePanel({
         </div>
       ) : null}
 
-      {assessment ? (
+      {showEvidence && assessment ? (
         <div className={styles.sectionBox}>
           <div className={styles.sectionTitle}>
             <span>Knowledge References (Oracle Vector RAG)</span>
@@ -910,127 +1020,91 @@ export function IntelligencePanel({
                     ? ` · ${Math.round(citation.similarityScore * 100)}% similarity`
                     : ""}
                 </span>
-                <p>{citation.chunkText}</p>
+                <details className={styles.disclosure}>
+                  <summary>Show cited passage</summary>
+                  <p>{citation.chunkText}</p>
+                </details>
               </div>
             ))
           )}
         </div>
       ) : null}
 
-      {aiEnvelope ? (
-        <div className={styles.sectionBox}>
-          <div className={styles.sectionTitle}>
-            <span>DeepSeek Advisory</span>
-            <small>{providerMeta !== "Unavailable" ? providerMeta : aiEnvelope.status}</small>
-          </div>
-          {ai ? (
-            <>
-              <p className={styles.summaryCopy}>{ai.incidentSummary}</p>
-              <dl className={styles.kvGrid}>
-                <div>
-                  <dt>Suggested Priority</dt>
-                  <dd>{ai.suggestedPriority}</dd>
-                </div>
-                <div>
-                  <dt>Assessed At</dt>
-                  <dd>{aiEnvelope.assessedAt ?? "Unavailable"}</dd>
-                </div>
-              </dl>
-              {ai.supportingReasons.length > 0 ? (
-                <>
-                  <h4 className={styles.subHeading}>Supporting Reasons</h4>
-                  <ul className={styles.bulletList}>
-                    {ai.supportingReasons.map((reason, idx) => (
-                      <li key={idx}>{reason}</li>
-                    ))}
-                  </ul>
-                </>
-              ) : null}
-              {ai.recommendedConsiderations.length > 0 ? (
-                <>
-                  <h4 className={styles.subHeading}>Recommended Considerations</h4>
-                  <ul className={styles.bulletList}>
-                    {ai.recommendedConsiderations.map((step, idx) => (
-                      <li key={idx}>{step}</li>
-                    ))}
-                  </ul>
-                </>
-              ) : null}
-              {ai.uncertainty.length > 0 ? (
-                <p className={styles.limitationNote}>
-                  Uncertainty: {ai.uncertainty.join("; ")}
-                </p>
-              ) : null}
-
-              {ai.knowledgeCitations.length > 0 ? (
-                <p className={styles.evidenceMeta}>
-                  Grounded SOP refs:{" "}
-                  {ai.knowledgeCitations
-                    .map((ref) =>
-                      ref.relevanceNote
-                        ? `${ref.chunkKey} (${ref.relevanceNote})`
-                        : ref.chunkKey,
-                    )
-                    .join(" · ")}
-                </p>
-              ) : null}
-
-              {teamCandidates.length > 0 ? (
-                <div className={styles.teamCandidates}>
-                  <span className={styles.headerSub}>
-                    Eligible team candidates (click to pre-fill Dispatch team below):
-                  </span>
-                  {teamCandidates.map((candidate) => {
-                    const active = selectedTeamId === candidate.candidateId;
-                    const teamMeta = suitableTeamsById.get(candidate.candidateId);
-                    return (
-                      <button
-                        key={candidate.candidateId}
-                        type="button"
-                        className={styles.teamCandidateButton}
-                        aria-pressed={active}
-                        onClick={() => onSelectTeam(candidate.candidateId, candidate.label)}
-                      >
-                        <span className={styles.teamCandidateTitle}>
-                          <span>
-                            TEAM #{candidate.candidateId} · {candidate.label}
-                          </span>
-                          <small>{active ? "Pre-filled" : "Select team"}</small>
-                        </span>
-                        <span className={styles.teamCandidateMeta}>
-                          {teamMeta?.statusCode ?? "ACTIVE"}
-                          {teamMeta?.distanceMeters != null
-                            ? ` · ${Math.round(teamMeta.distanceMeters)}m`
-                            : ""}
-                          {candidate.rationale ? ` · ${candidate.rationale}` : ""}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : null}
-
-              {facilityCandidates.length > 0 ? (
-                <p className={styles.evidenceMeta}>
-                  Grounded facilities:{" "}
-                  {facilityCandidates
-                    .map((cand) => `${cand.resourceKind} #${cand.candidateId} · ${cand.label}`)
-                    .join(" · ")}
-                </p>
-              ) : null}
-            </>
-          ) : (
-            <p className={styles.limitationNote}>
-              {aiEnvelope.reason || "Structured AI output is unavailable for this report."}
+      {showAssessment ? (
+        <details className={styles.disclosure}>
+          <summary>Technical diagnostics</summary>
+          <dl className={styles.kvGrid}>
+            <div>
+              <dt>Pipeline / Assessment</dt>
+              <dd>
+                {workItem
+                  ? `${humanizeCode(workItem.statusCode)}${assessment ? ` · ${humanizeCode(assessment.assessmentStatus)}` : ""}`
+                  : humanizeCode(assessment?.assessmentStatus ?? data?.status, "Unknown")}
+              </dd>
+            </div>
+            <div>
+              <dt>Execution</dt>
+              <dd>
+                {workItem
+                  ? `${humanizeCode(workItem.executionMode ?? "QUEUE")} · attempt ${workItem.attemptCount}/${workItem.maxAttempts}`
+                  : "No work item"}
+              </dd>
+            </div>
+            <div>
+              <dt>Assessed at</dt>
+              <dd>{formatManilaDateTime(aiEnvelope?.assessedAt ?? assessment?.assessedAt, "Pending")}</dd>
+            </div>
+            <div>
+              <dt>AI provider &amp; prompt</dt>
+              <dd>{providerMeta}</dd>
+            </div>
+          </dl>
+          {workItem?.leaseOwner || workItem?.updatedAt ? (
+            <p className={styles.evidenceMeta}>
+              {workItem.leaseOwner
+                ? `Lease: ${workItem.leaseOwner}${workItem.leaseExpiresAt ? ` (expires ${formatManilaDateTime(workItem.leaseExpiresAt)})` : ""}`
+                : `Updated: ${formatManilaDateTime(workItem.updatedAt)}`}
             </p>
-          )}
-          {aiEnvelope.limitations.map((item, idx) => (
-            <p key={idx} className={styles.limitationNote}>
-              {item}
-            </p>
-          ))}
-        </div>
+          ) : null}
+          {workItem?.lastError ? (
+            <p className={styles.limitationNote}>{workItem.lastError}</p>
+          ) : null}
+          {validReportId ? (
+            <div className={styles.actionsBar}>
+              <button
+                type="button"
+                className={styles.actionButton}
+                disabled={loading || actionBusy !== null}
+                onClick={() => void loadIntelligence()}
+              >
+                <ArrowClockwise size={14} aria-hidden="true" />
+                Refresh
+              </button>
+              <button
+                type="button"
+                className={styles.actionButton}
+                disabled={actionBusy !== null}
+                onClick={() => void handleRetryQueue()}
+              >
+                {actionBusy === "retry" ? "Queuing…" : "Retry Queue"}
+              </button>
+              <button
+                type="button"
+                className={`${styles.actionButton} ${styles.actionButtonPrimary}`}
+                disabled={actionBusy !== null}
+                onClick={() => void handleRunDirect()}
+              >
+                <Lightning size={14} aria-hidden="true" />
+                {actionBusy === "direct" ? "Running Fallback…" : "Run Direct Assessment"}
+              </button>
+            </div>
+          ) : null}
+          <p className={styles.fallbackHint}>
+            Direct Backend Fallback runs synchronous verification, evidence, spatial, RAG, and advisory AI assessment when n8n is offline. Each run may call the paid model; use it only when the queue is stalled.
+          </p>
+        </details>
       ) : null}
+      </div>
     </section>
   );
 }
