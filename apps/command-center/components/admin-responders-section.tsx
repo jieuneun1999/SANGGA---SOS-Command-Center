@@ -192,7 +192,10 @@ export function AdminRespondersSection({ ctx }: { ctx: AdminSectionContext }) {
       description: "Only responders without dispatch history or capability assignments can be deleted.",
       onRun: () =>
         ctx.deleteRecord("responder", selected.responderId, `responder ${selected.responderCode}`, `This permanently removes ${selected.displayName}.`,
-          selected.statusCode !== "OFF_DUTY" ? { label: "Retire instead", run: async () => { await ctx.client.updateAdminResponder(selected.responderId, { statusCode: "OFF_DUTY" }); await refreshAll(selected.responderId); } } : undefined),
+          {
+            archive: selected.statusCode !== "OFF_DUTY" ? { label: "Retire instead", run: async () => { await ctx.client.updateAdminResponder(selected.responderId, { statusCode: "OFF_DUTY" }); await refreshAll(selected.responderId); } } : undefined,
+            afterDelete: load,
+          }),
     });
   }
 

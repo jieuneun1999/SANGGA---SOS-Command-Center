@@ -1,7 +1,12 @@
-import { BadRequestException, ServiceUnavailableException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { describe, expect, it } from 'vitest';
 
 import { CorrelationContext } from './correlation-context.js';
+import { OperatorFacingConflictException } from './operator-facing-conflict.exception.js';
 import { SafeHttpExceptionFilter } from './safe-http-exception.filter.js';
 
 function hostFor(exception: unknown) {
@@ -67,5 +72,40 @@ describe('SafeHttpExceptionFilter', () => {
       },
     });
     expect(JSON.stringify(response.body)).not.toMatch(/raw SQL|ORA-00942/i);
+  });
+  it('keeps generic conflicts redacted', () => {
+    const { host, response, exception } = hostFor(
+      new ConflictException('ORA-00001 unique constraint RESQCITY_APP.PK'),
+    );
+    new SafeHttpExceptionFilter(new CorrelationContext()).catch(exception, host as never);
+
+    expect(response.statusCode).toBe(409);
+    expect(response.body).toEqual({
+      error: {
+        code: 'ASSET_CONFLICT',
+        correlationId: 'corr-filter',
+        message: 'The requested operational change conflicts with newer state.',
+        retryable: false,
+      },
+    });
+  });
+
+  it('returns the authored reason for operator-facing conflicts', () => {
+    const reason =
+      'QA-TEAM cannot be deleted because it is referenced by 1 responder. Mark the team Unavailable to archive it.';
+    const { host, response, exception } = hostFor(
+      new OperatorFacingConflictException(reason),
+    );
+    new SafeHttpExceptionFilter(new CorrelationContext()).catch(exception, host as never);
+
+    expect(response.statusCode).toBe(409);
+    expect(response.body).toEqual({
+      error: {
+        code: 'ASSET_CONFLICT',
+        correlationId: 'corr-filter',
+        message: reason,
+        retryable: false,
+      },
+    });
   });
 });

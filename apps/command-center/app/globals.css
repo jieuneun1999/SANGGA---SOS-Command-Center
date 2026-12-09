@@ -50,6 +50,11 @@
   padding: 0;
 }
 
+/* The reset above removes the UA margin:auto that centers modal dialogs. */
+dialog:modal {
+  margin: auto;
+}
+
 html {
   background: var(--background);
   min-height: 100%;

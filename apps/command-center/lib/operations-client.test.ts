@@ -134,6 +134,29 @@ describe("operations client", () => {
     });
   });
 
+  it("shows the API's authored reason when an admin delete is blocked", async () => {
+    const reason =
+      "QA-TEAM cannot be deleted because it is referenced by 1 responder. Mark the team Unavailable to archive it.";
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(session))
+      .mockResolvedValueOnce(
+        jsonResponse({ error: { code: "ASSET_CONFLICT", correlationId: "c-1", message: reason, retryable: false } }, 409),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({ error: { code: "ASSET_CONFLICT", correlationId: "c-2", message: "ORA-02292 child record found", retryable: false } }, 409),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createOperationsClient();
+    await client.login("operator", "secret");
+
+    await expect(client.deleteAdminRecord("team", 354)).rejects.toMatchObject({ status: 409, message: reason });
+    await expect(client.deleteAdminRecord("team", 354)).rejects.toMatchObject({
+      status: 409,
+      message: "Oracle rejected the action because operational state changed. Refresh and review it.",
+    });
+  });
+
   it("calls POST /api/auth/logout with the bearer token and clears the local session", async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(session));
     vi.stubGlobal("fetch", fetchMock);

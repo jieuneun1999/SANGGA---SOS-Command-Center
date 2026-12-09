@@ -257,8 +257,8 @@ function spatialQuery(values: Record<string, number | string | undefined>): stri
 
 function sanitizeServerMessage(body: unknown): string | null {
   if (!body || typeof body !== "object" || Array.isArray(body)) return null;
-  const candidate = (body as { message?: unknown; error?: unknown }).message ??
-    (body as { message?: unknown; error?: unknown }).error;
+  const { message, error } = body as { message?: unknown; error?: unknown };
+  const candidate = message ?? (isRecord(error) ? error.message : error);
   const raw = Array.isArray(candidate)
     ? candidate.filter((item): item is string => typeof item === "string").join("; ")
     : typeof candidate === "string"

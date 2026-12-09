@@ -441,14 +441,18 @@ if (Test-PortListening -Port $ApiPort) {
   $apiErr = Join-Path $logDir 'api.err.log'
   $previousPort = $env:PORT
   $previousCors = $env:RESQCITY_CORS_ORIGINS
+  $previousTtl = $env:RESQCITY_JWT_TTL_SECONDS
   try {
     $env:PORT = "$ApiPort"
     $env:RESQCITY_CORS_ORIGINS = "http://localhost:$CommandCenterPort,http://127.0.0.1:$CommandCenterPort,http://localhost:$MobilePort,http://127.0.0.1:$MobilePort"
+    # Local presentation: keep staff signed in for 4 hours (the dashboard does not renew tokens).
+    if (-not $env:RESQCITY_JWT_TTL_SECONDS) { $env:RESQCITY_JWT_TTL_SECONDS = "14400" }
     $apiProc = Start-Process -FilePath 'node' -ArgumentList @('dist/main.js') -WorkingDirectory $apiDir -RedirectStandardOutput $apiOut -RedirectStandardError $apiErr -PassThru
     $trackedPids += [pscustomobject]@{ Name = 'api'; Pid = $apiProc.Id; Port = $ApiPort }
   } finally {
     $env:PORT = $previousPort
     $env:RESQCITY_CORS_ORIGINS = $previousCors
+    $env:RESQCITY_JWT_TTL_SECONDS = $previousTtl
   }
   $ready = Wait-HttpReady -Url "$apiUrl/health" -TimeoutSeconds 30
   if (-not $ready) {

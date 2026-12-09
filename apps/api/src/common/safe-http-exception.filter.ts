@@ -14,6 +14,7 @@ import {
   type SafeErrorMapping,
 } from './oracle-error-map.js';
 import type { CorrelatedRequest } from './correlation-id.middleware.js';
+import { OperatorFacingConflictException } from './operator-facing-conflict.exception.js';
 
 interface SafeErrorEnvelope {
   error: {
@@ -108,9 +109,11 @@ export class SafeHttpExceptionFilter implements ExceptionFilter {
     const oracleMapping = mapOracleError(exception);
     const mapping = oracleMapping
       ? oracleMapping
-      : exception instanceof HttpException
-        ? statusMapping(exception.getStatus())
-        : statusMapping(HttpStatus.INTERNAL_SERVER_ERROR);
+      : exception instanceof OperatorFacingConflictException
+        ? { ...statusMapping(HttpStatus.CONFLICT), message: exception.message }
+        : exception instanceof HttpException
+          ? statusMapping(exception.getStatus())
+          : statusMapping(HttpStatus.INTERNAL_SERVER_ERROR);
     const body: SafeErrorEnvelope = {
       error: {
         code: mapping.code,

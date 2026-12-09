@@ -51,7 +51,13 @@ export type AdminSectionContext = {
   busy: boolean;
   run: (work: () => Promise<string | void>, fallback: string) => Promise<boolean>;
   confirm: (options: ConfirmOptions) => void;
-  deleteRecord: (kind: AdminDeletableKind, id: number, label: string, consequence: string, archive?: { label: string; run: () => Promise<void> }) => void;
+  deleteRecord: (
+    kind: AdminDeletableKind,
+    id: number,
+    label: string,
+    consequence: string,
+    options?: { archive?: { label: string; run: () => Promise<void> }; afterDelete?: () => Promise<void> },
+  ) => void;
   reloadOperational: () => Promise<void>;
   reloadCatalog: () => Promise<void>;
   openSection: (section: MasterSection, focusInventoryId?: number) => void;
@@ -142,17 +148,21 @@ export function AdminResourcesPanel({
   }, []);
 
   const deleteRecord = useCallback<AdminSectionContext["deleteRecord"]>(
-    (kind, id, label, consequence, archive) => {
+    (kind, id, label, consequence, options) => {
       confirm({
         title: `Delete ${label}?`,
         body: `${consequence} This cannot be undone. Records with history are protected and will not be deleted.`,
         confirmLabel: "Delete permanently",
         tone: "danger",
-        fallback: archive,
+        fallback: options?.archive,
         run: async () => {
           const result = await client.deleteAdminRecord(kind, id);
           setMessage(`Deleted ${result.label}. The deletion is recorded in Administrative Audit.`);
-          await Promise.all([onReloadOperational(), kind === "resource" ? reloadCatalog() : Promise.resolve()]);
+          await Promise.all([
+            onReloadOperational(),
+            kind === "resource" ? reloadCatalog() : Promise.resolve(),
+            options?.afterDelete?.() ?? Promise.resolve(),
+          ]);
         },
       });
     },
@@ -393,9 +403,11 @@ function TeamsSection({ ctx }: { ctx: AdminSectionContext }) {
       description: "Only teams with no responders, vehicles, holdings or dispatch history can be deleted.",
       onRun: () =>
         ctx.deleteRecord("team", selected.teamId, `team ${selected.teamCode}`, `This permanently removes the unused team ${selected.teamName}.`,
-          selected.statusCode === "ACTIVE"
-            ? { label: "Archive instead", run: async () => { await ctx.client.updateAdminTeam(selected.teamId, { statusCode: "UNAVAILABLE" }); await ctx.reloadOperational(); } }
-            : undefined),
+          {
+            archive: selected.statusCode === "ACTIVE"
+              ? { label: "Archive instead", run: async () => { await ctx.client.updateAdminTeam(selected.teamId, { statusCode: "UNAVAILABLE" }); await ctx.reloadOperational(); } }
+              : undefined,
+          }),
     });
   }
 
@@ -632,7 +644,7 @@ function VehiclesSection({ ctx }: { ctx: AdminSectionContext }) {
       description: "Only vehicles that never appeared on a dispatch can be deleted.",
       onRun: () =>
         ctx.deleteRecord("vehicle", selected.vehicleId, `vehicle ${selected.vehicleCode}`, "This permanently removes the unused vehicle record.",
-          selected.statusCode !== "OUT_OF_SERVICE" ? { label: "Mark out of service instead", run: async () => { await ctx.client.updateAdminVehicle(selected.vehicleId, { statusCode: "OUT_OF_SERVICE" }); await ctx.reloadOperational(); } } : undefined),
+          { archive: selected.statusCode !== "OUT_OF_SERVICE" ? { label: "Mark out of service instead", run: async () => { await ctx.client.updateAdminVehicle(selected.vehicleId, { statusCode: "OUT_OF_SERVICE" }); await ctx.reloadOperational(); } } : undefined }),
     });
   }
 
@@ -880,7 +892,7 @@ function CatalogSection({ ctx }: { ctx: AdminSectionContext }) {
       description: `Only items with no holdings or stock movements can be deleted${holdingCounts.get(selected.resourceCode) ? ` (this one has ${holdingCounts.get(selected.resourceCode)} holdings)` : ""}.`,
       onRun: () =>
         ctx.deleteRecord("resource", selected.resourceId, selected.resourceCode, `This permanently removes the unused catalog item ${selected.resourceName}.`,
-          selected.isActive ? { label: "Deactivate instead", run: async () => { await ctx.client.updateAdminResource(selected.resourceId, { isActive: false }); await ctx.reloadCatalog(); } } : undefined),
+          { archive: selected.isActive ? { label: "Deactivate instead", run: async () => { await ctx.client.updateAdminResource(selected.resourceId, { isActive: false }); await ctx.reloadCatalog(); } } : undefined }),
     });
   }
 

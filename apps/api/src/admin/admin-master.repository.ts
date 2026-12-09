@@ -1,5 +1,4 @@
 import {
-  ConflictException,
   Injectable,
   NotFoundException,
   ServiceUnavailableException,
@@ -7,6 +6,7 @@ import {
 } from '@nestjs/common';
 import oracledb from 'oracledb';
 
+import { OperatorFacingConflictException } from '../common/operator-facing-conflict.exception.js';
 import { OraclePoolService } from '../oracle/oracle-pool.service.js';
 import { OracleTransactionService } from '../oracle/oracle-transaction.service.js';
 import type { OracleConnection } from '../oracle-feasibility.service.js';
@@ -189,7 +189,7 @@ export class AdminMasterRepository {
         responderId = this.outId(inserted.outBinds?.id);
       } catch (error) {
         if (isOracleError(error, 1)) {
-          throw new ConflictException(`Responder code ${input.responderCode} already exists`);
+          throw new OperatorFacingConflictException(`Responder code ${input.responderCode} already exists`);
         }
         throw error;
       }
@@ -210,7 +210,7 @@ export class AdminMasterRepository {
         (input.teamId !== undefined && input.teamId !== existing.teamId) ||
         (input.statusCode !== undefined && input.statusCode !== existing.statusCode);
       if (changesAssignment && (existing.activeDispatchCount > 0 || DISPATCH_DRIVEN_RESPONDER_STATUSES.has(existing.statusCode))) {
-        throw new ConflictException(
+        throw new OperatorFacingConflictException(
           `${existing.responderCode} is on an active dispatch. Its team and status change when the dispatch is completed or cancelled.`,
         );
       }
@@ -286,7 +286,7 @@ export class AdminMasterRepository {
       const existing = responder.capabilities.find((c) => c.capabilityCode === capabilityCode);
       if (!existing) throw new NotFoundException(`${responder.responderCode} does not hold ${capabilityCode}`);
       if (responder.activeDispatchCount > 0) {
-        throw new ConflictException(
+        throw new OperatorFacingConflictException(
           `${responder.responderCode} is on an active dispatch. Remove capabilities after that dispatch ends.`,
         );
       }
@@ -309,7 +309,7 @@ export class AdminMasterRepository {
       if (responder.capabilities.length > 0) reasons.push(plural(responder.capabilities.length, 'capability assignment'));
       if (toSafeNumber(linked.rows?.[0]?.userId) !== null) reasons.push('a linked user account');
       if (reasons.length > 0) {
-        throw new ConflictException(blockedMessage(responder.responderCode, reasons,
+        throw new OperatorFacingConflictException(blockedMessage(responder.responderCode, reasons,
           responder.dispatchHistoryCount > 0 ? 'Set the responder Off duty to retire it.' : 'Remove the capabilities first, or set the responder Off duty.'));
       }
       await this.deleteRow(connection, 'DELETE FROM RESQCITY_APP.RESPONDERS WHERE RESPONDER_ID = :id', responderId, responder.responderCode);
@@ -337,7 +337,7 @@ export class AdminMasterRepository {
            FROM DUAL`, { id: teamId }, OBJ);
       const row = refs.rows?.[0];
       if (count(row, 'active') > 0) {
-        throw new ConflictException(`${code} is assigned to ${plural(count(row, 'active'), 'active dispatch')} and cannot be deleted.`);
+        throw new OperatorFacingConflictException(`${code} is assigned to ${plural(count(row, 'active'), 'active dispatch')} and cannot be deleted.`);
       }
       const reasons = [
         count(row, 'dispatches') > 0 ? plural(count(row, 'dispatches'), 'dispatch record') : null,
@@ -346,7 +346,7 @@ export class AdminMasterRepository {
         count(row, 'holdings') > 0 ? plural(count(row, 'holdings'), 'inventory holding') : null,
       ].filter((r): r is string => r !== null);
       if (reasons.length > 0) {
-        throw new ConflictException(blockedMessage(code, reasons, 'Mark the team Unavailable to archive it, or reassign its members first.'));
+        throw new OperatorFacingConflictException(blockedMessage(code, reasons, 'Mark the team Unavailable to archive it, or reassign its members first.'));
       }
       await this.deleteRow(connection, 'DELETE FROM RESQCITY_APP.RESPONDER_TEAMS WHERE TEAM_ID = :id', teamId, code);
       await this.audit(connection, 'RESPONDER_TEAM', teamId, 'DELETE_TEAM', actorUserId, correlationId, {
@@ -371,10 +371,10 @@ export class AdminMasterRepository {
            FROM RESQCITY_APP.DISPATCHES WHERE VEHICLE_ID = :id`, { id: vehicleId }, OBJ);
       const row = refs.rows?.[0];
       if (count(row, 'active') > 0) {
-        throw new ConflictException(`${code} is assigned to an active dispatch and cannot be deleted.`);
+        throw new OperatorFacingConflictException(`${code} is assigned to an active dispatch and cannot be deleted.`);
       }
       if (count(row, 'dispatches') > 0) {
-        throw new ConflictException(blockedMessage(code, [plural(count(row, 'dispatches'), 'historical dispatch')],
+        throw new OperatorFacingConflictException(blockedMessage(code, [plural(count(row, 'dispatches'), 'historical dispatch')],
           'Mark it Out of service to archive it.'));
       }
       await this.deleteRow(connection, 'DELETE FROM RESQCITY_APP.VEHICLES WHERE VEHICLE_ID = :id', vehicleId, code);
@@ -404,7 +404,7 @@ export class AdminMasterRepository {
         count(row, 'movements') > 0 ? plural(count(row, 'movements'), 'stock movement') : null,
       ].filter((r): r is string => r !== null);
       if (reasons.length > 0) {
-        throw new ConflictException(blockedMessage(code, reasons, 'Deactivate the catalog item to archive it.'));
+        throw new OperatorFacingConflictException(blockedMessage(code, reasons, 'Deactivate the catalog item to archive it.'));
       }
       await this.deleteRow(connection, 'DELETE FROM RESQCITY_APP.RESOURCES WHERE RESOURCE_ID = :id', resourceId, code);
       await this.audit(connection, 'RESOURCE', resourceId, 'DELETE_RESOURCE', actorUserId, correlationId, {
@@ -449,7 +449,7 @@ export class AdminMasterRepository {
         inventoryId = this.outId(inserted.outBinds?.id);
       } catch (error) {
         if (isOracleError(error, 1)) {
-          throw new ConflictException(`${holderCode} already holds ${toSafeString(resourceRow.code)}. Receive stock into the existing holding instead.`);
+          throw new OperatorFacingConflictException(`${holderCode} already holds ${toSafeString(resourceRow.code)}. Receive stock into the existing holding instead.`);
         }
         throw error;
       }
@@ -476,7 +476,7 @@ export class AdminMasterRepository {
       const onHand = count(holding, 'onHand');
       const reserved = count(holding, 'reserved');
       if (onHand !== 0 || reserved !== 0) {
-        throw new ConflictException(`${label} still has ${onHand} on hand and ${reserved} reserved. Only empty holdings can be deleted.`);
+        throw new OperatorFacingConflictException(`${label} still has ${onHand} on hand and ${reserved} reserved. Only empty holdings can be deleted.`);
       }
       const refs = await connection.execute<Row>(
         `SELECT (SELECT COUNT(*) FROM RESQCITY_APP.RESOURCE_MOVEMENTS WHERE INVENTORY_ID = :id) AS "movements",
@@ -488,7 +488,7 @@ export class AdminMasterRepository {
         count(row, 'allocations') > 0 ? plural(count(row, 'allocations'), 'dispatch allocation') : null,
       ].filter((r): r is string => r !== null);
       if (reasons.length > 0) {
-        throw new ConflictException(blockedMessage(label, reasons, 'Its movement history must be kept.'));
+        throw new OperatorFacingConflictException(blockedMessage(label, reasons, 'Its movement history must be kept.'));
       }
       await this.deleteRow(connection, 'DELETE FROM RESQCITY_APP.RESOURCE_INVENTORY WHERE INVENTORY_ID = :id', inventoryId, label);
       await this.audit(connection, 'RESOURCE_INVENTORY', inventoryId, 'DELETE_HOLDING', actorUserId, correlationId, {
@@ -563,7 +563,7 @@ export class AdminMasterRepository {
       if (result.rowsAffected !== 1) throw new NotFoundException(`${label} was not found`);
     } catch (error) {
       if (isOracleError(error, 2292)) {
-        throw new ConflictException(`${label} became referenced by another record and was not deleted. Refresh and review.`);
+        throw new OperatorFacingConflictException(`${label} became referenced by another record and was not deleted. Refresh and review.`);
       }
       throw error;
     }
