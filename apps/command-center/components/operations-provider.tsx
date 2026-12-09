@@ -12,6 +12,7 @@ import {
 } from "react";
 
 import { COMMAND_CENTER_COPY } from "@/lib/command-center-copy";
+import { accessTokenExpiresAt } from "@/lib/session-expiry";
 import {
   createOperationsClient,
   type OperationsClient,
@@ -273,6 +274,19 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
   }, [client, expireSession, reconcileSession]);
 
   const sessionToken = operatorSession?.accessToken ?? null;
+
+  useEffect(() => {
+    if (!sessionToken) return undefined;
+    const expiresAt = accessTokenExpiresAt(sessionToken);
+    if (expiresAt === null) return undefined;
+    // Sign out when the token lapses instead of showing a stale, signed-in screen.
+    const delay = Math.min(Math.max(expiresAt - Date.now(), 0), 2_147_483_647);
+    const timer = window.setTimeout(
+      () => expireSession("Your session ended. Sign in again to continue."),
+      delay,
+    );
+    return () => window.clearTimeout(timer);
+  }, [expireSession, sessionToken]);
 
   useEffect(() => {
     if (!sessionToken) {

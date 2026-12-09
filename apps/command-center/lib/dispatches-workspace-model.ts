@@ -1,4 +1,4 @@
-import type { OperationalDispatch } from "./operational-types";
+import type { OperationalDispatch, OperationalDispatchDetail } from "./operational-types";
 
 export const DISPATCH_STATUS_CODES = [
   "RECOMMENDED",
@@ -331,4 +331,23 @@ export function deriveDispatchesWorkspaceModel(
     lifecycle: buildDispatchLifecycle(selectedStatus),
     nextAction: nextDispatchAction(selectedStatus),
   };
+}
+
+const DISPATCH_STEP_TIME_FIELDS = {
+  RECOMMENDED: "requestedAt",
+  APPROVED: "approvedAt",
+  EN_ROUTE: "departedAt",
+  ARRIVED: "arrivedAt",
+  COMPLETED: "completedAt",
+} as const satisfies Record<string, keyof OperationalDispatchDetail>;
+
+/** When a lifecycle step happened: the dispatch's own timestamp, else the latest timeline event for that status. */
+export function dispatchStepTimestamp(detail: OperationalDispatchDetail, code: string): string | null {
+  const field = DISPATCH_STEP_TIME_FIELDS[code as keyof typeof DISPATCH_STEP_TIME_FIELDS];
+  const recorded = field ? detail[field] : null;
+  if (typeof recorded === "string" && recorded) return recorded;
+  const latest = detail.timeline
+    .filter((event) => event.statusCode === code && event.occurredAt)
+    .sort((a, b) => Date.parse(b.occurredAt!) - Date.parse(a.occurredAt!))[0];
+  return latest?.occurredAt ?? null;
 }

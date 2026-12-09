@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import type { OperationalDispatch } from "./operational-types";
+import type { OperationalDispatch, OperationalDispatchDetail } from "./operational-types";
 import {
   DEFAULT_DISPATCH_FILTERS,
   buildDispatchLifecycle,
   buildDispatchProjection,
   deriveDispatchesWorkspaceModel,
+  dispatchStepTimestamp,
   filterDispatches,
   nextDispatchAction,
   type DispatchAction,
@@ -220,5 +221,24 @@ describe("dispatches workspace model", () => {
       label: "Completed",
       state: "current",
     });
+  });
+
+  it("dates lifecycle steps from the dispatch record, then from any matching timeline event", () => {
+    const detail = {
+      statusCode: "APPROVED",
+      requestedAt: "2026-12-09T12:44:04.192Z",
+      approvedAt: "2026-12-09T12:45:04.388Z",
+      departedAt: null,
+      arrivedAt: null,
+      completedAt: null,
+      timeline: [
+        { eventId: 1, eventType: "AUDIT", actionType: "CANCEL_DISPATCH", statusCode: "CANCELLED", priorStatusCode: "APPROVED", occurredAt: "2026-12-09T13:00:00.000Z", actorUserId: 1, actorUsername: "a", reason: null, correlationId: null },
+      ],
+    } as unknown as OperationalDispatchDetail;
+
+    expect(dispatchStepTimestamp(detail, "RECOMMENDED")).toBe("2026-12-09T12:44:04.192Z");
+    expect(dispatchStepTimestamp(detail, "APPROVED")).toBe("2026-12-09T12:45:04.388Z");
+    expect(dispatchStepTimestamp(detail, "EN_ROUTE")).toBeNull();
+    expect(dispatchStepTimestamp(detail, "CANCELLED")).toBe("2026-12-09T13:00:00.000Z");
   });
 });

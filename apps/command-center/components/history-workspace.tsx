@@ -3,6 +3,7 @@
 import { ArrowCounterClockwise, CaretRight, ClockCounterClockwise, FileText, LockKey, MagnifyingGlass, ShieldCheck, Truck, WarningCircle } from "@phosphor-icons/react";
 import { useEffect, useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { OperationsClientError } from "../lib/operations-client";
+import { compactReferences } from "../lib/display-format";
 import { deriveHistoryWorkspaceModel, getHistoryTabForKey, HISTORY_TAB_LABELS, HISTORY_TABS, resolveHistoryDetailRequest, synchronizeHistoryAuditSource, type HistoryAuditSource, type HistoryDetailInput, type HistoryRecord, type HistoryTab } from "../lib/history-workspace-model";
 import { useOperations } from "./operations-provider";
 import { HistoryRecordInspector, HistoryCategoryMark, HistoryBadge, historyRecordTitle, historyRecordStatus, historyRecordType, HistoryTime, historyHumanize } from "./history-record-inspector";
@@ -31,7 +32,7 @@ function recordContext(record: HistoryRecord): string {
   if (record.kind === "incident") return historyHumanize(record.priorityCode);
   if (record.kind === "dispatch") return record.teamCode ?? "Unassigned";
   if (record.kind === "audit") return record.actorUsername?.trim() || "Actor not recorded";
-  return [record.barangayDisplayName, record.districtNo === null ? null : `District ${record.districtNo}`].filter(Boolean).join(" · ") || "Location unavailable";
+  return [record.barangayDisplayName, record.districtNo === null ? null : `District ${record.districtNo}`].filter(Boolean).join(" · ") || (record.coordinates.latitude !== null && record.coordinates.longitude !== null ? `${record.coordinates.latitude.toFixed(5)}, ${record.coordinates.longitude.toFixed(5)}` : "Location unavailable");
 }
 
 export function HistoryWorkspace() {
@@ -271,8 +272,8 @@ export function HistoryWorkspace() {
               <ul className={styles.records} aria-label="History records">{model.visibleRecords.map(record => <li key={record.key}>
                 <button type="button" className={styles.row} aria-pressed={record.key === model.selectedKey} onClick={() => selectRecord(record)}>
                   <span className={styles.dateCell}><HistoryCategoryMark type={historyRecordType(record, operationalSnapshot)} audit={record.kind === "audit"} /><HistoryTime value={record.timestamp} /></span>
-                  <span className={styles.reference} title={record.kind === "audit" ? record.recordReference : record.reference}>{record.kind === "audit" ? `Event #${record.eventId}` : record.reference}</span>
-                  <span className={styles.rowTitle} title={historyRecordTitle(record)}><strong>{historyRecordTitle(record)}</strong><small>{record.kind === "event" ? historyHumanize(record.emergencyType) : record.kind === "incident" ? historyHumanize(record.incidentTypeCode) : record.kind === "audit" ? record.recordReference : "Dispatch record"}</small></span>
+                  <span className={styles.reference} title={record.kind === "audit" ? record.recordReference : record.reference}>{record.kind === "audit" ? `Event #${record.eventId}` : compactReferences(record.reference)}</span>
+                  <span className={styles.rowTitle} title={historyRecordTitle(record)}><strong>{historyRecordTitle(record)}</strong><small>{record.kind === "event" ? "SOS report" : record.kind === "incident" ? historyHumanize(record.incidentTypeCode) : record.kind === "audit" ? record.recordReference : "Dispatch record"}</small></span>
                   <HistoryBadge value={historyRecordStatus(record)} /><span className={styles.context} title={recordContext(record)}>{recordContext(record)}</span><CaretRight size={15} aria-hidden="true" />
                 </button>
               </li>)}</ul>}

@@ -21,7 +21,7 @@ import {
 } from "@phosphor-icons/react";
 import { useMemo, useRef, useState } from "react";
 
-import { COMMAND_CENTER_COPY, wrapReportReference } from "../lib/command-center-copy";
+import { COMMAND_CENTER_COPY } from "../lib/command-center-copy";
 import { getAlertCoordinates } from "../lib/operations-state";
 import {
   buildOperationalLinks,
@@ -37,14 +37,7 @@ import { OperationalWorkspace } from "./operational-workspace";
 import styles from "./live-operations.module.css";
 import { StatusTag } from "./v4-tags";
 import { mobileIncidentIcon } from "../lib/mobile-incident-icons";
-
-function emergencyLabel(type: string): string {
-  const labels: Record<string, string> = {
-    MEDICAL: "Medical Emergency", FIRE: "Fire", FLOOD: "Flood",
-    TRAPPED: "Trapped", SUPPLIES: "Supplies", OTHER: "Other Emergency",
-  };
-  return labels[type.toUpperCase()] ?? type;
-}
+import { compactReferences, emergencyTypeLabel } from "../lib/display-format";
 
 function CategoryDisc({ type, large = false }: { type: string; large?: boolean }) {
   const icon = mobileIncidentIcon(type);
@@ -115,7 +108,7 @@ export function CommandCenterShell() {
   const mapPanelRef = useRef<HTMLElement>(null);
   const query = search.trim().toLocaleLowerCase();
   const visibleAlerts = derived.filteredAlerts.filter((alert) =>
-    !query || [alert.reference, emergencyLabel(alert.emergencyType), buildIncidentSurfaceModel(alert).location]
+    !query || [alert.reference, emergencyTypeLabel(alert.emergencyType), buildIncidentSurfaceModel(alert).location]
       .some((value) => value.toLocaleLowerCase().includes(query)),
   );
 
@@ -244,13 +237,13 @@ export function CommandCenterShell() {
                     <CategoryDisc type={alert.emergencyType} />
                     <span className={styles.alertRowBody}>
                       <span className={styles.alertRowTopline}>
-                        <strong>{emergencyLabel(alert.emergencyType)}</strong>
+                        <strong>{emergencyTypeLabel(alert.emergencyType)}</strong>
                         <span className={styles.alertRowState}>
                           {isNew ? <span className={styles.newSignal}>{COMMAND_CENTER_COPY.newAlert}</span> : null}
                           <StatusTag code={alert.status} label={statusLabel(alert.status)} />
                         </span>
                       </span>
-                      <span className={styles.alertReference} title={alert.reference}>{alert.reference}</span>
+                      <span className={styles.alertReference} title={alert.reference}>{compactReferences(alert.reference)}</span>
                       <span className={styles.alertRowLocation}><MapPin size={12} aria-hidden="true" />{buildIncidentSurfaceModel(alert).location}</span>
                       <span className={styles.alertRowMeta}>
                         <UsersThree size={13} weight="bold" aria-hidden="true" />
@@ -325,10 +318,10 @@ export function CommandCenterShell() {
               <div className={styles.inspectorHeading}>
                 <CategoryDisc type={selectedAlert.emergencyType} large />
                 <div>
-                  <h3>{emergencyLabel(selectedAlert.emergencyType)}</h3>
+                  <h3>{emergencyTypeLabel(selectedAlert.emergencyType)}</h3>
                 </div>
                 <StatusTag code={selectedAlert.status} label={statusLabel(selectedAlert.status)} />
-                <p className={styles.reference}>{wrapReportReference(inspectorModel.reference)}</p>
+                <p className={styles.reference} title={inspectorModel.reference}>{compactReferences(inspectorModel.reference)}</p>
               </div>
 
               <p className={styles.reportTiming}><Clock size={13} aria-hidden="true" />

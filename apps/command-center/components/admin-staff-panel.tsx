@@ -7,6 +7,7 @@ import { WarningCircle } from "@phosphor-icons/react/dist/csr/WarningCircle";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { OperationsClientError, type OperationsClient } from "../lib/operations-client";
+import { humanizeCode } from "../lib/display-format";
 import type {
   AdminStaffUser,
   StaffRoleCode,
@@ -525,7 +526,7 @@ export function AdminStaffPanel({
                 </div>
                 <div>
                   <dt>Account Status</dt>
-                  <dd>{selectedStaff.statusCode}</dd>
+                  <dd>{humanizeCode(selectedStaff.statusCode)}</dd>
                 </div>
                 <div>
                   <dt>Session Version</dt>

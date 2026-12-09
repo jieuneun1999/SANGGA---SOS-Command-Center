@@ -23,6 +23,7 @@ import {
 import { useOperations } from "./operations-provider";
 import { IncidentBadge, IncidentCategoryMark, IncidentControlsHeading, IncidentNotice, IncidentOverview, IncidentRecordTime, IncidentReports, IncidentTimeline, IncidentUnits, incidentTypeLabel } from "./incident-detail-sections";
 import styles from "./incidents-workspace.module.css";
+import { compactReferences } from "../lib/display-format";
 
 type IncidentTab = "overview" | "timeline" | "units" | "reports";
 type ActionKind = "status" | "priority" | null;
@@ -141,6 +142,7 @@ export function IncidentsWorkspace() {
       }).lifecycle
     : model.lifecycle;
   const nextStatusCode = nextIncidentStatus(selectedStatus);
+  const priorityLocked = selectedStatus === "RESOLVED" || selectedStatus === "CLOSED";
   const effectiveStatusTarget =
     statusTargetIncidentId === model.selectedIncidentId
       ? statusTarget
@@ -268,7 +270,7 @@ export function IncidentsWorkspace() {
             {model.filteredIncidents.map(incident => <li key={incident.incidentId}>
               <button className={styles.registerRow} type="button" aria-current={incident.incidentId === model.selectedIncidentId ? "true" : undefined} onClick={() => selectIncident(incident.incidentId)}>
                 <IncidentCategoryMark type={incident.incidentTypeCode} />
-                <span className={styles.rowIdentity}><span title={incident.incidentReference}>{incident.incidentReference}</span><strong title={incident.title}>{incident.title || "Incident details unavailable"}</strong><small>{incidentTypeLabel(incident.incidentTypeCode)}</small></span>
+                <span className={styles.rowIdentity}><span title={incident.incidentReference}>{compactReferences(incident.incidentReference)}</span><strong title={incident.title}>{compactReferences(incident.title) || "Incident details unavailable"}</strong><small>{incidentTypeLabel(incident.incidentTypeCode)}</small></span>
                 <span className={styles.rowBadges}><IncidentBadge value={incident.priorityCode} priority /><IncidentBadge value={incident.statusCode} /></span>
                 <IncidentRecordTime value={incident.latestStatusChangeAt} /><CaretRight size={14} aria-hidden="true" />
               </button>
@@ -280,7 +282,7 @@ export function IncidentsWorkspace() {
           {!selectedIncident ? <div className={styles.emptyWorkspace}><WarningCircle size={30} aria-hidden="true" /><h2 id="incident-detail-title">No incident selected</h2><p>Choose an incident or adjust the filters to inspect a record.</p></div> : <>
             <header className={styles.detailHeader}>
               <IncidentCategoryMark type={selectedIncident.incidentTypeCode} large />
-              <div className={styles.detailIdentity}><p>{selectedDetail?.incidentReference ?? selectedIncident.incidentReference}</p><h2 id="incident-detail-title">{selectedDetail?.title ?? selectedIncident.title}</h2><span>{incidentTypeLabel(selectedIncident.incidentTypeCode)}</span></div>
+              <div className={styles.detailIdentity}><p>{selectedDetail?.incidentReference ?? selectedIncident.incidentReference}</p><h2 id="incident-detail-title">{compactReferences(selectedDetail?.title ?? selectedIncident.title)}</h2><span>{incidentTypeLabel(selectedIncident.incidentTypeCode)}</span></div>
               <div className={styles.detailBadges}><IncidentBadge value={selectedPriority} priority /><IncidentBadge value={selectedStatus} /></div>
               <div className={styles.updated}><small>Status changed</small><time dateTime={(selectedDetail?.latestStatusChangeAt ?? selectedIncident.latestStatusChangeAt) || undefined}>{formatIncidentTimestamp(selectedDetail?.latestStatusChangeAt ?? selectedIncident.latestStatusChangeAt)}</time></div>
             </header>
@@ -312,9 +314,9 @@ export function IncidentsWorkspace() {
                     <option value="">{nextStatusCode ? "Select next status" : "No further transition"}</option>{nextStatusCode && <option value={nextStatusCode}>{humanizeIncidentCode(nextStatusCode)}</option>}
                   </select><button className={styles.primaryButton} type="button" disabled={!selectedDetail || Boolean(detailError) || !effectiveStatusTarget || effectiveStatusTarget === selectedDetail.statusCode || actionKind !== null} onClick={() => void updateStatus()}>{actionKind === "status" && actionIncidentId === model.selectedIncidentId ? "Updating…" : "Update Status"}</button></div></div>
                   <div className={styles.currentState}><span>Current priority</span><IncidentBadge value={selectedPriority} priority /></div>
-                  <div className={styles.actionGroup}><label htmlFor="incident-priority-target">Set priority to</label><div><select id="incident-priority-target" value={effectivePriorityTarget} disabled={!selectedDetail || Boolean(detailError) || actionKind !== null} onChange={event => { setPriorityTargetIncidentId(model.selectedIncidentId); setPriorityTarget(event.target.value); }}>
-                    <option value="">Select priority</option>{INCIDENT_PRIORITY_CODES.map(priority => <option key={priority} value={priority}>{humanizeIncidentCode(priority)}</option>)}
-                  </select><button className={styles.secondaryButton} type="button" disabled={!selectedDetail || Boolean(detailError) || !effectivePriorityTarget || effectivePriorityTarget === selectedDetail.priorityCode || actionKind !== null} onClick={() => void updatePriority()}>{actionKind === "priority" && actionIncidentId === model.selectedIncidentId ? "Updating…" : "Set Priority"}</button></div></div>
+                  <div className={styles.actionGroup}><label htmlFor="incident-priority-target">Set priority to</label><div><select id="incident-priority-target" value={priorityLocked ? "" : effectivePriorityTarget} disabled={!selectedDetail || Boolean(detailError) || priorityLocked || actionKind !== null} onChange={event => { setPriorityTargetIncidentId(model.selectedIncidentId); setPriorityTarget(event.target.value); }}>
+                    <option value="">{priorityLocked ? "Locked after resolution" : "Select priority"}</option>{INCIDENT_PRIORITY_CODES.map(priority => <option key={priority} value={priority}>{humanizeIncidentCode(priority)}</option>)}
+                  </select><button className={styles.secondaryButton} type="button" disabled={!selectedDetail || Boolean(detailError) || priorityLocked || !effectivePriorityTarget || effectivePriorityTarget === selectedDetail.priorityCode || actionKind !== null} onClick={() => void updatePriority()}>{actionKind === "priority" && actionIncidentId === model.selectedIncidentId ? "Updating…" : "Set Priority"}</button></div></div>
                 </div>
                 {actionIncidentId === model.selectedIncidentId && actionMessage && <p className={styles.success} role="status"><CheckCircle size={17} aria-hidden="true" />{actionMessage}</p>}
                 {actionIncidentId === model.selectedIncidentId && actionError && <IncidentNotice error>{actionError}</IncidentNotice>}

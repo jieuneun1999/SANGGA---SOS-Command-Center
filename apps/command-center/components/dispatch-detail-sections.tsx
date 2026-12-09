@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import { ArrowRight, Check, Cube, FileText, LinkSimple, Path, Truck, Users } from "@phosphor-icons/react";
 import type { OperationalDispatchDetail, OperationalIncident, OperationalSnapshot } from "../lib/operational-types";
-import { buildDispatchLifecycle, buildDispatchProjection, humanizeDispatchCode } from "../lib/dispatches-workspace-model";
+import { buildDispatchLifecycle, buildDispatchProjection, dispatchStepTimestamp, humanizeDispatchCode } from "../lib/dispatches-workspace-model";
 import { formatIncidentTimestamp, humanizeIncidentCode } from "../lib/incidents-workspace-model";
 import { MOBILE_INCIDENT_ICONS, mobileIncidentIcon } from "../lib/mobile-incident-icons";
 import { WorkspaceLink as Link } from "./workspace-motion";
 import styles from "./dispatches-workspace.module.css";
 import { PriorityGlyph, StatusTag } from "./v4-tags";
+import { compactReferences } from "../lib/display-format";
 
 export function DispatchCategory({ type, large = false }: { type: string; large?: boolean }) {
   const icon = mobileIncidentIcon(type);
@@ -46,7 +47,7 @@ export function AssignedResponse({ detail, snapshot, incident }: { detail: Opera
 
 export function DispatchLifecycle({ detail }: { detail: OperationalDispatchDetail }) {
   return <DispatchSection title="Dispatch Lifecycle" icon={<Path size={21} />} className={styles.lifecyclePanel}>{detail.statusCode === "CANCELLED" && <p className={styles.empty}>Cancelled. No further progression is available.</p>}<ol className={styles.lifecycle} aria-label="Dispatch lifecycle">{buildDispatchLifecycle(detail.statusCode).filter(step => step.code !== "CANCELLED").map(step => {
-    const timestamp = detail.timeline.filter(event => event.eventType === "HISTORY" && event.statusCode === step.code && event.occurredAt).sort((a, b) => Date.parse(b.occurredAt!) - Date.parse(a.occurredAt!))[0]?.occurredAt;
+    const timestamp = dispatchStepTimestamp(detail, step.code);
     return <li key={step.code} data-state={step.state} aria-current={step.state === "current" ? "step" : undefined}><span className={styles.lifecyclePoint} aria-hidden="true">{step.state === "complete" ? <Check size={17} weight="bold" /> : <Truck size={17} />}</span><strong>{step.label}</strong>{step.state !== "upcoming" && timestamp ? <DispatchTime value={timestamp} /> : <small>{step.state === "upcoming" ? "Awaiting" : "Time not recorded"}</small>}</li>;
   })}</ol></DispatchSection>;
 }
@@ -63,7 +64,7 @@ export function DispatchAllocations({ detail, snapshot }: { detail: OperationalD
 export function DispatchContext({ detail, incident }: { detail: OperationalDispatchDetail; incident?: OperationalIncident }) {
   const events = detail.timeline.filter(event => event.occurredAt).sort((a, b) => Date.parse(b.occurredAt!) - Date.parse(a.occurredAt!));
   return <div className={styles.context}>
-    <DispatchSection title="Linked Incident" icon={<LinkSimple size={21} />}><div className={styles.linkedIncident}><DispatchCategory type={incident?.incidentTypeCode || "OTHER"} /><div><small>{detail.incidentReference}</small><strong>{incident?.title || "Incident context unavailable"}</strong>{incident && <p>{dispatchTypeLabel(incident.incidentTypeCode)}</p>}</div>{incident && <PriorityGlyph code={incident.priorityCode} label={humanizeIncidentCode(incident.priorityCode)} />}</div><Link className={styles.secondaryButton} href="/incidents">Open incident in C03 <ArrowRight size={15} aria-hidden="true" /></Link></DispatchSection>
+    <DispatchSection title="Linked Incident" icon={<LinkSimple size={21} />}><div className={styles.linkedIncident}><DispatchCategory type={incident?.incidentTypeCode || "OTHER"} /><div><small>{compactReferences(detail.incidentReference)}</small><strong>{compactReferences(incident?.title) || "Incident context unavailable"}</strong>{incident && <p>{dispatchTypeLabel(incident.incidentTypeCode)}</p>}</div>{incident && <PriorityGlyph code={incident.priorityCode} label={humanizeIncidentCode(incident.priorityCode)} />}</div><Link className={styles.secondaryButton} href="/incidents">Open incident <ArrowRight size={15} aria-hidden="true" /></Link></DispatchSection>
     <DispatchSection title="Dispatch Activity" icon={<FileText size={21} />}><div className={styles.activity}>{events[0] ? <><strong>{humanizeDispatchCode(events[0].actionType)}</strong><p>{events[0].reason?.trim() || "Recorded dispatch event. No additional note supplied."}</p><DispatchTime value={events[0].occurredAt} /></> : <p>No dispatch event history returned.</p>}</div></DispatchSection>
   </div>;
 }

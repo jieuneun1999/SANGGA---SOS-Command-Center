@@ -6,11 +6,12 @@ import type { OperationsClient } from "../lib/operations-client";
 import { OperationsClientError } from "../lib/operations-client";
 import type { OperationsAlert } from "../lib/operations-types";
 import { capabilityForIncidentType } from "../lib/operational-capability";
-import { formatManilaDateTime, formatQuantity, humanizeCode } from "../lib/display-format";
+import { compactReferences, formatDistance, formatManilaDateTime, formatQuantity, humanizeCode } from "../lib/display-format";
 import { nextIncidentStatus } from "../lib/incidents-workspace-model";
 import type {
   OperationalDispatchDetail,
   OperationalIncidentDetail,
+  OperationalInventory,
   OperationalSpatialContext,
   OperationalSnapshot,
   OperatorSession,
@@ -40,6 +41,19 @@ function safeError(error: unknown): string {
 function numberValue(value: string): number | null {
   const number = Number(value);
   return Number.isSafeInteger(number) && number > 0 ? number : null;
+}
+
+/** Groups holdings by holder for the reservation picker, with the dispatched team's own stock first. */
+function groupHoldingsByHolder(items: OperationalInventory[], teamCode: string | null) {
+  const groups = new Map<string, { label: string; own: boolean; items: OperationalInventory[] }>();
+  for (const item of items) {
+    const own = Boolean(teamCode) && item.holderCode === teamCode;
+    const label = own ? `${item.holderName} (dispatched team)` : item.holderName;
+    const group = groups.get(label) ?? { label, own, items: [] };
+    group.items.push(item);
+    groups.set(label, group);
+  }
+  return [...groups.values()].sort((a, b) => Number(b.own) - Number(a.own) || a.label.localeCompare(b.label));
 }
 
 const PRIORITY_CODES = ["LOW", "MEDIUM", "HIGH", "CRITICAL"] as const;
@@ -324,7 +338,7 @@ export function OperationalWorkspace({
       : candidate.capabilityCode
         ? `Qualified · ${humanizeCode(candidate.capabilityCode)}`
         : "General response";
-    return `${candidate.teamCode} · ${candidate.teamName} — ${qualification} · ${candidate.availableResponderCount} ready · ${Math.round(candidate.distanceMeters)} m`;
+    return `${candidate.teamCode} · ${candidate.teamName} — ${qualification} · ${candidate.availableResponderCount} ready · ${formatDistance(candidate.distanceMeters)}`;
   };
   const quantityOverAvailable = Boolean(selectedInventory && quantity > selectedInventory.availableQuantity);
 
@@ -338,7 +352,7 @@ export function OperationalWorkspace({
     <section className={styles.operationalWorkspace} aria-label="Operational controls">
       <div className={styles.operationalHeader}>
         <div>
-          <span className={styles.eyebrow}>REPORT {alert.reference}</span>
+          <span className={styles.eyebrow}>REPORT {compactReferences(alert.reference)}</span>
           <strong>
             {humanizeCode(alert.emergencyType)} · {alert.peopleCount} {alert.peopleCount === 1 ? "person" : "people"}
           </strong>
@@ -424,7 +438,7 @@ export function OperationalWorkspace({
                 <div className={styles.spatialCard}>
                   <span className={styles.detailLabel}>Nearby incidents</span>
                   <strong>{visibleSpatialContext.nearbyIncidents.length}</strong>
-                  <small>{visibleSpatialContext.nearbyIncidents.length ? visibleSpatialContext.nearbyIncidents.map((candidate) => `${candidate.incidentReference} · ${Math.round(candidate.distanceMeters)} m`).join(" · ") : "No nearby incidents returned."}</small>
+                  <small>{visibleSpatialContext.nearbyIncidents.length ? visibleSpatialContext.nearbyIncidents.map((candidate) => `${compactReferences(candidate.incidentReference)} · ${formatDistance(candidate.distanceMeters)}`).join(" · ") : "No nearby incidents returned."}</small>
                 </div>
                 <div className={styles.spatialCard}>
                   <span className={styles.detailLabel}>Suitable teams</span>
@@ -440,7 +454,7 @@ export function OperationalWorkspace({
                 <div className={styles.spatialCard}>
                   <span className={styles.detailLabel}>Facilities</span>
                   <strong>{visibleSpatialContext.hospitals.length} hospitals · {visibleSpatialContext.evacuationCenters.length} evacuation centers</strong>
-                  <small>{visibleSpatialContext.hospitals[0] ? `${visibleSpatialContext.hospitals[0].hospitalName} · ${Math.round(visibleSpatialContext.hospitals[0].distanceMeters)} m` : "No hospital candidate returned."}</small>
+                  <small>{visibleSpatialContext.hospitals[0] ? `${visibleSpatialContext.hospitals[0].hospitalName} · ${formatDistance(visibleSpatialContext.hospitals[0].distanceMeters)}` : "No hospital candidate returned."}</small>
                 </div>
               </div>
             ) : null}
@@ -501,7 +515,7 @@ export function OperationalWorkspace({
                     <option value="">Or link to an existing incident…</option>
                     {matchingIncidents.map((candidate) => (
                       <option key={candidate.incidentId} value={candidate.incidentId}>
-                        {candidate.incidentReference} · {humanizeCode(candidate.statusCode)}
+                        {compactReferences(candidate.incidentReference)} · {humanizeCode(candidate.statusCode)}
                       </option>
                     ))}
                   </select>
@@ -530,7 +544,7 @@ export function OperationalWorkspace({
             ) : (
               <div className={styles.controlStack}>
                 <div className={styles.controlIdentity}>
-                  <strong>{incident.incidentReference}</strong>
+                  <strong>{compactReferences(incident.incidentReference)}</strong>
                   <span>{humanizeCode(incident.statusCode)} · committed priority {humanizeCode(incident.priorityCode)}</span>
                 </div>
                 <div className={styles.controlRow}>
@@ -569,7 +583,7 @@ export function OperationalWorkspace({
                         <ul className={styles.operationalList}>
                           {incident.linkedReports.map((report) => (
                             <li key={report.sosReportId}>
-                              <strong>{report.sosReference}</strong>
+                              <strong>{compactReferences(report.sosReference)}</strong>
                               <span>{humanizeCode(report.linkType)} · {humanizeCode(report.statusCode)} · {report.peopleCount ?? 0} affected</span>
                               <small>{report.description || "No report message."}</small>
                             </li>
@@ -636,14 +650,18 @@ export function OperationalWorkspace({
                 </div>
               ) : (
                 <div className={styles.controlStack}>
-                  <div className={styles.controlIdentity}><strong>{activeDispatch.dispatchReference}</strong><span>{humanizeCode(activeDispatch.statusCode)} · {activeDispatch.teamCode ?? "Team pending"}</span></div>
+                  <div className={styles.controlIdentity}><strong>{compactReferences(activeDispatch.dispatchReference)}</strong><span>{humanizeCode(activeDispatch.statusCode)} · {activeDispatch.teamCode ?? "Team pending"}</span></div>
                   {activeDispatch.statusCode === "RECOMMENDED" ? (
                     <div className={styles.controlStack}>
                       <label className={styles.controlField}>
                         <span>Reserve inventory <em>required to approve</em></span>
                         <select aria-label="Reserved inventory" value={inventoryId ?? ""} onChange={(event) => { setInventoryId(numberValue(event.target.value)); setQuantity(1); }}>
                           <option value="">Choose a holding…</option>
-                          {reservableInventory.map((item) => <option key={item.inventoryId} value={item.inventoryId}>{item.resourceName} · {item.holderName} · {formatQuantity(item.availableQuantity, item.unitOfMeasure)} available</option>)}
+                          {groupHoldingsByHolder(reservableInventory, activeDispatch.teamCode).map((group) => (
+                            <optgroup key={group.label} label={group.label}>
+                              {group.items.map((item) => <option key={item.inventoryId} value={item.inventoryId}>{item.resourceName} · {formatQuantity(item.availableQuantity, item.unitOfMeasure)} available</option>)}
+                            </optgroup>
+                          ))}
                         </select>
                       </label>
                       {selectedInventory ? (
@@ -693,10 +711,10 @@ export function OperationalWorkspace({
                         <span className={styles.detailLabel}>Facilities</span>
                         <ul className={styles.operationalList}>
                           {visibleSpatialContext?.hospitals.map((hospital) => (
-                            <li key={`hospital-${hospital.hospitalId}`}><strong>{hospital.hospitalName}</strong><span>{humanizeCode(hospital.ownershipCode)} · {Math.round(hospital.distanceMeters)} m</span><small>{hospital.addressText}</small></li>
+                            <li key={`hospital-${hospital.hospitalId}`}><strong>{hospital.hospitalName}</strong><span>{humanizeCode(hospital.ownershipCode)} · {formatDistance(hospital.distanceMeters)}</span><small>{hospital.addressText}</small></li>
                           ))}
                           {visibleSpatialContext?.evacuationCenters.map((center) => (
-                            <li key={`evacuation-${center.evacuationCenterId}`}><strong>{center.centerName}</strong><span>{humanizeCode(center.statusCode)} · {center.availableCapacity} available · {Math.round(center.distanceMeters)} m</span><small>{center.operationalValuesSynthetic ? "Synthetic academic operational values" : center.addressText}</small></li>
+                            <li key={`evacuation-${center.evacuationCenterId}`}><strong>{center.centerName}</strong><span>{humanizeCode(center.statusCode)} · {center.availableCapacity} available · {formatDistance(center.distanceMeters)}</span><small>{center.operationalValuesSynthetic ? "Synthetic academic operational values" : center.addressText}</small></li>
                           ))}
                         </ul>
                       </div>

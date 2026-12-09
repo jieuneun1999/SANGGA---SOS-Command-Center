@@ -12,6 +12,7 @@ import { Phone } from "@phosphor-icons/react/dist/csr/Phone";
 import { SpinnerGap } from "@phosphor-icons/react/dist/csr/SpinnerGap";
 import { WarningCircle } from "@phosphor-icons/react/dist/csr/WarningCircle";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { humanizeCode } from "../lib/display-format";
 import { deriveFacilitiesWorkspaceModel, FACILITY_TABS, getFacilityTabForKey, type FacilityProjection, type FacilityTab } from "../lib/facilities-workspace-model";
 import { hasFacilityCoordinates } from "../lib/facility-symbols";
 import { FacilitySymbol } from "./facility-symbol";
@@ -64,7 +65,7 @@ function FacilityInspector({ facility }: { facility: FacilityProjection | null }
     </section>}
     <dl className={styles.facts}>
       <Field label="Name" icon={<Buildings size={20} />}>{facility.name}</Field>
-      {hospital && <Field label="Ownership" icon={<Buildings size={20} />}>{facility.ownershipCode ?? "Ownership unavailable"}</Field>}
+      {hospital && <Field label="Ownership" icon={<Buildings size={20} />}>{humanizeCode(facility.ownershipCode, "Ownership unavailable")}</Field>}
       <Field label="Address" icon={<MapPin size={20} />}>{facility.address ?? "Address unavailable"}</Field>
       <Field label="District / Barangay" icon={<MapTrifold size={20} />}>{[facility.districtNo === null ? null : `District ${facility.districtNo}`, facility.barangayDisplayName].filter(Boolean).join(" · ") || "Unavailable"}</Field>
       <Field label="Contact" icon={<Phone size={20} />}>{(hospital ? facility.contactText : facility.contactNumber) ?? "Contact unavailable"}</Field>

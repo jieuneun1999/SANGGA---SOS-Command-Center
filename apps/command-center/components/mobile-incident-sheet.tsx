@@ -10,6 +10,7 @@ import {
   type IncidentSurfaceContext,
 } from "./live-operations-model";
 import styles from "../app/page.module.css";
+import { compactReferences } from "../lib/display-format";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -152,7 +153,7 @@ export function MobileIncidentSheet({
           <div className={styles.mobileSheetTitleRow}>
             <div>
               <span className={styles.eyebrow}>{model.type} · {model.severity}</span>
-              <h2 id="mobile-incident-sheet-title">{model.reference}</h2>
+              <h2 id="mobile-incident-sheet-title">{compactReferences(model.reference)}</h2>
               <p>{model.location}</p>
             </div>
             <span className={styles.mobileSheetStatus}>{model.status}</span>

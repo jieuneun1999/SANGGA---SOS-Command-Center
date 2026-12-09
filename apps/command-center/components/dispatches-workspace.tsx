@@ -9,6 +9,7 @@ import { useOperations } from "./operations-provider";
 import { WorkspaceLink as Link } from "./workspace-motion";
 import { AssignedResponse, DispatchAllocations, DispatchBadge, DispatchCategory, DispatchContext, DispatchLifecycle, DispatchSection, DispatchTime, dispatchTypeLabel } from "./dispatch-detail-sections";
 import styles from "./dispatches-workspace.module.css";
+import { compactReferences } from "../lib/display-format";
 
 const EMPTY_DISPATCHES: readonly OperationalDispatch[] = [];
 type ActionState = { kind: "idle" } | { kind: "pending" | "success" | "error"; dispatchId: number; message: string };
@@ -23,7 +24,7 @@ function DispatchGroup({ title, description, records, incidents, selectedId, onS
       const incident = incidents.find(item => item.incidentId === record.incidentId);
       return <li key={record.dispatchId}><button type="button" className={styles.row} aria-pressed={record.dispatchId === selectedId} onClick={() => onSelect(record.dispatchId)}>
         <DispatchCategory type={incident?.incidentTypeCode || "OTHER"} />
-        <span className={styles.rowCopy}><small title={record.dispatchReference}>{record.dispatchReference}</small><strong title={incident?.title}>{incident?.title || record.incidentReference}</strong><span>{record.incidentReference} · {record.teamCode || "Team unassigned"}</span></span>
+        <span className={styles.rowCopy}><small title={record.dispatchReference}>{compactReferences(record.dispatchReference)}</small><strong title={incident?.title}>{compactReferences(incident?.title || record.incidentReference)}</strong><span>{compactReferences(record.incidentReference)} · {record.teamCode || "Team unassigned"}</span></span>
         <DispatchTime value={record.updatedAt || record.requestedAt} /><DispatchBadge code={record.statusCode} /><CaretRight size={15} aria-hidden="true" />
       </button></li>;
     })}</ul> : <p className={styles.empty}>No matching {title.toLowerCase()}.</p>}
@@ -107,7 +108,7 @@ export function DispatchesWorkspace() {
       {model.unknown.length > 0 && <DispatchGroup title="Other statuses" description="Records with an unrecognized status." records={model.unknown} incidents={operationalSnapshot.incidents} selectedId={model.selectedDispatchId} onSelect={setSelectedDispatchId} />}
     </div></div>
     <div className={styles.detail} aria-label="Selected dispatch">
-      {record ? <><header className={styles.detailHeader}><DispatchCategory type={incident?.incidentTypeCode || "OTHER"} large /><div className={styles.identity}><div><h2 title={record.dispatchReference}>{record.dispatchReference}</h2><DispatchBadge code={record.statusCode} /></div><strong>{incident?.title || record.incidentReference}</strong><p>{record.incidentReference}{incident ? ` · ${dispatchTypeLabel(incident.incidentTypeCode)}` : ""}</p></div><div className={styles.headerMeta}><div><span>Requested</span><DispatchTime value={record.requestedAt} /></div><div><span>Last updated</span><DispatchTime value={record.updatedAt} /></div><div><span>Linked incident</span><Link className={styles.textLink} href="/incidents">{record.incidentReference}<ArrowRight size={14} aria-hidden="true" /></Link></div></div></header>
+      {record ? <><header className={styles.detailHeader}><DispatchCategory type={incident?.incidentTypeCode || "OTHER"} large /><div className={styles.identity}><div><h2 title={record.dispatchReference}>{compactReferences(record.dispatchReference)}</h2><DispatchBadge code={record.statusCode} /></div><strong>{compactReferences(incident?.title || record.incidentReference)}</strong><p>{compactReferences(record.incidentReference)}{incident ? ` · ${dispatchTypeLabel(incident.incidentTypeCode)}` : ""}</p></div><div className={styles.headerMeta}><div><span>Requested</span><DispatchTime value={record.requestedAt} /></div><div><span>Last updated</span><DispatchTime value={record.updatedAt} /></div><div><span>Linked incident</span><Link className={styles.textLink} href="/incidents">{compactReferences(record.incidentReference)}<ArrowRight size={14} aria-hidden="true" /></Link></div></div></header>
         <div className={styles.detailScroll} ref={detailScrollRef}>
           {detailError && <div className={styles.error} role="alert">{detailError}<button type="button" className={styles.textButton} onClick={() => { setDetailFailure(null); setRefreshVersion(v => v + 1); }}>Retry detail</button></div>}
           {selectedDetail ? <div className={styles.detailGrid}>

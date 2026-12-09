@@ -5,14 +5,15 @@ import { getAuditTimelineEntries, orderHistoryTimeline, formatHistoryTimestamp, 
 import { MOBILE_INCIDENT_ICONS, mobileIncidentIcon } from "../lib/mobile-incident-icons";
 import styles from "./history-workspace.module.css";
 import { StatusTag } from "./v4-tags";
+import { compactReferences, emergencyTypeLabel } from "../lib/display-format";
 
 export function historyHumanize(value: string | null | undefined): string {
   return value?.trim().toLowerCase().replace(/_/g, " ").replace(/\b\w/g, character => character.toUpperCase()) || "Not recorded";
 }
 export function historyRecordTitle(record: HistoryRecord): string {
-  if (record.kind === "event") return typeLabel(record.emergencyType);
-  if (record.kind === "incident") return record.title;
-  if (record.kind === "dispatch") return record.incidentReference;
+  if (record.kind === "event") return emergencyTypeLabel(record.emergencyType);
+  if (record.kind === "incident") return compactReferences(record.title);
+  if (record.kind === "dispatch") return compactReferences(record.incidentReference);
   return record.actionType;
 }
 export function historyRecordStatus(record: HistoryRecord): string | null { return record.kind === "event" ? record.status : record.statusCode; }
@@ -102,8 +103,8 @@ export function HistoryRecordInspector({ record, detail, source, snapshot }: {
         {incident && <Fact label="Coordinates" value={coordinates(incident.coordinates)} />}
       </dl><p className={styles.description}>{incident?.summary || record.summary || "No summary recorded."}</p></Section>
       {(incident?.linkedReports.length || linkedDispatches.length) ? <Section title="Related Records" icon={<LinkSimple size={16} />}>
-        <ul className={styles.relationships}>{incident?.linkedReports.map(report => <li key={`sos:${report.sosReportId}`}><FileText size={20} aria-hidden="true" /><div><strong>{report.sosReference}</strong><small>{typeLabel(report.emergencyType)} · Linked SOS report</small></div><HistoryBadge value={report.statusCode} /></li>)}
-          {linkedDispatches.map(item => <li key={`dispatch:${item.dispatchId}`}><Truck size={20} aria-hidden="true" /><div><strong>{item.dispatchReference}</strong><small>{item.teamCode ?? "Unassigned"} · Returned dispatch</small></div><HistoryBadge value={item.statusCode} /></li>)}
+        <ul className={styles.relationships}>{incident?.linkedReports.map(report => <li key={`sos:${report.sosReportId}`}><FileText size={20} aria-hidden="true" /><div><strong>{compactReferences(report.sosReference)}</strong><small>{typeLabel(report.emergencyType)} · Linked SOS report</small></div><HistoryBadge value={report.statusCode} /></li>)}
+          {linkedDispatches.map(item => <li key={`dispatch:${item.dispatchId}`}><Truck size={20} aria-hidden="true" /><div><strong>{compactReferences(item.dispatchReference)}</strong><small>{item.teamCode ?? "Unassigned"} · Returned dispatch</small></div><HistoryBadge value={item.statusCode} /></li>)}
         </ul></Section> : null}
       {incident && <HistoryTimeline entries={incident.timeline} />}
       <p className={styles.provenance}><Info size={16} aria-hidden="true" />Terminal incident summary and selected-record detail. Related records are limited to returned data.</p>

@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { OperationsClientError, type OperationsClient } from "../lib/operations-client";
 import type { AdminAuditEntry } from "../lib/operational-types";
+import { humanizeCode } from "../lib/display-format";
 
 import styles from "./admin-workspace.module.css";
 
@@ -169,12 +170,12 @@ export function AdminAuditPanel({
                           aria-pressed={selected}
                           onClick={() => setSelectedId(entry.auditId)}
                         >
-                          <span className={styles.rowPrimary}>{entry.actionType}</span>
+                          <span className={styles.rowPrimary}>{humanizeCode(entry.actionType)}</span>
                           <span className={styles.rowSecondary}>Audit #{entry.auditId}</span>
                         </button>
                       </th>
                       <td>
-                        {entry.entityType} #{entry.entityId}
+                        {humanizeCode(entry.entityType)} #{entry.entityId}
                       </td>
                       <td>
                         {entry.actorDisplayName || entry.actorUsername || "System"}

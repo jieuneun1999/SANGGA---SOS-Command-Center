@@ -6,6 +6,7 @@ import { MOBILE_INCIDENT_ICONS, mobileIncidentIcon } from "../lib/mobile-inciden
 import { IncidentMapPreview } from "./incident-map-preview";
 import styles from "./incidents-workspace.module.css";
 import { PriorityGlyph, StatusTag } from "./v4-tags";
+import { compactReferences } from "../lib/display-format";
 
 export function incidentTypeLabel(type: string) {
   const icon = mobileIncidentIcon(type);
@@ -76,7 +77,7 @@ export function IncidentOverview({ detail, lifecycle, onShowReports }: {
         action={<button className={styles.textButton} type="button" onClick={onShowReports}>View all <ArrowRight size={15} aria-hidden="true" /></button>}>
         {detail.linkedReports.length ? <ul className={styles.reportSummary}>
           {detail.linkedReports.slice(0, 2).map(report => <li key={report.sosReportId}><span className={styles.sosMark} aria-hidden="true">SOS</span>
-            <div><strong title={report.sosReference}>{report.sosReference}</strong><small>{humanizeIncidentCode(report.linkType)} report</small></div>
+            <div><strong title={report.sosReference}>{compactReferences(report.sosReference)}</strong><small>{humanizeIncidentCode(report.linkType)} report</small></div>
             <IncidentRecordTime value={report.receivedAt || report.reportedAt} />
           </li>)}
         </ul> : <p className={styles.empty}>No linked SOS reports returned for this incident.</p>}
@@ -102,7 +103,7 @@ export function IncidentUnits({ units }: { units: readonly IncidentUnitProjectio
     <p className={styles.sectionNote}>Assignments recorded in related dispatches. Dispatch changes remain in Dispatches.</p>
     {units.length ? <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="Incident unit assignments">
       <table className={styles.unitsTable}><caption className={styles.srOnly}>Incident units</caption><thead><tr><th scope="col">Dispatch reference</th><th scope="col">Team / unit</th><th scope="col">Vehicle</th><th scope="col">Current status</th><th scope="col">Last updated</th></tr></thead>
-        <tbody>{units.map(unit => <tr key={unit.dispatchId}><th scope="row">{unit.dispatchReference}</th><td><strong>{unit.team}</strong><small>{unit.unit}</small></td><td>{unit.vehicle}</td><td><IncidentBadge value={unit.status.replaceAll(" ", "_")} /></td><td>{formatIncidentTimestamp(unit.updatedAt)}</td></tr>)}</tbody>
+        <tbody>{units.map(unit => <tr key={unit.dispatchId}><th scope="row">{compactReferences(unit.dispatchReference)}</th><td><strong>{unit.team}</strong><small>{unit.unit}</small></td><td>{unit.vehicle}</td><td><IncidentBadge value={unit.status.replaceAll(" ", "_")} /></td><td>{formatIncidentTimestamp(unit.updatedAt)}</td></tr>)}</tbody>
       </table>
     </div> : <p className={styles.empty}>No dispatch assignments for this incident.</p>}
   </IncidentSection>;
@@ -111,7 +112,7 @@ export function IncidentUnits({ units }: { units: readonly IncidentUnitProjectio
 export function IncidentReports({ detail }: { detail: OperationalIncidentDetail }) {
   return <IncidentSection title={`Linked SOS Reports (${detail.linkedReports.length})`} icon={<LinkSimple size={19} />}>
     {detail.linkedReports.length ? <div className={styles.reports}>{detail.linkedReports.map(report => <details key={report.sosReportId}>
-      <summary><IncidentCategoryMark type={report.emergencyType} /><div className={styles.reportIdentity}><strong>{report.sosReference}</strong><small>{incidentTypeLabel(report.emergencyType)} · {humanizeIncidentCode(report.linkType)}</small></div><IncidentBadge value={report.statusCode} /><IncidentRecordTime value={report.reportedAt || report.receivedAt} /><CaretDown className={styles.reportChevron} size={17} aria-hidden="true" /></summary>
+      <summary><IncidentCategoryMark type={report.emergencyType} /><div className={styles.reportIdentity}><strong>{compactReferences(report.sosReference)}</strong><small>{incidentTypeLabel(report.emergencyType)} · {humanizeIncidentCode(report.linkType)}</small></div><IncidentBadge value={report.statusCode} /><IncidentRecordTime value={report.reportedAt || report.receivedAt} /><CaretDown className={styles.reportChevron} size={17} aria-hidden="true" /></summary>
       <div className={styles.reportDetails}><p>{report.description?.trim() || "No description recorded."}</p>
         <dl className={styles.facts}>
           <div><dt>People reported</dt><dd>{report.peopleCount ?? "Not recorded"}</dd></div>

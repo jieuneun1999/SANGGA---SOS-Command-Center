@@ -16,7 +16,7 @@ import type {
   SeismicEventSummary,
 } from "../lib/operational-types";
 
-import { formatManilaDateTime, humanizeCode } from "../lib/display-format";
+import { compactReferences, formatManilaDateTime, humanizeCode } from "../lib/display-format";
 
 import styles from "./intelligence-panel.module.css";
 
@@ -169,6 +169,35 @@ function pickHighlightedSeismicEvent(
     if (magDiff !== 0) return magDiff;
     return (a.distanceKm ?? Number.POSITIVE_INFINITY) - (b.distanceKm ?? Number.POSITIVE_INFINITY);
   })[0] ?? null;
+}
+
+const SUMMARY_PREVIEW_CHARS = 280;
+
+function ExpandableText({
+  text,
+  className = styles.summaryCopy,
+  clampClassName = styles.summaryClamped,
+  previewChars = SUMMARY_PREVIEW_CHARS,
+  showLabel = "Show full summary",
+}: {
+  text: string;
+  className?: string;
+  clampClassName?: string;
+  previewChars?: number;
+  showLabel?: string;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const long = text.length > previewChars;
+  return (
+    <div>
+      <p className={`${className} ${long && !expanded ? clampClassName : ""}`}>{text}</p>
+      {long ? (
+        <button type="button" className={styles.textToggle} aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>
+          {expanded ? "Show less" : showLabel}
+        </button>
+      ) : null}
+    </div>
+  );
 }
 
 function AssessmentSkeleton({ label }: { label: string }) {
@@ -460,7 +489,7 @@ export function IntelligencePanel({
           </div>
           {ai ? (
             <>
-              <p className={styles.summaryCopy}>{ai.incidentSummary}</p>
+              <ExpandableText text={compactReferences(ai.incidentSummary)} />
               <p className={styles.evidenceMeta}>
                 Assessed {formatManilaDateTime(aiEnvelope.assessedAt, "time not recorded")}
               </p>
@@ -468,16 +497,30 @@ export function IntelligencePanel({
                 <>
                   <h4 className={styles.subHeading}>Recommended review</h4>
                   <ul className={styles.bulletList}>
-                    {ai.recommendedConsiderations.map((step, idx) => (
-                      <li key={idx}>{step}</li>
+                    {ai.recommendedConsiderations.slice(0, 2).map((step, idx) => (
+                      <li key={idx}>{compactReferences(step)}</li>
                     ))}
                   </ul>
+                  {ai.recommendedConsiderations.length > 2 ? (
+                    <details className={styles.disclosure}>
+                      <summary>{ai.recommendedConsiderations.length - 2} more review steps</summary>
+                      <ul className={styles.bulletList}>
+                        {ai.recommendedConsiderations.slice(2).map((step, idx) => (
+                          <li key={idx}>{compactReferences(step)}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  ) : null}
                 </>
               ) : null}
               {ai.uncertainty.length > 0 ? (
-                <p className={styles.limitationNote}>
-                  Uncertainty: {ai.uncertainty.join("; ")}
-                </p>
+                <ExpandableText
+                  text={`Uncertainty: ${compactReferences(ai.uncertainty.join("; "))}`}
+                  className={styles.limitationNote}
+                  clampClassName={styles.noteClamped}
+                  previewChars={160}
+                  showLabel="Show all uncertainty notes"
+                />
               ) : null}
               {ai.supportingReasons.length > 0 || ai.knowledgeCitations.length > 0 || facilityCandidates.length > 0 || aiEnvelope.limitations.length > 0 ? (
                 <details className={styles.disclosure}>

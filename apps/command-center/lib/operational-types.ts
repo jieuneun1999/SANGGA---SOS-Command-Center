@@ -128,6 +128,10 @@ export type OperationalAllocation = {
 };
 
 export type OperationalDispatchDetail = OperationalDispatch & {
+  approvedAt?: string | null;
+  departedAt?: string | null;
+  arrivedAt?: string | null;
+  completedAt?: string | null;
   resourceAllocations: OperationalAllocation[];
   timeline: Array<{
     eventId: number;

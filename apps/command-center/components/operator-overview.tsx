@@ -13,6 +13,7 @@ import { mobileIncidentIcon } from "@/lib/mobile-incident-icons";
 import { useOperations } from "./operations-provider";
 import styles from "./operator-overview.module.css";
 import { PriorityGlyph, StatusTag } from "./v4-tags";
+import { compactReferences, emergencyTypeLabel } from "@/lib/display-format";
 
 function timestamp(value: string | null): { time: string; date: string } {
   if (!value || !Number.isFinite(Date.parse(value))) return { time: "Time unavailable", date: "" };
@@ -116,8 +117,8 @@ export function OperatorOverview() {
             <Link className={styles.attentionRow} href={item.source === "public" ? "/" : "/incidents"}
               onClick={item.source === "public" ? () => { setFilter("ALL"); selectAlert(item.alertId); } : undefined}>
               <CategoryIcon category={item.category} />
-              <div className={styles.recordIdentity}><small>{item.source === "public" ? "Report" : "Incident"}</small><span title={item.reference}>{item.reference}</span></div>
-              <div className={styles.recordContent}><strong>{item.source === "public" ? mobileIncidentIcon(item.category).label : item.title}</strong><span className={styles.location}><MapPin size={13} aria-hidden="true" />{item.location}</span><span className={styles.attentionReason}>{item.reason}</span></div>
+              <div className={styles.recordIdentity}><small>{item.source === "public" ? "Report" : "Incident"}</small><span title={item.reference}>{compactReferences(item.reference)}</span></div>
+              <div className={styles.recordContent}><strong>{item.source === "public" ? emergencyTypeLabel(item.category) : compactReferences(item.title)}</strong><span className={styles.location}><MapPin size={13} aria-hidden="true" />{item.location}</span><span className={styles.attentionReason}>{item.reason}</span></div>
               <RecordTime value={item.timestamp} />
               <span className={styles.status} data-tone={item.source === "public" ? "received" : item.priority.toLowerCase()}>
                 {item.source === "public" ? null : <PriorityGlyph code={item.priority} label={item.priority.replaceAll("_", " ")} />}
@@ -135,8 +136,8 @@ export function OperatorOverview() {
           {model.activeResponses.map(response => <li key={response.dispatchReference}>
             <Link className={styles.responseRow} href="/dispatches">
               <CategoryIcon category={response.category} />
-              <div className={styles.recordIdentity}><span title={response.incidentReference}>{response.incidentReference}</span><small title={response.dispatchReference}>{response.dispatchReference}</small></div>
-              <div className={styles.recordContent}><strong>{response.title}</strong><span className={styles.location}><MapPin size={13} aria-hidden="true" />{response.location}</span><span className={styles.assignment}>{response.team} · {response.unit}</span></div>
+              <div className={styles.recordIdentity}><span title={response.incidentReference}>{compactReferences(response.incidentReference)}</span><small title={response.dispatchReference}>{compactReferences(response.dispatchReference)}</small></div>
+              <div className={styles.recordContent}><strong>{compactReferences(response.title)}</strong><span className={styles.location}><MapPin size={13} aria-hidden="true" />{response.location}</span><span className={styles.assignment}>{response.team} · {response.unit}</span></div>
               <div className={styles.responseState}><span className={styles.status} data-tone="response">{response.status}</span><RecordTime value={response.timestamp} /></div>
               <CaretRight className={styles.rowArrow} size={17} aria-hidden="true" />
             </Link>
