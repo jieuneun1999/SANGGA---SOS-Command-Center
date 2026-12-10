@@ -216,6 +216,19 @@ describe("facility marker semantics", () => {
   });
 });
 
+describe("alert marker motion contract", () => {
+  it("never scales or moves the marker element MapLibre positions", () => {
+    const css = readFileSync(new URL("./map-view.module.css", import.meta.url), "utf8");
+    const markerRules = [...css.matchAll(/([^{}]*\.alertMarker[^{}]*)\{([^}]*)\}/g)]
+      .filter(([, selector]) => !/::(before|after)|\.marker(Glyph|Shockwave|NewTag)/.test(selector));
+    for (const [, selector, body] of markerRules) {
+      expect(body, selector.trim()).not.toMatch(/(^|[;\s])(scale|translate|transform)\s*:/);
+    }
+    const arriveFrames = css.match(/@keyframes marker-arrive\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+    expect(arriveFrames).not.toMatch(/scale|translate|transform/);
+  });
+});
+
 describe("map HUD surface contract", () => {
   it("keeps basemap tint while omitting the fixed crosshair reticle", () => {
     const css = readFileSync(

@@ -209,9 +209,26 @@ export type OperationsClient = {
 
 const SESSION_KEY = "resqcity.command-center.operator-session";
 
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
+
+/**
+ * The build points at a loopback API. When the dashboard is opened from a public host
+ * (the demo tunnel), that address would be the visitor's own machine, so the API and
+ * realtime socket are reached through the dashboard's own origin instead.
+ */
+export function resolveApiBaseUrl(configured: string | undefined, pageHostname?: string, pageOrigin?: string): string {
+  const base = (configured?.trim() || "http://localhost:3000").replace(/\/+$/, "");
+  if (!pageHostname || !pageOrigin || LOOPBACK_HOSTS.has(pageHostname)) return base;
+  try {
+    return LOOPBACK_HOSTS.has(new URL(base).hostname) ? pageOrigin : base;
+  } catch {
+    return base;
+  }
+}
+
 function getApiBaseUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
-  return (configured || "http://localhost:3000").replace(/\/+$/, "");
+  const page = typeof window === "undefined" ? undefined : window.location;
+  return resolveApiBaseUrl(process.env.NEXT_PUBLIC_API_URL, page?.hostname, page?.origin);
 }
 
 function readSession(): OperatorSession | null {

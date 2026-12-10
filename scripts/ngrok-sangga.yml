@@ -1,0 +1,9 @@
+# One public demo site (ngrok's free plan gives one domain). It points only at the
+# local tunnel gateway (scripts/sangga-tunnel-gateway.mjs), never at the API,
+# Oracle or n8n. The Command Center is at /, the SOS app at /sos.
+# No authtoken here: ngrok reads it from its own user config.
+version: 3
+endpoints:
+  - name: sangga-demo
+    upstream:
+      url: http://127.0.0.1:4411

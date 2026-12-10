@@ -4,6 +4,7 @@ import {
   type CitizenLifecycleStageEntry,
   type CitizenReportStatusResponse,
 } from './types';
+import { resolveApiOrigin } from './api-origin';
 
 export type OperationsRuntimePlatform = 'android' | 'ios' | 'web' | 'windows' | 'macos';
 
@@ -31,7 +32,7 @@ const STAGE_ORDER: Record<CitizenLifecycleStage, number> = {
 
 function defaultApiBaseUrl(platform?: OperationsRuntimePlatform): string {
   const configured = process.env.EXPO_PUBLIC_API_URL?.trim();
-  if (configured) return configured.replace(/\/$/, '');
+  if (configured) return resolveApiOrigin(configured.replace(/\/$/, ''));
   const browserLooksAndroid =
     typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent);
   if (platform === 'android' || browserLooksAndroid) return 'http://10.0.2.2:3000';

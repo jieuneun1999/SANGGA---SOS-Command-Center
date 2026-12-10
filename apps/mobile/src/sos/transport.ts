@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 
+import { resolveApiOrigin } from './api-origin';
 import type { QueueTransportError, SosPayload, TransportResponse } from './types';
 
 export interface SosTransport {
@@ -8,7 +9,7 @@ export interface SosTransport {
 
 function apiBaseUrl(): string {
   const configured = process.env.EXPO_PUBLIC_API_URL?.trim();
-  if (configured) return configured.replace(/\/$/, '');
+  if (configured) return resolveApiOrigin(configured.replace(/\/$/, ''));
   return Platform.OS === 'android' ? 'http://10.0.2.2:3000' : 'http://localhost:3000';
 }
 
