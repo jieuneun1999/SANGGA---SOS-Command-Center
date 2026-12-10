@@ -19,7 +19,8 @@ import {
   type SyntheticSensorReading,
 } from './intelligence.types.js';
 
-const EXTERNAL_TIMEOUT_MS = 8000;
+const EXTERNAL_TIMEOUT_MS = 10000;
+const EXTERNAL_BUDGET_MS = 12000;
 const RETRY_DELAY_MS = 400;
 const WEATHER_CACHE_TTL_MS = 5 * 60 * 1000;
 
@@ -678,12 +679,18 @@ export class ExternalEvidenceService {
     | { ok: true; status: number; payload: unknown }
     | { ok: false; status?: number; reason: string }
   > {
+    // n8n waits 15 s for the whole bundle; if one slow source overruns it, every source is lost.
+    const startedAt = Date.now();
     for (let attempt = 0; attempt < 2; attempt += 1) {
+      const remainingMs = EXTERNAL_BUDGET_MS - (Date.now() - startedAt);
+      if (attempt > 0 && remainingMs < 1500) {
+        return { ok: false, reason: 'request failed: no time left to retry within the evidence budget' };
+      }
       try {
         const response = await this.fetchImpl(url, {
           method: 'GET',
           headers: { Accept: 'application/json' },
-          signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS),
+          signal: AbortSignal.timeout(Math.min(EXTERNAL_TIMEOUT_MS, remainingMs)),
         });
 
         if (response.status === 204) {

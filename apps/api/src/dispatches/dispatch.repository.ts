@@ -1,3 +1,4 @@
+import { OperatorFacingConflictException } from '../common/operator-facing-conflict.exception.js';
 import {
   Injectable,
   NotFoundException,
@@ -573,6 +574,14 @@ export class OracleDispatchRepository implements DispatchRepository {
     actorUserId: number,
     correlationId: string,
   ): Promise<DispatchDetail> {
+    // Oracle approval requires a team, responder and vehicle, so a blank
+    // responder or vehicle is filled from the team's available assets here.
+    // Otherwise the recommendation is created but can never be approved.
+    let { responderId, vehicleId } = input;
+    if (input.teamId !== null && input.teamId !== undefined) {
+      responderId ??= await this.pickAvailableTeamAsset(connection, 'RESPONDER', input.teamId);
+      vehicleId ??= await this.pickAvailableTeamAsset(connection, 'VEHICLE', input.teamId);
+    }
     // DISPATCHES has no pre-approval resource-request column.  The validated
     // input is intentionally not bound or persisted until CP5 approval.
     const result = (await connection.execute<OracleRow>(
@@ -580,8 +589,8 @@ export class OracleDispatchRepository implements DispatchRepository {
       {
         incidentId: input.incidentId,
         teamId: input.teamId,
-        responderId: input.responderId,
-        vehicleId: input.vehicleId,
+        responderId,
+        vehicleId,
         actorUserId,
         correlationId,
         dispatchId: { dir: oracledb.BIND_OUT, type: oracledb.NUMBER },
@@ -785,6 +794,25 @@ export class OracleDispatchRepository implements DispatchRepository {
     return { ...base, resourceAllocations, timeline };
   }
 
+  private async pickAvailableTeamAsset(
+    connection: OracleConnection,
+    kind: 'RESPONDER' | 'VEHICLE',
+    teamId: number,
+  ): Promise<number> {
+    const sql =
+      kind === 'RESPONDER'
+        ? `SELECT MIN(RESPONDER_ID) AS "id" FROM RESQCITY_APP.RESPONDERS WHERE TEAM_ID = :teamId AND STATUS_CODE = 'AVAILABLE'`
+        : `SELECT MIN(VEHICLE_ID) AS "id" FROM RESQCITY_APP.VEHICLES WHERE TEAM_ID = :teamId AND STATUS_CODE = 'AVAILABLE'`;
+    const result = await connection.execute<OracleRow>(sql, { teamId }, { outFormat: OUT_FORMAT_OBJECT });
+    const id = optionalNumber(firstRow(result)?.id);
+    if (!id) {
+      throw new OperatorFacingConflictException(
+        `This team has no available ${kind === 'RESPONDER' ? 'responder' : 'vehicle'}. Choose another team.`,
+      );
+    }
+    return id;
+  }
+
   private async lockApprovalRows(
     connection: OracleConnection,
     dispatchId: number,
@@ -812,8 +840,17 @@ export class OracleDispatchRepository implements DispatchRepository {
       'dispatch incident id',
     );
     const teamId = optionalNumber(dispatchRow.teamId);
-    const responderId = optionalNumber(dispatchRow.responderId);
-    const vehicleId = optionalNumber(dispatchRow.vehicleId);
+    let responderId = optionalNumber(dispatchRow.responderId);
+    let vehicleId = optionalNumber(dispatchRow.vehicleId);
+    if (teamId && (!responderId || !vehicleId)) {
+      // Older recommendations were saved without a responder or vehicle; fill them so approval can proceed.
+      responderId ||= await this.pickAvailableTeamAsset(connection, 'RESPONDER', teamId);
+      vehicleId ||= await this.pickAvailableTeamAsset(connection, 'VEHICLE', teamId);
+      await connection.execute(
+        `UPDATE RESQCITY_APP.DISPATCHES SET RESPONDER_ID = :responderId, VEHICLE_ID = :vehicleId WHERE DISPATCH_ID = :dispatchId`,
+        { responderId, vehicleId, dispatchId },
+      );
+    }
     if (!teamId || !responderId || !vehicleId) {
       throw oracleDomainError(
         20510,

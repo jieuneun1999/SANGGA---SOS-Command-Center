@@ -359,3 +359,28 @@ export function dispatchStepTimestamp(detail: OperationalDispatchDetail, code: s
     .sort((a, b) => Date.parse(b.occurredAt!) - Date.parse(a.occurredAt!))[0];
   return latest?.occurredAt ?? null;
 }
+
+/** Plain-language meaning of each stage, shown to operators so the lifecycle reads as a story rather than codes. */
+export const DISPATCH_STAGE_MEANING: Readonly<Record<DispatchStatusCode, string>> = {
+  RECOMMENDED: "Team picked. Waiting for an operator to approve.",
+  APPROVED: "Approved. The team is getting ready to leave.",
+  EN_ROUTE: "The team has left and is on the way.",
+  ARRIVED: "The team is on scene and responding.",
+  COMPLETED: "Response finished. The team is free again.",
+  CANCELLED: "Called off. The team and any reserved supplies were released.",
+};
+
+/** 0-based position on the five-step track, or -1 for cancelled/unknown. */
+export function dispatchStageIndex(statusCode: string | null | undefined): number {
+  return DISPATCH_LIFECYCLE_CODES.indexOf(normalized(statusCode) as DispatchStatusCode);
+}
+
+export const DISPATCH_STAGE_FILTERS: readonly { code: string; label: string }[] = [
+  { code: "ALL", label: "All" },
+  { code: "RECOMMENDED", label: "Awaiting approval" },
+  { code: "APPROVED", label: "Approved" },
+  { code: "EN_ROUTE", label: "En route" },
+  { code: "ARRIVED", label: "On scene" },
+  { code: "COMPLETED", label: "Completed" },
+  { code: "CANCELLED", label: "Cancelled" },
+];

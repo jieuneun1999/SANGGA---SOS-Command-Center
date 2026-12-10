@@ -775,3 +775,133 @@
     animation: none;
   }
 }
+
+.summaryCard {
+  border: 1px solid rgb(120 170 255 / 0.22);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgb(20 34 54 / 0.85), rgb(9 13 19 / 0.85));
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+
+.summaryEmptyTitle {
+  font-size: 13px;
+  color: var(--rc-text, #f5f7fb);
+}
+
+.summaryTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+}
+
+.summaryTop > button {
+  margin-left: auto;
+}
+
+.summaryLevel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.summaryLevel > span,
+.whyTitle {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rc-text-muted, #b6c1d0);
+}
+
+.levelBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.whyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cautionLine {
+  margin: 0;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #f4c678;
+}
+
+.cautionLine svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.evidenceChips {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 6px;
+}
+
+.evidenceChips li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.03);
+  cursor: help;
+  min-width: 0;
+}
+
+.evidenceChips li > span {
+  font-size: 11px;
+  color: var(--rc-text-muted, #b6c1d0);
+}
+
+.evidenceChips li > strong {
+  align-self: flex-start;
+  font-size: 11px;
+}
+
+.detailsDisclosure {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 6px;
+  background: rgb(9 13 19 / 0.5);
+}
+
+.detailsDisclosure > summary {
+  cursor: pointer;
+  padding: 9px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rc-text-muted, #b6c1d0);
+}
+
+.detailsDisclosure[open] > summary {
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.detailsBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}

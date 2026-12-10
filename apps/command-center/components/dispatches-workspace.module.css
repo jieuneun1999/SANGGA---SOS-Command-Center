@@ -63,7 +63,7 @@
 .headerMeta > div > span { display: block; color: #91a5b9; font-size: 10.5px; margin-bottom: 7px; }
 .headerMeta .textLink { overflow-wrap: anywhere; justify-content: flex-start; font-size: 11px; }
 .detailScroll { flex: 1; }
-.detailGrid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.95fr); grid-template-areas: "assignment context" "lifecycle action" "allocations allocations"; gap: 16px; align-items: stretch; }
+.detailGrid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.95fr); grid-template-areas: "lifecycle lifecycle" "assignment context" "allocations allocations"; gap: 16px; align-items: stretch; }
 .assignment { grid-area: assignment; }
 .context { grid-area: context; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .context > .section { flex: 1; }
@@ -129,7 +129,7 @@
 .loading span:first-child { grid-row: span 2; height: 316px; }
 @media (max-width: 1700px) { .row { grid-template-columns: 38px minmax(0,1fr) 65px 100px 10px; gap: 8px; } .row > .category { width: 38px; } .headerMeta { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 32%; gap: 12px; } .headerMeta > div:last-child { display: none; } .detailHeader { gap: 14px; } .facts > div { grid-template-columns: 108px minmax(0,1fr); gap: 9px; } }
 @media (max-width: 1450px) { .page { grid-template-columns: minmax(340px,35.5%) minmax(0,1fr); gap: 12px; padding: 12px; } .row { grid-template-columns: 36px minmax(0,1fr) 96px; gap: 8px; } .row > .time { grid-column: 3; grid-row: 2; font-size: 10.5px; flex-direction: row; justify-content: flex-end; gap: 5px; } .row > .time small { font-size: 10.5px; } .row > .badge { grid-column: 3; grid-row: 1; } .row > svg { display: none; } .rowCopy, .row > .category { grid-row: 1 / span 2; } .registerHeader { gap: 10px; padding: 12px; } .registerHeader p { font-size: 11px; } .count { padding-left: 10px; } .count small { font-size: 10.5px; } .registerIcon { width: 38px; height: 42px; } .identity h2 { font-size: 20px; } .identity > strong { font-size: 15px; } .categoryLarge { width: 56px; height: 66px; } .categoryLarge > span { width: 36px; height: 36px; } .headerMeta { max-width: 28%; gap: 10px; grid-template-columns: 1fr; } .headerMeta > div { padding-left: 10px; } .headerMeta > div:first-child { display: none; } .facts > div { grid-template-columns: 95px minmax(0,1fr); gap: 8px; } .facts dd { gap: 10px; } .facts dt { font-size: 11px; } .linkedIncident { flex-wrap: wrap; } }
-@media (max-width: 1150px) { .page { grid-template-columns: 330px minmax(0,1fr); } .detailGrid { grid-template-columns: minmax(0,1fr); grid-template-areas: "action" "assignment" "lifecycle" "context" "allocations"; } .facts > div { grid-template-columns: 110px minmax(0,1fr); } .row { min-height: 86px; } .registerHeader > .registerIcon { display: none; } .headerMeta { display: none; } .detailHeader { min-height: 118px; } }
+@media (max-width: 1150px) { .page { grid-template-columns: 330px minmax(0,1fr); } .detailGrid { grid-template-columns: minmax(0,1fr); grid-template-areas: "lifecycle" "assignment" "context" "allocations"; } .facts > div { grid-template-columns: 110px minmax(0,1fr); } .row { min-height: 86px; } .registerHeader > .registerIcon { display: none; } .headerMeta { display: none; } .detailHeader { min-height: 118px; } }
 @media (max-width: 760px) { .page { grid-template-columns: minmax(0,1fr); overflow: auto; height: 100%; } .register { min-height: 380px; max-height: 52svh; } .detail { min-height: 600px; } .detailScroll { overflow: visible; } .allocationList { grid-template-columns: minmax(0,1fr); } }
 @media (prefers-reduced-motion: reduce) { .row { transition: none; } }
 
@@ -185,3 +185,25 @@
 .reserveForm small { grid-column: 1 / -1; font-size: 11px; color: #ff9b9b; }
 @media (max-width: 760px) { .reserveForm { grid-template-columns: minmax(0,1fr) 72px; } .reserveForm label:first-child { grid-column: 1 / -1; } .reserveForm .releaseButton { grid-column: 1 / -1; } }
 .reserveForm .reserveHint { color: #9fd0ff; }
+
+.nowBanner { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; padding: 12px 14px; border: 1px solid #245981; border-radius: 7px; background: linear-gradient(90deg, rgb(18 60 114 / .45), rgb(10 17 26 / .4)); }
+.nowBanner[data-status="COMPLETED"] { border-color: #39735f; background: linear-gradient(90deg, rgb(16 53 44 / .6), rgb(10 17 26 / .4)); }
+.nowBanner[data-status="CANCELLED"] { border-color: #69303b; background: linear-gradient(90deg, rgb(80 24 32 / .45), rgb(10 17 26 / .4)); }
+.nowBanner > div:first-child { flex: 1; min-width: 200px; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 3px; align-items: baseline; }
+.nowBanner > div:first-child > span { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #9fd0ff; font-weight: 700; }
+.nowBanner > div:first-child > strong { font-size: 16px; font-weight: 650; }
+.nowBanner > div:first-child > p { grid-column: 1 / -1; color: var(--rc-text-muted); font-size: 12.5px; line-height: 1.45; }
+.nowActions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.trackerFeedback { flex-basis: 100%; margin: 0; font-size: 12px; }
+.stageTrack { display: flex !important; align-items: center; gap: 3px; margin-top: 3px; overflow: visible !important; }
+.stageTrack i { display: block; width: 16px; height: 4px; border-radius: 2px; background: #243749; }
+.stageTrack i[data-on] { background: #4aa3ff; }
+.stageTrack em { font-style: normal; font-size: 10.5px; color: #9fb4c8; margin-left: 6px; }
+.stageTrack[data-cancelled] i { background: #4a2a31; }
+.stageTrack[data-cancelled] em { color: #f0a3a3; }
+.stageChips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.stageChips button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 10px; border: 1px solid #1b324a; border-radius: 999px; background: #0a111a; color: var(--rc-text-muted); font-size: 11.5px; }
+.stageChips button span { min-width: 18px; padding: 0 5px; border-radius: 999px; background: #13263a; color: #b6dfff; font-size: 10.5px; text-align: center; }
+.stageChips button:hover { color: var(--rc-text); border-color: #285383; }
+.stageChips button[aria-pressed="true"] { background: #123c72; border-color: #4a8fd8; color: #f5f7fb; }
+.stageChips button[aria-pressed="true"] span { background: #1d5aa3; color: #fff; }

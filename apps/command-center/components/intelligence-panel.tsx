@@ -200,6 +200,106 @@ function ExpandableText({
   );
 }
 
+type Tone = "good" | "warn" | "bad" | "info" | "neutral";
+type EvidenceChip = { label: string; verdict: string; detail: string; tone: Tone };
+
+const TONE_CLASS: Record<Tone, string> = {
+  good: styles.toneGood,
+  warn: styles.toneWarn,
+  bad: styles.toneBad,
+  info: styles.toneInfo,
+  neutral: styles.toneNeutral,
+};
+
+function levelTone(level: string | null | undefined): Tone {
+  switch ((level ?? "").toUpperCase()) {
+    case "CRITICAL":
+    case "HIGH":
+      return "bad";
+    case "MEDIUM":
+    case "MODERATE":
+      return "warn";
+    case "LOW":
+      return "good";
+    default:
+      return "neutral";
+  }
+}
+
+function credibilityTone(level: string | null | undefined): Tone {
+  const tone = levelTone(level);
+  return tone === "bad" ? "good" : tone === "good" ? "bad" : tone;
+}
+
+/** One word per evidence source, so an operator can scan the basis of the assessment without reading paragraphs. */
+function buildEvidenceChips(data: ReportIntelligenceResponse | null): EvidenceChip[] {
+  const assessment = data?.assessment ?? null;
+  if (!assessment) return [];
+  const verification = assessment.verification;
+  const external = assessment.externalEvidence;
+  const chips: EvidenceChip[] = [];
+
+  const weather = external?.weather;
+  const w = weather?.status === "AVAILABLE" ? weather.normalizedFacts : null;
+  if (w) {
+    const past3h = w.past3hPrecipitationMm ?? 0;
+    const now = w.precipitationMm ?? 0;
+    const verdict = past3h >= 15 || now >= 7.5 ? "Heavy rain" : past3h >= 2.5 || now >= 1 ? "Raining" : past3h > 0 || now > 0 ? "Light rain" : "No rain";
+    chips.push({ label: "Weather", verdict, detail: `${past3h} mm in the past 3h${w.weatherDescription ? ` · ${w.weatherDescription}` : ""} (Open-Meteo)`, tone: verdict === "Heavy rain" ? "bad" : verdict === "Raining" ? "warn" : "neutral" });
+  } else if (weather) {
+    chips.push({ label: "Weather", verdict: "No data", detail: "Open-Meteo did not return current conditions.", tone: "neutral" });
+  }
+
+  const flood = external?.flood;
+  if (flood?.status === "AVAILABLE" && flood.normalizedFacts) {
+    const trend = String(flood.normalizedFacts.trend ?? "");
+    chips.push({ label: "River level", verdict: humanizeCode(trend, "Unknown"), detail: "River discharge trend from GloFAS.", tone: trend === "RISING" ? "warn" : "neutral" });
+  }
+
+  const nearby = verification?.corroborationDetail?.compatibleNearbyReports ?? assessment.spatialContext?.nearbyReportCount ?? null;
+  if (nearby !== null) {
+    chips.push({ label: "Nearby reports", verdict: nearby === 0 ? "None" : `${nearby} similar`, detail: "Other SOS reports of the same kind close to this one (Oracle Spatial).", tone: nearby >= 2 ? "info" : "neutral" });
+  }
+
+  const gdacs = external?.gdacs;
+  if (gdacs?.matchStatus === "MATCH_FOUND") {
+    chips.push({ label: "Disaster alert", verdict: "Active", detail: "A GDACS regional disaster alert matches this area.", tone: "bad" });
+  }
+  const quake = (external?.seismic?.normalizedFacts?.events ?? []).find((event) => event.correlationTier === "STRONG_CORRELATION");
+  if (quake) {
+    chips.push({ label: "Earthquake", verdict: `M${quake.magnitude}`, detail: `${quake.place} (USGS).`, tone: "bad" });
+  }
+
+  if (verification) {
+    const rules = verification.ruleResults;
+    const passed = rules.filter((rule) => rule.outcome === "PASS").length;
+    const failed = rules.some((rule) => rule.outcome === "FAIL");
+    if (rules.length) {
+      chips.push({ label: "Rule checks", verdict: `${passed}/${rules.length} passed`, detail: "Fixed verification rules run before the AI.", tone: failed ? "bad" : passed === rules.length ? "good" : "warn" });
+    }
+    chips.push({ label: "Credibility", verdict: humanizeCode(verification.credibilityLevel, "Unknown"), detail: `Abuse risk ${humanizeCode(verification.abuseRiskLevel, "unknown").toLowerCase()}.`, tone: credibilityTone(verification.credibilityLevel) });
+  }
+
+  chips.push({ label: "Protocols", verdict: assessment.ragCitations.length ? `${assessment.ragCitations.length} matched` : "None matched", detail: "Response SOPs retrieved from Oracle vector search.", tone: assessment.ragCitations.length ? "info" : "neutral" });
+  return chips;
+}
+
+function uniqueReasons(...lists: (readonly string[] | undefined)[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const list of lists) {
+    for (const raw of list ?? []) {
+      const text = compactReferences(raw).trim();
+      const key = text.toLowerCase();
+      if (text && !seen.has(key)) {
+        seen.add(key);
+        out.push(text);
+      }
+    }
+  }
+  return out;
+}
+
 function AssessmentSkeleton({ label }: { label: string }) {
   return (
     <div className={styles.skeleton} role="status" aria-live="polite">
@@ -383,7 +483,7 @@ export function IntelligencePanel({
             {view === "evidence" ? "Evidence & provenance" : "AI-assisted assessment"}
           </span>
           <span className={styles.headerSub}>
-            Advisory only — an operator verifies and dispatches.
+            Advisory only. An operator decides.
           </span>
         </div>
         <div className={styles.headerMeta}>
@@ -394,29 +494,6 @@ export function IntelligencePanel({
       </div>
 
       <div key={view} className={styles.viewEnter}>
-      {showAssessment ? (
-        <ul className={styles.authorityChips} aria-label="Decision authority status">
-          <li className={styles.chipAdvisory}>
-            <span>Automated Assessment (Advisory)</span>
-            <strong>Non-binding</strong>
-          </li>
-          <li className={isVerifiedHuman ? styles.chipDone : undefined}>
-            <span>Human Verification</span>
-            <strong>{isVerifiedHuman ? "Confirmed (VERIFIED)" : `Pending (${alert.status})`}</strong>
-          </li>
-          <li
-            className={
-              dispatch && ["APPROVED", "EN_ROUTE", "ARRIVED", "COMPLETED"].includes(dispatch.statusCode)
-                ? styles.chipDone
-                : undefined
-            }
-          >
-            <span>Approved Dispatch</span>
-            <strong>{humanDispatchState(dispatch)}</strong>
-          </li>
-        </ul>
-      ) : null}
-
       {loading && !data ? <AssessmentSkeleton label="Loading the latest assessment…" /> : null}
       {actionBusy === "direct" ? <AssessmentSkeleton label="AI is assessing this report…" /> : null}
 
@@ -438,6 +515,150 @@ export function IntelligencePanel({
           {workItem.leaseOwner ? ` (${workItem.leaseOwner})` : ""}; showing latest queued state.
         </p>
       ) : null}
+
+      {showAssessment && validReportId && !assessment && !loading && actionBusy !== "direct" ? (
+        <div className={styles.summaryCard}>
+          <strong className={styles.summaryEmptyTitle}>No AI assessment yet</strong>
+          <p className={styles.summaryCopy}>
+            The background worker has not assessed this report yet. Run it now to pull weather, river, nearby-report and protocol evidence. It takes about 10 to 30 seconds.
+          </p>
+          <button
+            type="button"
+            className={`${styles.actionButton} ${styles.actionButtonPrimary}`}
+            disabled={actionBusy !== null}
+            onClick={() => void handleRunDirect()}
+          >
+            <Lightning size={14} aria-hidden="true" />
+            Assess now
+          </button>
+        </div>
+      ) : null}
+
+      {showAssessment && (verification || ai) ? (
+        <div className={styles.summaryCard}>
+          <div className={styles.summaryTop}>
+            <div className={styles.summaryLevel}>
+              <span>Severity</span>
+              <strong className={`${styles.levelBadge} ${TONE_CLASS[levelTone(verification?.urgencyLevel ?? ai?.suggestedPriority)]}`}>
+                {humanizeCode(verification?.urgencyLevel ?? ai?.suggestedPriority, "Pending")}
+              </strong>
+            </div>
+            <div className={styles.summaryLevel}>
+              <span>AI suggests</span>
+              <strong className={`${styles.levelBadge} ${TONE_CLASS[levelTone(ai?.suggestedPriority)]}`}>
+                {ai ? humanizeCode(ai.suggestedPriority) : "Unavailable"}
+              </strong>
+            </div>
+            <div className={styles.summaryLevel}>
+              <span>Set by operator</span>
+              <strong className={`${styles.levelBadge} ${committedPriority ? TONE_CLASS[levelTone(committedPriority)] : styles.toneNeutral}`}>
+                {committedPriority ? humanizeCode(committedPriority) : "Not set"}
+              </strong>
+            </div>
+            {suggestedCommittable && onUseSuggestedPriority && ai && ai.suggestedPriority !== committedPriority ? (
+              <button type="button" className={styles.actionButton} onClick={() => onUseSuggestedPriority(ai.suggestedPriority)}>
+                Use {humanizeCode(ai.suggestedPriority)}
+              </button>
+            ) : null}
+          </div>
+
+          {ai?.incidentSummary ? (
+            <ExpandableText text={compactReferences(ai.incidentSummary)} previewChars={220} />
+          ) : null}
+
+          {(() => {
+            const reasons = uniqueReasons(ai?.supportingReasons, verification?.supportingReasons).slice(0, 3);
+            const caution = uniqueReasons(ai?.uncertainty, verification?.missingEvidence)[0];
+            return reasons.length || caution ? (
+              <div className={styles.whyBlock}>
+                <span className={styles.whyTitle}>Why this rating</span>
+                {reasons.length ? (
+                  <ul className={styles.bulletList}>
+                    {reasons.map((reason, idx) => <li key={idx}>{reason}</li>)}
+                  </ul>
+                ) : null}
+                {caution ? <p className={styles.cautionLine}><WarningCircle size={13} aria-hidden="true" /> {caution}</p> : null}
+              </div>
+            ) : null;
+          })()}
+
+          {(() => {
+            const chips = buildEvidenceChips(data);
+            return chips.length ? (
+              <div>
+                <span className={styles.whyTitle}>Evidence used</span>
+                <ul className={styles.evidenceChips} aria-label="Evidence used in this assessment">
+                  {chips.map((chip) => (
+                    <li key={chip.label} title={chip.detail}>
+                      <span>{chip.label}</span>
+                      <strong className={`${styles.badgePill} ${TONE_CLASS[chip.tone]}`}>{chip.verdict}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null;
+          })()}
+        </div>
+      ) : null}
+
+      {showAssessment && ai && teamCandidates.length > 0 ? (
+        <div className={styles.teamCandidates}>
+          <span className={styles.whyTitle}>Suggested teams · select one to pre-fill Dispatch</span>
+          {teamCandidates.map((candidate) => {
+            const active = selectedTeamId === candidate.candidateId;
+            const teamMeta = suitableTeamsById.get(candidate.candidateId);
+            return (
+              <button
+                key={candidate.candidateId}
+                type="button"
+                className={styles.teamCandidateButton}
+                aria-pressed={active}
+                onClick={() => onSelectTeam(candidate.candidateId, candidate.label)}
+              >
+                <span className={styles.teamCandidateTitle}>
+                  <span>
+                    TEAM #{candidate.candidateId} · {candidate.label}
+                  </span>
+                  <small>{active ? "Pre-filled" : "Select team"}</small>
+                </span>
+                <span className={styles.teamCandidateMeta}>
+                  {humanizeCode(teamMeta?.statusCode ?? "ACTIVE")}
+                  {teamMeta?.distanceMeters != null
+                    ? ` · ${Math.round(teamMeta.distanceMeters)} m`
+                    : ""}
+                  {candidate.rationale ? ` · ${candidate.rationale}` : ""}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
+      {showAssessment ? (
+      <details className={styles.detailsDisclosure}>
+        <summary>Details · rule checks, sources and diagnostics</summary>
+        <div className={styles.detailsBody}>
+        <ul className={styles.authorityChips} aria-label="Decision authority status">
+          <li className={styles.chipAdvisory}>
+            <span>Automated Assessment (Advisory)</span>
+            <strong>Non-binding</strong>
+          </li>
+          <li className={isVerifiedHuman ? styles.chipDone : undefined}>
+            <span>Human Verification</span>
+            <strong>{isVerifiedHuman ? "Confirmed (VERIFIED)" : `Pending (${alert.status})`}</strong>
+          </li>
+          <li
+            className={
+              dispatch && ["APPROVED", "EN_ROUTE", "ARRIVED", "COMPLETED"].includes(dispatch.statusCode)
+                ? styles.chipDone
+                : undefined
+            }
+          >
+            <span>Approved Dispatch</span>
+            <strong>{humanDispatchState(dispatch)}</strong>
+          </li>
+        </ul>
+
 
       {showAssessment && (verification || ai) ? (
         <div className={styles.sectionBox}>
@@ -554,40 +775,6 @@ export function IntelligencePanel({
                 </details>
               ) : null}
 
-              {teamCandidates.length > 0 ? (
-                <div className={styles.teamCandidates}>
-                  <span className={styles.headerSub}>
-                    Suggested teams — select one to pre-fill Dispatch:
-                  </span>
-                  {teamCandidates.map((candidate) => {
-                    const active = selectedTeamId === candidate.candidateId;
-                    const teamMeta = suitableTeamsById.get(candidate.candidateId);
-                    return (
-                      <button
-                        key={candidate.candidateId}
-                        type="button"
-                        className={styles.teamCandidateButton}
-                        aria-pressed={active}
-                        onClick={() => onSelectTeam(candidate.candidateId, candidate.label)}
-                      >
-                        <span className={styles.teamCandidateTitle}>
-                          <span>
-                            TEAM #{candidate.candidateId} · {candidate.label}
-                          </span>
-                          <small>{active ? "Pre-filled" : "Select team"}</small>
-                        </span>
-                        <span className={styles.teamCandidateMeta}>
-                          {humanizeCode(teamMeta?.statusCode ?? "ACTIVE")}
-                          {teamMeta?.distanceMeters != null
-                            ? ` · ${Math.round(teamMeta.distanceMeters)} m`
-                            : ""}
-                          {candidate.rationale ? ` · ${candidate.rationale}` : ""}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : null}
 
             </>
           ) : (
@@ -700,6 +887,82 @@ export function IntelligencePanel({
             </details>
           ) : null}
         </div>
+      ) : null}
+
+        <details className={styles.disclosure}>
+          <summary>Technical diagnostics</summary>
+          <dl className={styles.kvGrid}>
+            <div>
+              <dt>Pipeline / Assessment</dt>
+              <dd>
+                {workItem
+                  ? `${humanizeCode(workItem.statusCode)}${assessment ? ` · ${humanizeCode(assessment.assessmentStatus)}` : ""}`
+                  : humanizeCode(assessment?.assessmentStatus ?? data?.status, "Unknown")}
+              </dd>
+            </div>
+            <div>
+              <dt>Execution</dt>
+              <dd>
+                {workItem
+                  ? `${humanizeCode(workItem.executionMode ?? "QUEUE")} · attempt ${workItem.attemptCount}/${workItem.maxAttempts}`
+                  : "No work item"}
+              </dd>
+            </div>
+            <div>
+              <dt>Assessed at</dt>
+              <dd>{formatManilaDateTime(aiEnvelope?.assessedAt ?? assessment?.assessedAt, "Pending")}</dd>
+            </div>
+            <div>
+              <dt>AI provider &amp; prompt</dt>
+              <dd>{providerMeta}</dd>
+            </div>
+          </dl>
+          {workItem?.leaseOwner || workItem?.updatedAt ? (
+            <p className={styles.evidenceMeta}>
+              {workItem.leaseOwner
+                ? `Lease: ${workItem.leaseOwner}${workItem.leaseExpiresAt ? ` (expires ${formatManilaDateTime(workItem.leaseExpiresAt)})` : ""}`
+                : `Updated: ${formatManilaDateTime(workItem.updatedAt)}`}
+            </p>
+          ) : null}
+          {workItem?.lastError ? (
+            <p className={styles.limitationNote}>{workItem.lastError}</p>
+          ) : null}
+          {validReportId ? (
+            <div className={styles.actionsBar}>
+              <button
+                type="button"
+                className={styles.actionButton}
+                disabled={loading || actionBusy !== null}
+                onClick={() => void loadIntelligence()}
+              >
+                <ArrowClockwise size={14} aria-hidden="true" />
+                Refresh
+              </button>
+              <button
+                type="button"
+                className={styles.actionButton}
+                disabled={actionBusy !== null}
+                onClick={() => void handleRetryQueue()}
+              >
+                {actionBusy === "retry" ? "Queuing…" : "Retry Queue"}
+              </button>
+              <button
+                type="button"
+                className={`${styles.actionButton} ${styles.actionButtonPrimary}`}
+                disabled={actionBusy !== null}
+                onClick={() => void handleRunDirect()}
+              >
+                <Lightning size={14} aria-hidden="true" />
+                {actionBusy === "direct" ? "Running Fallback…" : "Run Direct Assessment"}
+              </button>
+            </div>
+          ) : null}
+          <p className={styles.fallbackHint}>
+            Direct Backend Fallback runs synchronous verification, evidence, spatial, RAG, and advisory AI assessment when n8n is offline. Each run may call the paid model; use it only when the queue is stalled.
+          </p>
+        </details>
+        </div>
+      </details>
       ) : null}
 
       {showEvidence && external ? (
@@ -1073,80 +1336,6 @@ export function IntelligencePanel({
         </div>
       ) : null}
 
-      {showAssessment ? (
-        <details className={styles.disclosure}>
-          <summary>Technical diagnostics</summary>
-          <dl className={styles.kvGrid}>
-            <div>
-              <dt>Pipeline / Assessment</dt>
-              <dd>
-                {workItem
-                  ? `${humanizeCode(workItem.statusCode)}${assessment ? ` · ${humanizeCode(assessment.assessmentStatus)}` : ""}`
-                  : humanizeCode(assessment?.assessmentStatus ?? data?.status, "Unknown")}
-              </dd>
-            </div>
-            <div>
-              <dt>Execution</dt>
-              <dd>
-                {workItem
-                  ? `${humanizeCode(workItem.executionMode ?? "QUEUE")} · attempt ${workItem.attemptCount}/${workItem.maxAttempts}`
-                  : "No work item"}
-              </dd>
-            </div>
-            <div>
-              <dt>Assessed at</dt>
-              <dd>{formatManilaDateTime(aiEnvelope?.assessedAt ?? assessment?.assessedAt, "Pending")}</dd>
-            </div>
-            <div>
-              <dt>AI provider &amp; prompt</dt>
-              <dd>{providerMeta}</dd>
-            </div>
-          </dl>
-          {workItem?.leaseOwner || workItem?.updatedAt ? (
-            <p className={styles.evidenceMeta}>
-              {workItem.leaseOwner
-                ? `Lease: ${workItem.leaseOwner}${workItem.leaseExpiresAt ? ` (expires ${formatManilaDateTime(workItem.leaseExpiresAt)})` : ""}`
-                : `Updated: ${formatManilaDateTime(workItem.updatedAt)}`}
-            </p>
-          ) : null}
-          {workItem?.lastError ? (
-            <p className={styles.limitationNote}>{workItem.lastError}</p>
-          ) : null}
-          {validReportId ? (
-            <div className={styles.actionsBar}>
-              <button
-                type="button"
-                className={styles.actionButton}
-                disabled={loading || actionBusy !== null}
-                onClick={() => void loadIntelligence()}
-              >
-                <ArrowClockwise size={14} aria-hidden="true" />
-                Refresh
-              </button>
-              <button
-                type="button"
-                className={styles.actionButton}
-                disabled={actionBusy !== null}
-                onClick={() => void handleRetryQueue()}
-              >
-                {actionBusy === "retry" ? "Queuing…" : "Retry Queue"}
-              </button>
-              <button
-                type="button"
-                className={`${styles.actionButton} ${styles.actionButtonPrimary}`}
-                disabled={actionBusy !== null}
-                onClick={() => void handleRunDirect()}
-              >
-                <Lightning size={14} aria-hidden="true" />
-                {actionBusy === "direct" ? "Running Fallback…" : "Run Direct Assessment"}
-              </button>
-            </div>
-          ) : null}
-          <p className={styles.fallbackHint}>
-            Direct Backend Fallback runs synchronous verification, evidence, spatial, RAG, and advisory AI assessment when n8n is offline. Each run may call the paid model; use it only when the queue is stalled.
-          </p>
-        </details>
-      ) : null}
       </div>
     </section>
   );

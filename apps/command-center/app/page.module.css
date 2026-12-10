@@ -1322,6 +1322,11 @@
   scrollbar-width: thin;
 }
 
+.drawerBody .workspaceTabs {
+  /* Stick flush with the drawer edge, covering the body's top padding. */
+  top: -1rem;
+}
+
 .drawerBody .operationalWorkspace {
   border-top: 0;
   margin-top: 0;
@@ -4981,8 +4986,12 @@
   gap: 0.2rem;
   position: sticky;
   top: 0;
-  z-index: 2;
-  background: inherit;
+  z-index: 5;
+  /* Opaque and full-bleed so scrolled content passes under the tabs instead of showing through them. */
+  background: var(--uxp02-surface-1, #0b1219);
+  margin: 0 -1.1rem;
+  padding: 0 1.1rem;
+  box-shadow: 0 6px 10px -8px rgb(0 0 0 / 0.8);
 }
 
 .workspaceTab {

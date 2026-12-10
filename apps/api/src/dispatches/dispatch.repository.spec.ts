@@ -210,8 +210,8 @@ describe('OracleDispatchRepository', () => {
       {
         incidentId: 7,
         teamId: 3,
-        responderId: null,
-        vehicleId: null,
+        responderId: 11,
+        vehicleId: 12,
         resourceRequests: [{ inventoryId: 201, quantity: 2 }],
       },
       7,
@@ -224,8 +224,8 @@ describe('OracleDispatchRepository', () => {
       expect.objectContaining({
         incidentId: 7,
         teamId: 3,
-        responderId: null,
-        vehicleId: null,
+        responderId: 11,
+        vehicleId: 12,
         actorUserId: 7,
         correlationId: 'corr-1',
         dispatchId: expect.objectContaining({ dir: expect.anything() }),
@@ -247,6 +247,51 @@ describe('OracleDispatchRepository', () => {
       { outFormat: expect.any(Number) },
     );
     expect(connection.close).not.toHaveBeenCalled();
+  });
+
+  it('fills a blank responder and vehicle from the team so the recommendation can be approved', async () => {
+    const { connection, execute } = connectionFor(
+      new Map([
+        [DISPATCH_DETAIL_SQL, [baseRow]],
+        [ALLOCATION_LIST_SQL, [allocationRow]],
+        [DISPATCH_TIMELINE_SQL, [timelineRow]],
+      ]),
+    );
+    execute
+      .mockImplementationOnce(async () => ({ rows: [{ id: 21 }] }))
+      .mockImplementationOnce(async () => ({ rows: [{ id: 22 }] }))
+      .mockImplementationOnce(async () => ({ rows: [], outBinds: { dispatchId: 44, dispatchReference: 'DSP-44' } }));
+    const repository = repositoryFor(connection);
+
+    await repository.createRecommendation(
+      connection,
+      { incidentId: 7, teamId: 3, responderId: null, vehicleId: null, resourceRequests: [] },
+      7,
+      'corr-1',
+    );
+
+    expect(execute.mock.calls[2]).toEqual([
+      CREATE_RECOMMENDATION_SQL,
+      expect.objectContaining({ teamId: 3, responderId: 21, vehicleId: 22 }),
+    ]);
+  });
+
+  it('refuses a team with no available vehicle instead of creating an unapprovable recommendation', async () => {
+    const { connection, execute } = connectionFor(new Map());
+    execute
+      .mockImplementationOnce(async () => ({ rows: [{ id: 21 }] }))
+      .mockImplementationOnce(async () => ({ rows: [{ id: null }] }));
+    const repository = repositoryFor(connection);
+
+    await expect(
+      repository.createRecommendation(
+        connection,
+        { incidentId: 7, teamId: 3, responderId: null, vehicleId: null, resourceRequests: [] },
+        7,
+        'corr-1',
+      ),
+    ).rejects.toThrow('This team has no available vehicle. Choose another team.');
+    expect(execute).toHaveBeenCalledTimes(2);
   });
 
   it('reuses the caller transaction for every legal progression package command', async () => {

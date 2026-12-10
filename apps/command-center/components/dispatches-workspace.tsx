@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ArrowsClockwise, CaretRight, CheckCircle, Lightning, MagnifyingGlass, Truck, WarningCircle, XCircle } from "@phosphor-icons/react";
+import { ArrowRight, ArrowsClockwise, CaretRight, CheckCircle, MagnifyingGlass, Truck, WarningCircle, XCircle } from "@phosphor-icons/react";
 import type { OperationalDispatch, OperationalDispatchDetail, OperationalIncident } from "../lib/operational-types";
 import { OperationsClientError } from "../lib/operations-client";
-import { canCancelDispatch, DEFAULT_DISPATCH_FILTERS, deriveDispatchesWorkspaceModel, nextDispatchAction, type DispatchFilters } from "../lib/dispatches-workspace-model";
+import { canCancelDispatch, DEFAULT_DISPATCH_FILTERS, deriveDispatchesWorkspaceModel, DISPATCH_STAGE_FILTERS, DISPATCH_STAGE_MEANING, dispatchStageIndex, humanizeDispatchCode, nextDispatchAction, type DispatchFilters, type DispatchStatusCode } from "../lib/dispatches-workspace-model";
 import { useOperations } from "./operations-provider";
 import { WorkspaceLink as Link } from "./workspace-motion";
-import { AssignedResponse, DispatchAllocations, DispatchBadge, DispatchCategory, DispatchContext, DispatchLifecycle, DispatchSection, DispatchTime, dispatchTypeLabel } from "./dispatch-detail-sections";
+import { AssignedResponse, DispatchAllocations, DispatchBadge, DispatchCategory, DispatchContext, DispatchLifecycle, DispatchTime, dispatchTypeLabel } from "./dispatch-detail-sections";
 import styles from "./dispatches-workspace.module.css";
 import { compactReferences } from "../lib/display-format";
 import { StageConfirmDialog, type StageConfirmRequest } from "./stage-confirm-dialog";
@@ -26,13 +26,22 @@ function errorMessage(error: unknown) {
   return error instanceof OperationsClientError ? error.message : "The dispatch action could not be completed. Try refreshing the record.";
 }
 
+function StageTrack({ code }: { code: string }) {
+  const index = dispatchStageIndex(code);
+  const cancelled = code === "CANCELLED";
+  return <span className={styles.stageTrack} data-cancelled={cancelled || undefined} title={DISPATCH_STAGE_MEANING[code as DispatchStatusCode] ?? humanizeDispatchCode(code)} aria-label={`Stage: ${humanizeDispatchCode(code)}`}>
+    {[0, 1, 2, 3, 4].map(step => <i key={step} data-on={!cancelled && step <= index ? "" : undefined} />)}
+    <em>{cancelled ? "Cancelled" : humanizeDispatchCode(code)}</em>
+  </span>;
+}
+
 function DispatchGroup({ title, description, records, incidents, selectedId, onSelect }: { title: string; description: string; records: readonly OperationalDispatch[]; incidents: readonly OperationalIncident[]; selectedId: number | null; onSelect: (id: number) => void }) {
   return <section className={styles.group} aria-label={title}><header><h2>{title} <span>{records.length}</span></h2><p>{description}</p></header>
     {records.length ? <ul className={styles.list} aria-label={title}>{records.map(record => {
       const incident = incidents.find(item => item.incidentId === record.incidentId);
       return <li key={record.dispatchId}><button type="button" className={styles.row} aria-pressed={record.dispatchId === selectedId} onClick={() => onSelect(record.dispatchId)}>
         <DispatchCategory type={incident?.incidentTypeCode || "OTHER"} />
-        <span className={styles.rowCopy}><small title={record.dispatchReference}>{compactReferences(record.dispatchReference)}</small><strong title={incident?.title}>{compactReferences(incident?.title || record.incidentReference)}</strong><span>{compactReferences(record.incidentReference)} · {record.teamCode || "Team unassigned"}</span></span>
+        <span className={styles.rowCopy}><small title={record.dispatchReference}>{compactReferences(record.dispatchReference)}</small><strong title={incident?.title}>{compactReferences(incident?.title || record.incidentReference)}</strong><span>{record.teamCode || "Team unassigned"}{record.vehicleCode ? ` · ${record.vehicleCode}` : ""} · {compactReferences(record.incidentReference)}</span><StageTrack code={record.statusCode} /></span>
         <DispatchTime value={record.updatedAt || record.requestedAt} /><DispatchBadge code={record.statusCode} /><CaretRight size={15} aria-hidden="true" />
       </button></li>;
     })}</ul> : <p className={styles.empty}>No matching {title.toLowerCase()}.</p>}
@@ -160,7 +169,7 @@ export function DispatchesWorkspace() {
   }
 
   const registerHeader = <><header className={styles.registerHeader}><span className={styles.registerIcon} aria-hidden="true"><Truck size={29} weight="duotone" /></span><div><h1 id="dispatches-title">Dispatches</h1><p>Monitor and manage response assignments.</p></div><div className={styles.count}><strong>{operationalSnapshot ? dispatches.length : "—"}</strong><small>Total dispatches</small></div></header>
-    <form className={styles.filters} aria-label="Filter dispatches" onSubmit={event => event.preventDefault()}><label className={styles.search}><MagnifyingGlass size={17} aria-hidden="true" /><input type="search" aria-label="Search dispatches" placeholder="Search dispatch reference, incident, team, or unit…" value={filters.search} onChange={event => setFilters(previous => ({ ...previous, search: event.target.value }))} /></label><div className={styles.filterRow}><label>Status<select value={filters.status} onChange={event => setFilters(previous => ({ ...previous, status: event.target.value }))}>{["ALL", "RECOMMENDED", "APPROVED", "EN_ROUTE", "ARRIVED", "COMPLETED", "CANCELLED"].map(code => <option key={code} value={code}>{code === "ALL" ? "All statuses" : code.replaceAll("_", " ")}</option>)}</select></label><button className={styles.refresh} type="button" onClick={() => { setRefreshVersion(v => v + 1); void loadOperational(); }} disabled={operationalLoading}><ArrowsClockwise size={17} aria-hidden="true" />{operationalLoading ? "Refreshing…" : "Refresh"}</button>{(filters.search || filters.status !== "ALL") && <button className={styles.textButton} type="button" onClick={() => setFilters(DEFAULT_DISPATCH_FILTERS)}>Clear filters</button>}</div></form></>;
+    <form className={styles.filters} aria-label="Filter dispatches" onSubmit={event => event.preventDefault()}><label className={styles.search}><MagnifyingGlass size={17} aria-hidden="true" /><input type="search" aria-label="Search dispatches" placeholder="Search dispatch reference, incident, team, or unit…" value={filters.search} onChange={event => setFilters(previous => ({ ...previous, search: event.target.value }))} /></label><div className={styles.stageChips} role="group" aria-label="Filter by stage">{DISPATCH_STAGE_FILTERS.map(stage => { const count = stage.code === "ALL" ? dispatches.length : dispatches.filter(item => item.statusCode === stage.code).length; return <button key={stage.code} type="button" aria-pressed={filters.status === stage.code} onClick={() => setFilters(previous => ({ ...previous, status: stage.code }))}>{stage.label}<span>{count}</span></button>; })}</div><div className={styles.filterRow}><button className={styles.refresh} type="button" onClick={() => { setRefreshVersion(v => v + 1); void loadOperational(); }} disabled={operationalLoading}><ArrowsClockwise size={17} aria-hidden="true" />{operationalLoading ? "Refreshing…" : "Refresh"}</button>{(filters.search || filters.status !== "ALL") && <button className={styles.textButton} type="button" onClick={() => setFilters(DEFAULT_DISPATCH_FILTERS)}>Clear filters</button>}</div></form></>;
 
   if (!operatorSession || !operationalSnapshot) return <section className={styles.page} aria-labelledby="dispatches-title"><div className={styles.register}>{registerHeader}</div><div className={styles.unavailable} role="status"><WarningCircle size={28} aria-hidden="true" /><h2>{!operatorSession ? "Operator access required" : operationalLoading ? "Loading dispatches" : "Dispatch data unavailable"}</h2><p>{!operatorSession ? "Sign in to inspect dispatch assignments and authorized actions." : "The authenticated operational snapshot is required."}</p><button className={styles.secondaryButton} type="button" onClick={() => !operatorSession ? openLogin() : void loadOperational()}>{!operatorSession ? "Sign in" : "Try again"}</button></div></section>;
 
@@ -179,12 +188,13 @@ export function DispatchesWorkspace() {
           {selectedDetail ? <div className={styles.detailGrid}>
             <AssignedResponse detail={selectedDetail} snapshot={operationalSnapshot} incident={incident} />
             <DispatchContext detail={selectedDetail} incident={incident} />
-            <DispatchLifecycle detail={selectedDetail} nextAction={nextAction} busy={actionBusy || Boolean(detailError)} onAdvance={handleAdvance} />
-            <DispatchSection title="Next Authorized Action" icon={<Lightning size={21} />} className={styles.actionPanel}><div className={styles.actionBody}>
-              {nextAction ? <><p>{nextAction.action === "approve" ? "Approve the recommended team to deploy it. Add supplies under Resource Allocations below." : "Confirm the team’s actual progress before updating this dispatch."}</p><button type="button" className={styles.primaryButton} disabled={actionBusy || Boolean(detailError)} onClick={handleAdvance}>{nextAction.action === "approve" ? <CheckCircle size={19} aria-hidden="true" /> : <Truck size={19} aria-hidden="true" />}{actionForSelection?.kind === "pending" ? "Updating dispatch…" : nextAction.label}</button><small>Records {nextAction.targetStatus.replaceAll("_", " ")} in the dispatch lifecycle.</small></> : <p>{["COMPLETED", "CANCELLED"].includes(record.statusCode) ? "This dispatch is finished and read-only." : "No supported forward action is available for this status."}</p>}
-              {canCancelDispatch(record.statusCode) && <button type="button" className={styles.cancelLink} disabled={actionBusy || Boolean(detailError)} onClick={handleCancel}><XCircle size={15} aria-hidden="true" />Cancel dispatch</button>}
-              {actionForSelection && <p className={actionForSelection.kind === "error" ? styles.error : styles.feedback} role={actionForSelection.kind === "error" ? "alert" : "status"}>{actionForSelection.message}</p>}
-            </div></DispatchSection>
+            <DispatchLifecycle detail={selectedDetail} nextAction={nextAction} busy={actionBusy || Boolean(detailError)} onAdvance={handleAdvance}>
+              <div className={styles.nowActions}>
+                {nextAction ? <button type="button" className={styles.primaryButton} disabled={actionBusy || Boolean(detailError)} onClick={handleAdvance}>{nextAction.action === "approve" ? <CheckCircle size={19} aria-hidden="true" /> : <Truck size={19} aria-hidden="true" />}{actionForSelection?.kind === "pending" ? "Updating dispatch…" : nextAction.label}</button> : null}
+                {canCancelDispatch(record.statusCode) && <button type="button" className={styles.cancelLink} disabled={actionBusy || Boolean(detailError)} onClick={handleCancel}><XCircle size={15} aria-hidden="true" />Cancel dispatch</button>}
+              </div>
+              {actionForSelection && <p className={`${styles.trackerFeedback} ${actionForSelection.kind === "error" ? styles.error : styles.feedback}`} role={actionForSelection.kind === "error" ? "alert" : "status"}>{actionForSelection.message}</p>}
+            </DispatchLifecycle>
             <DispatchAllocations detail={selectedDetail} snapshot={operationalSnapshot} busy={actionBusy} onRelease={canCancelDispatch(selectedDetail.statusCode) ? handleRelease : undefined} onIssue={canCancelDispatch(selectedDetail.statusCode) ? handleIssue : undefined} onReserve={canCancelDispatch(selectedDetail.statusCode) ? handleReserve : undefined} />
           </div> : !detailError && <div className={styles.loading} role="status" aria-label="Loading dispatch detail"><span /><span /><span /><p>Loading assignment and allocation records…</p></div>}
         </div>

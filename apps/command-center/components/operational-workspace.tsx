@@ -84,6 +84,14 @@ function dispatchActionLabel(status: string): string {
   }
 }
 
+const OPEN_DISPATCH_STATUSES = new Set(["RECOMMENDED", "APPROVED", "EN_ROUTE", "ARRIVED"]);
+
+/** The dispatch to show for an incident: an open one first, else the latest completed. Cancelled ones never block a new recommendation. */
+function currentDispatchFor<T extends { incidentId: number; dispatchId: number; statusCode: string }>(dispatches: readonly T[], incidentId: number): T | undefined {
+  const mine = dispatches.filter((candidate) => candidate.incidentId === incidentId).sort((a, b) => b.dispatchId - a.dispatchId);
+  return mine.find((candidate) => OPEN_DISPATCH_STATUSES.has(candidate.statusCode)) ?? mine.find((candidate) => candidate.statusCode === "COMPLETED");
+}
+
 export function OperationalWorkspace({
   alert,
   client,
@@ -229,12 +237,19 @@ export function OperationalWorkspace({
     };
   }, [client, hasSpatialCoordinates, incident, reconciliationVersion, session, spatialCoordinates.latitude, spatialCoordinates.longitude]);
 
+  // A report that is already linked reopens on its incident instead of offering to create a duplicate.
+  const linkedIncidentId =
+    snapshot?.incidents.find((candidate) => candidate.linkedReportIds?.some((reportId) => String(reportId) === alert.id))?.incidentId ?? null;
+  useEffect(() => {
+    if (incidentId === null && linkedIncidentId !== null) setIncidentId(linkedIncidentId);
+  }, [incidentId, linkedIncidentId]);
+
   useEffect(() => {
     if (!session || incidentId === null) return;
     let cancelled = false;
     void Promise.all([
       client.fetchIncidentDetail(incidentId),
-      snapshot?.dispatches.find((candidate) => candidate.incidentId === incidentId)?.dispatchId ?? dispatch?.dispatchId,
+      currentDispatchFor(snapshot?.dispatches ?? [], incidentId)?.dispatchId ?? (dispatch?.statusCode === "CANCELLED" ? undefined : dispatch?.dispatchId),
     ])
       .then(async ([detail, dispatchId]) => {
         if (cancelled) return;
@@ -280,9 +295,7 @@ export function OperationalWorkspace({
       const detail = await client.fetchIncidentDetail(id);
       setIncident(detail);
       setPriority(detail.priorityCode);
-      const existing = snapshot?.dispatches.find(
-        (candidate) => candidate.incidentId === detail.incidentId,
-      );
+      const existing = currentDispatchFor(snapshot?.dispatches ?? [], detail.incidentId);
       setDispatch(existing ? await client.fetchDispatchDetail(existing.dispatchId) : null);
     } catch (loadError) {
       setError(safeError(loadError));
@@ -637,11 +650,11 @@ export function OperationalWorkspace({
                   {selectedTeam ? <p className={styles.controlMeta}>Team status: {humanizeCode(selectedTeam.statusCode)}</p> : null}
                   <div className={styles.controlRow}>
                     <select aria-label="Responder" disabled={teamId === null} value={responderId ?? ""} onChange={(event) => setResponderId(numberValue(event.target.value))}>
-                      <option value="">{teamId === null ? "Select a team first" : responders.length ? "Responder (optional)…" : "No available responders in this team"}</option>
+                      <option value="">{teamId === null ? "Select a team first" : responders.length ? "Responder (auto-assigned if blank)…" : "No available responders in this team"}</option>
                       {responders.map((candidate) => <option key={candidate.responderId} value={candidate.responderId}>{candidate.responderCode} · {candidate.displayName}</option>)}
                     </select>
                     <select aria-label="Vehicle" disabled={teamId === null} value={vehicleId ?? ""} onChange={(event) => setVehicleId(numberValue(event.target.value))}>
-                      <option value="">{teamId === null ? "Select a team first" : vehicles.length ? "Vehicle (optional)…" : "No available vehicles in this team"}</option>
+                      <option value="">{teamId === null ? "Select a team first" : vehicles.length ? "Vehicle (auto-assigned if blank)…" : "No available vehicles in this team"}</option>
                       {vehicles.map((candidate) => <option key={candidate.vehicleId} value={candidate.vehicleId}>{candidate.vehicleCode} · {candidate.vehicleType}</option>)}
                     </select>
                   </div>
@@ -654,9 +667,9 @@ export function OperationalWorkspace({
                   {activeDispatch.statusCode === "RECOMMENDED" ? (
                     <div className={styles.controlStack}>
                       <label className={styles.controlField}>
-                        <span>Reserve inventory <em>required to approve</em></span>
+                        <span>Reserve supplies <em>optional</em></span>
                         <select aria-label="Reserved inventory" value={inventoryId ?? ""} onChange={(event) => { setInventoryId(numberValue(event.target.value)); setQuantity(1); }}>
-                          <option value="">Choose a holding…</option>
+                          <option value="">No supplies now (load later in Dispatches)</option>
                           {groupHoldingsByHolder(reservableInventory, activeDispatch.teamCode).map((group) => (
                             <optgroup key={group.label} label={group.label}>
                               {group.items.map((item) => <option key={item.inventoryId} value={item.inventoryId}>{item.resourceName} · {formatQuantity(item.availableQuantity, item.unitOfMeasure)} available</option>)}
@@ -673,7 +686,7 @@ export function OperationalWorkspace({
                       ) : null}
                       <div className={styles.controlRow}>
                         <input aria-label="Resource quantity" type="number" min={1} max={selectedInventory?.availableQuantity ?? undefined} value={quantity} onChange={(event) => setQuantity(Math.max(1, Math.floor(Number(event.target.value)) || 1))} />
-                        <button className={styles.primaryAction} type="button" disabled={!inventoryId || busy || quantityOverAvailable} onClick={() => void runAction(async () => setDispatch(await client.approveDispatch(activeDispatch.dispatchId, inventoryId ? [{ inventoryId, quantity }] : [])), "Dispatch approved and resource reservation committed.")}>APPROVE</button>
+                        <button className={styles.primaryAction} type="button" disabled={busy || quantityOverAvailable} onClick={() => void runAction(async () => setDispatch(await client.approveDispatch(activeDispatch.dispatchId, inventoryId ? [{ inventoryId, quantity }] : [])), inventoryId ? "Dispatch approved and supplies reserved." : "Dispatch approved. Load supplies from the Dispatches tab if needed.")}>APPROVE</button>
                       </div>
                       {quantityOverAvailable && selectedInventory ? <p className={styles.operationalError} role="alert">Only {formatQuantity(selectedInventory.availableQuantity, selectedInventory.unitOfMeasure)} available in this holding.</p> : null}
                     </div>

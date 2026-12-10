@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { ArrowRight, Check, Cube, FileText, LinkSimple, Path, Truck, Users } from "@phosphor-icons/react";
 import type { OperationalDispatchDetail, OperationalIncident, OperationalSnapshot } from "../lib/operational-types";
-import { buildDispatchLifecycle, buildDispatchProjection, dispatchStepTimestamp, humanizeDispatchCode, type DispatchAction } from "../lib/dispatches-workspace-model";
+import { buildDispatchLifecycle, buildDispatchProjection, DISPATCH_STAGE_MEANING, dispatchStepTimestamp, humanizeDispatchCode, type DispatchAction, type DispatchStatusCode } from "../lib/dispatches-workspace-model";
 import { formatIncidentTimestamp, humanizeIncidentCode } from "../lib/incidents-workspace-model";
 import { MOBILE_INCIDENT_ICONS, mobileIncidentIcon } from "../lib/mobile-incident-icons";
 import { WorkspaceLink as Link } from "./workspace-motion";
@@ -45,13 +45,21 @@ export function AssignedResponse({ detail, snapshot, incident }: { detail: Opera
   return <DispatchSection title="Assigned Response" icon={<Users size={21} />} description="Team and assets assigned to this dispatch." className={styles.assignment}><dl className={styles.facts}>{fields.map(field => <div key={field.label}><dt>{field.label}</dt><dd><span className={styles.factIcon} aria-hidden="true">{field.icon}</span><span><strong>{field.value}</strong>{field.context && <small>{field.context}</small>}</span></dd></div>)}</dl></DispatchSection>;
 }
 
-export function DispatchLifecycle({ detail, nextAction = null, busy = false, onAdvance }: { detail: OperationalDispatchDetail; nextAction?: DispatchAction; busy?: boolean; onAdvance?: () => void }) {
-  return <DispatchSection title="Dispatch Lifecycle" icon={<Path size={21} />} className={styles.lifecyclePanel}>{detail.statusCode === "CANCELLED" && <p className={styles.empty}>Cancelled. No further progression is available.</p>}<ol className={styles.lifecycle} aria-label="Dispatch lifecycle">{buildDispatchLifecycle(detail.statusCode).filter(step => step.code !== "CANCELLED").map(step => {
-    const timestamp = dispatchStepTimestamp(detail, step.code);
-    const isNext = Boolean(onAdvance && nextAction && nextAction.targetStatus === step.code);
-    const point = <span className={styles.lifecyclePoint} aria-hidden="true">{step.state === "complete" ? <Check size={17} weight="bold" /> : <Truck size={17} />}</span>;
-    return <li key={step.code} data-state={isNext ? "next" : step.state} aria-current={step.state === "current" ? "step" : undefined}>{isNext ? <button type="button" className={styles.lifecycleNext} disabled={busy} onClick={onAdvance} title={nextAction!.label}>{point}<strong>{step.label}</strong><small>{nextAction!.label}</small></button> : <>{point}<strong>{step.label}</strong>{step.state !== "upcoming" && timestamp ? <DispatchTime value={timestamp} /> : <small>{step.state === "upcoming" ? "Awaiting" : "Time not recorded"}</small>}</>}</li>;
-  })}</ol></DispatchSection>;
+export function DispatchLifecycle({ detail, nextAction = null, busy = false, onAdvance, children }: { detail: OperationalDispatchDetail; nextAction?: DispatchAction; busy?: boolean; onAdvance?: () => void; children?: ReactNode }) {
+  const status = detail.statusCode as DispatchStatusCode;
+  const meaning = DISPATCH_STAGE_MEANING[status] ?? "Status recorded in Oracle.";
+  return <DispatchSection title="Dispatch tracker" icon={<Path size={21} />} description="Where this dispatch is now, and what happens next." className={styles.lifecyclePanel}>
+    <ol className={styles.lifecycle} aria-label="Dispatch lifecycle">{buildDispatchLifecycle(detail.statusCode).filter(step => step.code !== "CANCELLED").map(step => {
+      const timestamp = dispatchStepTimestamp(detail, step.code);
+      const isNext = Boolean(onAdvance && nextAction && nextAction.targetStatus === step.code);
+      const point = <span className={styles.lifecyclePoint} aria-hidden="true">{step.state === "complete" ? <Check size={17} weight="bold" /> : <Truck size={17} />}</span>;
+      return <li key={step.code} data-state={isNext ? "next" : step.state} aria-current={step.state === "current" ? "step" : undefined} title={DISPATCH_STAGE_MEANING[step.code]}>{isNext ? <button type="button" className={styles.lifecycleNext} disabled={busy} onClick={onAdvance} title={nextAction!.label}>{point}<strong>{step.label}</strong><small>{nextAction!.label}</small></button> : <>{point}<strong>{step.label}</strong>{step.state !== "upcoming" && timestamp ? <DispatchTime value={timestamp} /> : <small>{step.state === "upcoming" ? "Not yet" : "Time not recorded"}</small>}</>}</li>;
+    })}</ol>
+    <div className={styles.nowBanner} data-status={status}>
+      <div><span>Now</span><strong>{humanizeDispatchCode(status)}</strong><p>{meaning}</p></div>
+      {children}
+    </div>
+  </DispatchSection>;
 }
 
 export function DispatchAllocations({ detail, snapshot, busy = false, onRelease, onIssue, onReserve }: { detail: OperationalDispatchDetail; snapshot: OperationalSnapshot; busy?: boolean; onRelease?: (allocationId: number) => void; onIssue?: (allocationId: number, quantity: number) => void; onReserve?: (resourceCode: string, quantity: number) => void }) {

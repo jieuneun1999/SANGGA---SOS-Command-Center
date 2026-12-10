@@ -1621,17 +1621,32 @@ function DetailsScreen({
               >
                 <MaterialCommunityIcons name="minus" size={21} color={peopleCount <= 1 ? HOME.muted : HOME.text} />
               </Pressable>
-              <Text accessibilityRole="text" accessibilityLabel={`${peopleCount} ${peopleCount === 1 ? 'person' : 'people'}`} style={styles.counterValue}>{peopleCount}</Text>
+              <TextInput
+                accessibilityLabel="Number of people affected"
+                keyboardType="number-pad"
+                inputMode="numeric"
+                maxLength={3}
+                selectTextOnFocus
+                value={peopleCount > 0 ? String(peopleCount) : ''}
+                placeholder="1"
+                placeholderTextColor={HOME.muted}
+                onChangeText={text => {
+                  const digits = text.replace(/\D/g, '');
+                  onPeopleChange(digits ? Math.min(999, Number(digits)) : 0);
+                }}
+                onBlur={() => { if (peopleCount < 1) onPeopleChange(1); }}
+                style={[styles.counterValue, styles.counterInput]}
+              />
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Increase people count"
                 accessibilityHint="Add one person"
-                accessibilityState={{ disabled: peopleCount >= 99 }}
-                disabled={peopleCount >= 99}
-                onPress={() => onPeopleChange(Math.min(99, peopleCount + 1))}
-                style={({ pressed }) => [styles.counterButton, pressed && styles.pressed, peopleCount >= 99 && styles.disabled]}
+                accessibilityState={{ disabled: peopleCount >= 999 }}
+                disabled={peopleCount >= 999}
+                onPress={() => onPeopleChange(Math.min(999, peopleCount + 1))}
+                style={({ pressed }) => [styles.counterButton, pressed && styles.pressed, peopleCount >= 999 && styles.disabled]}
               >
-                <MaterialCommunityIcons name="plus" size={21} color={peopleCount >= 99 ? HOME.muted : HOME.text} />
+                <MaterialCommunityIcons name="plus" size={21} color={peopleCount >= 999 ? HOME.muted : HOME.text} />
               </Pressable>
             </View>
           </MobileSurface>
@@ -2563,6 +2578,7 @@ const styles = StyleSheet.create({
   counterRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   counterButton: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: RC_V4.secondaryBorder, backgroundColor: RC_V4.secondary },
   counterValue: { minWidth: 34, textAlign: 'center', color: HOME.text, fontSize: 24, lineHeight: 30, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  counterInput: { width: 64, height: 48, paddingVertical: 0, borderRadius: 12, borderWidth: 1, borderColor: RC_V4.secondaryBorder, backgroundColor: RC_V4.secondary },
   messageField: { borderRadius: 16, borderWidth: 1, borderColor: RC_V4.panelBorder, paddingHorizontal: 16, paddingVertical: 12 },
   messageFieldFocused: { borderColor: RC_V4.selectionBorder },
   messageInput: { minHeight: 96, color: HOME.text, fontSize: 16, lineHeight: 24, padding: 0 },
