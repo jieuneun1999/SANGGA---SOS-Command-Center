@@ -20,6 +20,8 @@ import type {
 
 type Row = Record<string, unknown>;
 const OBJ = { outFormat: oracledb.OUT_FORMAT_OBJECT };
+const BACKUP_SECRET_COLUMN = /PASSWORD|HASH|TOKEN|SECRET|SALT|API_KEY|CREDENTIAL/;
+const BACKUP_SKIPPED_TYPE = /LOB|RAW|VECTOR|SDO_|XMLTYPE|BFILE|JSON|INTERVAL/;
 const ACTIVE_DISPATCH_STATUSES = `('RECOMMENDED', 'APPROVED', 'EN_ROUTE', 'ARRIVED')`;
 const DISPATCH_DRIVEN_RESPONDER_STATUSES = new Set(['ASSIGNED', 'EN_ROUTE', 'ON_SCENE']);
 
@@ -126,6 +128,38 @@ export class AdminMasterRepository {
     private readonly pool: OraclePoolService,
     private readonly transactions: OracleTransactionService,
   ) {}
+
+  /**
+   * Read-only snapshot of every RESQCITY_APP table for a local backup file.
+   * Secrets (password hashes, tokens) and binary/spatial/vector columns are left out.
+   */
+  async backupSnapshot(): Promise<{ generatedAt: string; schema: string; tables: Record<string, { rowCount: number; rows: Row[] }> }> {
+    return this.read(async (connection) => {
+      const columns = await connection.execute<Row>(
+        `SELECT TABLE_NAME AS "tableName", COLUMN_NAME AS "columnName", DATA_TYPE AS "dataType"
+           FROM ALL_TAB_COLUMNS
+          WHERE OWNER = 'RESQCITY_APP'
+            AND TABLE_NAME IN (SELECT TABLE_NAME FROM ALL_TABLES WHERE OWNER = 'RESQCITY_APP')
+          ORDER BY TABLE_NAME, COLUMN_ID`, {}, OBJ);
+      const byTable = new Map<string, string[]>();
+      for (const column of columns.rows ?? []) {
+        const table = toSafeString(column.tableName);
+        const name = toSafeString(column.columnName);
+        const type = toSafeString(column.dataType) ?? '';
+        if (!table || !name || !/^[A-Z0-9_$#]+$/.test(table) || !/^[A-Z0-9_$#]+$/.test(name)) continue;
+        if (BACKUP_SECRET_COLUMN.test(name) || BACKUP_SKIPPED_TYPE.test(type)) continue;
+        byTable.set(table, [...(byTable.get(table) ?? []), name]);
+      }
+      const tables: Record<string, { rowCount: number; rows: Row[] }> = {};
+      for (const [table, names] of byTable) {
+        const result = await connection.execute<Row>(
+          `SELECT ${names.map((n) => `"${n}"`).join(', ')} FROM RESQCITY_APP."${table}"`, {}, OBJ);
+        const rows = result.rows ?? [];
+        tables[table] = { rowCount: rows.length, rows };
+      }
+      return { generatedAt: new Date().toISOString(), schema: 'RESQCITY_APP', tables };
+    });
+  }
 
   async referenceData(): Promise<AdminReferenceData> {
     return this.read(async (connection) => {
@@ -394,22 +428,32 @@ export class AdminMasterRepository {
       const resource = locked.rows?.[0];
       if (!resource) throw new NotFoundException('Resource was not found');
       const code = toSafeString(resource.code) ?? `Resource #${resourceId}`;
-      const refs = await connection.execute<Row>(
-        `SELECT (SELECT COUNT(*) FROM RESQCITY_APP.RESOURCE_INVENTORY WHERE RESOURCE_ID = :id) AS "holdings",
-                (SELECT COUNT(*) FROM RESQCITY_APP.RESOURCE_MOVEMENTS WHERE RESOURCE_ID = :id) AS "movements"
-           FROM DUAL`, { id: resourceId }, OBJ);
-      const row = refs.rows?.[0];
-      const reasons = [
-        count(row, 'holdings') > 0 ? plural(count(row, 'holdings'), 'inventory holding') : null,
-        count(row, 'movements') > 0 ? plural(count(row, 'movements'), 'stock movement') : null,
-      ].filter((r): r is string => r !== null);
-      if (reasons.length > 0) {
-        throw new OperatorFacingConflictException(blockedMessage(code, reasons, 'Deactivate the catalog item to archive it.'));
+      const allocations = await connection.execute<Row>(
+        `SELECT COUNT(*) AS "n" FROM RESQCITY_APP.DISPATCH_RESOURCE_ALLOCATIONS da
+           JOIN RESQCITY_APP.RESOURCE_INVENTORY ri ON ri.INVENTORY_ID = da.INVENTORY_ID
+          WHERE ri.RESOURCE_ID = :id`, { id: resourceId }, OBJ);
+      const used = count(allocations.rows?.[0], 'n');
+      if (used > 0) {
+        throw new OperatorFacingConflictException(`${code} was used in ${plural(used, 'dispatch allocation')}, so it stays for the dispatch records. Deactivate it to hide it instead.`);
+      }
+      const holdings = await connection.execute<Row>(
+        `SELECT INVENTORY_ID AS "inventoryId", QUANTITY_ON_HAND AS "onHand" FROM RESQCITY_APP.RESOURCE_INVENTORY WHERE RESOURCE_ID = :id FOR UPDATE`,
+        { id: resourceId }, OBJ);
+      // Demo-friendly delete: stock history goes with the item; the audit log keeps the record of the delete.
+      await connection.execute(`DELETE FROM RESQCITY_APP.RESOURCE_MOVEMENTS WHERE RESOURCE_ID = :id`, { id: resourceId });
+      for (const holding of holdings.rows ?? []) {
+        const inventoryId = toSafeNumber(holding.inventoryId);
+        if (inventoryId === null) continue;
+        await this.deleteRow(connection, 'DELETE FROM RESQCITY_APP.RESOURCE_INVENTORY WHERE INVENTORY_ID = :id', inventoryId, `Holding #${inventoryId} (${code})`);
+        await this.audit(connection, 'RESOURCE_INVENTORY', inventoryId, 'DELETE_HOLDING', actorUserId, correlationId, {
+          resourceId, resourceCode: code, quantityOnHand: toSafeNumber(holding.onHand), reason: 'DELETED_WITH_RESOURCE',
+        }, null);
       }
       await this.deleteRow(connection, 'DELETE FROM RESQCITY_APP.RESOURCES WHERE RESOURCE_ID = :id', resourceId, code);
       await this.audit(connection, 'RESOURCE', resourceId, 'DELETE_RESOURCE', actorUserId, correlationId, {
         resourceCode: code, resourceName: toSafeString(resource.name), categoryCode: toSafeString(resource.category),
         unitOfMeasure: toSafeString(resource.unit), minimumStock: toSafeNumber(resource.minimum), isActive: resource.active === 'Y',
+        holdingsRemoved: (holdings.rows ?? []).length,
       }, null);
       return { entityType: 'RESOURCE', entityId: resourceId, label: code, deleted: true };
     });
@@ -473,27 +517,23 @@ export class AdminMasterRepository {
       const holding = locked.rows?.[0];
       if (!holding) throw new NotFoundException('Inventory holding was not found');
       const label = `Holding #${inventoryId} (${toSafeString(holding.code)})`;
-      const onHand = count(holding, 'onHand');
       const reserved = count(holding, 'reserved');
-      if (onHand !== 0 || reserved !== 0) {
-        throw new OperatorFacingConflictException(`${label} still has ${onHand} on hand and ${reserved} reserved. Only empty holdings can be deleted.`);
+      if (reserved !== 0) {
+        throw new OperatorFacingConflictException(`${label} has ${reserved} reserved for an active dispatch. Release or issue it on the dispatch first.`);
       }
-      const refs = await connection.execute<Row>(
-        `SELECT (SELECT COUNT(*) FROM RESQCITY_APP.RESOURCE_MOVEMENTS WHERE INVENTORY_ID = :id) AS "movements",
-                (SELECT COUNT(*) FROM RESQCITY_APP.DISPATCH_RESOURCE_ALLOCATIONS WHERE INVENTORY_ID = :id) AS "allocations"
-           FROM DUAL`, { id: inventoryId }, OBJ);
-      const row = refs.rows?.[0];
-      const reasons = [
-        count(row, 'movements') > 0 ? plural(count(row, 'movements'), 'stock movement') : null,
-        count(row, 'allocations') > 0 ? plural(count(row, 'allocations'), 'dispatch allocation') : null,
-      ].filter((r): r is string => r !== null);
-      if (reasons.length > 0) {
-        throw new OperatorFacingConflictException(blockedMessage(label, reasons, 'Its movement history must be kept.'));
+      const allocations = await connection.execute<Row>(
+        `SELECT COUNT(*) AS "n" FROM RESQCITY_APP.DISPATCH_RESOURCE_ALLOCATIONS WHERE INVENTORY_ID = :id`, { id: inventoryId }, OBJ);
+      const used = count(allocations.rows?.[0], 'n');
+      if (used > 0) {
+        throw new OperatorFacingConflictException(`${label} supplied ${plural(used, 'dispatch')}, so it stays for the dispatch records. Issue its stock to zero instead.`);
       }
+      // Demo-friendly delete: the holding's stock history goes with it; the audit log keeps the record of the delete.
+      await connection.execute(`DELETE FROM RESQCITY_APP.RESOURCE_MOVEMENTS WHERE INVENTORY_ID = :id`, { id: inventoryId });
       await this.deleteRow(connection, 'DELETE FROM RESQCITY_APP.RESOURCE_INVENTORY WHERE INVENTORY_ID = :id', inventoryId, label);
       await this.audit(connection, 'RESOURCE_INVENTORY', inventoryId, 'DELETE_HOLDING', actorUserId, correlationId, {
         resourceId: toSafeNumber(holding.resourceId), resourceCode: toSafeString(holding.code),
         teamId: toSafeNumber(holding.teamId), evacuationCenterId: toSafeNumber(holding.centerId),
+        quantityOnHand: count(holding, 'onHand'),
       }, null);
       return { entityType: 'RESOURCE_INVENTORY', entityId: inventoryId, label, deleted: true };
     });

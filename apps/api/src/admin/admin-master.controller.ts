@@ -51,6 +51,11 @@ export class AdminMasterController {
     return this.repository.referenceData();
   }
 
+  @Get('backup')
+  backup() {
+    return this.repository.backupSnapshot();
+  }
+
   @Get('responders')
   listResponders() {
     return this.repository.listResponders();

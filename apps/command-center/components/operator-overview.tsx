@@ -6,6 +6,7 @@ import {
   ArrowClockwise, ArrowRight, CarProfile, ChartBar, ChartLineUp, CheckCircle,
   CaretRight, MapPin, Truck, UsersThree,
   WarningCircle, Warning,
+  DownloadSimple,
 } from "@phosphor-icons/react";
 
 import { deriveOperatorOverview, type OverviewAccess, type OverviewMetricKey } from "@/lib/operator-overview-model";
@@ -61,9 +62,27 @@ function emptyMessage(access: OverviewAccess, section: "attention" | "responses"
 }
 
 export function OperatorOverview() {
-  const { state, operationalSnapshot, operatorSession, loading, operationalLoading,
+  const { client, state, operationalSnapshot, operatorSession, loading, operationalLoading,
     openLogin, loadSnapshot, loadOperational, selectAlert, setFilter, error } = useOperations();
   const [refreshing, setRefreshing] = useState(false);
+  const [backup, setBackup] = useState<{ busy: boolean; message: string | null; failed?: boolean }>({ busy: false, message: null });
+  const isAdmin = operatorSession?.user.role === "ADMIN";
+  const backupNow = async () => {
+    setBackup({ busy: true, message: "Saving backup…" });
+    try {
+      const snapshot = await client.fetchBackupSnapshot();
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+      const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url; link.download = `sangga-backup-${stamp}.json`;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const tables = snapshot && typeof snapshot === "object" && "tables" in snapshot ? Object.values((snapshot as { tables: Record<string, { rowCount: number }> }).tables) : [];
+      setBackup({ busy: false, message: `Backup saved: ${tables.length} tables, ${tables.reduce((n, t) => n + t.rowCount, 0)} rows.` });
+    } catch (cause) {
+      setBackup({ busy: false, failed: true, message: cause instanceof Error ? cause.message : "The backup could not be created." });
+    }
+  };
   const model = deriveOperatorOverview({ alerts: state.alerts, publicLoading: loading,
     snapshot: operationalSnapshot, authenticated: operatorSession !== null, operationalLoading });
   const notice = error || (model.access === "requires-auth" ? "Sign in to view operational response and capacity figures."
@@ -89,6 +108,10 @@ export function OperatorOverview() {
         <button className={styles.refresh} type="button" onClick={refresh} disabled={busy} aria-busy={refreshing}>
           <ArrowClockwise size={18} aria-hidden="true" />{refreshing ? "Refreshing…" : "Refresh"}
         </button>
+        {isAdmin && <button className={styles.refresh} type="button" onClick={() => void backupNow()} disabled={backup.busy} aria-busy={backup.busy} title="Download a snapshot of all operational data (passwords excluded)">
+          <DownloadSimple size={18} aria-hidden="true" />{backup.busy ? "Backing up…" : "Back up now"}
+        </button>}
+        {backup.message && <span className={styles.feedNote} role={backup.failed ? "alert" : "status"} style={backup.failed ? { color: "var(--rc-danger-bright)" } : undefined}>{backup.message}</span>}
       </header>
       <div className={styles.metrics} role="group" aria-label="Overview summary">
         {model.metrics.map(metric => {

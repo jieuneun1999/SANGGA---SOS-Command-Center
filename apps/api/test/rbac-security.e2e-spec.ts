@@ -1055,6 +1055,7 @@ describe('Independent RBAC, Session Revocation, and Citizen Tracking Security (e
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
       assertAllocationForDispatch: vi.fn(),
+      loadTeamAndReserve: vi.fn(),
     };
     const spatialRepo: SpatialRepository = {
       resolveBarangay: vi.fn().mockResolvedValue({

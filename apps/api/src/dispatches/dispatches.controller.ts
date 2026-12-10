@@ -25,6 +25,7 @@ import { ResourcesService } from '../resources/resources.service.js';
 import {
   parsePositiveAllocationId,
   validateIssueReservedQuantityPayload,
+  validateReserveForDispatchPayload,
 } from '../resources/resources.contract.js';
 import {
   normalizeIdempotencyKey,
@@ -163,6 +164,45 @@ export class DispatchesController {
       this.actor(request),
       this.idempotencyKey(request),
     );
+  }
+
+  @Post(':dispatchId/supplies')
+  @HttpCode(HttpStatus.CREATED)
+  @Roles(Role.OPERATOR, Role.ADMIN)
+  loadSupplies(
+    @Param('dispatchId') dispatchValue: string,
+    @Body() body: unknown,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    const dispatchId = this.requireId(dispatchValue);
+    const fields = body && typeof body === 'object' && !Array.isArray(body) ? (body as Record<string, unknown>) : {};
+    const resourceCode = typeof fields.resourceCode === 'string' ? fields.resourceCode.trim() : '';
+    const quantity = fields.quantity;
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{1,127}$/.test(resourceCode)) {
+      throw this.invalidPayload(['resourceCode is invalid']);
+    }
+    if (typeof quantity !== 'number' || !Number.isFinite(quantity) || quantity <= 0 || Math.round(quantity * 100) !== quantity * 100) {
+      throw this.invalidPayload(['quantity must be a positive number with at most 2 decimals']);
+    }
+    return this.resources.loadTeamAndReserve({ dispatchId, resourceCode, quantity }, this.actor(request));
+  }
+
+  @Post(':dispatchId/allocations')
+  @HttpCode(HttpStatus.CREATED)
+  @Roles(Role.OPERATOR, Role.ADMIN)
+  reserveAllocation(
+    @Param('dispatchId') dispatchValue: string,
+    @Body() body: unknown,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    const dispatchId = this.requireId(dispatchValue);
+    const fields =
+      body && typeof body === 'object' && !Array.isArray(body)
+        ? (body as Record<string, unknown>)
+        : {};
+    const validation = validateReserveForDispatchPayload({ ...fields, dispatchId });
+    if (!validation.success) throw this.invalidPayload(validation.errors);
+    return this.resources.reserveForDispatch(validation.data, this.actor(request));
   }
 
   @Post(':dispatchId/allocations/:allocationId/issue')

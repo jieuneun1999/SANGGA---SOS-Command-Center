@@ -64,6 +64,13 @@ dialog:modal {
 html {
   background: var(--background);
   min-height: 100%;
+  /* Dark native controls: dropdown lists and their scrollbars stop rendering white. */
+  color-scheme: dark;
+}
+
+select option {
+  background: #0f1b28;
+  color: var(--foreground);
 }
 
 body {

@@ -293,6 +293,7 @@ describe('M6 dispatch API routes', () => {
       issueReserved: vi.fn().mockResolvedValue(issuedAllocation),
       releaseReservation: vi.fn().mockResolvedValue(releasedAllocation),
       assertAllocationForDispatch: vi.fn().mockResolvedValue(undefined),
+      loadTeamAndReserve: vi.fn(),
     };
     eventTransport = new CapturingOperationalEventTransport();
     const moduleFixture: TestingModule = await Test.createTestingModule({

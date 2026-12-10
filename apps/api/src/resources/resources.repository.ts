@@ -1,10 +1,13 @@
+import { randomUUID } from 'node:crypto';
 import { Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { OperatorFacingConflictException } from '../common/operator-facing-conflict.exception.js';
 import oracledb from 'oracledb';
 
 import { OraclePoolService } from '../oracle/oracle-pool.service.js';
 import type { OracleConnection } from '../oracle-feasibility.service.js';
 import { toSafeNumber, toSafeString, toSafeTimestamp } from '../sos/oracle-normalization.js';
 import type {
+  LoadTeamSupplyInput,
   InventoryDetail,
   InventoryItem,
   InventoryQuery,
@@ -355,6 +358,91 @@ export class OracleResourcesRepository implements ResourcesRepository {
     })) as OracleProcedureResult;
     const allocationId = requiredNumber(result.outBinds?.allocationId, 'created allocation id');
     return this.requireAllocation(connection, allocationId);
+  }
+
+  /**
+   * Dispatch supplies always ride with the dispatched team. When the team is short,
+   * the shortfall is first transferred in from the evacuation centers with the most
+   * available stock, then reserved on the team's holding. All in the caller's transaction.
+   */
+  async loadTeamAndReserve(
+    connection: OracleConnection,
+    input: LoadTeamSupplyInput,
+    actorUserId: number,
+    correlationId: string,
+  ): Promise<ResourceAllocation> {
+    const dispatch = (await connection.execute<Row>(
+      `SELECT d.TEAM_ID AS "teamId", d.STATUS_CODE AS "status", t.TEAM_CODE AS "teamCode"
+         FROM RESQCITY_APP.DISPATCHES d LEFT JOIN RESQCITY_APP.RESPONDER_TEAMS t ON t.TEAM_ID = d.TEAM_ID
+        WHERE d.DISPATCH_ID = :id FOR UPDATE OF d.STATUS_CODE`,
+      { id: input.dispatchId }, { outFormat: oracledb.OUT_FORMAT_OBJECT })).rows?.[0];
+    if (!dispatch) throw new NotFoundException('Dispatch was not found');
+    const teamId = toSafeNumber(dispatch.teamId);
+    const teamCode = toSafeString(dispatch.teamCode) ?? 'the team';
+    if (!['RECOMMENDED', 'APPROVED', 'EN_ROUTE', 'ARRIVED'].includes(toSafeString(dispatch.status) ?? '')) {
+      throw new OperatorFacingConflictException('This dispatch is finished, so supplies can no longer be added.');
+    }
+    if (teamId === null) throw new OperatorFacingConflictException('This dispatch has no team to carry supplies.');
+    const resource = (await connection.execute<Row>(
+      `SELECT RESOURCE_ID AS "id", RESOURCE_NAME AS "name", IS_ACTIVE AS "active" FROM RESQCITY_APP.RESOURCES WHERE RESOURCE_CODE = :code`,
+      { code: input.resourceCode }, { outFormat: oracledb.OUT_FORMAT_OBJECT })).rows?.[0];
+    if (!resource) throw new NotFoundException('Resource was not found');
+    const resourceId = requiredNumber(resource.id, 'resource id');
+    const name = toSafeString(resource.name) ?? 'This item';
+    if (resource.active !== 'Y') throw new OperatorFacingConflictException(`${name} is deactivated.`);
+
+    let teamHolding = (await connection.execute<Row>(
+      `SELECT INVENTORY_ID AS "id", QUANTITY_ON_HAND - QUANTITY_RESERVED AS "available"
+         FROM RESQCITY_APP.RESOURCE_INVENTORY WHERE RESOURCE_ID = :resourceId AND TEAM_ID = :teamId FOR UPDATE`,
+      { resourceId: resourceId, teamId }, { outFormat: oracledb.OUT_FORMAT_OBJECT })).rows?.[0];
+    let teamInventoryId: number;
+    let teamAvailable = 0;
+    if (teamHolding) {
+      teamInventoryId = requiredNumber(teamHolding.id, 'team inventory id');
+      teamAvailable = toSafeNumber(teamHolding.available) ?? 0;
+      const existing = (await connection.execute<Row>(
+        `SELECT COUNT(*) AS "n" FROM RESQCITY_APP.DISPATCH_RESOURCE_ALLOCATIONS WHERE DISPATCH_ID = :d AND INVENTORY_ID = :i`,
+        { d: input.dispatchId, i: teamInventoryId }, { outFormat: oracledb.OUT_FORMAT_OBJECT })).rows?.[0];
+      if ((toSafeNumber(existing?.n) ?? 0) > 0) {
+        throw new OperatorFacingConflictException(`${name} is already on this dispatch. Release it first to change the quantity.`);
+      }
+    } else {
+      const inserted = (await connection.execute(
+        `INSERT INTO RESQCITY_APP.RESOURCE_INVENTORY
+           (RESOURCE_ID, TEAM_ID, QUANTITY_ON_HAND, QUANTITY_RESERVED, CREATED_BY_USER_ID, UPDATED_BY_USER_ID)
+         VALUES (:resourceId, :teamId, 0, 0, :actor, :actor) RETURNING INVENTORY_ID INTO :id`,
+        { resourceId: resourceId, teamId, actor: actorUserId, id: { dir: oracledb.BIND_OUT, type: oracledb.NUMBER } },
+      )) as { outBinds?: { id?: unknown } };
+      const raw = inserted.outBinds?.id;
+      teamInventoryId = requiredNumber(Array.isArray(raw) ? raw[0] : raw, 'new team inventory id');
+    }
+
+    let shortfall = Math.round((input.quantity - teamAvailable) * 100) / 100;
+    if (shortfall > 0) {
+      const centers = (await connection.execute<Row>(
+        `SELECT INVENTORY_ID AS "id", QUANTITY_ON_HAND - QUANTITY_RESERVED AS "available"
+           FROM RESQCITY_APP.RESOURCE_INVENTORY
+          WHERE RESOURCE_ID = :resourceId AND EVACUATION_CENTER_ID IS NOT NULL AND QUANTITY_ON_HAND - QUANTITY_RESERVED > 0
+          ORDER BY QUANTITY_ON_HAND - QUANTITY_RESERVED DESC, INVENTORY_ID`,
+        { resourceId: resourceId }, { outFormat: oracledb.OUT_FORMAT_OBJECT })).rows ?? [];
+      const total = centers.reduce((sum, row) => sum + (toSafeNumber(row.available) ?? 0), 0);
+      if (total < shortfall) {
+        throw new OperatorFacingConflictException(`Only ${teamAvailable + total} ${name} is available in all stock. Lower the quantity or restock first.`);
+      }
+      for (const center of centers) {
+        if (shortfall <= 0) break;
+        const move = Math.min(shortfall, toSafeNumber(center.available) ?? 0);
+        await this.transferStock(connection, {
+          sourceInventoryId: requiredNumber(center.id, 'center inventory id'),
+          destinationInventoryId: teamInventoryId,
+          quantity: move,
+          transferReference: `LOAD-D${input.dispatchId}-${randomUUID().slice(0, 8).toUpperCase()}`,
+        }, actorUserId, correlationId);
+        shortfall = Math.round((shortfall - move) * 100) / 100;
+      }
+    }
+    void teamCode;
+    return this.reserveForDispatch(connection, { dispatchId: input.dispatchId, inventoryId: teamInventoryId, quantity: input.quantity }, actorUserId, correlationId);
   }
 
   async issueReserved(

@@ -60,6 +60,12 @@ export interface TransferStockInput {
   transferReference: string;
 }
 
+export interface LoadTeamSupplyInput {
+  dispatchId: number;
+  resourceCode: string;
+  quantity: number;
+}
+
 export interface ReserveForDispatchInput {
   dispatchId: number;
   inventoryId: number;
@@ -122,6 +128,12 @@ export interface ResourcesRepository {
   reserveForDispatch(
     connection: OracleConnection,
     input: ReserveForDispatchInput,
+    actorUserId: number,
+    correlationId: string,
+  ): Promise<ResourceAllocation>;
+  loadTeamAndReserve(
+    connection: OracleConnection,
+    input: LoadTeamSupplyInput,
     actorUserId: number,
     correlationId: string,
   ): Promise<ResourceAllocation>;

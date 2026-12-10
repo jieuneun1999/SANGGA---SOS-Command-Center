@@ -176,3 +176,12 @@
 .releaseButton { margin-top: 8px; padding: 5px 10px; border: 1px solid #285383; border-radius: 4px; background: transparent; color: #9fd0ff; font-size: 11.5px; cursor: pointer; }
 .releaseButton:hover:not(:disabled) { background: #123c72; }
 .releaseButton:disabled { opacity: .5; cursor: not-allowed; }
+.allocationActions { display: flex; flex-wrap: wrap; gap: 6px; }
+.reserveForm { display: grid; grid-template-columns: minmax(0,1fr) 80px auto; gap: 8px; align-items: end; margin-top: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--dashboard-border); }
+.reserveForm label { display: grid; gap: 4px; min-width: 0; }
+.reserveForm label span { font-size: 11px; color: var(--rc-text-muted); }
+.reserveForm select, .reserveForm input { min-width: 0; height: 32px; border: 1px solid var(--dashboard-border); border-radius: 4px; background: var(--dashboard-raised); color: inherit; padding: 0 8px; font-size: 12px; }
+.reserveForm .releaseButton { margin-top: 0; height: 32px; }
+.reserveForm small { grid-column: 1 / -1; font-size: 11px; color: #ff9b9b; }
+@media (max-width: 760px) { .reserveForm { grid-template-columns: minmax(0,1fr) 72px; } .reserveForm label:first-child { grid-column: 1 / -1; } .reserveForm .releaseButton { grid-column: 1 / -1; } }
+.reserveForm .reserveHint { color: #9fd0ff; }

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowRight, Check, Cube, FileText, LinkSimple, Path, Truck, Users } from "@phosphor-icons/react";
 import type { OperationalDispatchDetail, OperationalIncident, OperationalSnapshot } from "../lib/operational-types";
 import { buildDispatchLifecycle, buildDispatchProjection, dispatchStepTimestamp, humanizeDispatchCode, type DispatchAction } from "../lib/dispatches-workspace-model";
@@ -54,12 +54,40 @@ export function DispatchLifecycle({ detail, nextAction = null, busy = false, onA
   })}</ol></DispatchSection>;
 }
 
-export function DispatchAllocations({ detail, snapshot, busy = false, onRelease }: { detail: OperationalDispatchDetail; snapshot: OperationalSnapshot; busy?: boolean; onRelease?: (allocationId: number) => void }) {
-  return <DispatchSection title={`Resource Allocations (${detail.resourceAllocations.length})`} icon={<Cube size={21} />} description="Recorded reserved and issued resources." className={styles.allocations} action={<Link className={styles.textLink} href="/resources">View resources <ArrowRight size={15} aria-hidden="true" /></Link>}>
+export function DispatchAllocations({ detail, snapshot, busy = false, onRelease, onIssue, onReserve }: { detail: OperationalDispatchDetail; snapshot: OperationalSnapshot; busy?: boolean; onRelease?: (allocationId: number) => void; onIssue?: (allocationId: number, quantity: number) => void; onReserve?: (resourceCode: string, quantity: number) => void }) {
+  const [resourceCode, setResourceCode] = useState("");
+  const [quantity, setQuantity] = useState("1");
+  const team = detail.teamCode;
+  const onDispatch = new Set(detail.resourceAllocations.filter(a => a.statusCode === "RESERVED" || a.statusCode === "ISSUED").map(a => a.inventoryId));
+  // Supplies always ride with the dispatched team. One line per item: what the team has, and what centers can top up.
+  const items = [...snapshot.inventory.reduce((map, row) => {
+    const entry = map.get(row.resourceCode) ?? { code: row.resourceCode, name: row.resourceName, unit: row.unitOfMeasure ?? "", team: 0, centers: 0, loaded: false };
+    if (team && row.holderCode === team) { entry.team += row.availableQuantity; if (onDispatch.has(row.inventoryId)) entry.loaded = true; }
+    else if (row.holderType !== "TEAM") entry.centers += row.availableQuantity;
+    return map.set(row.resourceCode, entry);
+  }, new Map<string, { code: string; name: string; unit: string; team: number; centers: number; loaded: boolean }>()).values()]
+    .filter(item => !item.loaded && item.team + item.centers > 0)
+    .sort((a, b) => b.team - a.team || a.name.localeCompare(b.name));
+  const chosen = items.find(item => item.code === resourceCode) ?? null;
+  const qty = Number(quantity);
+  const total = chosen ? chosen.team + chosen.centers : 0;
+  const qtyError = chosen && (!Number.isFinite(qty) || qty <= 0) ? "Enter a quantity above zero." : chosen && qty > total ? `Only ${total} available in all stock.` : null;
+  const topUp = chosen && !qtyError && qty > chosen.team ? Math.round((qty - chosen.team) * 100) / 100 : 0;
+  return <DispatchSection title={`Resource Allocations (${detail.resourceAllocations.length})`} icon={<Cube size={21} />} description={team ? `Supplies ride with ${team}${detail.vehicleCode ? ` on ${detail.vehicleCode}` : ""}. Reserved is held for this dispatch; issued is deducted from stock.` : "Reserved supplies are held for this dispatch. Issued supplies are deducted from stock."} className={styles.allocations} action={<Link className={styles.textLink} href="/resources">View resources <ArrowRight size={15} aria-hidden="true" /></Link>}>
+    {onReserve && team && <form className={styles.reserveForm} aria-label="Load supplies for this dispatch" onSubmit={event => { event.preventDefault(); if (chosen && !qtyError) { onReserve(chosen.code, qty); setResourceCode(""); setQuantity("1"); } }}>
+      <label><span>Load onto {team}</span><select value={resourceCode} onChange={event => { setResourceCode(event.target.value); setQuantity("1"); }} aria-label="Item to load">
+        <option value="">{items.length ? "Choose an item…" : "No stock available"}</option>
+        {items.map(item => <option key={item.code} value={item.code}>{item.name} · team has {item.team}{item.centers ? ` · +${item.centers} at centers` : ""}</option>)}
+      </select></label>
+      <label><span>Qty</span><input type="number" min={1} step="any" inputMode="decimal" max={total || undefined} value={quantity} onChange={event => setQuantity(event.target.value)} aria-invalid={Boolean(qtyError)} /></label>
+      <button type="submit" className={styles.releaseButton} disabled={busy || !chosen || Boolean(qtyError)}>Load & reserve</button>
+      {qtyError ? <small role="alert">{qtyError}</small> : topUp > 0 ? <small className={styles.reserveHint}>{topUp} will be moved from evacuation centers to {team} first.</small> : null}
+    </form>}
     {detail.resourceAllocations.length ? <ul className={styles.allocationList}>{detail.resourceAllocations.map(allocation => {
       const resource = snapshot.inventory.find(item => item.inventoryId === allocation.inventoryId);
-      return <li key={allocation.allocationId}><span className={styles.resourceIcon} aria-hidden="true"><Cube size={25} /></span><div><strong>{resource?.resourceName || `Inventory #${allocation.inventoryId}`}</strong><small>{resource?.resourceCode || "Inventory name unavailable"}</small><p>{allocation.quantityReserved} reserved · {allocation.quantityIssued} issued</p><DispatchBadge code={allocation.statusCode} />{onRelease && allocation.statusCode === "RESERVED" && <button type="button" className={styles.releaseButton} disabled={busy} onClick={() => onRelease(allocation.allocationId)}>Release to stock</button>}</div></li>;
-    })}</ul> : <p className={styles.empty}>No resource allocations recorded for this dispatch.</p>}
+      const unissued = allocation.quantityReserved - allocation.quantityIssued;
+      return <li key={allocation.allocationId}><span className={styles.resourceIcon} aria-hidden="true"><Cube size={25} /></span><div><strong>{resource?.resourceName || `Inventory #${allocation.inventoryId}`}</strong><small>{resource ? `${resource.resourceCode} · ${resource.holderCode ?? resource.holderName}` : "Inventory name unavailable"}</small><p>{allocation.quantityReserved} reserved · {allocation.quantityIssued} issued{resource ? ` · ${resource.quantityOnHand} left with ${resource.holderCode ?? "holder"}` : ""}</p><DispatchBadge code={allocation.statusCode} />{allocation.statusCode === "RESERVED" && unissued > 0 && (onIssue || onRelease) && <div className={styles.allocationActions}>{onIssue && <button type="button" className={styles.releaseButton} disabled={busy} onClick={() => onIssue(allocation.allocationId, unissued)}>Issue (deduct {unissued})</button>}{onRelease && <button type="button" className={styles.releaseButton} disabled={busy} onClick={() => onRelease(allocation.allocationId)}>Release to stock</button>}</div>}</div></li>;
+    })}</ul> : <p className={styles.empty}>No supplies loaded for this dispatch yet.</p>}
   </DispatchSection>;
 }
 

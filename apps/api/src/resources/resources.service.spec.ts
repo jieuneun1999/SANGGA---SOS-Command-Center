@@ -92,6 +92,7 @@ describe('ResourcesService', () => {
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
       assertAllocationForDispatch: vi.fn(),
+      loadTeamAndReserve: vi.fn(),
     };
     const runInTransaction = vi.fn(
       async (
@@ -149,6 +150,7 @@ describe('ResourcesService', () => {
       issueReserved: vi.fn().mockResolvedValue(allocation),
       releaseReservation: vi.fn().mockResolvedValue(allocation),
       assertAllocationForDispatch: vi.fn(),
+      loadTeamAndReserve: vi.fn(),
     };
     const runInTransaction = vi.fn();
     const service = new ResourcesService(
@@ -209,6 +211,7 @@ describe('ResourcesService', () => {
       issueReserved: vi.fn().mockResolvedValue(result),
       releaseReservation: vi.fn(),
       assertAllocationForDispatch: vi.fn().mockResolvedValue(undefined),
+      loadTeamAndReserve: vi.fn(),
     };
     const publisher = publisherMock();
     const runInTransaction = vi.fn(async (_context: unknown, work: (connection: OracleConnection) => Promise<unknown>) => work({} as OracleConnection));
@@ -242,6 +245,7 @@ describe('ResourcesService', () => {
       issueReserved: vi.fn(),
       releaseReservation: vi.fn().mockResolvedValue(result),
       assertAllocationForDispatch: vi.fn().mockResolvedValue(undefined),
+      loadTeamAndReserve: vi.fn(),
     };
     const runInTransaction = vi.fn(async (_context: unknown, work: (connection: OracleConnection) => Promise<unknown>) => work({} as OracleConnection));
     const service = new ResourcesService(
@@ -275,6 +279,7 @@ describe('ResourcesService', () => {
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
       assertAllocationForDispatch: vi.fn(),
+      loadTeamAndReserve: vi.fn(),
     };
     const transactions = new OracleTransactionService({
       getConnection: vi.fn().mockResolvedValue(connection),
@@ -332,6 +337,7 @@ describe('ResourcesService', () => {
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
       assertAllocationForDispatch: vi.fn(),
+      loadTeamAndReserve: vi.fn(),
     };
     const runInTransaction = vi.fn(
       async (
@@ -402,6 +408,7 @@ describe('ResourcesService', () => {
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
       assertAllocationForDispatch: vi.fn(),
+      loadTeamAndReserve: vi.fn(),
     };
     const runInTransaction = vi.fn(
       async (
@@ -505,6 +512,7 @@ describe('ResourcesService', () => {
       issueReserved: vi.fn().mockResolvedValue(issued),
       releaseReservation: vi.fn().mockResolvedValue(released),
       assertAllocationForDispatch: vi.fn(),
+      loadTeamAndReserve: vi.fn(),
     };
     const runInTransaction = vi.fn(
       async (
@@ -617,6 +625,7 @@ describe('ResourcesService', () => {
       issueReserved: vi.fn().mockResolvedValue(result),
       releaseReservation: vi.fn().mockResolvedValue(result),
       assertAllocationForDispatch: vi.fn(),
+      loadTeamAndReserve: vi.fn(),
     };
     const runInTransaction = vi.fn();
     const service = new ResourcesService(
@@ -665,6 +674,7 @@ describe('ResourcesService', () => {
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
       assertAllocationForDispatch: vi.fn(),
+      loadTeamAndReserve: vi.fn(),
     };
     const rejectedService = new ResourcesService(
       rejectedRepository,
@@ -702,6 +712,7 @@ describe('ResourcesService', () => {
       issueReserved: vi.fn(),
       releaseReservation: vi.fn(),
       assertAllocationForDispatch: vi.fn(),
+      loadTeamAndReserve: vi.fn(),
     };
     const successfulService = new ResourcesService(
       successfulRepository,

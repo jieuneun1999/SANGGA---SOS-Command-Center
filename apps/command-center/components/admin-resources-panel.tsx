@@ -17,7 +17,7 @@ import type {
   UpdateAdminVehicleInput,
 } from "../lib/operational-types";
 
-import { AdminInventorySection, AdminStockSection } from "./admin-inventory-section";
+import { AdminInventorySection } from "./admin-inventory-section";
 import {
   ConfirmDialog,
   FieldError,
@@ -185,7 +185,8 @@ export function AdminResourcesPanel({
   }
 
   const openSection = useCallback((next: MasterSection, inventoryId?: number) => {
-    setSection(next);
+    // Stock changes now live inside Inventory Holdings.
+    setSection(next === "stock" ? "holdings" : next);
     setFocusInventoryId(inventoryId ?? null);
   }, []);
 
@@ -217,8 +218,7 @@ export function AdminResourcesPanel({
     ["responders", "Responders & Capabilities"],
     ["vehicles", "Vehicles"],
     ["resources", "Resource Catalog"],
-    ["holdings", "Inventory Holdings"],
-    ["stock", "Stock Movements"],
+    ["holdings", "Inventory & Stock"],
   ];
 
   return (
@@ -259,7 +259,6 @@ export function AdminResourcesPanel({
       {section === "vehicles" ? <VehiclesSection ctx={ctx} /> : null}
       {section === "resources" ? <CatalogSection ctx={ctx} /> : null}
       {section === "holdings" ? <AdminInventorySection ctx={ctx} /> : null}
-      {section === "stock" ? <AdminStockSection ctx={ctx} /> : null}
       </div>
 
       <ConfirmDialog
@@ -789,6 +788,12 @@ function VehiclesSection({ ctx }: { ctx: AdminSectionContext }) {
 
 /* ------------------------------ Resource catalog -------------------------- */
 
+export function autoResourceCode(name: string): string {
+  const slug = name.trim().toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+  const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return `RES-${slug || "ITEM"}-${suffix}`;
+}
+
 function CatalogSection({ ctx }: { ctx: AdminSectionContext }) {
   const catalog = ctx.catalog;
   const [query, setQuery] = useState("");
@@ -834,7 +839,9 @@ function CatalogSection({ ctx }: { ctx: AdminSectionContext }) {
     event.preventDefault();
     const nextErrors: FieldErrors = {};
     const unit = (form.unit === OTHER ? form.customUnit : form.unit).trim().toUpperCase();
-    if (mode === "create" && !/^[A-Za-z0-9][A-Za-z0-9._-]{1,127}$/.test(form.code.trim())) nextErrors.code = "Use 2-128 letters, digits, dot, dash or underscore.";
+    // A blank code is generated from the name so adding an item takes one field.
+    const resourceCode = form.code.trim() || autoResourceCode(form.name);
+    if (mode === "create" && !/^[A-Za-z0-9][A-Za-z0-9._-]{1,127}$/.test(resourceCode)) nextErrors.code = "Use 2-128 letters, digits, dot, dash or underscore.";
     if (!form.name.trim()) nextErrors.name = "Resource name is required.";
     if (!unit) nextErrors.unit = "Choose a unit of measure.";
     const minimum = parseOptionalNumber(form.minimum, "Minimum stock", { min: 0 });
@@ -848,7 +855,7 @@ function CatalogSection({ ctx }: { ctx: AdminSectionContext }) {
     await ctx.run(async () => {
       if (mode === "create") {
         const created = await ctx.client.createAdminResource({
-          resourceCode: form.code.trim(),
+          resourceCode,
           resourceName: form.name.trim(),
           categoryCode: form.category as AdminResourceCategoryCode,
           unitOfMeasure: unit,
@@ -889,9 +896,9 @@ function CatalogSection({ ctx }: { ctx: AdminSectionContext }) {
       key: "delete",
       label: "Delete unused item",
       tone: "danger",
-      description: `Only items with no holdings or stock movements can be deleted${holdingCounts.get(selected.resourceCode) ? ` (this one has ${holdingCounts.get(selected.resourceCode)} holdings)` : ""}.`,
+      description: `Deletes the item with its holdings and stock${holdingCounts.get(selected.resourceCode) ? ` (${holdingCounts.get(selected.resourceCode)} holding${holdingCounts.get(selected.resourceCode) === 1 ? "" : "s"})` : ""}. Items already sent on a dispatch are kept; deactivate those instead.`,
       onRun: () =>
-        ctx.deleteRecord("resource", selected.resourceId, selected.resourceCode, `This permanently removes the unused catalog item ${selected.resourceName}.`,
+        ctx.deleteRecord("resource", selected.resourceId, selected.resourceCode, `This permanently removes ${selected.resourceName}, its holdings and their stock.`,
           { archive: selected.isActive ? { label: "Deactivate instead", run: async () => { await ctx.client.updateAdminResource(selected.resourceId, { isActive: false }); await ctx.reloadCatalog(); } } : undefined }),
     });
   }
@@ -964,7 +971,7 @@ function CatalogSection({ ctx }: { ctx: AdminSectionContext }) {
             <form className={styles.formGrid} onSubmit={(event) => void submit(event)} noValidate>
               {mode === "create" ? (
                 <label className={styles.field}>
-                  <span>Resource code (required, unique)</span>
+                  <span>Resource code (optional, generated from name)</span>
                   <input value={form.code} aria-invalid={Boolean(errors.code)} aria-describedby="res-code-error" onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })} placeholder="RES-LIFE-VEST" />
                   <FieldError id="res-code-error" message={errors.code} />
                 </label>

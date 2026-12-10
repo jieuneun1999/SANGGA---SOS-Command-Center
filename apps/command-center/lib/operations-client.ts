@@ -167,6 +167,8 @@ export type OperationsClient = {
     dispatchId: number,
     action: "en-route" | "arrived" | "complete" | "cancel",
   ): Promise<OperationalDispatchDetail>;
+  reserveForDispatch(dispatchId: number, inventoryId: number, quantity: number): Promise<unknown>;
+  loadDispatchSupply(dispatchId: number, resourceCode: string, quantity: number): Promise<unknown>;
   issueReserved(dispatchId: number, allocationId: number, quantity: number): Promise<unknown>;
   releaseReserved(dispatchId: number, allocationId: number): Promise<unknown>;
   fetchReportIntelligence(sosReportId: number | string): Promise<ReportIntelligenceResponse>;
@@ -186,6 +188,7 @@ export type OperationsClient = {
   createAdminResource(input: CreateAdminResourceInput): Promise<AdminResourceRecord>;
   updateAdminResource(resourceId: number, input: UpdateAdminResourceInput): Promise<AdminResourceRecord>;
   fetchAdminReference(): Promise<AdminReferenceData>;
+  fetchBackupSnapshot(): Promise<unknown>;
   fetchAdminResponders(): Promise<AdminResponderRecord[]>;
   createAdminResponder(input: CreateAdminResponderInput): Promise<AdminResponderRecord>;
   updateAdminResponder(responderId: number, input: UpdateAdminResponderInput): Promise<AdminResponderRecord>;
@@ -1273,6 +1276,12 @@ export function createOperationsClient(): OperationsClient {
       const body = action === "cancel" ? { reason: "Operator cancelled from command center" } : {};
       return command<OperationalDispatchDetail>(`/api/dispatches/${positiveId(dispatchId)}/${action}`, body);
     },
+    async loadDispatchSupply(dispatchId, resourceCode, quantity) {
+      return command<unknown>(`/api/dispatches/${positiveId(dispatchId)}/supplies`, { resourceCode, quantity }, "POST", true);
+    },
+    async reserveForDispatch(dispatchId, inventoryId, quantity) {
+      return command<unknown>(`/api/dispatches/${positiveId(dispatchId)}/allocations`, { inventoryId, quantity }, "POST", true);
+    },
     async issueReserved(dispatchId, allocationId, quantity) {
       const session = await requireSession();
       return requestJson(`/api/dispatches/${positiveId(dispatchId)}/allocations/${positiveId(allocationId)}/issue`, {
@@ -1424,6 +1433,10 @@ export function createOperationsClient(): OperationsClient {
         "PATCH",
         true,
       );
+    },
+    async fetchBackupSnapshot() {
+      await requireSession();
+      return requestJson<unknown>("/api/admin/backup", {}, true, { useServerErrorMessage: true });
     },
     async fetchAdminReference() {
       await requireSession();

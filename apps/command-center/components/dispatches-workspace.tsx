@@ -107,12 +107,17 @@ export function DispatchesWorkspace() {
   function handleAdvance() {
     if (!nextAction || !selectedDetail) return;
     const action = nextAction;
+    // Completing a dispatch means the supplies were used: deduct what is still reserved before Oracle closes it.
+    const toIssue = action.action === "complete" ? selectedDetail.resourceAllocations.filter(a => a.statusCode === "RESERVED" && a.quantityReserved > a.quantityIssued) : [];
     setConfirmRequest({
       title: `${action.label}?`,
-      body: <p>{compactReferences(selectedDetail.dispatchReference)} · {selectedDetail.teamCode || "Assigned team"}. {STEP_CONFIRM_COPY[action.action]}</p>,
+      body: <p>{compactReferences(selectedDetail.dispatchReference)} · {selectedDetail.teamCode || "Assigned team"}. {STEP_CONFIRM_COPY[action.action]}{toIssue.length ? ` ${toIssue.length} reserved suppl${toIssue.length === 1 ? "y is" : "ies are"} issued and deducted from stock.` : ""}</p>,
       confirmLabel: action.label,
-      run: () => runCommand("Updating dispatch…", `${action.label} completed. The dispatch record has been refreshed.`, id =>
-        action.action === "approve" ? client.approveDispatch(id, []) : client.progressDispatch(id, action.action)),
+      run: () => runCommand("Updating dispatch…", `${action.label} completed.${toIssue.length ? " Reserved supplies were deducted from stock." : ""} The dispatch record has been refreshed.`, async id => {
+        if (action.action === "approve") return client.approveDispatch(id, []);
+        for (const allocation of toIssue) await client.issueReserved(id, allocation.allocationId, allocation.quantityReserved - allocation.quantityIssued);
+        return client.progressDispatch(id, action.action);
+      }),
     });
   }
 
@@ -128,6 +133,20 @@ export function DispatchesWorkspace() {
         for (const allocation of reserved) await client.releaseReserved(id, allocation.allocationId);
         await client.progressDispatch(id, "cancel");
       }),
+    });
+  }
+
+  function handleReserve(resourceCode: string, quantity: number) {
+    const item = operationalSnapshot?.inventory.find(row => row.resourceCode === resourceCode);
+    void runCommand("Loading supplies…", `Loaded ${quantity} ${item?.resourceName ?? "item(s)"} onto ${selectedDetail?.teamCode ?? "the team"} and reserved for this dispatch.`, id => client.loadDispatchSupply(id, resourceCode, quantity));
+  }
+
+  function handleIssue(allocationId: number, quantity: number) {
+    setConfirmRequest({
+      title: "Issue reserved supplies?",
+      body: <p>{quantity} unit(s) are handed to the team and deducted from stock.</p>,
+      confirmLabel: "Issue supplies",
+      run: () => runCommand("Issuing supplies…", "Supplies issued and deducted from stock.", id => client.issueReserved(id, allocationId, quantity)),
     });
   }
 
@@ -162,11 +181,11 @@ export function DispatchesWorkspace() {
             <DispatchContext detail={selectedDetail} incident={incident} />
             <DispatchLifecycle detail={selectedDetail} nextAction={nextAction} busy={actionBusy || Boolean(detailError)} onAdvance={handleAdvance} />
             <DispatchSection title="Next Authorized Action" icon={<Lightning size={21} />} className={styles.actionPanel}><div className={styles.actionBody}>
-              {nextAction ? <><p>{nextAction.action === "approve" ? "Approve the recommended team to deploy it. Supplies can be reserved from the Live Operations drawer." : "Confirm the team’s actual progress before updating this dispatch."}</p><button type="button" className={styles.primaryButton} disabled={actionBusy || Boolean(detailError)} onClick={handleAdvance}>{nextAction.action === "approve" ? <CheckCircle size={19} aria-hidden="true" /> : <Truck size={19} aria-hidden="true" />}{actionForSelection?.kind === "pending" ? "Updating dispatch…" : nextAction.label}</button><small>Records {nextAction.targetStatus.replaceAll("_", " ")} in the dispatch lifecycle.</small></> : <p>{["COMPLETED", "CANCELLED"].includes(record.statusCode) ? "This dispatch is finished and read-only." : "No supported forward action is available for this status."}</p>}
+              {nextAction ? <><p>{nextAction.action === "approve" ? "Approve the recommended team to deploy it. Add supplies under Resource Allocations below." : "Confirm the team’s actual progress before updating this dispatch."}</p><button type="button" className={styles.primaryButton} disabled={actionBusy || Boolean(detailError)} onClick={handleAdvance}>{nextAction.action === "approve" ? <CheckCircle size={19} aria-hidden="true" /> : <Truck size={19} aria-hidden="true" />}{actionForSelection?.kind === "pending" ? "Updating dispatch…" : nextAction.label}</button><small>Records {nextAction.targetStatus.replaceAll("_", " ")} in the dispatch lifecycle.</small></> : <p>{["COMPLETED", "CANCELLED"].includes(record.statusCode) ? "This dispatch is finished and read-only." : "No supported forward action is available for this status."}</p>}
               {canCancelDispatch(record.statusCode) && <button type="button" className={styles.cancelLink} disabled={actionBusy || Boolean(detailError)} onClick={handleCancel}><XCircle size={15} aria-hidden="true" />Cancel dispatch</button>}
               {actionForSelection && <p className={actionForSelection.kind === "error" ? styles.error : styles.feedback} role={actionForSelection.kind === "error" ? "alert" : "status"}>{actionForSelection.message}</p>}
             </div></DispatchSection>
-            <DispatchAllocations detail={selectedDetail} snapshot={operationalSnapshot} busy={actionBusy} onRelease={canCancelDispatch(selectedDetail.statusCode) ? handleRelease : undefined} />
+            <DispatchAllocations detail={selectedDetail} snapshot={operationalSnapshot} busy={actionBusy} onRelease={canCancelDispatch(selectedDetail.statusCode) ? handleRelease : undefined} onIssue={canCancelDispatch(selectedDetail.statusCode) ? handleIssue : undefined} onReserve={canCancelDispatch(selectedDetail.statusCode) ? handleReserve : undefined} />
           </div> : !detailError && <div className={styles.loading} role="status" aria-label="Loading dispatch detail"><span /><span /><span /><p>Loading assignment and allocation records…</p></div>}
         </div>
       </> : <div className={styles.unavailable}><Truck size={30} aria-hidden="true" /><h2>No dispatch selected</h2><p>Select a dispatch from the register, or clear the current filters.</p></div>}

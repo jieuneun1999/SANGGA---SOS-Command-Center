@@ -91,7 +91,7 @@ export function AdminInventorySection({ ctx }: { ctx: AdminSectionContext }) {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<number | null>(ctx.focusInventoryId);
   const [creating, setCreating] = useState(false);
-  const [form, setForm] = useState<{ resourceId: string; holderType: AdminHolderType; holderId: string }>({ resourceId: "", holderType: "TEAM", holderId: "" });
+  const [form, setForm] = useState<{ resourceId: string; holderType: AdminHolderType; holderId: string; initial: string }>({ resourceId: "", holderType: "TEAM", holderId: "", initial: "" });
   const [errors, setErrors] = useState<FieldErrors>({});
   const selected = inventory.find((r) => r.inventoryId === selectedId) ?? inventory[0] ?? null;
   const visible = inventory.filter((r) => matches(query, r.inventoryId, r.resourceCode, r.resourceName, r.holderCode, r.holderName));
@@ -112,29 +112,33 @@ export function AdminInventorySection({ ctx }: { ctx: AdminSectionContext }) {
     if (!form.resourceId) nextErrors.resourceId = "Choose an active catalog item.";
     if (!form.holderId) nextErrors.holderId = "Choose who holds the stock.";
     if (duplicate) nextErrors.holderId = `This holder already has holding #${duplicate.inventoryId} for this item.`;
+    const initial = form.initial.trim() ? Number(form.initial) : 0;
+    if (!Number.isFinite(initial) || initial < 0) nextErrors.initial = "Enter zero or a positive quantity.";
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
     await ctx.run(async () => {
       const created = await ctx.client.createAdminHolding({ resourceId: Number(form.resourceId), holderType: form.holderType, holderId: Number(form.holderId) });
+      // Starting stock is still an audited Receive movement, just done in the same click.
+      if (initial > 0) await ctx.client.receiveResourceStock({ inventoryId: created.inventoryId, quantity: initial, movementReference: autoReference("receive") });
       await ctx.reloadOperational();
       setCreating(false);
       setSelectedId(created.inventoryId);
-      return `Created empty holding #${created.inventoryId}. Record its initial stock with a Receive movement.`;
+      return initial > 0 ? `Created holding #${created.inventoryId} with ${initial} in stock.` : `Created empty holding #${created.inventoryId}. Use Restock to add stock.`;
     }, "The inventory holding could not be created.");
   }
 
   const lifecycle: LifecycleAction[] = [];
   if (selected && !creating) {
-    const empty = selected.quantityOnHand === 0 && selected.quantityReserved === 0;
+    const reserved = selected.quantityReserved > 0;
     lifecycle.push({
       key: "delete",
-      label: "Delete empty holding",
+      label: "Delete holding",
       tone: "danger",
-      blocked: !empty,
-      description: empty
-        ? "Removes this holding if it never recorded a stock movement or allocation."
-        : `Not deletable while ${formatQuantity(selected.quantityOnHand, selected.unitOfMeasure)} is on hand${selected.quantityReserved ? ` and ${formatQuantity(selected.quantityReserved, selected.unitOfMeasure)} reserved` : ""}. Issue or transfer the stock first.`,
-      onRun: () => ctx.deleteRecord("holding", selected.inventoryId, `holding #${selected.inventoryId}`, `This permanently removes the empty ${selected.resourceName} holding at ${selected.holderName}.`),
+      blocked: reserved,
+      description: reserved
+        ? `${formatQuantity(selected.quantityReserved, selected.unitOfMeasure)} is reserved for an active dispatch. Release or issue it on the dispatch first.`
+        : `Removes this holding${selected.quantityOnHand ? ` and its ${formatQuantity(selected.quantityOnHand, selected.unitOfMeasure)} on hand` : ""}. Holdings that supplied a dispatch are kept for the dispatch records.`,
+      onRun: () => ctx.deleteRecord("holding", selected.inventoryId, `holding #${selected.inventoryId}`, `This permanently removes the ${selected.resourceName} holding at ${selected.holderName}${selected.quantityOnHand ? `, including ${formatQuantity(selected.quantityOnHand, selected.unitOfMeasure)} on hand and its stock history` : ""}.`),
     });
   }
 
@@ -145,7 +149,7 @@ export function AdminInventorySection({ ctx }: { ctx: AdminSectionContext }) {
           actions={
             <>
               <SearchBox value={query} onChange={setQuery} label="Search item or holder" />
-              <button type="button" className={styles.buttonPrimary} onClick={() => { setCreating(true); setErrors({}); setForm({ resourceId: "", holderType: "TEAM", holderId: "" }); }}>
+              <button type="button" className={styles.buttonPrimary} onClick={() => { setCreating(true); setErrors({}); setForm({ resourceId: "", holderType: "TEAM", holderId: "", initial: "" }); }}>
                 <Plus size={15} aria-hidden="true" />
                 Add holding
               </button>
@@ -228,9 +232,11 @@ export function AdminInventorySection({ ctx }: { ctx: AdminSectionContext }) {
                 </select>
                 <FieldError id="hold-holder-error" message={errors.holderId ?? (duplicate ? `Already held as #${duplicate.inventoryId}.` : undefined)} />
               </label>
-              <p className={styles.fullWidth} style={{ margin: 0, fontSize: 12, color: "var(--rc-text-muted)" }}>
-                Holdings start at zero. Initial stock is recorded as an audited Receive movement, never typed in directly.
-              </p>
+              <label className={`${styles.field} ${styles.fullWidth}`}>
+                <span>Starting stock (optional)</span>
+                <input type="number" min={0} step="any" inputMode="decimal" value={form.initial} onChange={(e) => setForm({ ...form, initial: e.target.value })} placeholder="0" aria-describedby="hold-init-error" />
+                <FieldError id="hold-init-error" message={errors.initial} />
+              </label>
               <div className={`${styles.actionsRow} ${styles.fullWidth}`}>
                 <button type="submit" className={styles.buttonPrimary} disabled={ctx.busy || Boolean(duplicate)}>{ctx.busy ? "Creating…" : "Create holding"}</button>
                 <button type="button" className={styles.buttonSecondary} disabled={ctx.busy} onClick={() => setCreating(false)}>Cancel</button>
@@ -248,9 +254,7 @@ export function AdminInventorySection({ ctx }: { ctx: AdminSectionContext }) {
                 <strong style={{ fontWeight: 500 }}>{selected.holderName}</strong> · {humanizeCode(selected.holderType, "holder")}
               </p>
               <QuantityFacts row={selected} />
-              <div className={styles.actionsRow}>
-                <button type="button" className={styles.buttonSecondary} onClick={() => ctx.openSection("stock", selected.inventoryId)}>Record stock movement</button>
-              </div>
+              <StockAdjuster key={selected.inventoryId} ctx={ctx} row={selected} inventory={inventory} />
               <MovementHistory ctx={ctx} row={selected} />
             </div>
           </section>
@@ -265,147 +269,87 @@ export function AdminInventorySection({ ctx }: { ctx: AdminSectionContext }) {
 
 type StockMode = "receive" | "issue" | "transfer";
 
-export function AdminStockSection({ ctx }: { ctx: AdminSectionContext }) {
-  const inventory = useMemo(() => ctx.snapshot?.inventory ?? [], [ctx.snapshot?.inventory]);
+export function autoReference(mode: StockMode, now = new Date()): string {
+  const prefix = mode === "receive" ? "RCV" : mode === "issue" ? "ISS" : "TRF";
+  const stamp = now.toISOString().replace(/[-:T]/g, "").slice(0, 14);
+  const suffix = (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : Math.random().toString(16).slice(2)).replace(/-/g, "").slice(0, 6).toUpperCase();
+  return `${prefix}-${stamp}-${suffix}`;
+}
+
+const MODE_COPY: Record<StockMode, { label: string; verb: string; hint: string }> = {
+  receive: { label: "Add stock", verb: "Add", hint: "Delivery or donation arrives at this holder." },
+  issue: { label: "Remove stock", verb: "Remove", hint: "Used up, distributed or written off." },
+  transfer: { label: "Move to…", verb: "Move", hint: "Send stock to another holder of the same item." },
+};
+
+function StockAdjuster({ ctx, row, inventory }: { ctx: AdminSectionContext; row: OperationalInventory; inventory: OperationalInventory[] }) {
   const [mode, setMode] = useState<StockMode>("receive");
-  const [filter, setFilter] = useState("");
-  const [sourceId, setSourceId] = useState<string>(ctx.focusInventoryId ? String(ctx.focusInventoryId) : "");
-  const [destId, setDestId] = useState("");
   const [quantity, setQuantity] = useState("");
-  const [reference, setReference] = useState("");
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const source = inventory.find((r) => String(r.inventoryId) === sourceId) ?? null;
-  const sourceOptions = inventory.filter((r) => String(r.inventoryId) === sourceId || matches(filter, r.inventoryId, r.resourceCode, r.resourceName, r.holderCode, r.holderName));
-  const destinations = source ? inventory.filter((r) => r.resourceCode === source.resourceCode && r.inventoryId !== source.inventoryId) : [];
-  const effectiveDestId = destinations.some((d) => String(d.inventoryId) === destId) ? destId : "";
-  const destination = destinations.find((d) => String(d.inventoryId) === effectiveDestId) ?? null;
-  const maxOut = source ? source.availableQuantity : 0;
+  const [destId, setDestId] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const destinations = inventory.filter((r) => r.resourceCode === row.resourceCode && r.inventoryId !== row.inventoryId);
+  const destination = destinations.find((d) => String(d.inventoryId) === destId) ?? null;
+  const qty = Number(quantity);
+  const unit = humanizeCode(row.unitOfMeasure, "unit").toLowerCase();
+  const max = mode === "receive" ? null : row.availableQuantity;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const nextErrors: FieldErrors = {};
-    const qty = Number(quantity);
-    if (!source) nextErrors.source = "Choose an inventory holding.";
-    if (!quantity.trim() || !Number.isFinite(qty) || qty <= 0) nextErrors.quantity = "Enter a quantity greater than zero.";
-    else if (Math.round(qty * 100) !== qty * 100) nextErrors.quantity = "Use at most 2 decimal places.";
-    else if (mode !== "receive" && source && qty > maxOut) nextErrors.quantity = `Only ${formatQuantity(maxOut, source.unitOfMeasure)} is available (reserved stock cannot be moved).`;
-    if (mode === "transfer" && !destination) nextErrors.dest = "Choose a destination holding of the same item.";
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0 || !source) return;
-    const ref = reference.trim() || undefined;
+    if (!quantity.trim() || !Number.isFinite(qty) || qty <= 0) return setError("Enter how many.");
+    if (max !== null && qty > max) return setError(`Only ${max} ${unit} can be moved (reserved stock stays).`);
+    if (mode === "transfer" && !destination) return setError("Choose where to move it.");
+    setError(null);
     const ok = await ctx.run(async () => {
-      if (mode === "receive") {
-        await ctx.client.receiveResourceStock({ inventoryId: source.inventoryId, quantity: qty, movementReference: ref });
-        await ctx.reloadOperational();
-        return `Received ${formatQuantity(qty, source.unitOfMeasure)} into ${holdingLabel(source)}.`;
-      }
-      if (mode === "issue") {
-        await ctx.client.issueResourceStock({ inventoryId: source.inventoryId, quantity: qty, movementReference: ref });
-        await ctx.reloadOperational();
-        return `Issued ${formatQuantity(qty, source.unitOfMeasure)} from ${holdingLabel(source)}.`;
-      }
-      if (!destination) return;
-      await ctx.client.transferResourceStock({ sourceInventoryId: source.inventoryId, destinationInventoryId: destination.inventoryId, quantity: qty, transferReference: ref });
+      const ref = autoReference(mode);
+      if (mode === "receive") await ctx.client.receiveResourceStock({ inventoryId: row.inventoryId, quantity: qty, movementReference: ref });
+      else if (mode === "issue") await ctx.client.issueResourceStock({ inventoryId: row.inventoryId, quantity: qty, movementReference: ref });
+      else if (destination) await ctx.client.transferResourceStock({ sourceInventoryId: row.inventoryId, destinationInventoryId: destination.inventoryId, quantity: qty, transferReference: ref });
       await ctx.reloadOperational();
-      return `Transferred ${formatQuantity(qty, source.unitOfMeasure)} from ${source.holderCode ?? source.holderName} to ${destination.holderCode ?? destination.holderName} in one Oracle transaction.`;
-    }, "The stock movement was not recorded.");
-    if (ok) {
-      setQuantity("");
-      setReference("");
-    }
+      if (mode === "receive") return `Added ${qty} ${unit}. On hand is now ${row.quantityOnHand + qty}.`;
+      if (mode === "issue") return `Removed ${qty} ${unit}. On hand is now ${row.quantityOnHand - qty}.`;
+      return `Moved ${qty} ${unit} to ${destination?.holderCode ?? destination?.holderName}.`;
+    }, "The stock change was not saved.");
+    if (ok) setQuantity("");
   }
 
   return (
-    <div className={styles.split}>
-      <section className={styles.register} aria-label="Stock movement form">
-        <SectionHeading>Record a stock movement</SectionHeading>
-        <div className={styles.subTabs} role="group" aria-label="Movement type" style={{ padding: "0 16px" }}>
-          {(
-            [
-              ["receive", "Receive"],
-              ["issue", "Issue"],
-              ["transfer", "Transfer"],
-            ] as const
-          ).map(([key, label]) => (
-            <button key={key} type="button" className={styles.subTabButton} aria-pressed={mode === key} onClick={() => { setMode(key); setErrors({}); }}>
-              {label}
-            </button>
-          ))}
-        </div>
-        <form className={styles.formGrid} onSubmit={(event) => void submit(event)} noValidate>
-          <SearchBox value={filter} onChange={setFilter} label="Filter holdings by item or holder" />
-          <span />
-          <label className={`${styles.field} ${styles.fullWidth}`}>
-            <span>{mode === "transfer" ? "From holding" : mode === "receive" ? "Into holding" : "From holding"}</span>
-            <select value={sourceId} onChange={(e) => { setSourceId(e.target.value); setDestId(""); }} aria-describedby="stock-src-error">
-              <option value="">Choose a holding…</option>
-              {sourceOptions.map((row) => (
-                <option key={row.inventoryId} value={row.inventoryId}>
-                  {holdingLabel(row)} · available {row.availableQuantity}
-                </option>
+    <form onSubmit={(event) => void submit(event)} noValidate style={{ display: "grid", gap: 10, border: "1px solid var(--dashboard-border)", borderRadius: 6, padding: 12 }} aria-label="Change stock">
+      <div className={styles.subTabs} role="group" aria-label="Stock change type" style={{ padding: 0 }}>
+        {(Object.keys(MODE_COPY) as StockMode[]).map((key) => (
+          <button key={key} type="button" className={styles.subTabButton} aria-pressed={mode === key} onClick={() => { setMode(key); setError(null); }}>
+            {MODE_COPY[key].label}
+          </button>
+        ))}
+      </div>
+      <p style={{ margin: 0, fontSize: 12, color: "var(--rc-text-muted)" }}>{MODE_COPY[mode].hint}</p>
+      {mode === "transfer" ? (
+        destinations.length ? (
+          <label className={styles.field}>
+            <span>To</span>
+            <select value={destId} onChange={(e) => setDestId(e.target.value)}>
+              <option value="">Choose a holder…</option>
+              {destinations.map((d) => (
+                <option key={d.inventoryId} value={d.inventoryId}>{d.holderCode ?? d.holderName} · {d.quantityOnHand} on hand</option>
               ))}
             </select>
-            <FieldError id="stock-src-error" message={errors.source} />
           </label>
-          {mode === "transfer" ? (
-            <label className={`${styles.field} ${styles.fullWidth}`}>
-              <span>To holding (same item, other holder)</span>
-              {source && destinations.length === 0 ? (
-                <span role="status" style={{ fontSize: 12.5 }}>
-                  No other holding of {source.resourceCode} exists.{" "}
-                  <button type="button" className={styles.buttonSecondary} onClick={() => ctx.openSection("holdings")}>Create a holding</button>
-                </span>
-              ) : (
-                <select value={effectiveDestId} onChange={(e) => setDestId(e.target.value)} disabled={!source} aria-describedby="stock-dst-error">
-                  <option value="">{source ? "Choose a destination…" : "Choose the source first"}</option>
-                  {destinations.map((row) => (
-                    <option key={row.inventoryId} value={row.inventoryId}>
-                      #{row.inventoryId} · {row.holderCode ?? row.holderName} · on hand {row.quantityOnHand}
-                    </option>
-                  ))}
-                </select>
-              )}
-              <FieldError id="stock-dst-error" message={errors.dest} />
-            </label>
-          ) : null}
-          <label className={styles.field}>
-            <span>
-              Quantity{source?.unitOfMeasure ? ` (${humanizeCode(source.unitOfMeasure).toLowerCase()})` : ""}
-              {mode !== "receive" && source ? ` · max ${maxOut}` : ""}
-            </span>
-            <input type="number" min={0.01} step="any" inputMode="decimal" max={mode !== "receive" && source ? maxOut : undefined} value={quantity} aria-invalid={Boolean(errors.quantity)} aria-describedby="stock-qty-error" onChange={(e) => setQuantity(e.target.value)} />
-            <FieldError id="stock-qty-error" message={errors.quantity} />
-          </label>
-          <label className={styles.field}>
-            <span>Reference (optional, unique)</span>
-            <input value={reference} onChange={(e) => setReference(e.target.value)} placeholder="e.g. PO-2026-118" />
-          </label>
-          <div className={`${styles.actionsRow} ${styles.fullWidth}`}>
-            <button type="submit" className={styles.buttonPrimary} disabled={ctx.busy}>
-              {ctx.busy ? "Recording…" : mode === "receive" ? "Receive stock" : mode === "issue" ? "Issue stock" : "Transfer stock"}
-            </button>
-          </div>
-        </form>
-      </section>
-      <aside className={styles.inspector} aria-label="Selected holding">
-        {source ? (
-          <section className={styles.card}>
-            <div className={styles.cardHeader}><h2>{source.resourceName}</h2></div>
-            <div style={{ display: "grid", gap: 12, padding: "4px 16px 16px" }}>
-              <p style={{ margin: 0, fontSize: 12.5, color: "var(--rc-text-muted)" }}>Holding #{source.inventoryId} at {source.holderName}</p>
-              <QuantityFacts row={source} />
-              {mode === "transfer" && destination ? (
-                <p style={{ margin: 0, fontSize: 12.5 }}>Destination #{destination.inventoryId} at {destination.holderName} currently has {formatQuantity(destination.quantityOnHand, destination.unitOfMeasure)} on hand.</p>
-              ) : null}
-              <MovementHistory ctx={ctx} row={source} />
-            </div>
-          </section>
         ) : (
-          <section className={styles.card}>
-            <div className={styles.emptyState}><p>Choose a holding to see its quantities and history.</p></div>
-          </section>
-        )}
-      </aside>
-    </div>
+          <p style={{ margin: 0, fontSize: 12.5 }}>No other holder has {row.resourceName}. Add a holding for it first.</p>
+        )
+      ) : null}
+      <div style={{ display: "flex", gap: 8, alignItems: "flex-end", flexWrap: "wrap" }}>
+        <label className={styles.field} style={{ flex: "1 1 120px" }}>
+          <span>Quantity ({unit}){max !== null ? ` · up to ${max}` : ""}</span>
+          <input type="number" min={0.01} step="any" inputMode="decimal" value={quantity} onChange={(e) => { setQuantity(e.target.value); setError(null); }} placeholder="e.g. 10" aria-invalid={Boolean(error)} />
+        </label>
+        {[10, 50, 100].map((n) => (
+          <button key={n} type="button" className={styles.buttonSecondary} onClick={() => { setQuantity(String(n)); setError(null); }} disabled={max !== null && n > max}>{n}</button>
+        ))}
+        <button type="submit" className={styles.buttonPrimary} disabled={ctx.busy}>
+          {ctx.busy ? "Saving…" : `${MODE_COPY[mode].verb}${quantity && qty > 0 ? ` ${qty} ${unit}` : ""}`}
+        </button>
+      </div>
+      {error ? <p role="alert" style={{ margin: 0, fontSize: 12, color: "var(--rc-danger-bright)" }}>{error}</p> : null}
+    </form>
   );
 }

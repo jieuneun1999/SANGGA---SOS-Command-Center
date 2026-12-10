@@ -12,6 +12,7 @@ import type { OperationalEventInput } from '../realtime/realtime.contract.js';
 import { CommittedEventPublisher } from '../realtime/realtime-publisher.js';
 import { RESOURCES_REPOSITORY } from './resources.types.js';
 import type {
+  LoadTeamSupplyInput,
   InventoryDetail,
   InventoryItem,
   InventoryQuery,
@@ -126,6 +127,20 @@ export class ResourcesService {
           result,
           correlationId,
         ),
+    );
+  }
+
+  loadTeamAndReserve(
+    input: LoadTeamSupplyInput,
+    actor: AuthenticatedActor,
+  ): Promise<ResourceAllocation> {
+    return this.runCommand(
+      'load-team-and-reserve',
+      actor,
+      (connection, correlationId) =>
+        this.repository.loadTeamAndReserve(connection, input, actor.userId, correlationId),
+      (result, correlationId) =>
+        this.publishAllocationEvents('reserve-for-dispatch', result, correlationId),
     );
   }
 
