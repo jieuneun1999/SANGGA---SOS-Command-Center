@@ -240,8 +240,8 @@ describe("map legend modes", () => {
     expect(markup).toContain("Report category icon");
     expect(markup).not.toContain("Active incident");
     expect(markup).toContain('aria-label="Map controls"');
-    expect(markup).toContain('aria-label="Switch to perspective view"');
-    expect(markup).toContain('aria-pressed="false"');
+    expect(markup).toContain('aria-label="Switch to 2D view"');
+    expect(markup).toContain('aria-pressed="true"');
   });
 
   it("removes full-map chrome from incident previews and keeps the preview named", () => {
@@ -252,7 +252,8 @@ describe("map legend modes", () => {
     expect(markup).toContain("Interactive incident location map preview");
     expect(markup).not.toContain("Map controls");
     expect(markup).not.toContain("Selected report");
-    expect(markup).not.toContain("Switch to perspective view");
+    expect(markup).not.toContain("Switch to 2D view");
+    expect(markup).not.toContain("Switch to 3D view");
   });
 
   it("uses a facility-only legend when requested", () => {

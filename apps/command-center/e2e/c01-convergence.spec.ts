@@ -203,8 +203,8 @@ test("C01 preserves real-map interactions and fits the review viewports", async 
   await expect(camera).toHaveAttribute("data-camera-latitude", "14.650900");
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.getByRole("button", { name: "Switch to perspective view", exact: true }).click();
-  await expect(camera).toHaveAttribute("data-camera-pitch", "30.00");
+  await page.getByRole("button", { name: "Switch to 3D view", exact: true }).click();
+  await expect(camera).toHaveAttribute("data-camera-pitch", "52.00");
   await expect(camera).toHaveAttribute("data-camera-bearing", "0.00");
   await expect(idleMap).toBeVisible();
   const out = process.env.RESQCITY_C01_EVIDENCE_DIR ?? testInfo.outputPath("c01-convergence");
@@ -212,7 +212,7 @@ test("C01 preserves real-map interactions and fits the review viewports", async 
   await page.screenshot({ path: path.join(out, "perspective-1920x1080.png"), fullPage: true });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(camera).toHaveAttribute("data-camera-pitch", "0.00");
-  await expect(page.getByRole("button", { name: "Switch to perspective view", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Switch to 3D view", exact: true })).toBeDisabled();
   await expect(page.locator('[data-map-mode="2d"]')).toBeVisible();
   await page.screenshot({ path: path.join(out, "focus-map-1920x1080.png"), fullPage: true });
   await page.getByRole("button", { name: "Show report panel", exact: true }).click();

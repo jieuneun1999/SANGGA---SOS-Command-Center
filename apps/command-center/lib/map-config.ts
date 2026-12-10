@@ -1,4 +1,4 @@
-import type { StyleSpecification } from "maplibre-gl";
+import type { FillExtrusionLayerSpecification, StyleSpecification } from "maplibre-gl";
 
 export const OPENFREEMAP_STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
 export const OPENFREEMAP_TILEJSON_URL = "https://tiles.openfreemap.org/planet";
@@ -241,21 +241,42 @@ export type MapCameraPolicy = {
 
 export type MapViewMode = "2d" | "perspective";
 
+/** Narrowest map (not window) that still gets the 3D tilt; below this it stays flat. */
+export const MIN_3D_MAP_WIDTH = 560;
+
 export function getMapCameraPolicy(options: {
   viewportWidth: number;
   viewMode?: MapViewMode;
   zoom: number;
   reducedMotion: boolean;
 }): MapCameraPolicy {
-  const isNarrowViewport = options.viewportWidth <= 760;
+  const isNarrowViewport = options.viewportWidth < MIN_3D_MAP_WIDTH;
   const supportsFocusedPitch = !isNarrowViewport && options.viewMode === "perspective";
 
   if (options.reducedMotion || !supportsFocusedPitch) {
     return { pitch: 0, transition: "jump", duration: 0 };
   }
 
-  return { pitch: 30, transition: "ease", duration: 280 };
+  return { pitch: 52, transition: "ease", duration: 700 };
 }
+
+export const BUILDING_EXTRUSION_LAYER_ID = "building-3d";
+
+/** Extruded OpenMapTiles buildings, shown only while the map is in 3D. */
+export const BUILDING_EXTRUSION_LAYER: FillExtrusionLayerSpecification = {
+  id: BUILDING_EXTRUSION_LAYER_ID,
+  type: "fill-extrusion",
+  source: "openmaptiles",
+  "source-layer": "building",
+  minzoom: 13,
+  layout: { visibility: "none" },
+  paint: {
+    "fill-extrusion-color": ["interpolate", ["linear"], ["coalesce", ["get", "render_height"], 6], 0, "#101a26", 40, "#16263a", 120, "#1d3550"],
+    "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13, 0, 14.5, ["coalesce", ["get", "render_height"], 6]],
+    "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+    "fill-extrusion-opacity": 0.82,
+  },
+};
 
 export function getMapConfig(
   styleUrl?: string,

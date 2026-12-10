@@ -28,8 +28,11 @@ import type {
 } from "../lib/operations-types";
 import { getHospitalStatusLabel } from "../lib/facilities-workspace-model";
 import {
+  BUILDING_EXTRUSION_LAYER,
+  BUILDING_EXTRUSION_LAYER_ID,
   getMapConfig,
   getMapCameraPolicy,
+  MIN_3D_MAP_WIDTH,
   OPENFREEMAP_ATTRIBUTION,
   type MapViewMode,
 } from "../lib/map-config";
@@ -374,9 +377,26 @@ export function getAlertMarkerPresentation(
   };
 }
 
+/** How long a freshly received SOS keeps its arrival treatment (drop-in, shockwave, NEW tag). */
+const ARRIVAL_WINDOW_MS = 8000;
+
+/** Stable per-report phase so neighbouring markers do not pulse in lockstep. */
+function pulsePhaseMs(id: string): number {
+  let hash = 2166136261;
+  for (let index = 0; index < id.length; index += 1) hash = Math.imul(hash ^ id.charCodeAt(index), 16777619);
+  hash = Math.imul(hash ^ (hash >>> 15), 2246822507);
+  return ((hash ^ (hash >>> 13)) >>> 0) % 3200;
+}
+
+function arrivalElapsed(arrivedAt: number | undefined, now: number): number | null {
+  if (arrivedAt === undefined) return null;
+  const elapsed = now - arrivedAt;
+  return elapsed < ARRIVAL_WINDOW_MS ? elapsed : null;
+}
+
 function createAlertMarker(
   alert: OperationsAlert,
-  isNew: boolean,
+  arrivalElapsedMs: number | null,
   reducedMotion: boolean,
   onSelectAlert: ((alertId: string) => void) | undefined,
   semantics: AlertMarkerSemantics,
@@ -389,7 +409,8 @@ function createAlertMarker(
     alert.status === "RECEIVED"
       ? styles.markerStatusReceived
       : styles.markerStatusVerified,
-    isNew && !reducedMotion ? styles.markerPulse : "",
+    alert.status === "RECEIVED" && !reducedMotion ? styles.markerAwaiting : "",
+    arrivalElapsedMs !== null && !reducedMotion ? styles.markerArrival : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -398,6 +419,19 @@ function createAlertMarker(
   element.title = presentation.title;
   if (!semantics.interactive) element.setAttribute("role", "img");
   appendMarkerText(element, emergencyLabel(alert.emergencyType));
+  element.style.setProperty("--pulse-offset", `-${pulsePhaseMs(alert.id)}ms`);
+  if (arrivalElapsedMs !== null && !reducedMotion) {
+    // A rebuild mid-arrival resumes the animation where it was instead of replaying it.
+    element.style.setProperty("--arrival-delay", `-${Math.round(arrivalElapsedMs)}ms`);
+    const shockwave = document.createElement("span");
+    shockwave.className = styles.markerShockwave;
+    shockwave.setAttribute("aria-hidden", "true");
+    const tag = document.createElement("span");
+    tag.className = styles.markerNewTag;
+    tag.setAttribute("aria-hidden", "true");
+    tag.textContent = "New SOS";
+    element.append(shockwave, tag);
+  }
   if (semantics.interactive && onSelectAlert) {
     const button = element as HTMLButtonElement;
     const activate = () => onSelectAlert(alert.id);
@@ -512,7 +546,11 @@ export default function MapView({
   const [mapReady, setMapReady] = useState(false);
   const [mapDetailLoading, setMapDetailLoading] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [viewMode, setViewMode] = useState<MapViewMode>("2d");
+  const [viewMode, setViewMode] = useState<MapViewMode>(
+    presentation === "full" && !facilityCategory ? "perspective" : "2d",
+  );
+  const viewModeRef = useRef(viewMode);
+  const arrivedAtRef = useRef<Map<string, number>>(new Map());
   const [mapWidth, setMapWidth] = useState(0);
   const focusRequestRef = useRef(focusRequest);
   const mapSurfaceClassName = [
@@ -688,8 +726,15 @@ export default function MapView({
         },
       });
     };
+    const addBuildingExtrusions = () => {
+      if (map.getLayer(BUILDING_EXTRUSION_LAYER_ID) || !map.getSource("openmaptiles")) return;
+      const firstLabelLayer = map.getStyle().layers.find((layer) => layer.type === "symbol")?.id;
+      map.addLayer(BUILDING_EXTRUSION_LAYER, firstLabelLayer);
+      map.setLayoutProperty(BUILDING_EXTRUSION_LAYER_ID, "visibility", viewModeRef.current === "perspective" ? "visible" : "none");
+    };
     const addMapOverlays = () => {
       addQuezonCityBoundary();
+      addBuildingExtrusions();
       if (!facilitySelectionRef.current) addOperationalRelationshipLayers();
     };
     const markReady = () => {
@@ -770,7 +815,11 @@ export default function MapView({
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
+    viewModeRef.current = viewMode;
     const policy = getMapCameraPolicy({ viewportWidth: mapWidth, zoom: map.getZoom(), viewMode, reducedMotion });
+    if (map.getLayer(BUILDING_EXTRUSION_LAYER_ID)) {
+      map.setLayoutProperty(BUILDING_EXTRUSION_LAYER_ID, "visibility", policy.pitch > 0 ? "visible" : "none");
+    }
     if (Math.abs(map.getPitch() - policy.pitch) < 0.1 && (viewMode !== "2d" || map.getBearing() === 0)) return;
     const camera = { pitch: policy.pitch, ...(viewMode === "2d" ? { bearing: 0 } : {}) };
     if (policy.transition === "jump") map.jumpTo(camera);
@@ -808,6 +857,9 @@ export default function MapView({
       }
     }
     const duplicateRanks = new Map<string, number>();
+    const now = performance.now();
+    const arrivedAt = arrivedAtRef.current;
+    for (const id of newAlertIds) if (!arrivedAt.has(id)) arrivedAt.set(id, now);
 
     for (const alert of facilityCategory ? [] : alerts) {
       const coordinates = getAlertCoordinates(alert);
@@ -818,7 +870,7 @@ export default function MapView({
       const marker = new Marker({
         element: createAlertMarker(
           alert,
-          newAlertIds.includes(alert.id) || alert.status === "RECEIVED",
+          arrivalElapsed(arrivedAt.get(alert.id), now),
           reducedMotion,
           onSelectAlert,
           markerSemantics,
@@ -1044,9 +1096,8 @@ export default function MapView({
                   center: config.center,
                   zoom: responsiveQcZoom(map.getContainer().clientWidth, config.zoom),
                   bearing: 0,
-                  pitch: 0,
+                  pitch: getMapCameraPolicy({ viewportWidth: mapWidth, zoom: config.zoom, viewMode, reducedMotion }).pitch,
                 };
-                setViewMode("2d");
                 if (config.camera.reducedMotion) {
                   map.jumpTo(camera);
                 } else {
@@ -1061,13 +1112,15 @@ export default function MapView({
           </button>
           <button
             type="button"
-            aria-label={viewMode === "2d" ? "Switch to perspective view" : "Return to 2D north-up view"}
+            aria-label={viewMode === "2d" ? "Switch to 3D view" : "Switch to 2D view"}
             aria-pressed={viewMode === "perspective"}
-            title={reducedMotion ? "Perspective is disabled with reduced motion" : mapWidth <= 760 ? "Perspective needs a wider map" : viewMode === "2d" ? "Perspective view · camera tilt only" : "Return to 2D north-up view"}
-            disabled={!mapReady || reducedMotion || mapWidth <= 760}
+            title={reducedMotion ? "3D is disabled with reduced motion" : mapWidth < MIN_3D_MAP_WIDTH ? "3D needs a wider map" : viewMode === "2d" ? "Switch to 3D view" : "Switch to 2D north-up view"}
+            disabled={!mapReady || reducedMotion || mapWidth < MIN_3D_MAP_WIDTH}
             onClick={() => setViewMode((mode) => mode === "2d" ? "perspective" : "2d")}
           >
-            <Cube size={17} weight="regular" aria-hidden="true" />
+            {viewMode === "2d"
+              ? <Cube size={17} weight="regular" aria-hidden="true" />
+              : <MapTrifold size={17} weight="regular" aria-hidden="true" />}
           </button>
         </div>
       )}
@@ -1089,6 +1142,7 @@ export default function MapView({
                 <summary>Map legend</summary>
                 <span><i className={styles.legendSelectedMarker} /> Selected report</span>
                 <span><i className={styles.legendReportMarker} /> Report category icon</span>
+                <span><i className={styles.legendAwaitingMarker} /> Awaiting acknowledgement</span>
                 <span><i className={styles.legendResponderMarker} /> Response asset</span>
                 {layers.evacuationCenters && <span><FacilitySymbol kind="evacuation-center" /> Evacuation center</span>}
                 {layers.hospitals && <span><FacilitySymbol kind="hospital" /> Hospital</span>}

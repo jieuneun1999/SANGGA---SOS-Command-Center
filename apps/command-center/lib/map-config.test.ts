@@ -84,10 +84,10 @@ describe("first-slice Quezon City map configuration", () => {
         zoom: 15,
         reducedMotion: false,
       }),
-    ).toEqual({ pitch: 30, transition: "ease", duration: 280 });
+    ).toEqual({ pitch: 52, transition: "ease", duration: 700 });
     expect(
       getMapCameraPolicy({
-        viewportWidth: 760,
+        viewportWidth: 559,
         viewMode: "perspective",
         zoom: 16,
         reducedMotion: false,
