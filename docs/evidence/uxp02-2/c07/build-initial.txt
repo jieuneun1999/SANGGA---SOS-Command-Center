@@ -1,0 +1,9 @@
+▲ Next.js 16.3.3 (webpack)
+✓ Running next.config.ts took 1793ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.4min
+  Running TypeScript ...
+components/history-record-inspector.tsx(4,57): error TS2305: Module '"../lib/history-workspace-model"' has no exported member 'formatHistoryTimestamp'.
+Failed to type check.
+

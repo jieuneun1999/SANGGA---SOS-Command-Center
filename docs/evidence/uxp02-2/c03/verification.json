@@ -1,0 +1,207 @@
+{
+  "date": "2026-10-27",
+  "timeZone": "Asia/Manila",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "uncommitted": true,
+  "readiness": "DEMO_READY_WITH_MOCKS",
+  "ownerVisualAcceptance": "PENDING",
+  "lifecycle": "M6_M8_ACTIVE_WIP_VALIDATION",
+  "specificationSelfReview": "PASS_WITH_DOCUMENTED_LIMITS",
+  "engineeringSelfReview": "PASS_WITH_DOCUMENTED_LIMITS",
+  "independentReview": false,
+  "sourceReceipt": {
+    "path": "source-verification.json",
+    "sha256": "e28ee0cce24001ff765093f6581b946932490859b50a369c2d01cfa9f196ef7b"
+  },
+  "checks": {
+    "units": {
+      "passed": 113,
+      "files": 19,
+      "log": "unit-tests.log",
+      "exitCode": 0
+    },
+    "fullLint": {
+      "status": "PASS",
+      "observedExitCode": 0,
+      "originalLog": "tmp/uxp22/c03-lint-final.log"
+    },
+    "finalDriverLint": {
+      "status": "PASS",
+      "observedExitCode": 0,
+      "originalLog": "tmp/uxp22/c03-driver-lint.log"
+    },
+    "standaloneTypeScript": {
+      "status": "PASS",
+      "observedExitCode": 0,
+      "originalLog": "tmp/uxp22/c03-typecheck-final.log"
+    },
+    "productionBuild": {
+      "status": "PASS",
+      "observedExitCode": 0,
+      "log": "production-build.log"
+    },
+    "combinedBrowser": {
+      "passed": 24,
+      "skipped": 5,
+      "failed": 1,
+      "log": "browser-combined.log",
+      "failure": "Driver matched both hidden Overview and visible Reports empty messages"
+    },
+    "correctedC03Browser": {
+      "passed": 9,
+      "failed": 0,
+      "log": "browser-c03-confirmed.log",
+      "productionUiChangedAfterCombinedRun": false
+    },
+    "c01AndC02Regression": "PASS_ON_SAME_PRODUCTION_BUILD",
+    "routeRegression": "PASS_ON_SAME_PRODUCTION_BUILD",
+    "axeViolations": [],
+    "stableFourTabHeader": [
+      {
+        "tab": "Overview",
+        "header": {
+          "x": 719.796875,
+          "y": 76,
+          "width": 1184.203125,
+          "height": 118
+        }
+      },
+      {
+        "tab": "Timeline",
+        "header": {
+          "x": 719.796875,
+          "y": 76,
+          "width": 1184.203125,
+          "height": 118
+        }
+      },
+      {
+        "tab": "Units",
+        "header": {
+          "x": 719.796875,
+          "y": 76,
+          "width": 1184.203125,
+          "height": 118
+        }
+      },
+      {
+        "tab": "Reports",
+        "header": {
+          "x": 719.796875,
+          "y": 76,
+          "width": 1184.203125,
+          "height": 118
+        }
+      }
+    ],
+    "retainedMapCanvas": true,
+    "cliDetector": {
+      "status": "PASS",
+      "findings": [],
+      "observedExitCode": 0
+    },
+    "whitespace": "PASS",
+    "protectedSource": "PASS",
+    "liveReadonly": {
+      "Endpoint": "http://localhost:3000/api/incidents",
+      "Status": 401,
+      "CredentialsSupplied": false
+    }
+  },
+  "evidenceProvenance": "Actual running Next/Edge screenshots; all populated captures use isolated synthetic incident contracts; no native or live protected screenshot claim",
+  "screenshotHashes": [
+    {
+      "path": "final/c03-action-conflict.png",
+      "sha256": "013b97736afcb498c9a33c53e8b7f4edc4bcbaf2b402b1fdaa69600aeced5ea7"
+    },
+    {
+      "path": "final/c03-auth-required.png",
+      "sha256": "37833856de286f54b72e17fdaac7de49b5d9d282af436e0253f43104f9bd8df2"
+    },
+    {
+      "path": "final/c03-controls-1024x768.png",
+      "sha256": "a5346d69bb8f57d710f689dd60285b091926d18f215d9bc19e13ae6c8749b0b0"
+    },
+    {
+      "path": "final/c03-controls-1440x900.png",
+      "sha256": "6fbbc0496464e85e7f0aa51cddc9284b40eabe45f492dbf5bef9c172ed7cae50"
+    },
+    {
+      "path": "final/c03-controls-1680x945.png",
+      "sha256": "257bb10f3efcfdd44b269b41dfbbc57cddca1bae3b44c95ae24097a6b14a6ae8"
+    },
+    {
+      "path": "final/c03-detail-error.png",
+      "sha256": "ecad8ac7a1cc7cc1a0e6684f351c4427ba8a220272e7a3e457abd16e3b90fd06"
+    },
+    {
+      "path": "final/c03-detail-loading.png",
+      "sha256": "4664cf1f27454060ff77afa72f627c688c303dbdaaece87bf92a953ddfc7d778"
+    },
+    {
+      "path": "final/c03-empty-register.png",
+      "sha256": "2fe751941fcfb9ee9fe37ffde06ca8f26840a809f36742b4b3a0c54ca1db51d2"
+    },
+    {
+      "path": "final/c03-no-linked-reports.png",
+      "sha256": "6b19f8370b72f0f807291f66107169c115f2c7ab31629f7d2c68776aeffdd0cf"
+    },
+    {
+      "path": "final/c03-no-location.png",
+      "sha256": "871560f0d89a17979f335af04128e7ca25540c3a8dd8e156fb1832738e10b315"
+    },
+    {
+      "path": "final/c03-no-units.png",
+      "sha256": "8537198374c028a0f892c7daf162e0660141254ea9b29b3e0c568acc9c32ae80"
+    },
+    {
+      "path": "final/c03-overview-1024x768.png",
+      "sha256": "e6ee10c9b1f775d1b1060757b274f40071fcc98a1fecb097442d96aee5659d89"
+    },
+    {
+      "path": "final/c03-overview-1440x900.png",
+      "sha256": "5f06834066b704b5dfc704f56f20f48638c8c30574ea598192a340226b81a53f"
+    },
+    {
+      "path": "final/c03-overview-1680x945.png",
+      "sha256": "ae46e1be6690353e1417dbbc6b912454eb8d9edf6be1c5d74cbf735599a835a0"
+    },
+    {
+      "path": "final/c03-overview-1920x1080.png",
+      "sha256": "853340a2f60f4dc142378002889b2006b8d362cf1dc98aba1d5d8af47f43e3ee"
+    },
+    {
+      "path": "final/c03-reports-1920x1080.png",
+      "sha256": "6e3f6a11e698ff013912062d42a41a915372b54e47ba4e7efaa662f820155bae"
+    },
+    {
+      "path": "final/c03-snapshot-unavailable.png",
+      "sha256": "e74e7a6e9fe6b7467151b7d4740a0c8fffd650081d7864d3df0584cad9787166"
+    },
+    {
+      "path": "final/c03-timeline-1920x1080.png",
+      "sha256": "6cf31330ba5852eac4f86fffc8a93dbd9629a819f157ec5879f0d1242d0000ec"
+    },
+    {
+      "path": "final/c03-units-1920x1080.png",
+      "sha256": "4b3895dfa1f3b7e57cf3c68ddeb39af80377ea55a9319b8fbdd4bcd6951e2459"
+    }
+  ],
+  "actualBackendMutations": 0,
+  "actualCredentialsUsed": false,
+  "goldenChanges": false,
+  "newDependencies": false,
+  "protectedLiveIncidentInspection": "BLOCKED_NO_EXISTING_AUTHENTICATED_DRIVER_SESSION",
+  "liveStatusPriorityWrites": "NOT_RUN",
+  "limits": [
+    "Owner visual acceptance pending",
+    "No exact pixel parity",
+    "Single-context review",
+    "Broader assistive-technology/zoom/device acceptance open",
+    "Historical goldens not regenerated",
+    "M6-M8 release reconciliation remains open"
+  ],
+  "preview": "http://127.0.0.1:3100/incidents",
+  "nextPhaseStarted": false
+}

@@ -1,0 +1,16 @@
+
+Running 9 tests using 1 worker
+
+(node:308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [live-operations-1920] › e2e\sangga-login.spec.ts:16:5 › SANGGA settled login keeps one wordmark-aligned text column at five sizes (34.8s)
+  ok 2 [live-operations-1920] › e2e\sangga-login.spec.ts:116:5 › SANGGA icon assembles the centered wordmark then settles into its final position (29.9s)
+  ok 3 [live-operations-1920] › e2e\sangga-login.spec.ts:208:5 › SANGGA intro supports Enter, pointer, Escape and preference changes (19.3s)
+  ok 4 [live-operations-1920] › e2e\sangga-login.spec.ts:231:5 › SANGGA retains validation, error/loading states, login session and sign-out (11.8s)
+  ok 5 [live-operations-1920] › e2e\sangga-login.spec.ts:296:5 › SANGGA is the default entry on direct workspace links and bypasses motion on narrow screens (1.5s)
+  ok 6 [live-operations-1920] › e2e\workspace-motion.spec.ts:6:5 › signed-in reload replays SANGGA without showing a login form or losing the route (14.0s)
+  ok 7 [live-operations-1920] › e2e\workspace-motion.spec.ts:41:5 › workspace changes exit and enter, rapid choices settle, and Back and reduced motion work (7.1s)
+  ok 8 [live-operations-1920] › e2e\workspace-motion.spec.ts:85:5 › navy atmosphere moves behind crisp content and supports pause and reduced motion (12.2s)
+  ok 9 [live-operations-1920] › e2e\workspace-motion.spec.ts:121:5 › Live Operations skeleton follows the actual snapshot request (4.2s)
+
+  9 passed (2.4m)

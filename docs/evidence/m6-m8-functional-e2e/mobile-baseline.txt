@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/mobile
+
+
+ Test Files  12 passed (12)
+      Tests  81 passed (81)
+   Start at  05:56:51
+   Duration  40.24s (transform 11.73s, setup 0ms, import 19.55s, tests 4.81s, environment 2ms)
+

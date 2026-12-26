@@ -1,0 +1,27 @@
+
+ RUN  v4.1.11 C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/api
+
+ ❯ src/app.controller.spec.ts (2 tests | 1 failed) 16482ms
+       × should return "Hello World!" 16474ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app.controller.spec.ts > AppController > root > should return "Hello World!"
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/app.controller.spec.ts:8:3
+      6|   let appController: AppController;
+      7|
+      8|   beforeEach(async () => {
+       |   ^
+      9|     const app: TestingModule = await Test.createTestingModule({
+     10|       controllers: [AppController],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 33 passed (34)
+      Tests  1 failed | 161 passed (162)
+   Start at  06:12:22
+   Duration  85.44s (transform 7.41s, setup 0ms, import 54.46s, tests 17.93s, environment 5ms)
+

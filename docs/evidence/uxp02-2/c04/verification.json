@@ -1,0 +1,152 @@
+{
+  "recordedAt": "2026-10-27T16:46:50.432344+00:00",
+  "status": "READY_FOR_OWNER_REVIEW",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "canonicalLifecycle": "M6_M8_ACTIVE_WIP_VALIDATION",
+  "sourceSnapshot": "exercised-source.json",
+  "review": "DEGRADED single-context",
+  "checks": [
+    {
+      "endedAt": "2026-10-27T16:39:34.9431188Z",
+      "startedAt": "2026-10-27T16:39:23.9420163Z",
+      "exitCode": 0,
+      "name": "typecheck",
+      "log": "logs/c04-typecheck-final-source.log"
+    },
+    {
+      "endedAt": "2026-10-27T16:39:47.6324120Z",
+      "startedAt": "2026-10-27T16:39:34.9440248Z",
+      "exitCode": 0,
+      "name": "lint",
+      "log": "logs/c04-lint-final-source.log"
+    },
+    {
+      "endedAt": "2026-10-27T16:40:06.5318383Z",
+      "startedAt": "2026-10-27T16:39:47.6324538Z",
+      "exitCode": 0,
+      "name": "unit",
+      "log": "logs/c04-unit-final-source.log"
+    },
+    {
+      "name": "Next production build",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "node node_modules/next/dist/bin/next build --webpack",
+      "cwd": "apps/command-center",
+      "log": "logs/c04-build-final-source.log"
+    },
+    {
+      "name": "C04/C02 exact-source browser checks",
+      "status": "PASS",
+      "exitCode": 0,
+      "passed": 14,
+      "command": "node node_modules/@playwright/test/cli.js test --config ../../docs/evidence/uxp02-2/c01/playwright.review.config.ts c04-convergence c02-convergence --grep-invert \"capture baseline\" --trace off",
+      "cwd": "apps/command-center",
+      "log": "logs/c04-browser-final-source.log"
+    },
+    {
+      "name": "Preceding broader regression",
+      "status": "PARTIAL_THEN_SCOPED_RECHECK",
+      "passed": 39,
+      "failed": 2,
+      "configuredSkipped": 5,
+      "log": "logs/c04-browser-verified.log",
+      "resolution": "C02 old background-owner assertion repaired without changing three-gradient assertion; C04 compact-height defect repaired. Both rechecked in final 14 checks. Unchanged C01/C03, route and motion sources retain their observed passes."
+    }
+  ],
+  "unitResults": {
+    "files": 19,
+    "tests": 113,
+    "passed": 113
+  },
+  "accessibility": {
+    "status": "PASS_SCOPED",
+    "C04AxeViolations": 0,
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1680,
+        945
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1024,
+        768
+      ]
+    ],
+    "fullCertification": "NOT_CLAIMED"
+  },
+  "runtime": {
+    "browser": "installed Microsoft Edge via existing Playwright runner",
+    "preview": "http://127.0.0.1:3100/dispatches",
+    "httpStatus": 200,
+    "leftRunning": true,
+    "directBrowserConnector": "BLOCKED by Work setting",
+    "realDispatchWrites": 0
+  },
+  "constraints": [
+    "No exact 1:1 claim; actual records/fields and restrained atmosphere differ intentionally",
+    "No live Oracle dispatch progress or approval acceptance from fixture checks",
+    "Five configured browser checks remain skipped",
+    "Legacy screenshot golden drift remains historical; no thresholds/baselines regenerated",
+    "No C05-specific redesign, Mobile, API/Oracle, dependency, login or map-source change",
+    "No commit/push/merge/deployment"
+  ],
+  "productAndTestFiles": [
+    {
+      "path": "apps/command-center/components/dispatches-workspace.tsx",
+      "sha256": "6bb5cb96fddaede392a7a6242c76b9d5f6632ffb467bf178f1ca9d47278eecda"
+    },
+    {
+      "path": "apps/command-center/components/dispatch-detail-sections.tsx",
+      "sha256": "34737bc47851de3c939e325b6357fa7ec0acbc0eb5068ad68c66af0eb0e69361"
+    },
+    {
+      "path": "apps/command-center/components/dispatches-workspace.module.css",
+      "sha256": "2016aca4098780e289e132602bb501aaadf12866d319481e80a30abb8be88e11"
+    },
+    {
+      "path": "apps/command-center/components/app-shell.tsx",
+      "sha256": "a878df4646039ea28b75c2ab7596c432ddbd4f2d01fb6dbb5d7f9e89f8762533"
+    },
+    {
+      "path": "apps/command-center/components/command-shell.module.css",
+      "sha256": "59c9ca213e534ce67233132e6960605b07afa100c781aba217d174643650c89a"
+    },
+    {
+      "path": "apps/command-center/components/live-operations.module.css",
+      "sha256": "239c6c4740b83e47590150d0b97084deaef1c32932ba1bbc4fa387f843df7d87"
+    },
+    {
+      "path": "apps/command-center/components/operator-overview.module.css",
+      "sha256": "a4541d8d814db72c9068d8d657107f4c1636327f18bb16e2d2dd8a32e2edcc50"
+    },
+    {
+      "path": "apps/command-center/components/incidents-workspace.module.css",
+      "sha256": "9c801be906f4fc74e25fa195f265ac4c022c53247b735afb2cf2ebc7558837f1"
+    },
+    {
+      "path": "apps/command-center/app/page.module.css",
+      "sha256": "9e0ca3d5cf40d3f9df30c0cbaf1c7808ad52a199c054a494cbd3c19c83505218"
+    },
+    {
+      "path": "apps/command-center/e2e/c04-fixture.ts",
+      "sha256": "4e9786e3fd8d3c559b64303ac8b87af8e66707eba659214aa74c783241b6c9c0"
+    },
+    {
+      "path": "apps/command-center/e2e/c04-convergence.spec.ts",
+      "sha256": "09fb0ee3f1a321656636ee209f90e4991c71c7ec15b8e361ef703b95462b0e07"
+    },
+    {
+      "path": "apps/command-center/e2e/c02-convergence.spec.ts",
+      "sha256": "da072caa6dd59aa9f2c7a07584393bdbaf08c85bd7601f24b2e4a29ed7528245"
+    }
+  ]
+}

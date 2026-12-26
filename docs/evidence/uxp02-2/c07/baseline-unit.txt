@@ -1,0 +1,7 @@
+
+ RUN  v4.1.11 C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center
+
+ ❯ lib/operations-state.test.ts (8 tests | 1 failed) 10030ms
+     × uses operational incidents and dispatches for authenticated metrics 9981ms
+ ❯ lib/resources-workspace-model.test.ts (9 tests | 1 failed) 6182ms
+     × keeps category selection isolated and falls back after filtering or refresh 6154ms

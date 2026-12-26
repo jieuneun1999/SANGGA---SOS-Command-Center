@@ -1,0 +1,53 @@
+
+Session altered.
+
+
+DB_NAME
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PDB
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+FREEPDB1
+
+
+1 row selected.
+
+
+   VERSION MIGRATION_NAME
+---------- --------------------------------------------------------------------------------------------------------------------------------
+	 1 M1_ORACLE_FOUNDATION
+	 2 M2_OPERATIONAL_LOGIC_AND_SEED
+	 3 M6_M8_OPERATIONAL_CORE
+
+3 rows selected.
+
+
+STATUS	   OBJECTS
+------- ----------
+VALID	       372
+
+1 row selected.
+
+
+INDEX_NAME															 STATUS   DOMIDX_STATU DOMIDX
+-------------------------------------------------------------------------------------------------------------------------------- -------- ------------ ------
+RQC_M7_BOUNDARY_GEOMETRY_SX													 VALID	  VALID        VALID
+RQC_M7_EVC_LOCATION_SX														 VALID	  VALID        VALID
+RQC_M7_EVIDENCE_LOCATION_SX													 VALID	  VALID        VALID
+RQC_M7_HOSPITALS_LOCATION_SX													 VALID	  VALID        VALID
+RQC_M7_INCIDENTS_LOCATION_SX													 VALID	  VALID        VALID
+RQC_M7_PUBS_LOCATION_SX 													 VALID	  VALID        VALID
+RQC_M7_SOS_LOCATION_SX														 VALID	  VALID        VALID
+RQC_M7_TEAMS_LOCATION_SX													 VALID	  VALID        VALID
+
+8 rows selected.
+
+
+ENTITY	     ROW_COUNT
+----------- ----------
+SOS_REPORTS	    96
+INCIDENTS	    25
+DISPATCHES	    15
+
+3 rows selected.
+

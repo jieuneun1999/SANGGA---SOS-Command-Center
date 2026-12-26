@@ -1,0 +1,652 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity-uxp02-1\\apps\\command-center\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/c01-convergence.spec.ts",
+      "e2e/c03-convergence.spec.ts",
+      "e2e/c06-convergence.spec.ts",
+      "--grep",
+      "C01|C06|C03 operational snapshot outage",
+      "--config",
+      "../../docs/evidence/uxp02-2/c01/playwright.review.config.ts",
+      "--trace",
+      "off",
+      "--reporter",
+      "list,json",
+      "--output",
+      "../../tmp/uxp22/c06-repair-confirmation-results"
+    ],
+    "configFile": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity-uxp02-1\\docs\\evidence\\uxp02-2\\c01\\playwright.review.config.ts",
+    "rootDir": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/tmp/uxp22/c06-repair-confirmation-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "live-operations-1920",
+        "name": "live-operations-1920",
+        "testDir": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "c01-convergence.spec.ts",
+      "file": "c01-convergence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "C01 keeps fast pans interactive while new geographic tiles arrive",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 39635,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:24:48.012Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "113e6f4dc690a5059096-eaa1419ee3e114fb859c",
+          "file": "c01-convergence.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "C01 reveals the initial map only after tiles and layout have settled",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14653,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:25:31.130Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "initial-map-readiness",
+                      "contentType": "application/json",
+                      "body": "eyJmaXJzdFJldmVhbElkbGUiOiJ0cnVlIn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "113e6f4dc690a5059096-6f41abd1c9aff6bd5f54",
+          "file": "c01-convergence.spec.ts",
+          "line": 41,
+          "column": 5
+        },
+        {
+          "title": "C01 markers stay anchored while dragging with motion enabled",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 66603,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:25:45.973Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marker-anchor-measurement",
+                      "contentType": "application/json",
+                      "body": "ewogICJzYW1wbGVzIjogMTEzNjAsCiAgInBvc2l0aW9ucyI6IDEyOCwKICAibWF4RXJyb3JQeCI6IDAuMjk4Mzk5MDYxNjYwNzQxMQp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "113e6f4dc690a5059096-dd118f6b29926895296f",
+          "file": "c01-convergence.spec.ts",
+          "line": 93,
+          "column": 5
+        },
+        {
+          "title": "C01 preserves real-map interactions and fits the review viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 88164,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:26:52.594Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "113e6f4dc690a5059096-8c6f0f01450445063d50",
+          "file": "c01-convergence.spec.ts",
+          "line": 162,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "c03-convergence.spec.ts",
+      "file": "c03-convergence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "C03 operational snapshot outage can recover without invented records",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2571,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:28:20.818Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "adbf20c3e34c5132f2c4-299a9792ae69edfe9659",
+          "file": "c03-convergence.spec.ts",
+          "line": 156,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "c06-convergence.spec.ts",
+      "file": "c06-convergence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "C06 historical baseline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Historical capture only",
+                  "location": {
+                    "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity-uxp02-1\\apps\\command-center\\e2e\\c06-convergence.spec.ts",
+                    "line": 19,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 302,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:28:23.432Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Historical capture only",
+                      "location": {
+                        "file": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity-uxp02-1\\apps\\command-center\\e2e\\c06-convergence.spec.ts",
+                        "line": 19,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e5865b9ee197a5160625-fdb2cc1d40aff23e8218",
+          "file": "c06-convergence.spec.ts",
+          "line": 18,
+          "column": 5
+        },
+        {
+          "title": "C06 two categories fit the reference composition and remain accessible at four sizes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 47749,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:28:23.769Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e5865b9ee197a5160625-103d732e1f86b5e0156b",
+          "file": "c06-convergence.spec.ts",
+          "line": 40,
+          "column": 5
+        },
+        {
+          "title": "C06 list and keyboard marker selection share identity without recreating the map",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15389,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:29:11.536Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e5865b9ee197a5160625-835ad0c4e4892533866a",
+          "file": "c06-convergence.spec.ts",
+          "line": 77,
+          "column": 5
+        },
+        {
+          "title": "C06 search reconciles the list, marker and inspector with truthful missing geometry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9128,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:29:26.991Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e5865b9ee197a5160625-a69b9cbdcee192189aab",
+          "file": "c06-convergence.spec.ts",
+          "line": 107,
+          "column": 5
+        },
+        {
+          "title": "C06 refresh preserves valid selection and reconciles removed category records",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15302,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:29:36.138Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e5865b9ee197a5160625-483c1b7250c9fe938101",
+          "file": "c06-convergence.spec.ts",
+          "line": 127,
+          "column": 5
+        },
+        {
+          "title": "C06 authoritative capacity includes zeros, unavailable and synthetic values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21375,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:29:51.463Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e5865b9ee197a5160625-9d4a7fb98914f800f63b",
+          "file": "c06-convergence.spec.ts",
+          "line": 138,
+          "column": 5
+        },
+        {
+          "title": "C06 empty categories and snapshot loading/failure recover honestly",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5656,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:30:12.963Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e5865b9ee197a5160625-d0874aae204e951e4b50",
+          "file": "c06-convergence.spec.ts",
+          "line": 150,
+          "column": 5
+        },
+        {
+          "title": "C01 optional facility overlays use the same passive symbols without changing SOS selection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5873,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:30:18.729Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e5865b9ee197a5160625-a58c59b78e4fb43d387e",
+          "file": "c06-convergence.spec.ts",
+          "line": 171,
+          "column": 5
+        },
+        {
+          "title": "C06 unavailable basemap leaves actual facility records usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:30:24.619Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e5865b9ee197a5160625-711b1ed4ab0bd3689341",
+          "file": "c06-convergence.spec.ts",
+          "line": 194,
+          "column": 5
+        },
+        {
+          "title": "C06 reviewed public facility snapshot preserves actual coordinates and limitations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22521,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T06:30:28.922Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e5865b9ee197a5160625-1bce0b1bfd7735d43d39",
+          "file": "c06-convergence.spec.ts",
+          "line": 205,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-28T06:24:46.772Z",
+    "duration": 366623.81,
+    "expected": 14,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

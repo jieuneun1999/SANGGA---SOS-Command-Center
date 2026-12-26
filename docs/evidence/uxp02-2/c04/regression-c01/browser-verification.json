@@ -1,0 +1,117 @@
+{
+  "synthetic": true,
+  "realTiles": true,
+  "mapFocusWidth": 1576,
+  "measurements": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "map": {
+        "x": 344,
+        "y": 60,
+        "width": 1256,
+        "height": 968
+      },
+      "queue": {
+        "x": 64,
+        "y": 60,
+        "width": 280,
+        "height": 1020
+      },
+      "inspector": {
+        "x": 1600,
+        "y": 60,
+        "width": 320,
+        "height": 1020
+      },
+      "overflow": false
+    },
+    {
+      "viewport": {
+        "width": 1680,
+        "height": 945
+      },
+      "map": {
+        "x": 344,
+        "y": 60,
+        "width": 1016,
+        "height": 833
+      },
+      "queue": {
+        "x": 64,
+        "y": 60,
+        "width": 280,
+        "height": 885
+      },
+      "inspector": {
+        "x": 1360,
+        "y": 60,
+        "width": 320,
+        "height": 885
+      },
+      "overflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "map": {
+        "x": 316,
+        "y": 60,
+        "width": 836,
+        "height": 788
+      },
+      "queue": {
+        "x": 64,
+        "y": 60,
+        "width": 252,
+        "height": 840
+      },
+      "inspector": {
+        "x": 1152,
+        "y": 60,
+        "width": 288,
+        "height": 840
+      },
+      "overflow": false
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "map": {
+        "x": 324,
+        "y": 60,
+        "width": 700,
+        "height": 656
+      },
+      "queue": {
+        "x": 64,
+        "y": 60,
+        "width": 260,
+        "height": 708
+      },
+      "inspector": {
+        "x": 64,
+        "y": 768,
+        "width": 960,
+        "height": 753.390625
+      },
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "writes": [],
+  "accessibility": {
+    "severeViolations": [],
+    "incomplete": [
+      "aria-prohibited-attr",
+      "color-contrast"
+    ]
+  }
+}

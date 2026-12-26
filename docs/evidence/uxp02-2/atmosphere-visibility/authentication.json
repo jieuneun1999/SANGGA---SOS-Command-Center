@@ -1,0 +1,12 @@
+{
+  "fixtureOnly": true,
+  "realCredentialsUsed": false,
+  "actualBackendWrites": 0,
+  "loginCalls": 3,
+  "emptyBlocked": true,
+  "invalid401": true,
+  "forbidden403": true,
+  "loading": true,
+  "sessionSurvivesReload": true,
+  "signOutClearsSession": true
+}

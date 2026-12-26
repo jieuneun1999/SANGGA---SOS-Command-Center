@@ -1,0 +1,307 @@
+{
+  "date": "2026-10-27",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "uncommitted": true,
+  "lifecycle": "M6_M8_ACTIVE_WIP_VALIDATION",
+  "ownerVisualAcceptance": "PENDING",
+  "entry": {
+    "signedOut": "Automatic SANGGA sign-in on existing workspace URLs",
+    "returningSession": "Restores current route without mounting login",
+    "signOut": "Returns to sign-in",
+    "oldAccessButtonRemoved": true,
+    "newRoute": false,
+    "backendAuthChanges": false
+  },
+  "motion": {
+    "durationMs": 2630,
+    "revealMs": 450,
+    "logoMoveMs": 800,
+    "fullLineSampleMs": 1650,
+    "moveBeginsMs": 1700,
+    "progressMeaning": "Decorative introduction only; no network percentage",
+    "skip": [
+      "Enter",
+      "Tab",
+      "Escape",
+      "pointer",
+      "Skip introduction",
+      "resize",
+      "motion preference change"
+    ],
+    "reducedMotion": "Immediate final state",
+    "narrow": "Immediate final state"
+  },
+  "branding": {
+    "header": "Same current SANGGA Command SVG as intro/login",
+    "metadata": "SANGGA Command | Quezon City",
+    "favicon": "/brand/sangga-mark.svg",
+    "originalArtworkClaim": false
+  },
+  "gates": {
+    "unit": {
+      "status": "PASS",
+      "tests": 111,
+      "files": 19
+    },
+    "lint": {
+      "status": "PASS",
+      "exit": 0
+    },
+    "typecheck": {
+      "status": "PASS",
+      "exit": 0
+    },
+    "build": {
+      "status": "PASS",
+      "exit": 0
+    },
+    "browser": {
+      "status": "PASS_WITH_CONFIGURED_SKIPS",
+      "passed": 21,
+      "skipped": 5
+    },
+    "axe": {
+      "status": "PASS",
+      "violations": 0
+    },
+    "whitespace": {
+      "status": "PASS",
+      "exit": 0
+    }
+  },
+  "evidenceProvenance": "Actual Edge fixture renders and ordinary-playback recording; controlled browser timeline samples; no generated mockup or native evidence",
+  "liveCredentialsUsed": false,
+  "liveOperationalWrites": 0,
+  "preservedInputs": [
+    {
+      "path": "apps/command-center/components/operator-overview.module.css",
+      "sha256": "4c5b527f7d648a8766c9fbcef197b4952c559dc46b09b8a4bbbc5b457a12a5be",
+      "matchesPrior": true
+    },
+    {
+      "path": "apps/command-center/components/map-view.module.css",
+      "sha256": "5f792d01aa43b7c1c18d6547386ce5bf6ef0663ffb7c632323ddb34ffe4ab38c",
+      "matchesPrior": true
+    },
+    {
+      "path": "apps/command-center/components/live-operations.module.css",
+      "sha256": "0334cd746843faa6902ec02e63ea0a5deb9a9fe3eaebd4b69543d8252049937e",
+      "matchesPrior": true
+    },
+    {
+      "path": "apps/command-center/app/globals.css",
+      "sha256": "dfcb48c9f4fe7bd78b4868ae391963d399b03a410007b08e9bd86db8875ea430",
+      "matchesPrior": true
+    },
+    {
+      "path": "apps/command-center/lib/operations-client.ts",
+      "sha256": "e215702933aa9ae690ffa2127b5e9b781ff63d7364a4deafd9487a05e489f9c4",
+      "matchesPrior": true
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "81728756cc3feb35f1cedfa97fafda4691f1dc4395325d9888d64a644325acdb",
+      "matchesPrior": true
+    },
+    {
+      "path": "apps/command-center/package.json",
+      "sha256": "87a5e6ffffd92d2d637e9c2f8f511313bd2f471eb5ce118f4ac5b7e7fc4f615d",
+      "matchesPrior": true
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "apps/command-center/components/operator-login-dialog.tsx",
+      "sha256": "ec522fe856a46482383b3fa9cf9695efbc33819ea5528656a29ef43409d748e2"
+    },
+    {
+      "path": "apps/command-center/components/operator-login.module.css",
+      "sha256": "21245a4038d847d2b02fa39aa79bd442ab6d6cf937cf0fd49f68891ffff4d1cd"
+    },
+    {
+      "path": "apps/command-center/components/app-shell.tsx",
+      "sha256": "dc5233c3ce3b6bddd3c6ffef1a462b6cd6aa5b1c819e1eb85faab94972ddfec0"
+    },
+    {
+      "path": "apps/command-center/components/operations-provider.tsx",
+      "sha256": "c55898ef252c59839a00d15e92c7ed4abc940ba3a40ef9c8b9849446862ca80d"
+    },
+    {
+      "path": "apps/command-center/components/top-status-bar.tsx",
+      "sha256": "5cfd86bfaad02ceac363a33ce4a6ac195bd98682744761469673495c737cc1bf"
+    },
+    {
+      "path": "apps/command-center/components/command-shell.module.css",
+      "sha256": "956d8f0429d44c1afc3db02039c8bba2173efdc84553178b070549605d93a1cb"
+    },
+    {
+      "path": "apps/command-center/app/layout.tsx",
+      "sha256": "49fc7c1214beef26e84a89de0d1a290c57ec6edc121cdbf11fc987c5e2dabf5d"
+    },
+    {
+      "path": "apps/command-center/lib/command-center-copy.ts",
+      "sha256": "32751fdcc34a04b95f774c33948ceacf200c0eece04482685bfa10ba18bbb60f"
+    },
+    {
+      "path": "apps/command-center/lib/command-center-copy.test.ts",
+      "sha256": "7356092e467d37cc75ac5b6bf1f86efa9ef4ae4e6e4e495784761d582ba45caf"
+    },
+    {
+      "path": "apps/command-center/lib/map-config.ts",
+      "sha256": "1b3985abe0af567c15011ceec59117a012743f29a2835c58699bf050ca786587"
+    },
+    {
+      "path": "apps/command-center/e2e/sangga-login.spec.ts",
+      "sha256": "f56b48687077a11896646882933c2c6cc2fbee73409ee17c9ca1eac3aedc5ec0"
+    },
+    {
+      "path": "apps/command-center/e2e/c02-convergence.spec.ts",
+      "sha256": "9268a8c0bc0333ec32eb0c40a0339c7175b46c06a6ff7f5a3965b092cf2fc071"
+    },
+    {
+      "path": "apps/command-center/public/brand/sangga-command.svg",
+      "sha256": "04848330e27403dc29faa085a679423c4d548dccd64f9dbf77472a34c36e6fc2"
+    },
+    {
+      "path": "apps/command-center/public/brand/sangga-mark.svg",
+      "sha256": "2f537cebe231f94f0bf95b457628dca2e837947c14074ca32cc01e24b47d7c7a"
+    },
+    {
+      "path": "apps/command-center/public/brand/SOURCE.md",
+      "sha256": "2feccc0e4e569f9ad00910d87d8fa60c0f48c47a3a7dead5d6e86dd8fa0cecb8"
+    },
+    {
+      "path": "state.md",
+      "sha256": "1d708fa634ba2b435c73f203753a0ed530c26e51d5463b73c563bb82637ad328"
+    },
+    {
+      "path": "implementation/UXP-02 implementation.md",
+      "sha256": "537462051ec060b58cb0a78f259f161f891fd30c6fe934e577f2f8265b85b54e"
+    },
+    {
+      "path": "docs/design/README.md",
+      "sha256": "11c5b867df6af416172c3bbca84a28ac7724c7b2db09155ee6153f0acace5b9a"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": "README.md",
+      "bytes": 6551,
+      "sha256": "ac0aceea45fd40c1dd7744ff88293be54e0605aa3feb3f026ad78c9743615179"
+    },
+    {
+      "path": "settled-1920x1080.png",
+      "bytes": 308304,
+      "sha256": "dc408a51b4d878c42004f9fdcf96d3718b1581a2db90e4fc03f1dc683b71008b"
+    },
+    {
+      "path": "settled-1680x945.png",
+      "bytes": 256449,
+      "sha256": "c26d1f5020603feef8503fe3c8d061c7973d300bd41abeddc61dae0f0b83af73"
+    },
+    {
+      "path": "settled-1440x900.png",
+      "bytes": 212275,
+      "sha256": "fd605db230b145955cf43e4f01e00fe19dbfce4bc85204e4422bb635a1be5c28"
+    },
+    {
+      "path": "settled-390x844.png",
+      "bytes": 94998,
+      "sha256": "027099b9f13fef8c6bd224a3e693c2b34bdb632ac2f5f28ced637fb39fc3cbe1"
+    },
+    {
+      "path": "narrow-form.png",
+      "bytes": 97296,
+      "sha256": "d7a0eada3c7ba90b51ee3dd5a2866969be6bf4d03b0cc8f92b64a202d74aceda"
+    },
+    {
+      "path": "intro-centered.png",
+      "bytes": 161617,
+      "sha256": "1b5900eb1732f4d0a136dc67534d2eeec1974be2135fe21ebbecc1ad15df3088"
+    },
+    {
+      "path": "intro-progress-full.png",
+      "bytes": 161607,
+      "sha256": "368b5683558d94e363256d81d5aa6b1053c5f7a250aeae9f970fe8084b1aba62"
+    },
+    {
+      "path": "intro-moving.png",
+      "bytes": 206982,
+      "sha256": "446c9b1cf25d629d1542c0219c20082f2040e291697370a659c85022d9059c8d"
+    },
+    {
+      "path": "intro-final.png",
+      "bytes": 308304,
+      "sha256": "dc408a51b4d878c42004f9fdcf96d3718b1581a2db90e4fc03f1dc683b71008b"
+    },
+    {
+      "path": "intro-recording.webm",
+      "bytes": 531738,
+      "sha256": "e03df2bd758ce917635462b2b871ed6dbbfdea1d8983c9b136522e4f278384b8"
+    },
+    {
+      "path": "dashboard-live-1920x1080.png",
+      "bytes": 1697654,
+      "sha256": "52d9345d4b5f9561ff1341252d5005c6e27c51822f39c1e9b4d74523d937a912"
+    },
+    {
+      "path": "dashboard-overview-1920x1080.png",
+      "bytes": 505707,
+      "sha256": "5f5b83d499fb126a3630e8a7e5852cdf81b5ee945ad501a78c7d869edc95cc04"
+    },
+    {
+      "path": "motion.json",
+      "bytes": 564,
+      "sha256": "bf447b628ce6a752802859b6bce3c57ba8895b917185f8bb749966c72cd93cc5"
+    },
+    {
+      "path": "layout-accessibility.json",
+      "bytes": 2343,
+      "sha256": "f12623101fdb02daae8e02921069e68192b3fdecdfc092355ebbdcb9aa8163cb"
+    },
+    {
+      "path": "authentication.json",
+      "bytes": 258,
+      "sha256": "3ddab61cd6baf160584df32bbf298b88e44f863c01da5319310492f1d4476ad0"
+    },
+    {
+      "path": "unit.log",
+      "bytes": 285,
+      "sha256": "af87ff384dc33ae8b9dfa75755abc15d739f18a5175159d907f2c185e774dc55"
+    },
+    {
+      "path": "lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build.log",
+      "bytes": 810,
+      "sha256": "ffc7af4d7003859cb6556b294f3cb20bc31d80529d62929f0dc623c7947f9739"
+    },
+    {
+      "path": "browser.log",
+      "bytes": 4683,
+      "sha256": "e2d52578860273b3b0d1c13c1cdff1ee5dcfa9cd0eab29e5219a9e402c66b15c"
+    }
+  ],
+  "git": {
+    "staged": [],
+    "committed": false,
+    "pushed": false,
+    "merged": false,
+    "deployed": false
+  },
+  "limitations": [
+    "Current lockup is the previously disclosed reconstruction, now reused at owner request",
+    "No FPS benchmark or broader manual accessibility certification",
+    "Only presentation entry policy changes; server authentication remains authoritative",
+    "Existing historical visual-baseline and M6-M8 acceptance gaps remain"
+  ]
+}

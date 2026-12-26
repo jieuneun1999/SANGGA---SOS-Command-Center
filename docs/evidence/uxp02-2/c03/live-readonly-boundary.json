@@ -1,0 +1,5 @@
+{
+  "Endpoint": "http://localhost:3000/api/incidents",
+  "Status": 401,
+  "CredentialsSupplied": false
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Response Teams",
+    "width": 1920,
+    "violations": [
+      "definition-list",
+      "dlitem",
+      "scrollable-region-focusable"
+    ]
+  },
+  {
+    "name": "Response Teams",
+    "width": 1680,
+    "violations": [
+      "definition-list",
+      "dlitem",
+      "scrollable-region-focusable"
+    ]
+  },
+  {
+    "name": "Response Teams",
+    "width": 1440,
+    "violations": [
+      "definition-list",
+      "dlitem",
+      "scrollable-region-focusable"
+    ]
+  },
+  {
+    "name": "Response Teams",
+    "width": 1024,
+    "violations": [
+      "definition-list",
+      "dlitem"
+    ]
+  },
+  {
+    "name": "Vehicles",
+    "width": 1920,
+    "violations": [
+      "definition-list",
+      "dlitem"
+    ]
+  },
+  {
+    "name": "Vehicles",
+    "width": 1680,
+    "violations": [
+      "definition-list",
+      "dlitem"
+    ]
+  },
+  {
+    "name": "Vehicles",
+    "width": 1440,
+    "violations": [
+      "definition-list",
+      "dlitem"
+    ]
+  },
+  {
+    "name": "Vehicles",
+    "width": 1024,
+    "violations": [
+      "definition-list",
+      "dlitem"
+    ]
+  },
+  {
+    "name": "Equipment & Supplies",
+    "width": 1920,
+    "violations": [
+      "definition-list",
+      "dlitem"
+    ]
+  },
+  {
+    "name": "Equipment & Supplies",
+    "width": 1680,
+    "violations": [
+      "definition-list",
+      "dlitem"
+    ]
+  },
+  {
+    "name": "Equipment & Supplies",
+    "width": 1440,
+    "violations": [
+      "definition-list",
+      "dlitem",
+      "scrollable-region-focusable"
+    ]
+  },
+  {
+    "name": "Equipment & Supplies",
+    "width": 1024,
+    "violations": [
+      "definition-list",
+      "dlitem"
+    ]
+  }
+]

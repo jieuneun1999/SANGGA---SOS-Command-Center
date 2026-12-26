@@ -1,0 +1,18 @@
+{
+  "controlledSamples": true,
+  "normalPlaybackRecordedSeparately": true,
+  "frames": [
+    {
+      "timeMs": 0,
+      "transform": "matrix(1, 0, 0, 1, -304.125, -99.7916)"
+    },
+    {
+      "timeMs": 8000,
+      "transform": "matrix(1.02, 0, 0, 1.02, 0, 7.12797)"
+    },
+    {
+      "timeMs": 16000,
+      "transform": "matrix(1.04, 0, 0, 1.04, 304.125, 114.048)"
+    }
+  ]
+}

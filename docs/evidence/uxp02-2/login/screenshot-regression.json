@@ -1,0 +1,22 @@
+{
+  "c02": [
+    {
+      "file": "overview-1920x1080.png",
+      "pngByteIdentical": true
+    },
+    {
+      "file": "overview-1680x945.png",
+      "pngByteIdentical": false
+    },
+    {
+      "file": "overview-1440x900.png",
+      "pngByteIdentical": false
+    },
+    {
+      "file": "overview-1024x768.png",
+      "pngByteIdentical": false
+    }
+  ],
+  "loginFinalMatchesSettledPngBytes": true,
+  "oldGoldensChanged": false
+}

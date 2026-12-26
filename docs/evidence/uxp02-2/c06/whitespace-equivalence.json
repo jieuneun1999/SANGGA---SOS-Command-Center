@@ -1,0 +1,8 @@
+{
+  "file": "components/facilities-workspace.tsx",
+  "beforeSha256": "6cd929beb174a0dcaa37b5556f1fc571fb7571b8d66cd429e140f0efd267ed6b",
+  "afterSha256": "6b0eafc4e881d12b8c71a48a83d07abe5b12f515b187db78bd91277b4bcdc806",
+  "emittedJavaScriptSha256": "38263e9083cf7951b8b8a8047aba16539e6268a6f405fadf1efd21a36a46f528",
+  "emittedJavaScriptIdentical": true,
+  "reason": "Remove a whitespace-only line left by the redundant capacity-copy removal."
+}

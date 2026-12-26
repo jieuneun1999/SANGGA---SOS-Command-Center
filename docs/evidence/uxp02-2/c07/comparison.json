@@ -1,0 +1,29 @@
+{
+  "reference": {
+    "path": "reference-owner-supplied.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "3460b886f23838504d68253434068c4529714f56600d9ef8578675a3dd38a41f"
+  },
+  "actual": {
+    "path": "final/incident-archive-1920.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "fixtureOnly": true
+  },
+  "comparison": "Uniformly downscaled side-by-side composition analysis. Screenshots remain untouched originals; no pixel parity or common dataset claim.",
+  "beforeFixture": "original E2E baseline",
+  "afterFixture": "C07 richer isolated synthetic register",
+  "explicitDeviations": [
+    "Four frozen labels replace generated tabs",
+    "No unsupported date/status/district querying, fake pagination or export",
+    "No unreturned closing operator, resource-movement history or raw-record button",
+    "Current shared shell and frozen restrained materials retained",
+    "Real returned fields and timeline lengths control inspector content and scroll",
+    "Compact read-only snapshot provenance retained"
+  ]
+}

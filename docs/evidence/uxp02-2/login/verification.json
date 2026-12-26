@@ -1,0 +1,306 @@
+{
+  "date": "2026-10-27",
+  "timezone": "Asia/Manila",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "uncommitted": true,
+  "lifecycle": "M6_M8_ACTIVE_WIP_VALIDATION",
+  "ownerVisualApproval": "PENDING",
+  "exactLogoAsset": "MISSING; explicitly labeled vector reconstruction",
+  "reference": {
+    "filename": "SANGGA Emergency Command Login.png",
+    "sha256": "cb46c3df44cc301647b53957c694045292e8e9ba54cbd6d540434dd3044dcc8a",
+    "copiedIntoProduct": false
+  },
+  "gates": {
+    "baselineUnit": {
+      "status": "PASS",
+      "tests": 111,
+      "files": 19
+    },
+    "unit": {
+      "status": "PASS",
+      "tests": 111,
+      "files": 19
+    },
+    "fullLint": {
+      "status": "PASS",
+      "exit": 0
+    },
+    "typecheck": {
+      "status": "PASS",
+      "exit": 0
+    },
+    "productionBuild": {
+      "status": "PASS",
+      "exit": 0,
+      "tool": "Next 16.3.3 webpack"
+    },
+    "combinedBrowser": {
+      "status": "PASS_WITH_CONFIGURED_SKIPS",
+      "passed": 20,
+      "skipped": 5,
+      "scope": "Before focused motion/contrast correction; unchanged C01/C02"
+    },
+    "focusedBrowser": {
+      "status": "PASS_WITH_CONFIGURED_SKIPS",
+      "passed": 9,
+      "skipped": 2,
+      "scope": "Corrected login, C02 and strict C01 geometry"
+    },
+    "exactFinalLoginBrowser": {
+      "status": "PASS",
+      "passed": 4,
+      "skipped": 0,
+      "scope": "After final nonvisual ref naming repair"
+    },
+    "axe": {
+      "status": "PASS",
+      "violations": 0,
+      "exclusions": 0,
+      "scope": "Login dialog"
+    },
+    "whitespace": {
+      "status": "PASS",
+      "exit": 0
+    }
+  },
+  "authentication": {
+    "testBoundary": "Isolated Playwright fixtures; no real credentials or live login",
+    "liveBackendWrites": 0,
+    "providerClientChanges": false
+  },
+  "motion": {
+    "technique": "One image element; measured viewport-center transform; Web Animations opacity/transform",
+    "durationMs": 1430,
+    "logoMoveMs": 600,
+    "backgroundAnimation": false,
+    "blur": false,
+    "newDependency": false,
+    "reducedMotion": "Immediate settled state",
+    "narrow": "Immediate settled state",
+    "skip": [
+      "Enter",
+      "Tab",
+      "pointer",
+      "Escape closes",
+      "resize",
+      "motion preference change"
+    ]
+  },
+  "screenshotProvenance": {
+    "images": "Actual Edge fixture renders; intro images use controlled browser timeline sampling",
+    "video": "Actual ordinary playback captured before a nonvisual ref-identifier naming repair; final browser rendering reverified",
+    "rawPrivateData": false,
+    "generatedMockups": false
+  },
+  "dashboardIsolation": {
+    "productSourceUnchanged": true,
+    "priorFilesChecked": 26,
+    "matched": 25,
+    "expectedTestFixtureChange": true,
+    "c02_1920_pngByteIdentical": true,
+    "smallerPngByteIdentity": false
+  },
+  "limitations": [
+    "Original approved V3 vector needed for exact logo fidelity",
+    "System typography and reconstructed contours/finish differ from original",
+    "Gradient atmosphere approximates the reference; no exact raster texture claim",
+    "Narrow screens use vertical scroll",
+    "Authentication uses fixtures; no fresh live account verification",
+    "No FPS benchmark or broad manual accessibility certification",
+    "Historical C01 old-golden failure and M6-M8 gates unchanged"
+  ],
+  "sourceHashes": [
+    {
+      "path": "apps/command-center/components/operator-login-dialog.tsx",
+      "sha256": "3446bce4d018558dbb0bbcec97bf138a2eabd910b44da2b425f083eb76813267"
+    },
+    {
+      "path": "apps/command-center/components/operator-login.module.css",
+      "sha256": "ad000556f0aa1f71508c89df28d0f8da610d1b052129b4a302599c8b7c30055e"
+    },
+    {
+      "path": "apps/command-center/public/brand/sangga-command.svg",
+      "sha256": "04848330e27403dc29faa085a679423c4d548dccd64f9dbf77472a34c36e6fc2"
+    },
+    {
+      "path": "apps/command-center/public/brand/SOURCE.md",
+      "sha256": "2feccc0e4e569f9ad00910d87d8fa60c0f48c47a3a7dead5d6e86dd8fa0cecb8"
+    },
+    {
+      "path": "apps/command-center/e2e/sangga-login.spec.ts",
+      "sha256": "f0d7bb45d99e694310d84ae4c20b3b33ef00cf00769e87a2f0f6ba26df9eb647"
+    },
+    {
+      "path": "apps/command-center/e2e/fixtures.ts",
+      "sha256": "75f281589477fcb5fa56fd7608e398fc413990366437d2cee42e91c14295424f"
+    },
+    {
+      "path": "apps/command-center/components/operations-provider.tsx",
+      "sha256": "45b546247ee199c1309b936b242ec65fa3a4171553096bc2859502eb7a11a630"
+    },
+    {
+      "path": "apps/command-center/lib/operations-client.ts",
+      "sha256": "e215702933aa9ae690ffa2127b5e9b781ff63d7364a4deafd9487a05e489f9c4"
+    },
+    {
+      "path": "apps/command-center/app/globals.css",
+      "sha256": "dfcb48c9f4fe7bd78b4868ae391963d399b03a410007b08e9bd86db8875ea430"
+    },
+    {
+      "path": "apps/command-center/package.json",
+      "sha256": "87a5e6ffffd92d2d637e9c2f8f511313bd2f471eb5ce118f4ac5b7e7fc4f615d"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "81728756cc3feb35f1cedfa97fafda4691f1dc4395325d9888d64a644325acdb"
+    },
+    {
+      "path": "state.md",
+      "sha256": "3aa7e44c22d63e16b37747a5222cfea182284cb64fad841828c277909915e699"
+    },
+    {
+      "path": "implementation/UXP-02 implementation.md",
+      "sha256": "fcafbd56cdad65766c1acb9bad1e38f4b652c811110e85df5174de4559087bb4"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/login/README.md",
+      "sha256": "497e7e19cb918bb14cac6c5f6d271724f6d16e17d476e2c1156b9ecdb90f3fbb"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": "README.md",
+      "bytes": 10525,
+      "sha256": "497e7e19cb918bb14cac6c5f6d271724f6d16e17d476e2c1156b9ecdb90f3fbb"
+    },
+    {
+      "path": "before-1920x1080.png",
+      "bytes": 188111,
+      "sha256": "9248821e59d77cca4f4162aad7c183fe29b574fcf8d720f8521baf08f5429109"
+    },
+    {
+      "path": "settled-1920x1080.png",
+      "bytes": 309564,
+      "sha256": "74bad441d38671b6482e2c23b7b455c290b440c7e3a4ccd674589c923683d4b0"
+    },
+    {
+      "path": "settled-1680x945.png",
+      "bytes": 257508,
+      "sha256": "3d3aeac2eb6f0f9bab3feef3ab48ed7e670ea5f002cd3b43d5a9e908d3d557ff"
+    },
+    {
+      "path": "settled-1440x900.png",
+      "bytes": 213447,
+      "sha256": "454522833c533660a0ae81db5a9df66bf711cebba2ecb80613cb3b3ab9709d6b"
+    },
+    {
+      "path": "settled-390x844.png",
+      "bytes": 95156,
+      "sha256": "f4877e8ee85e1c9d05ae820facc90ca3c946e052430ed00d8674280f08341c34"
+    },
+    {
+      "path": "narrow-form.png",
+      "bytes": 97449,
+      "sha256": "bde57007f6394ff453938252a2d8f4ef4cef8ff161ade7a7e1383be5618ccbf8"
+    },
+    {
+      "path": "intro-centered.png",
+      "bytes": 158937,
+      "sha256": "7728fdc9ed967f4b01c8748aadb8c42a272d533822275d49f6835ba4ca3ed048"
+    },
+    {
+      "path": "intro-moving.png",
+      "bytes": 213173,
+      "sha256": "69a0108be282f6e8a0d7396a94a3e8b7f67e5b3ce7690de3dc42674cccd41188"
+    },
+    {
+      "path": "intro-final.png",
+      "bytes": 309564,
+      "sha256": "74bad441d38671b6482e2c23b7b455c290b440c7e3a4ccd674589c923683d4b0"
+    },
+    {
+      "path": "intro-recording.webm",
+      "bytes": 423030,
+      "sha256": "456a94b2de8c05a66523961938125d611b4a499d6754216756b81c817f754dd9"
+    },
+    {
+      "path": "layout-accessibility.json",
+      "bytes": 2343,
+      "sha256": "f12623101fdb02daae8e02921069e68192b3fdecdfc092355ebbdcb9aa8163cb"
+    },
+    {
+      "path": "motion.json",
+      "bytes": 513,
+      "sha256": "5e046577bddf0d7d2b09e740bacd491cda2a1df23730b29aaa94975307306715"
+    },
+    {
+      "path": "authentication.json",
+      "bytes": 258,
+      "sha256": "3ddab61cd6baf160584df32bbf298b88e44f863c01da5319310492f1d4476ad0"
+    },
+    {
+      "path": "dashboard-isolation.json",
+      "bytes": 2934,
+      "sha256": "12c206d6ff69b7328beaf3c00bc43e00ab8b98c97db16ed4c129c934bc1f2619"
+    },
+    {
+      "path": "screenshot-regression.json",
+      "bytes": 427,
+      "sha256": "2d763e91bcae1d1251ee6be2679830cc4aeec6a2acf54c877a373eecd7a9f83a"
+    },
+    {
+      "path": "baseline-unit.log",
+      "bytes": 228,
+      "sha256": "ea7f0a02eb544dffe539e168fa51457275d3fef6b0901f7ab2927445004d96e3"
+    },
+    {
+      "path": "unit.log",
+      "bytes": 232,
+      "sha256": "25b85f6380dfda4d6c115f6d834a1b7379bbd91852291240daeea5b81558d026"
+    },
+    {
+      "path": "lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build.log",
+      "bytes": 813,
+      "sha256": "5860f22d28d2b21f1192441b910fc1bc3d8acae8122f8af7a0fcd1c65ef5d98c"
+    },
+    {
+      "path": "combined-browser.log",
+      "bytes": 4495,
+      "sha256": "91f1473979746218f22a9956d81b12ad1619a7cd461d38a37200b71e7cc33ca0"
+    },
+    {
+      "path": "focused-browser.log",
+      "bytes": 2065,
+      "sha256": "ef4367d6a1437006d856272248c764b9fc899b00d615d91ab430964bf0776cfc"
+    },
+    {
+      "path": "final-login-browser.log",
+      "bytes": 907,
+      "sha256": "a1d5e5b22337642b57d08615983d77810ff3eecb10bdb88e0e0f93933be6699c"
+    },
+    {
+      "path": "impeccable-detect.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "git": {
+    "stagedFiles": [],
+    "commitPerformed": false,
+    "pushPerformed": false,
+    "mergePerformed": false,
+    "deployPerformed": false
+  }
+}

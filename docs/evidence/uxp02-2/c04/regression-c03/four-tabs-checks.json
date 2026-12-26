@@ -1,0 +1,46 @@
+{
+  "synthetic": true,
+  "actualBrowser": true,
+  "geometry": [
+    {
+      "tab": "Overview",
+      "header": {
+        "x": 719.796875,
+        "y": 76,
+        "width": 1184.203125,
+        "height": 112
+      }
+    },
+    {
+      "tab": "Timeline",
+      "header": {
+        "x": 719.796875,
+        "y": 76,
+        "width": 1184.203125,
+        "height": 112
+      }
+    },
+    {
+      "tab": "Units",
+      "header": {
+        "x": 719.796875,
+        "y": 76,
+        "width": 1184.203125,
+        "height": 112
+      }
+    },
+    {
+      "tab": "Reports",
+      "header": {
+        "x": 719.796875,
+        "y": 76,
+        "width": 1184.203125,
+        "height": 112
+      }
+    }
+  ],
+  "axeViolations": [],
+  "writes": [],
+  "errors": [],
+  "retainedMap": true
+}

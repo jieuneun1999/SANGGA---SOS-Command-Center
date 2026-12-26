@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "realTiles": true,
+  "normalMotionDrag": {
+    "samples": 14048,
+    "positions": 160,
+    "maxErrorPx": 0.2983990616607411
+  },
+  "receivedHalo": {
+    "animation": "map-view_marker-pulse__nox0U",
+    "duration": "3s",
+    "iterations": "infinite",
+    "symbolOpacity": "1",
+    "positionTransition": "box-shadow"
+  },
+  "verifiedHalo": "none",
+  "reducedMotionHalo": "none",
+  "apiWritesAllowed": false
+}

@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-27",
+  "source": "Current uncommitted C01 worktree; see verification.json source hashes",
+  "markerAnchoring": {
+    "beforeMaxErrorPx": 19.59579796793185,
+    "after": {
+      "samples": 11824,
+      "positions": 152,
+      "maxErrorPx": 0.2983990616607411
+    },
+    "tolerancePx": 1.5,
+    "receivedHalo": {
+      "animation": "map-view_marker-pulse__nox0U",
+      "duration": "3s",
+      "iterations": "infinite",
+      "symbolOpacity": "1",
+      "positionTransition": "box-shadow"
+    },
+    "verifiedHalo": "none",
+    "reducedMotionHalo": "none"
+  },
+  "initialMap": {
+    "beforeLiveFirstRevealIdle": false,
+    "afterLiveFirstRevealIdle": true,
+    "delayedTileTest": "PASS",
+    "liveReadOnlyTest": "PASS",
+    "liveReportCount": 35,
+    "loader": "Folded map and pin, indeterminate ring; stops when hidden; reduced-motion supported"
+  },
+  "fastPan": {
+    "heldTiles": 2,
+    "pending": "false",
+    "detailStatusVisible": true,
+    "testedWith": "Real 35-report view in separate hardware-backed Edge; tile requests deliberately held",
+    "behavior": "Map remains interactive; nonblocking detail status appears; settles after requests are released",
+    "limit": "Previously unvisited areas still require real network tiles. No zero-blank or whole-world preload claim."
+  },
+  "network": {
+    "unexpectedRequestFailures": [],
+    "expectedCanceledRequests": 10,
+    "httpErrors": 0,
+    "spriteRequests": 0,
+    "apiWrites": []
+  },
+  "performance": {
+    "runKind": "Single diagnostics, not an interleaved repeated benchmark",
+    "fpsSpeedupClaim": false,
+    "softwareRenderingForced": false,
+    "rawLiveScreenshotsPublished": false
+  },
+  "validation": {
+    "unit": 107,
+    "unitFiles": 18,
+    "fixtureBrowserTests": 4,
+    "readOnlyLiveStartupTests": 1,
+    "buildExit": 0,
+    "typecheckExit": 0,
+    "lintExit": 0
+  }
+}

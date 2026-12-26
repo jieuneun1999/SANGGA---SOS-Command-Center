@@ -1,0 +1,51 @@
+{
+  "observedAt": "2026-10-28T07:20:26.730Z",
+  "method": "read-only public snapshot after authorized update",
+  "hospitalCount": 11,
+  "checks": [
+    {
+      "code": "QC-HOSP-001",
+      "matches": true
+    },
+    {
+      "code": "QC-HOSP-002",
+      "matches": true
+    },
+    {
+      "code": "QC-HOSP-003",
+      "matches": true
+    },
+    {
+      "code": "QC-HOSP-004",
+      "matches": true
+    },
+    {
+      "code": "QC-HOSP-005",
+      "matches": true
+    },
+    {
+      "code": "QC-HOSP-006",
+      "matches": true
+    },
+    {
+      "code": "QC-HOSP-007",
+      "matches": true
+    },
+    {
+      "code": "QC-HOSP-008",
+      "matches": true
+    },
+    {
+      "code": "QC-HOSP-009",
+      "matches": true
+    },
+    {
+      "code": "QC-HOSP-010",
+      "matches": true
+    },
+    {
+      "code": "QC-HOSP-011",
+      "matches": true
+    }
+  ]
+}

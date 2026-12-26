@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-10-28T10:41:23.091Z",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "sourceInputs": 396,
+  "changedSinceSnapshot": [],
+  "scopedChanges": [
+    "apps/command-center/app/page.module.css",
+    "apps/command-center/components/history-record-inspector.tsx",
+    "apps/command-center/components/history-workspace.module.css",
+    "apps/command-center/components/history-workspace.tsx",
+    "apps/command-center/e2e/c07-convergence.spec.ts",
+    "apps/command-center/e2e/c07-fixture.ts",
+    "apps/command-center/lib/history-workspace-model.test.ts",
+    "apps/command-center/lib/history-workspace-model.ts"
+  ],
+  "priorInputsPreserved": 388,
+  "unexpectedChanges": [],
+  "frozenMaster": {
+    "path": "implementation/ResQCity_Project_Concept_Frozen_Implementation.md",
+    "sha256": "889441469b917cd557e7f3fd5e4aedffa123d6061881c67778a45b397f08f476",
+    "unchangedFromHead": true
+  },
+  "stagedPaths": []
+}

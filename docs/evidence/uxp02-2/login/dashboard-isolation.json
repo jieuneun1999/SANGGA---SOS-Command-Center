@@ -1,0 +1,111 @@
+{
+  "sourceReceipt": "../c02/verification.json",
+  "checks": [
+    {
+      "path": "apps/command-center/components/operator-overview.tsx",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/components/operator-overview.module.css",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/components/app-shell.tsx",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/components/workspace-rail.tsx",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/components/command-shell.module.css",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/lib/operator-overview-model.ts",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/lib/operator-overview-model.test.ts",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/lib/mobile-incident-icons.ts",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/lib/mobile-incident-icons.test.ts",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/app/page.module.css",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/e2e/c02-convergence.spec.ts",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/e2e/smoke.spec.ts",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/e2e/fixtures.ts",
+      "matched": false
+    },
+    {
+      "path": "apps/mobile/src/theme/resqcity-theme.ts",
+      "matched": true
+    },
+    {
+      "path": "apps/mobile/src/category-options.ts",
+      "matched": true
+    },
+    {
+      "path": "apps/mobile/src/ResQCityScreenBackground.tsx",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/alert.svg",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/car.svg",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/dots-horizontal.svg",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/fire.svg",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/flash.svg",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/heart-pulse.svg",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/LICENSE",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/shield-star.svg",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/SOURCE.md",
+      "matched": true
+    },
+    {
+      "path": "apps/command-center/public/icons/mobile-incidents/tsunami.svg",
+      "matched": true
+    }
+  ],
+  "matched": 25,
+  "expectedException": "apps/command-center/e2e/fixtures.ts adds optional initial session; no product-source exception"
+}

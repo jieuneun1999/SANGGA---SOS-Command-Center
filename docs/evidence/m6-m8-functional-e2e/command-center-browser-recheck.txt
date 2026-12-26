@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+(node:6544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\functional-read-model.spec.ts:5:5 › isolated C01 inspector resolves stored links after an incident title changes (6.9s)
+
+  1 passed (26.5s)

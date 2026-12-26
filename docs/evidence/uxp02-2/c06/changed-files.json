@@ -1,0 +1,30 @@
+{
+  "baseline": "baseline-source.json",
+  "changedExistingApplicationAndTestFiles": [
+    "apps/command-center/app/page.module.css",
+    "apps/command-center/components/app-shell.tsx",
+    "apps/command-center/components/facilities-workspace.tsx",
+    "apps/command-center/components/map-view.module.css",
+    "apps/command-center/components/map-view.test.ts",
+    "apps/command-center/components/map-view.tsx",
+    "apps/command-center/e2e/c03-convergence.spec.ts",
+    "apps/command-center/lib/facilities-workspace-model.test.ts",
+    "apps/command-center/lib/facilities-workspace-model.ts"
+  ],
+  "newApplicationAndTestFiles": [
+    "apps/command-center/components/facilities-workspace.module.css",
+    "apps/command-center/components/facility-symbol.module.css",
+    "apps/command-center/components/facility-symbol.tsx",
+    "apps/command-center/e2e/c06-convergence.spec.ts",
+    "apps/command-center/e2e/c06-fixture.ts",
+    "apps/command-center/lib/facility-symbols.test.ts",
+    "apps/command-center/lib/facility-symbols.ts"
+  ],
+  "existingDocumentation": [
+    "state.md",
+    "docs/design/README.md",
+    "implementation/UXP-02 implementation.md"
+  ],
+  "newEvidenceDirectory": "docs/evidence/uxp02-2/c06",
+  "priorWorkPreserved": true
+}

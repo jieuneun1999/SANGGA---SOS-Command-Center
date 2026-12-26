@@ -1,0 +1,21 @@
+error TS6053: File 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/.next/types/app/dispatches/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/tsconfig.json'
+error TS6053: File 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/.next/types/app/facilities/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/tsconfig.json'
+error TS6053: File 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/.next/types/app/history/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/tsconfig.json'
+error TS6053: File 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/.next/types/app/incidents/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/tsconfig.json'
+error TS6053: File 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/.next/types/app/overview/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/tsconfig.json'
+error TS6053: File 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/.next/types/app/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/tsconfig.json'
+error TS6053: File 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/.next/types/app/resources/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in 'C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/tsconfig.json'

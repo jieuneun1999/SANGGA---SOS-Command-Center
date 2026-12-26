@@ -1,0 +1,28 @@
+{
+  "centered": {
+    "x": 550,
+    "y": 444.15716552734375,
+    "width": 820,
+    "height": 191.6856689453125
+  },
+  "midway": {
+    "x": 368.595458984375,
+    "y": 389.0166931152344,
+    "width": 755.1212158203125,
+    "height": 176.51943969726562
+  },
+  "finalBounds": {
+    "x": 182.40625,
+    "y": 332.421875,
+    "width": 688.53125,
+    "height": 160.953125
+  },
+  "controlledFrameSampling": true,
+  "durationMs": 3300,
+  "leadInMs": 320,
+  "logoMovementMs": 896,
+  "singleUnderlineSweep": true,
+  "progressRepresents": "Brand introduction only",
+  "replayAfterReopen": false,
+  "replayAfterReload": true
+}

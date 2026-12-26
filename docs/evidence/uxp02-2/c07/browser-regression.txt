@@ -1,0 +1,25 @@
+
+Running 18 tests using 1 worker
+
+(node:38048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [live-operations-1920] › e2e\c01-convergence.spec.ts:93:5 › C01 markers stay anchored while dragging with motion enabled (1.3m)
+  ok  2 [live-operations-1920] › e2e\c02-convergence.spec.ts:61:5 › C02 matches the approved composition across desktop sizes (6.5s)
+  ok  3 [live-operations-1920] › e2e\c03-convergence.spec.ts:24:5 › C03 coherent four-tab presentation, truthful payload and keyboard access (16.4s)
+  ok  4 [live-operations-1920] › e2e\c03-convergence.spec.ts:228:5 › universal compact rail retains geometry and selection across all seven workspaces (9.3s)
+  ok  5 [live-operations-1920] › e2e\c04-convergence.spec.ts:37:5 › C04 faithful layout, truthful assignments, allocations and responsive fit (12.3s)
+  ok  6 [live-operations-1920] › e2e\c04-convergence.spec.ts:191:5 › C04 signed-out deep link retains the SANGGA authentication gate (3.7s)
+  ok  7 [live-operations-1920] › e2e\c05-convergence.spec.ts:32:5 › C05 three complete categories, responsive geometry and accessibility (28.0s)
+  ok  8 [live-operations-1920] › e2e\c05-convergence.spec.ts:158:5 › C05 signed-out access uses the existing SANGGA landing (3.7s)
+  ok  9 [live-operations-1920] › e2e\c06-convergence.spec.ts:40:5 › C06 two categories fit the reference composition and remain accessible at four sizes (1.1m)
+  ok 10 [live-operations-1920] › e2e\sangga-login.spec.ts:16:5 › SANGGA settled login keeps one wordmark-aligned text column at five sizes (23.6s)
+  ok 11 [live-operations-1920] › e2e\sangga-login.spec.ts:116:5 › SANGGA icon assembles the centered wordmark then settles into its final position (28.4s)
+  ok 12 [live-operations-1920] › e2e\sangga-login.spec.ts:208:5 › SANGGA intro supports Enter, pointer, Escape and preference changes (24.2s)
+  ok 13 [live-operations-1920] › e2e\sangga-login.spec.ts:231:5 › SANGGA retains validation, error/loading states, login session and sign-out (10.3s)
+  ok 14 [live-operations-1920] › e2e\sangga-login.spec.ts:296:5 › SANGGA is the default entry on direct workspace links and bypasses motion on narrow screens (1.1s)
+  ok 15 [live-operations-1920] › e2e\workspace-motion.spec.ts:6:5 › signed-in reload replays SANGGA without showing a login form or losing the route (12.7s)
+  ok 16 [live-operations-1920] › e2e\workspace-motion.spec.ts:41:5 › workspace changes exit and enter, rapid choices settle, and Back and reduced motion work (7.7s)
+  ok 17 [live-operations-1920] › e2e\workspace-motion.spec.ts:85:5 › navy atmosphere moves behind crisp content and supports pause and reduced motion (11.7s)
+  ok 18 [live-operations-1920] › e2e\workspace-motion.spec.ts:121:5 › Live Operations skeleton follows the actual snapshot request (3.3s)
+
+  18 passed (6.0m)

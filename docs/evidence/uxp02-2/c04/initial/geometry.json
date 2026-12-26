@@ -1,0 +1,78 @@
+[
+  {
+    "class": "dispatches-workspace_detail__xtefY",
+    "bounds": {
+      "x": 743.515625,
+      "y": 76,
+      "width": 1160.484375,
+      "height": 988,
+      "top": 76,
+      "right": 1904,
+      "bottom": 1064,
+      "left": 743.515625
+    },
+    "padding": "0px",
+    "color": "rgb(245, 247, 251)",
+    "opacity": "1",
+    "overflow": "visible",
+    "height": 988,
+    "content": 988
+  },
+  {
+    "class": "dispatches-workspace_detailHeader__uzLjw",
+    "bounds": {
+      "x": 743.515625,
+      "y": 76,
+      "width": 1160.484375,
+      "height": 136,
+      "top": 76,
+      "right": 1904,
+      "bottom": 212,
+      "left": 743.515625
+    },
+    "padding": "16px",
+    "color": "rgb(245, 247, 251)",
+    "opacity": "1",
+    "overflow": "visible",
+    "height": 134,
+    "content": 134
+  },
+  {
+    "class": "dispatches-workspace_detailScroll__uvHdw",
+    "bounds": {
+      "x": 743.515625,
+      "y": 228,
+      "width": 1160.484375,
+      "height": 836,
+      "top": 228,
+      "right": 1904,
+      "bottom": 1064,
+      "left": 743.515625
+    },
+    "padding": "0px",
+    "color": "rgb(245, 247, 251)",
+    "opacity": "1",
+    "overflow": "auto",
+    "height": 836,
+    "content": 836
+  },
+  {
+    "class": "dispatches-workspace_detailGrid__ITFhp",
+    "bounds": {
+      "x": 743.515625,
+      "y": 228,
+      "width": 1160.484375,
+      "height": 806.8125,
+      "top": 228,
+      "right": 1904,
+      "bottom": 1034.8125,
+      "left": 743.515625
+    },
+    "padding": "0px",
+    "color": "rgb(245, 247, 251)",
+    "opacity": "1",
+    "overflow": "visible",
+    "height": 807,
+    "content": 807
+  }
+]

@@ -1,0 +1,362 @@
+PASS Unique owned operator/citizen/device/assets provisioned
+PASS Real API health, normal operator login and unauthorized-write/read rejection
+PASS Command Center signs in through real login form
+PASS Real API outage and browser restart retain one PENDING report
+PASS Receipt lost after actual Oracle commit
+PASS Reconnect and lost-receipt replay converge to one Oracle report and one C01 row
+PASS Selected C01 queue/inspector/map marker share report identity
+PASS Real UI acknowledgement commits VERIFIED and Mobile polls matching identity
+PASS Six concurrent real SOS requests: one row, same receipt and one observed creation publication
+{
+  "run": "SYN-E2E-2bd76dfb",
+  "startedAt": "2026-10-28T23:19:55.092Z",
+  "method": "Actual Expo export and running Command Center; real loopback Nest, Oracle and Socket.IO",
+  "native": "DEFERRED BY OWNER; browser localStorage is not native SQLite",
+  "checks": [
+    {
+      "name": "Unique owned operator/citizen/device/assets provisioned",
+      "result": "PASS",
+      "detail": "Existing device LAST_SEEN and existing accounts are not used"
+    },
+    {
+      "name": "Real API health, normal operator login and unauthorized-write/read rejection",
+      "result": "PASS"
+    },
+    {
+      "name": "Command Center signs in through real login form",
+      "result": "PASS"
+    },
+    {
+      "name": "Real API outage and browser restart retain one PENDING report",
+      "result": "PASS",
+      "detail": {
+        "clientId": "a1366043-efb1-4012-b380-bce6748a29ec"
+      }
+    },
+    {
+      "name": "Receipt lost after actual Oracle commit",
+      "result": "PASS",
+      "detail": "Browser response aborted after real API 201; payload identity retained"
+    },
+    {
+      "name": "Reconnect and lost-receipt replay converge to one Oracle report and one C01 row",
+      "result": "PASS",
+      "detail": {
+        "reportId": 671,
+        "reference": "SOS-5EEFCDC80C9A184BE063020013ACD597",
+        "people": 2,
+        "payloadMatchesOracle": true
+      }
+    },
+    {
+      "name": "Selected C01 queue/inspector/map marker share report identity",
+      "result": "PASS"
+    },
+    {
+      "name": "Real UI acknowledgement commits VERIFIED and Mobile polls matching identity",
+      "result": "PASS",
+      "detail": "Four future stages remain AWAITING"
+    },
+    {
+      "name": "Six concurrent real SOS requests: one row, same receipt and one observed creation publication",
+      "result": "PASS",
+      "detail": "Observed per-process run only; no exactly-once network guarantee"
+    }
+  ],
+  "ids": {
+    "operator": 410,
+    "citizenUser": 411,
+    "citizen": 104,
+    "device": 484,
+    "team": 317,
+    "responder": 738,
+    "vehicle": 317,
+    "resource": 252,
+    "inventory": 652,
+    "report": 671,
+    "raceReport": 673,
+    "incident": 716
+  },
+  "attempts": [
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec",
+    "a1366043-efb1-4012-b380-bce6748a29ec"
+  ],
+  "pageErrors": [],
+  "events": [
+    {
+      "name": "sos.created",
+      "id": 671,
+      "status": "RECEIVED"
+    },
+    {
+      "name": "sos.updated",
+      "id": 671,
+      "status": "VERIFIED"
+    },
+    {
+      "name": "sos.created",
+      "id": 673,
+      "status": "RECEIVED"
+    },
+    {
+      "name": "incident.created",
+      "id": 716,
+      "status": "OPEN"
+    },
+    {
+      "name": "incident.report-linked",
+      "id": 716,
+      "status": "OPEN"
+    },
+    {
+      "name": "incident.updated",
+      "id": 716,
+      "status": "OPEN"
+    },
+    {
+      "name": "incident.updated",
+      "id": 716,
+      "status": "ACKNOWLEDGED"
+    }
+  ],
+  "cleanup": "PASS: exact new fixture graph removed; all 18 table counts match",
+  "before": {
+    "USERS": 27,
+    "CITIZENS": 20,
+    "DEVICES": 24,
+    "SOS_REPORTS": 96,
+    "INCIDENTS": 25,
+    "INCIDENT_REPORT_LINKS": 61,
+    "INCIDENT_STATUS_HISTORY": 97,
+    "DISPATCHES": 15,
+    "RESPONDER_TEAMS": 12,
+    "RESPONDERS": 48,
+    "RESPONDER_CAPABILITIES": 96,
+    "VEHICLES": 18,
+    "RESOURCES": 13,
+    "RESOURCE_INVENTORY": 108,
+    "DISPATCH_RESOURCE_ALLOCATIONS": 15,
+    "RESOURCE_MOVEMENTS": 61,
+    "IDEMPOTENCY_COMMANDS": 1,
+    "AUDIT_LOG": 90
+  },
+  "mobileNetwork": [
+    {
+      "kind": "failed",
+      "method": "GET",
+      "path": "/api/operations/snapshot",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "GET",
+      "path": "/api/operations/snapshot",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "kind": "response",
+      "status": 201,
+      "allowOrigin": "http://localhost:8082"
+    },
+    {
+      "kind": "response",
+      "status": 201,
+      "allowOrigin": "http://localhost:8082"
+    },
+    {
+      "kind": "response",
+      "status": 201,
+      "allowOrigin": "http://localhost:8082"
+    },
+    {
+      "kind": "response",
+      "status": 201,
+      "allowOrigin": "http://localhost:8082"
+    },
+    {
+      "kind": "response",
+      "status": 201,
+      "allowOrigin": "http://localhost:8082"
+    },
+    {
+      "kind": "failed",
+      "method": "POST",
+      "path": "/api/sos",
+      "error": "net::ERR_CONNECTION_RESET"
+    },
+    {
+      "kind": "console",
+      "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+    },
+    {
+      "kind": "response",
+      "status": 201,
+      "allowOrigin": "http://localhost:8082"
+    },
+    {
+      "kind": "response",
+      "status": 201,
+      "allowOrigin": "http://localhost:8082"
+    },
+    {
+      "kind": "response",
+      "status": 201,
+      "allowOrigin": "http://localhost:8082"
+    },
+    {
+      "kind": "response",
+      "status": 201,
+      "allowOrigin": "http://localhost:8082"
+    },
+    {
+      "kind": "response",
+      "status": 201,
+      "allowOrigin": "http://localhost:8082"
+    },
+    {
+      "kind": "response",
+      "status": 201,
+      "allowOrigin": "http://localhost:8082"
+    }
+  ],
+  "mobileBundleSha256": "21c4893dc8c25c5b75758197a074ec74c66abf7154640a0cca33e8a457d46631",
+  "reference": "SOS-5EEFCDC80C9A184BE063020013ACD597",
+  "result": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(teamsBefore.some(item => item.teamId === ids.team))\n",
+  "queueOnFailure": [
+    {
+      "clientReportId": "a1366043-efb1-4012-b380-bce6748a29ec",
+      "payload": {
+        "clientReportId": "a1366043-efb1-4012-b380-bce6748a29ec",
+        "emergencyType": "OTHER",
+        "peopleCount": 2,
+        "reportedAt": "2026-10-28T23:20:04.236Z",
+        "latitude": 14.676,
+        "longitude": 121.0437,
+        "description": "LOCAL TEST SYNTHETIC SYN-E2E-2bd76dfb. Integration only. Do not dispatch outside this isolated fixture."
+      },
+      "status": "SENT",
+      "retryCount": 3,
+      "createdAt": "2026-10-28T23:20:04.237Z",
+      "updatedAt": "2026-10-28T23:20:08.877Z",
+      "serverId": 671,
+      "serverReference": "SOS-5EEFCDC80C9A184BE063020013ACD597"
+    }
+  ],
+  "after": {
+    "USERS": 27,
+    "CITIZENS": 20,
+    "DEVICES": 24,
+    "SOS_REPORTS": 96,
+    "INCIDENTS": 25,
+    "INCIDENT_REPORT_LINKS": 61,
+    "INCIDENT_STATUS_HISTORY": 97,
+    "DISPATCHES": 15,
+    "RESPONDER_TEAMS": 12,
+    "RESPONDERS": 48,
+    "RESPONDER_CAPABILITIES": 96,
+    "VEHICLES": 18,
+    "RESOURCES": 13,
+    "RESOURCE_INVENTORY": 108,
+    "DISPATCH_RESOURCE_ALLOCATIONS": 15,
+    "RESOURCE_MOVEMENTS": 61,
+    "IDEMPOTENCY_COMMANDS": 1,
+    "AUDIT_LOG": 90
+  },
+  "finishedAt": "2026-10-28T23:20:22.986Z"
+}

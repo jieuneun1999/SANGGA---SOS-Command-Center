@@ -1,0 +1,13 @@
+
+Session altered.
+
+
+Transaction set.
+
+
+AUTHORITATIVE_RELATIONSHIPS
+---------------------------
+			 61
+
+1 row selected.
+

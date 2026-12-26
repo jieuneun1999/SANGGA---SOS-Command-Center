@@ -1,0 +1,155 @@
+{
+  "measurements": [
+    {
+      "width": 1680,
+      "height": 945,
+      "tab": "Event History",
+      "overflow": false,
+      "workspace": {
+        "x": 76,
+        "y": 72,
+        "width": 1592,
+        "height": 996,
+        "top": 72,
+        "right": 1668,
+        "bottom": 1068,
+        "left": 76
+      },
+      "register": {
+        "x": 82,
+        "y": 267.6875,
+        "width": 972.5625,
+        "height": 794.3125,
+        "top": 267.6875,
+        "right": 1054.5625,
+        "bottom": 1062,
+        "left": 82
+      },
+      "inspector": {
+        "x": 1072.5625,
+        "y": 78,
+        "width": 589.4375,
+        "height": 984,
+        "top": 78,
+        "right": 1662,
+        "bottom": 1062,
+        "left": 1072.5625
+      },
+      "axeViolations": 0
+    },
+    {
+      "width": 1680,
+      "height": 945,
+      "tab": "Incident Archive",
+      "overflow": false,
+      "workspace": {
+        "x": 76,
+        "y": 72,
+        "width": 1592,
+        "height": 861,
+        "top": 72,
+        "right": 1668,
+        "bottom": 933,
+        "left": 76
+      },
+      "register": {
+        "x": 82,
+        "y": 259.09375,
+        "width": 975.046875,
+        "height": 667.90625,
+        "top": 259.09375,
+        "right": 1057.046875,
+        "bottom": 927,
+        "left": 82
+      },
+      "inspector": {
+        "x": 1071.046875,
+        "y": 78,
+        "width": 590.9375,
+        "height": 849,
+        "top": 78,
+        "right": 1661.984375,
+        "bottom": 927,
+        "left": 1071.046875
+      },
+      "axeViolations": 0
+    },
+    {
+      "width": 1680,
+      "height": 945,
+      "tab": "Dispatch History",
+      "overflow": false,
+      "workspace": {
+        "x": 76,
+        "y": 72,
+        "width": 1592,
+        "height": 861,
+        "top": 72,
+        "right": 1668,
+        "bottom": 933,
+        "left": 76
+      },
+      "register": {
+        "x": 82,
+        "y": 259.09375,
+        "width": 975.046875,
+        "height": 667.90625,
+        "top": 259.09375,
+        "right": 1057.046875,
+        "bottom": 927,
+        "left": 82
+      },
+      "inspector": {
+        "x": 1071.046875,
+        "y": 78,
+        "width": 590.9375,
+        "height": 849,
+        "top": 78,
+        "right": 1661.984375,
+        "bottom": 927,
+        "left": 1071.046875
+      },
+      "axeViolations": 0
+    },
+    {
+      "width": 1680,
+      "height": 945,
+      "tab": "Operator Audit",
+      "overflow": false,
+      "workspace": {
+        "x": 76,
+        "y": 72,
+        "width": 1592,
+        "height": 861,
+        "top": 72,
+        "right": 1668,
+        "bottom": 933,
+        "left": 76
+      },
+      "register": {
+        "x": 82,
+        "y": 259.09375,
+        "width": 975.046875,
+        "height": 667.90625,
+        "top": 259.09375,
+        "right": 1057.046875,
+        "bottom": 927,
+        "left": 82
+      },
+      "inspector": {
+        "x": 1071.046875,
+        "y": 78,
+        "width": 590.9375,
+        "height": 849,
+        "top": 78,
+        "right": 1661.984375,
+        "bottom": 927,
+        "left": 1071.046875
+      },
+      "axeViolations": 0
+    }
+  ],
+  "writes": [],
+  "errors": [],
+  "fixtureOnly": true
+}

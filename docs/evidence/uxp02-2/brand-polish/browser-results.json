@@ -1,0 +1,405 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity-uxp02-1\\apps\\command-center\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/sangga-login.spec.ts",
+      "e2e/workspace-motion.spec.ts",
+      "--config",
+      "../../docs/evidence/uxp02-2/c01/playwright.review.config.ts",
+      "--trace",
+      "off",
+      "--output",
+      "../../tmp/uxp22/brand-polish-results",
+      "--reporter",
+      "list,json"
+    ],
+    "configFile": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity-uxp02-1\\docs\\evidence\\uxp02-2\\c01\\playwright.review.config.ts",
+    "rootDir": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/tmp/uxp22/brand-polish-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "live-operations-1920",
+        "name": "live-operations-1920",
+        "testDir": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "sangga-login.spec.ts",
+      "file": "sangga-login.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SANGGA settled login follows the reference and remains accessible at four sizes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34319,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T07:53:08.818Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e50bef50128bc47e34eb-8a1bfe473e1b523fb6e8",
+          "file": "sangga-login.spec.ts",
+          "line": 16,
+          "column": 5
+        },
+        {
+          "title": "SANGGA icon assembles the centered wordmark then settles into its final position",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21312,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T07:53:46.860Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e50bef50128bc47e34eb-35c6ac85bf14ea37f73c",
+          "file": "sangga-login.spec.ts",
+          "line": 79,
+          "column": 5
+        },
+        {
+          "title": "SANGGA intro supports Enter, pointer, Escape and preference changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21213,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T07:54:08.234Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e50bef50128bc47e34eb-69ffeadc119e2e9026a7",
+          "file": "sangga-login.spec.ts",
+          "line": 138,
+          "column": 5
+        },
+        {
+          "title": "SANGGA retains validation, error/loading states, login session and sign-out",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14271,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T07:54:29.538Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e50bef50128bc47e34eb-243a296a18dd7a26f38d",
+          "file": "sangga-login.spec.ts",
+          "line": 161,
+          "column": 5
+        },
+        {
+          "title": "SANGGA is the default entry on direct workspace links and bypasses motion on narrow screens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1821,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T07:54:43.860Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e50bef50128bc47e34eb-acc5cb94ccd2bc6f0573",
+          "file": "sangga-login.spec.ts",
+          "line": 226,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "workspace-motion.spec.ts",
+      "file": "workspace-motion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "signed-in reload replays SANGGA without showing a login form or losing the route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10164,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T07:54:45.850Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df57423388803c4ea38-80d49134b556e7ebf6c7",
+          "file": "workspace-motion.spec.ts",
+          "line": 6,
+          "column": 5
+        },
+        {
+          "title": "workspace changes exit and enter, rapid choices settle, and Back and reduced motion work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7889,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T07:54:56.077Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df57423388803c4ea38-d5eb162374394bd41ffc",
+          "file": "workspace-motion.spec.ts",
+          "line": 39,
+          "column": 5
+        },
+        {
+          "title": "navy atmosphere moves behind crisp content and supports pause and reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10452,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T07:55:03.994Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df57423388803c4ea38-e87ec8c8ce0051e0d8b7",
+          "file": "workspace-motion.spec.ts",
+          "line": 83,
+          "column": 5
+        },
+        {
+          "title": "Live Operations skeleton follows the actual snapshot request",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7845,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T07:55:14.468Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df57423388803c4ea38-efee6df81e7f35deac18",
+          "file": "workspace-motion.spec.ts",
+          "line": 119,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-28T07:53:07.312Z",
+    "duration": 137903.516,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

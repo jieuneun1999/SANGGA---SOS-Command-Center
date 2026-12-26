@@ -1,0 +1,464 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity-uxp02-1\\apps\\command-center\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/c07-convergence.spec.ts",
+      "--config",
+      "../../docs/evidence/uxp02-2/c01/playwright.review.config.ts",
+      "--trace",
+      "off",
+      "--output",
+      "../../tmp/uxp22/c07-final-results",
+      "--reporter",
+      "list,json"
+    ],
+    "configFile": "C:\\Users\\Papa\\Desktop\\Knowledgebase\\Projects\\ResQCity-uxp02-1\\docs\\evidence\\uxp02-2\\c01\\playwright.review.config.ts",
+    "rootDir": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/tmp/uxp22/c07-final-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "live-operations-1920",
+        "name": "live-operations-1920",
+        "testDir": "C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "c07-convergence.spec.ts",
+      "file": "c07-convergence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "C07 four read-only scopes remain aligned and accessible at 1920",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20780,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T10:25:19.936Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "640077e359bcc8f06c0e-dd516e73b153250a2be9",
+          "file": "c07-convergence.spec.ts",
+          "line": 14,
+          "column": 82
+        },
+        {
+          "title": "C07 four read-only scopes remain aligned and accessible at 1680",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 48545,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T10:25:45.197Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "640077e359bcc8f06c0e-d7f8994e418481d9d35a",
+          "file": "c07-convergence.spec.ts",
+          "line": 14,
+          "column": 82
+        },
+        {
+          "title": "C07 four read-only scopes remain aligned and accessible at 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32613,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T10:26:33.759Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "640077e359bcc8f06c0e-4254082cf9753894377e",
+          "file": "c07-convergence.spec.ts",
+          "line": 14,
+          "column": 82
+        },
+        {
+          "title": "C07 four read-only scopes remain aligned and accessible at 1024",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12249,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T10:27:06.399Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "640077e359bcc8f06c0e-153924f2c04cd4734a9a",
+          "file": "c07-convergence.spec.ts",
+          "line": 14,
+          "column": 82
+        },
+        {
+          "title": "C07 search, roving tabs, repeated selection and audit source remain synchronized",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5165,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T10:27:18.724Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "640077e359bcc8f06c0e-2c39dd7fa7053968b733",
+          "file": "c07-convergence.spec.ts",
+          "line": 37,
+          "column": 5
+        },
+        {
+          "title": "C07 late detail responses never replace a newer selected record or audit source",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2788,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T10:27:23.907Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "640077e359bcc8f06c0e-411987f8b5b176812683",
+          "file": "c07-convergence.spec.ts",
+          "line": 55,
+          "column": 5
+        },
+        {
+          "title": "C07 detail failure is truthful and retry restores only the selected returned timeline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2769,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T10:27:26.713Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "640077e359bcc8f06c0e-074b4c051a52d973690b",
+          "file": "c07-convergence.spec.ts",
+          "line": 64,
+          "column": 5
+        },
+        {
+          "title": "C07 empty scopes and selected-source audit absence remain explicit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4674,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T10:27:29.499Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "640077e359bcc8f06c0e-c11cb43d3b0b5e3bc73a",
+          "file": "c07-convergence.spec.ts",
+          "line": 72,
+          "column": 5
+        },
+        {
+          "title": "C07 honors signed-out landing and snapshot failure boundaries",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9839,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T10:27:34.190Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "640077e359bcc8f06c0e-6625d730a9da416834a4",
+          "file": "c07-convergence.spec.ts",
+          "line": 78,
+          "column": 5
+        },
+        {
+          "title": "C07 snapshot loading and partial timeline stay truthful under long text and zoom",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4820,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T10:27:44.043Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "640077e359bcc8f06c0e-73fff1b234a149eecb09",
+          "file": "c07-convergence.spec.ts",
+          "line": 85,
+          "column": 5
+        },
+        {
+          "title": "C07 preserves C05 and C06 shell, materials, selection and navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live-operations-1920",
+              "projectName": "live-operations-1920",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8015,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T10:27:48.882Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "640077e359bcc8f06c0e-dcbd50fbc02b026c97ea",
+          "file": "c07-convergence.spec.ts",
+          "line": 103,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-28T10:25:18.411Z",
+    "duration": 168307.734,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

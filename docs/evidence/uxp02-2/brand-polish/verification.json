@@ -1,0 +1,84 @@
+{
+  "recordedAt": "2026-10-28T08:35:54.667987+00:00",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "state": "DEMO_READY_FOR_OWNER_REVIEW",
+  "canonicalLifecycle": "M6_M8_ACTIVE_WIP_VALIDATION",
+  "build": {
+    "status": "PASS",
+    "id": "_IgmuZ028TqXG5WFBA4-J",
+    "receipt": "build-complete.txt"
+  },
+  "standaloneTypecheck": {
+    "status": "PASS",
+    "exitCode": 0
+  },
+  "affectedLint": {
+    "status": "PASS",
+    "exitCode": 0
+  },
+  "browser": {
+    "uniquePassing": 9,
+    "fullRun": {
+      "passed": 8,
+      "failed": 1,
+      "receipt": "browser-complete.json"
+    },
+    "finalAffectedConfirmation": {
+      "passed": 1,
+      "failed": 0,
+      "receipt": "browser-confirmation.json"
+    },
+    "unresolvedFailures": 0,
+    "driverCorrection": "Use sampled visible glyph paths, not conservative transformed SVG bbox; sub-1px thresholds unchanged.",
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1680,
+        945
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "fixtures": "isolated synthetic auth and report state; no operational writes"
+  },
+  "source": {
+    "count": 128,
+    "changedOrNew": 13,
+    "preserved": 115,
+    "deleted": [],
+    "productInputsUnchangedSinceFinalBuild": true
+  },
+  "gitDiffCheck": "PASS",
+  "stagedPaths": [],
+  "preview": {
+    "url": "http://127.0.0.1:3100/facilities",
+    "httpStatus": 200,
+    "keptRunning": true
+  },
+  "limitations": [
+    "Owner visual review pending",
+    "Single-context assessment; not independent review",
+    "No measured FPS or full accessibility certification",
+    "Historical 124 unit checks not rerun in this polish pass"
+  ],
+  "protectedEffects": {
+    "commits": false,
+    "pushes": false,
+    "deployments": false,
+    "databaseWrites": false
+  }
+}

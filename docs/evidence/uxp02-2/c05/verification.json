@@ -1,0 +1,125 @@
+{
+  "recordedAt": "2026-10-27T22:52:02.783633+00:00",
+  "localDate": "2026-10-28 Asia/Manila",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "status": "DEMO_READY_WITH_FIXTURES",
+  "ownerAcceptance": "PENDING",
+  "independentReview": false,
+  "productionBuildId": "ntd0u0pg3hlk6iWdnQ2f_",
+  "sourceReceipt": "exercised-source.json",
+  "sourceInputs": 376,
+  "checks": {
+    "unitBaseline": {
+      "status": "PASS",
+      "tests": 113,
+      "files": 19,
+      "log": "logs/c05-unit-baseline.log"
+    },
+    "unitCurrent": {
+      "status": "PASS",
+      "tests": 117,
+      "files": 19,
+      "log": "logs/c05-unit.log",
+      "scope": "Full unit run; pure resource model/test inputs unchanged after UI-only correction."
+    },
+    "typecheck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "logs/c05-typecheck-final.log"
+    },
+    "eslintFull": {
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "logs/c05-lint-final.log"
+    },
+    "eslintFinalChangedFiles": {
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "logs/c05-lint-exact-files.log"
+    },
+    "productionBuild": {
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "logs/c05-build-verified.log"
+    },
+    "edgeFinal": {
+      "status": "PASS",
+      "passed": 40,
+      "skipped": 2,
+      "failed": 0,
+      "log": "logs/c05-browser-final.log",
+      "skips": "Historical C04/C05 baseline capture helpers only."
+    },
+    "c05Axe": {
+      "status": "PASS",
+      "combinations": 12,
+      "violations": 0,
+      "receipt": "final/accessibility.json"
+    },
+    "sourcePreservation": {
+      "status": "PASS",
+      "priorInputsPreserved": 368,
+      "changedSinceRecordedSnapshot": [],
+      "unexpectedBaselineChanges": []
+    },
+    "whitespace": {
+      "status": "PASS",
+      "command": "git diff --check"
+    },
+    "frozenMaster": {
+      "status": "PASS",
+      "sha256": "889441469b917cd557e7f3fd5e4aedffa123d6061881c67778a45b397f08f476"
+    },
+    "liveOracleResourceSession": {
+      "status": "NOT RUN",
+      "reason": "Presentation/interaction verification used isolated read-only synthetic browser fixtures."
+    },
+    "ownerVisualAcceptance": {
+      "status": "NOT RUN",
+      "reason": "Ready for owner review."
+    }
+  },
+  "screenshots": {
+    "final/c04-material-reference.png": "ecf2070e5eb4705fd0da01106fbc14c1b0e6b0b723d6a01667496e2b12f0a767",
+    "final/c05-empty-inventory.png": "bb2c0125e36ce05a6a115f80d93edbcebf9eff5ad5ea466b097d36a2bb0f4ea6",
+    "final/c05-empty-team.png": "449faed98124e35d896bd0e446c8a5bc742b3fa91e62203294e519b948245606",
+    "final/c05-empty-vehicle.png": "bd2144b90ad3e4b99abe83c6aa0932eaee77c5da33e5dbd2115711867d860ef8",
+    "final/c05-error.png": "fff0bfa79b121e4ba9ecb5587bfb8befb5db3e97a125ae1c68efb9b7d0a68841",
+    "final/c05-inventory-1024x768.png": "380b1c2bc19e5ae3eef5bca58de7d558b56cff0ba04a924aefa88fa9d5bc4732",
+    "final/c05-inventory-1440x900.png": "7416a4ddd45db762e99273d35cb56b2a3191eb6d78ca981afc4e2972734d5ef9",
+    "final/c05-inventory-1680x945.png": "383fca00ab435f01a8503d429a4e023a6587ae8d07e95df6acdebc2fd5290f21",
+    "final/c05-inventory-1920x1080.png": "eb61e7e4b363f00e1d45a18b00ecf9c0432d82ddedcc15dc5f720e53803bdd5c",
+    "final/c05-loading.png": "998a4b6b20f2bab477a08c924fcee37b611ce44a032175efaefe01451afdb77c",
+    "final/c05-missing-team.png": "811a45e2ae7df32d8c2c5720dbd19736a57faae31fe42e5780d506bfdc82db13",
+    "final/c05-no-matches.png": "3974982862d5c790cc6c34bc572696ffbd2c921d0fc9da87669e3da4aa99c54e",
+    "final/c05-team-unassigned.png": "4fd7c9719446efbc38d6444a517ae2df9f0b153951bb951313297f0585417141",
+    "final/c05-teams-1024x768.png": "5b46a30b2b396cdc3b62745f5d8e16b5060249adc6658fa27f3b6839706d4635",
+    "final/c05-teams-1440x900.png": "4176b0eb20a062330da6eadd4124c5f27dd3376b9cf2260b7000df3fa566b06c",
+    "final/c05-teams-1680x945.png": "da29861a029fad68e99812017e48328dba362f290dec47d68b067fbd87d6c7a0",
+    "final/c05-teams-1920x1080.png": "16b2b8b6ac5ab31ec524aa42687a82663944eed325698f388ae3ea363897e94a",
+    "final/c05-unauthenticated.png": "37833856de286f54b72e17fdaac7de49b5d9d282af436e0253f43104f9bd8df2",
+    "final/c05-unclassified.png": "3970a387093f6aa65d0c6ef7b74083820b718f38108d751f511ea67317c5fc76",
+    "final/c05-vehicles-1024x768.png": "f4cbd7db0673e638d620f1982846619f84f867078be374ea743cd0a38c4897e1",
+    "final/c05-vehicles-1440x900.png": "5b4469eb0bf89683485cb7cbd47f7d1dfef4a48553abb60a31b1ce07ed4ef3db",
+    "final/c05-vehicles-1680x945.png": "2d21918cb7644e5a89b5b46f389c651e430fb7b9c9fd0aba6d68af92ad7f456f",
+    "final/c05-vehicles-1920x1080.png": "d23eb0804a31cab396ede79e206f6d161bea831a87d21a92623da48cb2be96dc",
+    "final/comparison-inspector.png": "4c7f638975ab8ea9613b3e5455a5f745f71d80088d407725e7b51ed86ae57a58",
+    "final/comparison.png": "b9ae080ed5e4d6598d1f0f089293a0ec250a659ad3be4b984b4bdcfd6fe27da5"
+  },
+  "sideEffects": {
+    "operationalWrites": false,
+    "commit": false,
+    "push": false,
+    "merge": false,
+    "dependenciesChanged": false
+  },
+  "preview": "http://127.0.0.1:3100/resources",
+  "limitations": [
+    "Available-only asset endpoints are not total fleet or roster counts.",
+    "Unsupported district, capability, total roster and audit fields are omitted.",
+    "Full accessibility and live resource acceptance remain separate gates.",
+    "Controlled register/inspector scrolling is intentional at smaller viewports.",
+    "Pixel-exact parity is not claimed."
+  ]
+}

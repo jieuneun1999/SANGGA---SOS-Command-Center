@@ -1,0 +1,13 @@
+{
+  "initial": {
+    "transform": "matrix(1, 0, 0, 1, -32.2556, -12.0959)",
+    "filter": "none",
+    "duration": "32s",
+    "state": "running"
+  },
+  "manualPause": true,
+  "hiddenDocumentPause": true,
+  "reducedMotion": true,
+  "runtimeBlur": false,
+  "fixtureOnly": true
+}

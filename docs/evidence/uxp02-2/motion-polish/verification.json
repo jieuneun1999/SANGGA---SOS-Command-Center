@@ -1,0 +1,362 @@
+{
+  "date": "2026-10-27",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "uncommitted": true,
+  "lifecycle": "M6_M8_ACTIVE_WIP_VALIDATION",
+  "ownerVisualAcceptance": "PENDING",
+  "source": "Final exact source after one focused material/correctness correction batch",
+  "gates": {
+    "unit": {
+      "status": "PASS",
+      "tests": 111,
+      "files": 19
+    },
+    "lint": {
+      "status": "PASS",
+      "exit": 0
+    },
+    "typecheck": {
+      "status": "PASS",
+      "exit": 0
+    },
+    "build": {
+      "status": "PASS",
+      "exit": 0
+    },
+    "browser": {
+      "status": "PASS_WITH_CONFIGURED_SKIPS",
+      "passed": 25,
+      "skipped": 5,
+      "total": 30
+    },
+    "axe": {
+      "status": "PASS",
+      "violations": 0
+    },
+    "detector": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "whitespace": {
+      "status": "PASS"
+    }
+  },
+  "motion": {
+    "signedOutReload": "replays introduction",
+    "authenticatedReload": "replays introduction, preserving route and session",
+    "signOut": "settled landing without long introduction",
+    "routeExitMs": 120,
+    "routeEntranceMs": 220,
+    "atmosphereCycleMs": 32000,
+    "reducedMotion": true,
+    "manualPause": true,
+    "hiddenDocumentPause": true,
+    "runtimeBlur": false,
+    "measuredFpsClaim": false
+  },
+  "evidenceProvenance": "Actual Edge/Next production rendering using isolated synthetic fixtures. Controlled samples and normal playback are separately labeled.",
+  "liveCredentialsUsed": false,
+  "liveOperationalWrites": 0,
+  "preservedInputs": [
+    {
+      "path": "apps/command-center/components/operator-overview.module.css",
+      "sha256": "4c5b527f7d648a8766c9fbcef197b4952c559dc46b09b8a4bbbc5b457a12a5be",
+      "matchesPrior": true
+    },
+    {
+      "path": "apps/command-center/components/map-view.module.css",
+      "sha256": "5f792d01aa43b7c1c18d6547386ce5bf6ef0663ffb7c632323ddb34ffe4ab38c",
+      "matchesPrior": true
+    },
+    {
+      "path": "apps/command-center/components/live-operations.module.css",
+      "sha256": "0334cd746843faa6902ec02e63ea0a5deb9a9fe3eaebd4b69543d8252049937e",
+      "matchesPrior": true
+    },
+    {
+      "path": "apps/command-center/app/globals.css",
+      "sha256": "dfcb48c9f4fe7bd78b4868ae391963d399b03a410007b08e9bd86db8875ea430",
+      "matchesPrior": true
+    },
+    {
+      "path": "apps/command-center/lib/operations-client.ts",
+      "sha256": "e215702933aa9ae690ffa2127b5e9b781ff63d7364a4deafd9487a05e489f9c4",
+      "matchesPrior": true
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "81728756cc3feb35f1cedfa97fafda4691f1dc4395325d9888d64a644325acdb",
+      "matchesPrior": true
+    },
+    {
+      "path": "apps/command-center/package.json",
+      "sha256": "87a5e6ffffd92d2d637e9c2f8f511313bd2f471eb5ce118f4ac5b7e7fc4f615d",
+      "matchesPrior": true
+    },
+    {
+      "path": "apps/command-center/components/map-view.tsx",
+      "sha256": "a48f0340fbd47697318f23c03438acafe2a80b50d9969ae3dcd043614bcd7148",
+      "matchesPrior": true
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "apps/command-center/app/loading.tsx",
+      "sha256": "216913ecc12664ddd9e59b4affda2c67511e6694c697a64c391e32e92332ebb8"
+    },
+    {
+      "path": "apps/command-center/components/app-shell.tsx",
+      "sha256": "ee08fe69b9cb7faa45888a1ea3bf38203ac6b309f5cbbe0e0bb4d0665325ab4b"
+    },
+    {
+      "path": "apps/command-center/components/command-shell.module.css",
+      "sha256": "4991dbec64a619ba39162d912760c680c99b0b30adf6d6ed5215ff7645fe24bc"
+    },
+    {
+      "path": "apps/command-center/components/operations-provider.tsx",
+      "sha256": "480c8b947957d1a6342d54a7ba7bd19082e98c5f7797ef401606202b1fbcd553"
+    },
+    {
+      "path": "apps/command-center/components/operator-login-dialog.tsx",
+      "sha256": "5c874a599abee47cf555e88e21c7dd8b0ac1db35b5ad0b1fcb61eccada85c36b"
+    },
+    {
+      "path": "apps/command-center/components/operator-login.module.css",
+      "sha256": "2bd0cbf4c18b4c7a91614f88382de32f7543b31526e0920bda6ca7efc72c637a"
+    },
+    {
+      "path": "apps/command-center/components/session-introduction.tsx",
+      "sha256": "886cb1551c7a06792d3589a9ad17849f15a0c96c2255f5c16f5b653acc913f4a"
+    },
+    {
+      "path": "apps/command-center/components/workspace-motion.tsx",
+      "sha256": "cad6f45229fa63eb4318a46f1034fa0c20dc125be40fa93bb41aaa6949be8cf2"
+    },
+    {
+      "path": "apps/command-center/components/workspace-rail.tsx",
+      "sha256": "b837e6bb8f9811b4aab3427f1b836f5e00bde449725ea66833c3179140a8e8e8"
+    },
+    {
+      "path": "apps/command-center/components/operator-overview.tsx",
+      "sha256": "28753be40e86200b04eaca2685550e76d22323cc253bcfca7db61c029129e608"
+    },
+    {
+      "path": "apps/command-center/components/resources-workspace.tsx",
+      "sha256": "c94b707a0c0c96f10df0dc70d56b1406f7a341d43a1170188d5e6af1ae85b24c"
+    },
+    {
+      "path": "apps/command-center/components/dispatches-workspace.tsx",
+      "sha256": "1d9153187143a364d29959d1eb2102b72347b9d6fb05575390f9eacad849081b"
+    },
+    {
+      "path": "apps/command-center/e2e/sangga-login.spec.ts",
+      "sha256": "b9b0910daace52af800f05dc9a953ffe1ade9594f81a1a3bce691185b51de803"
+    },
+    {
+      "path": "apps/command-center/e2e/workspace-motion.spec.ts",
+      "sha256": "4f0661ef99974eba3f3143c379dd3eb8346f6fb68c61106f3bd8de5df7b52878"
+    },
+    {
+      "path": "apps/command-center/components/top-status-bar.tsx",
+      "sha256": "5cfd86bfaad02ceac363a33ce4a6ac195bd98682744761469673495c737cc1bf"
+    },
+    {
+      "path": "apps/command-center/app/layout.tsx",
+      "sha256": "49fc7c1214beef26e84a89de0d1a290c57ec6edc121cdbf11fc987c5e2dabf5d"
+    },
+    {
+      "path": "apps/command-center/lib/command-center-copy.ts",
+      "sha256": "32751fdcc34a04b95f774c33948ceacf200c0eece04482685bfa10ba18bbb60f"
+    },
+    {
+      "path": "apps/command-center/lib/command-center-copy.test.ts",
+      "sha256": "7356092e467d37cc75ac5b6bf1f86efa9ef4ae4e6e4e495784761d582ba45caf"
+    },
+    {
+      "path": "apps/command-center/lib/map-config.ts",
+      "sha256": "1b3985abe0af567c15011ceec59117a012743f29a2835c58699bf050ca786587"
+    },
+    {
+      "path": "apps/command-center/e2e/c02-convergence.spec.ts",
+      "sha256": "9268a8c0bc0333ec32eb0c40a0339c7175b46c06a6ff7f5a3965b092cf2fc071"
+    },
+    {
+      "path": "apps/command-center/public/brand/sangga-command.svg",
+      "sha256": "04848330e27403dc29faa085a679423c4d548dccd64f9dbf77472a34c36e6fc2"
+    },
+    {
+      "path": "apps/command-center/public/brand/sangga-mark.svg",
+      "sha256": "2f537cebe231f94f0bf95b457628dca2e837947c14074ca32cc01e24b47d7c7a"
+    },
+    {
+      "path": "apps/command-center/public/brand/SOURCE.md",
+      "sha256": "2feccc0e4e569f9ad00910d87d8fa60c0f48c47a3a7dead5d6e86dd8fa0cecb8"
+    },
+    {
+      "path": "state.md",
+      "sha256": "75a2341b5063555f96f4c6e17e285cc22abefdf48f0ecaf41e28c0a6fe72f6c9"
+    },
+    {
+      "path": "implementation/UXP-02 implementation.md",
+      "sha256": "ce04f7c9e888d00a820fc5a79a920e903d935438e6944564438c7903051ad648"
+    },
+    {
+      "path": "docs/design/README.md",
+      "sha256": "44db27e8d1bbc19ac5d6e73f7e11731320dadcb6de1efdcf55bcc78258b991ab"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/README.md",
+      "sha256": "94b98939db8ee6f18828f0113cccf4599a5d09f33b386fd6a4c4ce2744289717"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/actual-snapshot-loading.png",
+      "sha256": "78d8971dda1bc6e13215ec80575ab62904fad68870c8ecbb958f25a6c5bc814b"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/atmosphere-sampled-0ms.png",
+      "sha256": "5181106d5648473adfd09b391848e4d1b7319f88be4e529fd8c5523f760d89e3"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/atmosphere-sampled-32000ms.png",
+      "sha256": "5756a58d2e3ad1ca1ae764cc81d87d3bf5fa0c956c9e6e87ff4f46b1737f32d7"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/atmosphere-samples.json",
+      "sha256": "492fa755c59d5385eae75e17cd1b5a9008293cd436289077729429d6b2f48ba0"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/atmosphere.json",
+      "sha256": "aa994d3b9e0efdd78691fa93473fab5736642779fa2834cf51f6ac759b24c806"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/authentication.json",
+      "sha256": "3ddab61cd6baf160584df32bbf298b88e44f863c01da5319310492f1d4476ad0"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/before-login-1920x1080.png",
+      "sha256": "dc408a51b4d878c42004f9fdcf96d3718b1581a2db90e4fc03f1dc683b71008b"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/browser.log",
+      "sha256": "8b3d770409fe4cf48883e617390dd2b26e2d190d8b605f0d4ec226e5ca78eef9"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/build.log",
+      "sha256": "570cbb3ede4d8d8065b398a6ae094e1007ed29911b9326ca095f2b8660debd86"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/detector.json",
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/intro-centered.png",
+      "sha256": "32f35eb39c024b5f2d8beea418e40d53d69b8067f7f5507551ad547cf48baba6"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/intro-final.png",
+      "sha256": "705a99978f22e6d535742227ce9d949843f76b099e9ec335f7345b842aee8d71"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/intro-moving.png",
+      "sha256": "dda67cfb97d9af659f76dbf9edbbaf98fa31b108e5da426834a99d1de76131ce"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/intro-progress-full.png",
+      "sha256": "1a4c07461819f5731382b8002187a55d0a573d67cd247550f785ec0ec0283f1f"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/layout-accessibility.json",
+      "sha256": "e8d603a184a7c594aedd203e23c313cd8e535c86e73a8b560fc707579c6d5bfc"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/login-normal-playback.png",
+      "sha256": "96c7f672ccb647efa64ab0482fb1df775bac94b209e9b0753736c551a33b11a1"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/login-normal-playback.webm",
+      "sha256": "0370fbf5e5eb9320e312575447031708122a96d01ad073a8226d52a50cc341cc"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/motion.json",
+      "sha256": "fa11bbd68ffcff68882b3bc0b8fe43a00f6e5d338cfd82dba7a98235ae3c955a"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/narrow-form.png",
+      "sha256": "168f3c20d02d384de51a9bd79199baafc6b22dd470734fed846a7bf94526e276"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/README.md",
+      "sha256": "94b98939db8ee6f18828f0113cccf4599a5d09f33b386fd6a4c4ce2744289717"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/restored-session.json",
+      "sha256": "a756aeee997f3f30db3d079ff940f4ea66988a7097d22574e50a9a6717bbd94d"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/settled-1440x900.png",
+      "sha256": "41952a5decaf6f3503473f0f1b5cea554e209b1ad116c2ab36d540aaa6a1df0d"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/settled-1680x945.png",
+      "sha256": "34a3871ed0db7bbd295dd30b5cd64428d534c0cd521b233ac14c864bcc6f7a81"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/settled-1920x1080.png",
+      "sha256": "6c92afe275e20b9e6691336ed762420d6c8938b6d2d587b0355a6bdd60ea9cd5"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/settled-390x844.png",
+      "sha256": "168f3c20d02d384de51a9bd79199baafc6b22dd470734fed846a7bf94526e276"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/unit.log",
+      "sha256": "87e07b578f1a974187af529f0629e9287da15134f0ea8ba4b36d04c0056acf3f"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/workspace-normal-playback.webm",
+      "sha256": "595a328f567f046df4cbade8ece33abc447f4fc55a2b7d2ee8f44d4d8691cc5c"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/workspace-overview.png",
+      "sha256": "d852134c621ced7dc96d318eb3ef626ca6741b4f9cee0d208026834d623d444e"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/motion-polish/workspace-transitions.json",
+      "sha256": "3a7a921d8bf1596e26292623c128197a34cd0e3c72831cd4bfc52f846a6dc7cc"
+    }
+  ],
+  "audit": {
+    "scopedTextFilesScanned": 14,
+    "sensitivePatternMatches": 0,
+    "stagedFiles": 0,
+    "commit": false,
+    "push": false,
+    "deployment": false
+  },
+  "limitations": [
+    "Owner visual/motion review remains pending.",
+    "Original brand SVG fidelity limitation remains documented.",
+    "No hardware FPS or other-browser acceptance claim.",
+    "Five configured viewport/project skips are not passes.",
+    "Historical C01 golden differences remain unresolved; no baselines changed.",
+    "Suspense skeleton only appears for actual uncached route loading; no artificial display delay."
+  ],
+  "finalReadback": {
+    "sourceAndEvidenceHashesMatched": 58,
+    "previewHttpStatus": 200,
+    "previewPid": 14240,
+    "stagedFiles": 0,
+    "whitespace": "PASS"
+  }
+}

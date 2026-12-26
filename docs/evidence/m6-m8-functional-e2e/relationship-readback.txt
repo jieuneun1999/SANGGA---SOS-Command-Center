@@ -1,0 +1,17 @@
+
+Session altered.
+
+
+REAL_LINKS LINKS_MISSED_BY_TITLE_HEURISTIC
+---------- -------------------------------
+	61				60
+
+1 row selected.
+
+
+CORRELATION_VARIABLE_REFERENCES
+-------------------------------
+			      2
+
+1 row selected.
+

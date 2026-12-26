@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-27",
+  "route": "/overview",
+  "previewUrl": "http://127.0.0.1:3100/overview",
+  "provenance": "Actual local public API and rendered Next page; no fixture and no operator credentials",
+  "snapshotHttp": 200,
+  "storedReports": 35,
+  "receivedReports": 18,
+  "renderedAttentionRows": 18,
+  "protectedFigures": "Requires-auth, shown unavailable; live protected account not exercised in this check",
+  "screenshot": "Raw local only; contains genuine report geography and is excluded from curated evidence",
+  "errors": [],
+  "writes": []
+}

@@ -1,0 +1,49 @@
+ M apps/command-center/app/layout.tsx
+ M apps/command-center/app/page.module.css
+ M apps/command-center/components/app-shell.tsx
+ M apps/command-center/components/command-center-shell.tsx
+ M apps/command-center/components/dispatches-workspace.tsx
+ M apps/command-center/components/incident-map-preview.tsx
+ M apps/command-center/components/incidents-workspace.tsx
+ M apps/command-center/components/map-view.module.css
+ M apps/command-center/components/map-view.test.ts
+ M apps/command-center/components/map-view.tsx
+ M apps/command-center/components/operations-provider.tsx
+ M apps/command-center/components/operator-login-dialog.tsx
+ M apps/command-center/components/operator-overview.tsx
+ M apps/command-center/components/resources-workspace.tsx
+ M apps/command-center/components/top-status-bar.tsx
+ M apps/command-center/components/workspace-rail.tsx
+ M apps/command-center/e2e/fixtures.ts
+ M apps/command-center/e2e/smoke.spec.ts
+ M apps/command-center/lib/command-center-copy.test.ts
+ M apps/command-center/lib/command-center-copy.ts
+ M apps/command-center/lib/incidents-workspace-model.test.ts
+ M apps/command-center/lib/incidents-workspace-model.ts
+ M apps/command-center/lib/map-config.test.ts
+ M apps/command-center/lib/map-config.ts
+ M apps/command-center/lib/operator-overview-model.test.ts
+ M apps/command-center/lib/operator-overview-model.ts
+ M docs/design/README.md
+ M "implementation/UXP-02 implementation.md"
+ M state.md
+?? apps/command-center/app/loading.tsx
+?? apps/command-center/components/command-shell.module.css
+?? apps/command-center/components/incident-detail-sections.tsx
+?? apps/command-center/components/incidents-workspace.module.css
+?? apps/command-center/components/live-operations.module.css
+?? apps/command-center/components/operator-login.module.css
+?? apps/command-center/components/operator-overview.module.css
+?? apps/command-center/components/session-introduction.tsx
+?? apps/command-center/components/workspace-motion.tsx
+?? apps/command-center/e2e/c01-convergence.spec.ts
+?? apps/command-center/e2e/c02-convergence.spec.ts
+?? apps/command-center/e2e/c03-convergence.spec.ts
+?? apps/command-center/e2e/c03-fixture.ts
+?? apps/command-center/e2e/sangga-login.spec.ts
+?? apps/command-center/e2e/workspace-motion.spec.ts
+?? apps/command-center/lib/mobile-incident-icons.test.ts
+?? apps/command-center/lib/mobile-incident-icons.ts
+?? apps/command-center/public/brand/
+?? apps/command-center/public/icons/
+?? docs/evidence/uxp02-2/

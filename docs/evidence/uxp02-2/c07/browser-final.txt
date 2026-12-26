@@ -1,0 +1,18 @@
+
+Running 11 tests using 1 worker
+
+(node:50520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [live-operations-1920] › e2e\c07-convergence.spec.ts:14:82 › C07 four read-only scopes remain aligned and accessible at 1920 (20.8s)
+  ok  2 [live-operations-1920] › e2e\c07-convergence.spec.ts:14:82 › C07 four read-only scopes remain aligned and accessible at 1680 (48.5s)
+  ok  3 [live-operations-1920] › e2e\c07-convergence.spec.ts:14:82 › C07 four read-only scopes remain aligned and accessible at 1440 (32.6s)
+  ok  4 [live-operations-1920] › e2e\c07-convergence.spec.ts:14:82 › C07 four read-only scopes remain aligned and accessible at 1024 (12.2s)
+  ok  5 [live-operations-1920] › e2e\c07-convergence.spec.ts:37:5 › C07 search, roving tabs, repeated selection and audit source remain synchronized (5.2s)
+  ok  6 [live-operations-1920] › e2e\c07-convergence.spec.ts:55:5 › C07 late detail responses never replace a newer selected record or audit source (2.8s)
+  ok  7 [live-operations-1920] › e2e\c07-convergence.spec.ts:64:5 › C07 detail failure is truthful and retry restores only the selected returned timeline (2.8s)
+  ok  8 [live-operations-1920] › e2e\c07-convergence.spec.ts:72:5 › C07 empty scopes and selected-source audit absence remain explicit (4.7s)
+  ok  9 [live-operations-1920] › e2e\c07-convergence.spec.ts:78:5 › C07 honors signed-out landing and snapshot failure boundaries (9.8s)
+  ok 10 [live-operations-1920] › e2e\c07-convergence.spec.ts:85:5 › C07 snapshot loading and partial timeline stay truthful under long text and zoom (4.8s)
+  ok 11 [live-operations-1920] › e2e\c07-convergence.spec.ts:103:5 › C07 preserves C05 and C06 shell, materials, selection and navigation (8.0s)
+
+  11 passed (2.8m)

@@ -1,0 +1,663 @@
+{
+  "date": "2026-10-27",
+  "timezone": "Asia/Manila",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "readiness": "C01_OWNER_VISUAL_REVIEW_PENDING",
+  "lifecycle": "M6_M8_ACTIVE_WIP_VALIDATION",
+  "git": {
+    "committed": false,
+    "pushed": false,
+    "merged": false,
+    "indexEmpty": true
+  },
+  "gates": {
+    "unit": {
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 107,
+      "files": 18,
+      "command": "node node_modules/vitest/vitest.mjs run --exclude e2e/** --maxWorkers=1"
+    },
+    "lint": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "node node_modules/eslint/bin/eslint.js"
+    },
+    "typecheck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "node node_modules/typescript/bin/tsc --noEmit"
+    },
+    "build": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "node node_modules/next/dist/bin/next build --webpack"
+    },
+    "browser": {
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 4,
+      "fixtureBacked": true,
+      "realVectorTiles": true,
+      "browser": "Installed Microsoft Edge; software WebGL",
+      "command": "Playwright review config: c01-convergence.spec.ts; delayed initial load, fast pan, anchored normal-motion markers, four-viewport/camera/form behavior"
+    },
+    "historicalScreenshot": {
+      "status": "FAIL",
+      "exitCode": 1,
+      "differingPixels": 137956,
+      "reportedRatio": 0.07,
+      "baselineModified": false,
+      "thresholdModified": false,
+      "updateSnapshots": "none",
+      "ownerReviewRequired": true,
+      "sourceScope": "Earlier C01 snapshot; retained observation, not rerun for reveal/slate refinement."
+    },
+    "accessibility": {
+      "status": "PASS_WITH_LIMITS",
+      "seriousOrCritical": 0,
+      "exclusions": [
+        "canvas.maplibregl-canvas",
+        ".maplibregl-ctrl-attrib",
+        ".maplibregl-map[aria-hidden=true]"
+      ],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    "whitespace": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "git diff --check"
+    },
+    "liveStartup": {
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 1,
+      "readOnly": true,
+      "existingReports": 35
+    }
+  },
+  "scope": {
+    "protectedPaths": [
+      "apps/mobile",
+      "apps/api",
+      "database",
+      "n8n",
+      "pnpm-lock.yaml",
+      "apps/command-center/package.json",
+      "apps/command-center/components/operations-provider.tsx",
+      "apps/command-center/components/operational-workspace.tsx",
+      "apps/command-center/components/operations-drawer.tsx",
+      "apps/command-center/e2e/__screenshots__",
+      "implementation/ResQCity_Project_Concept_Frozen_Implementation.md"
+    ],
+    "protectedDiff": [],
+    "frozenMasterSha256": "889441469b917cd557e7f3fd5e4aedffa123d6061881c67778a45b397f08f476",
+    "apiWritesObserved": [],
+    "commandCenterWorkspaces": 7,
+    "c02ThroughC07ContentRedesigned": false,
+    "extrudedBuildings": false,
+    "perspective": "camera-only 30 degrees",
+    "apiRuntimeDuringFinalChecks": "NOT RUN: port 3000 not listening; final data assertions use read-only fixtures"
+  },
+  "map": {
+    "before": {
+      "width": 1214.5,
+      "height": 920.859375
+    },
+    "after": {
+      "width": 1256,
+      "height": 968
+    },
+    "focus": {
+      "width": 1576,
+      "height": 968
+    },
+    "measurements": [
+      {
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "map": {
+          "x": 344,
+          "y": 60,
+          "width": 1256,
+          "height": 968
+        },
+        "queue": {
+          "x": 64,
+          "y": 60,
+          "width": 280,
+          "height": 1020
+        },
+        "inspector": {
+          "x": 1600,
+          "y": 60,
+          "width": 320,
+          "height": 1020
+        },
+        "overflow": false
+      },
+      {
+        "viewport": {
+          "width": 1680,
+          "height": 945
+        },
+        "map": {
+          "x": 344,
+          "y": 60,
+          "width": 1016,
+          "height": 833
+        },
+        "queue": {
+          "x": 64,
+          "y": 60,
+          "width": 280,
+          "height": 885
+        },
+        "inspector": {
+          "x": 1360,
+          "y": 60,
+          "width": 320,
+          "height": 885
+        },
+        "overflow": false
+      },
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "map": {
+          "x": 316,
+          "y": 60,
+          "width": 836,
+          "height": 788
+        },
+        "queue": {
+          "x": 64,
+          "y": 60,
+          "width": 252,
+          "height": 840
+        },
+        "inspector": {
+          "x": 1152,
+          "y": 60,
+          "width": 288,
+          "height": 840
+        },
+        "overflow": false
+      },
+      {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "map": {
+          "x": 324,
+          "y": 60,
+          "width": 700,
+          "height": 656
+        },
+        "queue": {
+          "x": 64,
+          "y": 60,
+          "width": 260,
+          "height": 708
+        },
+        "inspector": {
+          "x": 64,
+          "y": 768,
+          "width": 960,
+          "height": 753.390625
+        },
+        "overflow": false
+      }
+    ]
+  },
+  "privateBefore": {
+    "path": "tmp/uxp22/before-live-1920x1080.png",
+    "sha256": "f7a94a01043f613cce65d126af0677d5f95601806126a57ad4824a1a6e3ab52c",
+    "curatedForPublication": false,
+    "reason": "Original contains personal device location and operator identity."
+  },
+  "sourceHashes": [
+    {
+      "path": "apps/command-center/components/app-shell.tsx",
+      "sha256": "a730f41a57f5808e9e9ef09e6f27f655485ef48e86b1c7d985e23f4eae84d333"
+    },
+    {
+      "path": "apps/command-center/components/command-center-shell.tsx",
+      "sha256": "b5f7b72f31217a123ef537ecee8444e5366e58d015c56e3d1730757b29ace055"
+    },
+    {
+      "path": "apps/command-center/components/command-shell.module.css",
+      "sha256": "4ef62e94da1c4622aae954bb427f45b67fa1760016d6386f1ed4b93360949b2e"
+    },
+    {
+      "path": "apps/command-center/components/live-operations.module.css",
+      "sha256": "0334cd746843faa6902ec02e63ea0a5deb9a9fe3eaebd4b69543d8252049937e"
+    },
+    {
+      "path": "apps/command-center/components/map-view.module.css",
+      "sha256": "5f792d01aa43b7c1c18d6547386ce5bf6ef0663ffb7c632323ddb34ffe4ab38c"
+    },
+    {
+      "path": "apps/command-center/components/map-view.test.ts",
+      "sha256": "6eeb5eed1d14d087dba8e8c5e8f322bb9cba5e0f9f7398a6ef4b2481612618a2"
+    },
+    {
+      "path": "apps/command-center/components/map-view.tsx",
+      "sha256": "a48f0340fbd47697318f23c03438acafe2a80b50d9969ae3dcd043614bcd7148"
+    },
+    {
+      "path": "apps/command-center/components/top-status-bar.tsx",
+      "sha256": "5b9a9f471187804a6c5063ec76f38b16916debbc71f029b57adbb62439a429bb"
+    },
+    {
+      "path": "apps/command-center/components/workspace-rail.tsx",
+      "sha256": "4efbaccf5cc326d5d1c100a6b78a580b6ae6ad1291cf3f8356395695e3fb637a"
+    },
+    {
+      "path": "apps/command-center/lib/map-config.test.ts",
+      "sha256": "d4305732d3b018b439a6c113aae1cca2d8c838e7c21d35cd20d0a5baf8748bb9"
+    },
+    {
+      "path": "apps/command-center/lib/map-config.ts",
+      "sha256": "c1a5fdd86ccd9397f0b19f53788f61efecf74c0a42d6ff844fa5dbcf5f1abef3"
+    },
+    {
+      "path": "apps/command-center/e2e/c01-convergence.spec.ts",
+      "sha256": "99fe9463f7f8d8ffb4886a0c814db3787803f759c1cf240dc3dce7270b396eb3"
+    },
+    {
+      "path": "implementation/UXP-02 implementation.md",
+      "sha256": "246859f6d7bf6465152f4ff603e2d9f370f673a7737994551f5b5932b4ea5f4d"
+    },
+    {
+      "path": "state.md",
+      "sha256": "e0200af1172f457f603ba597a36fecabc2c264213bb50689abfc7b97163ebe87"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": "README.md",
+      "sha256": "1a17c5583bab8de55c3c6da5b68dc5c266072de06acc8da064c59140c9c88d56"
+    },
+    {
+      "path": "after-1024x768.png",
+      "sha256": "1b3ccac97cbd83bec3392482ca49652e5ea7e6235b2f77ac3053224951edb29e"
+    },
+    {
+      "path": "after-1440x900.png",
+      "sha256": "2873d0947dfc5d8a44c40fa06cf5afcc0f57ed0bbb11c702cee802cf4bbd6f80"
+    },
+    {
+      "path": "after-1680x945.png",
+      "sha256": "85ab53f81e63fbf13fe123b2f21b75fbe2bbf7260bc04419028a03072db60d45"
+    },
+    {
+      "path": "after-1920x1080.png",
+      "sha256": "31f62daee6848be1aaa87edfebd2229fed8ce71c0ac5caef7db3a8d8f2a1a9cf"
+    },
+    {
+      "path": "browser-tests.log",
+      "sha256": "c3c60d7e1369c41a2b99c1d348720e3e44471f9261d55b88f63ff88fa718cafe"
+    },
+    {
+      "path": "browser-verification.json",
+      "sha256": "6bf9ff0c09c902062dda19b8bd3977426ad8d5255a4b8b9b722ef1f3b12c22ff"
+    },
+    {
+      "path": "build.log",
+      "sha256": "75a92fd25c737bec9fb13f3965cde80af3d6bff351cc0f6438efed57c5b92aab"
+    },
+    {
+      "path": "focus-map-1920x1080.png",
+      "sha256": "f77ec51e060d4ac63877efe50bb3d9dcc348a5d1519e222336a6a809ae3dd2a8"
+    },
+    {
+      "path": "historical-visual.log",
+      "sha256": "8031dbe2572c66ba8e2c146fa9e62feef08b05613be7161540ce64abe5dff20e"
+    },
+    {
+      "path": "lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "live-startup.log",
+      "sha256": "bca94c8b85d8d5e647837e90d5719882d9c773a7246a7d3975af4896d0d1eb1c"
+    },
+    {
+      "path": "loading-before.log",
+      "sha256": "b86c9951e2994b35c3de248e42354012c00f06b30c3fb08913fd4dd4b33497a8"
+    },
+    {
+      "path": "map-loader.png",
+      "sha256": "294f450495946272ef208a887c99dc4711dd03441e4ad022ab9109d99e7cbefa"
+    },
+    {
+      "path": "map-motion-loading.json",
+      "sha256": "c9c52f1160c6cdcf27b3fcb2976ec1e3f3857d70069b2cf21a3b1272aeca3e0e"
+    },
+    {
+      "path": "map-reveal-verification.json",
+      "sha256": "8bb36a319a094abeef853397252a6a72867b94e14a24a804cece5215fd740d8c"
+    },
+    {
+      "path": "map-uncached-research.json",
+      "sha256": "648d88a67bcccacab320e14cfee9d3688476dddb359dbb5537cb1c8288343a4e"
+    },
+    {
+      "path": "marker-before.log",
+      "sha256": "512a6df4ea198497320bcac832b13260e62e43101618afa5c56da5e88ca833e3"
+    },
+    {
+      "path": "marker-motion-verification.json",
+      "sha256": "e00f5067169c58736f232d20744ad29be6af2a545f82a8bc04fdd89228065537"
+    },
+    {
+      "path": "narrow-report-details-1024x768.png",
+      "sha256": "321343ecd6c27692188e1e68bb602ee872eb1e9c774f7a51b8bafc68f68d4966"
+    },
+    {
+      "path": "operator-preview-readiness.json",
+      "sha256": "b68987c46a351de5da59c128cc2644f64746102300d2ff76d60f38e4cc38969c"
+    },
+    {
+      "path": "perspective-1920x1080.png",
+      "sha256": "0168b936c7d7546e1329088ee24fc01d4f5c2e0fd09faaa6b0fd3a1ad6c6ae4c"
+    },
+    {
+      "path": "playwright.review.config.ts",
+      "sha256": "1c25eca7ccbaee4f9fa07cb4511fab1cb3df7098c43855364e9dc25de911785f"
+    },
+    {
+      "path": "typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "unit-tests.log",
+      "sha256": "d019df350c0d062cd031fc6eec24267531a30d45f15a8db1bab4f40e3bdb6b5e"
+    },
+    {
+      "path": "unit.log",
+      "sha256": "631c473af71b03b724ef39f28a5c5cc6157fbe50f9b4b13103d7a6298fdd768c"
+    }
+  ],
+  "logProvenance": [
+    {
+      "file": "unit-tests.log",
+      "rawLocalPath": "tmp/uxp22/unit-final-source.log",
+      "rawSha256": "4f16f3b93e379a68b12411d0ee84615afc42df820092c97b93e370353c576dc1",
+      "curatedSha256": "d019df350c0d062cd031fc6eec24267531a30d45f15a8db1bab4f40e3bdb6b5e",
+      "normalization": "Repository absolute path replaced with <REPO>; no other content changes."
+    },
+    {
+      "file": "historical-visual.log",
+      "rawLocalPath": "tmp/uxp22/visual-baseline.log",
+      "rawSha256": "664ce5aaaaa004e369bc36e14b09f6ec42d1bfcddf1e2e88e58d7e7ef06b477d",
+      "curatedSha256": "8031dbe2572c66ba8e2c146fa9e62feef08b05613be7161540ce64abe5dff20e",
+      "normalization": "Repository absolute path replaced with <REPO>; no other content changes."
+    },
+    {
+      "file": "marker-before.log",
+      "rawLocalPath": "tmp/uxp22/marker-before.log",
+      "rawSha256": "6b42161ed94775be8fbea78c6d04755fb439cc7fb22d115f29cbd33408b27650",
+      "curatedSha256": "512a6df4ea198497320bcac832b13260e62e43101618afa5c56da5e88ca833e3",
+      "normalization": "Repository absolute path replaced with <REPO>; no other content changes."
+    },
+    {
+      "file": "loading-before.log",
+      "rawLocalPath": "tmp/uxp22/loading-before.log",
+      "rawSha256": "3aaea415b6bd070f42a0e7f7fef4ea93544bbcb98859530caa21fce29113a4b2",
+      "curatedSha256": "b86c9951e2994b35c3de248e42354012c00f06b30c3fb08913fd4dd4b33497a8",
+      "normalization": "Repository absolute path replaced with <REPO>; no other content changes."
+    },
+    {
+      "file": "build.log",
+      "rawLocalPath": "tmp/uxp22/reveal-build.log",
+      "rawSha256": "75a92fd25c737bec9fb13f3965cde80af3d6bff351cc0f6438efed57c5b92aab",
+      "curatedSha256": "75a92fd25c737bec9fb13f3965cde80af3d6bff351cc0f6438efed57c5b92aab",
+      "normalization": "Repository path replaced with <REPO>; no other changes."
+    },
+    {
+      "file": "unit.log",
+      "rawLocalPath": "tmp/uxp22/reveal-unit.log",
+      "rawSha256": "631c473af71b03b724ef39f28a5c5cc6157fbe50f9b4b13103d7a6298fdd768c",
+      "curatedSha256": "631c473af71b03b724ef39f28a5c5cc6157fbe50f9b4b13103d7a6298fdd768c",
+      "normalization": "Repository path replaced with <REPO>; no other changes."
+    },
+    {
+      "file": "lint.log",
+      "rawLocalPath": "tmp/uxp22/reveal-lint.log",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "curatedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalization": "Repository path replaced with <REPO>; no other changes."
+    },
+    {
+      "file": "typecheck.log",
+      "rawLocalPath": "tmp/uxp22/reveal-typecheck.log",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "curatedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalization": "Repository path replaced with <REPO>; no other changes."
+    },
+    {
+      "file": "browser-tests.log",
+      "rawLocalPath": "tmp/uxp22/reveal-browser.log",
+      "rawSha256": "c3c60d7e1369c41a2b99c1d348720e3e44471f9261d55b88f63ff88fa718cafe",
+      "curatedSha256": "c3c60d7e1369c41a2b99c1d348720e3e44471f9261d55b88f63ff88fa718cafe",
+      "normalization": "Repository path replaced with <REPO>; no other changes."
+    },
+    {
+      "file": "live-startup.log",
+      "rawLocalPath": "tmp/uxp22/reveal-live.log",
+      "rawSha256": "bca94c8b85d8d5e647837e90d5719882d9c773a7246a7d3975af4896d0d1eb1c",
+      "curatedSha256": "bca94c8b85d8d5e647837e90d5719882d9c773a7246a7d3975af4896d0d1eb1c",
+      "normalization": "Repository path replaced with <REPO>; no other changes."
+    }
+  ],
+  "finalAudit": {
+    "hashEntriesVerified": 38,
+    "hashMismatches": [],
+    "scopedSecretFindings": [],
+    "stagedPaths": [],
+    "whitespaceExitCode": 0,
+    "protectedSourceChanged": false
+  },
+  "runtime": {
+    "productionPreview": {
+      "url": "http://127.0.0.1:3100/",
+      "httpStatus": 200,
+      "running": true
+    },
+    "developmentPreview": {
+      "port": 3001,
+      "listening": false,
+      "status": "Owned idle process stopped to release memory; production review remains on 3100."
+    },
+    "api": {
+      "port": 3000,
+      "listening": true,
+      "healthHttpStatus": 200,
+      "earlierFinalDataTests": "isolated read-only fixture; later live UI sign-in recorded separately"
+    },
+    "operatorPreviewFollowup": {
+      "date": "2026-10-27",
+      "authorization": "Owner requested local test account lookup and sign-in to view existing SOS reports.",
+      "oracleHealthHttp": 200,
+      "operationsSnapshotHttp": 200,
+      "reportCountBefore": 35,
+      "reportCountAfter": 35,
+      "operatorLoginHttp": 200,
+      "username": "operator",
+      "browser": "Separate visible Edge preview; embedded browser session not changed.",
+      "selectedExistingReportId": 644,
+      "selectedStatus": "VERIFIED",
+      "automationWritePaths": [
+        "/api/auth/login"
+      ],
+      "newSosSubmitted": false,
+      "operationalActionsPerformed": false,
+      "credentialsOrTokensPersistedInEvidence": false,
+      "privateScreenshotExcluded": true,
+      "apiPort": 3000,
+      "previewUrl": "http://127.0.0.1:3100/"
+    }
+  },
+  "priorBrowserValidation": {
+    "tests": 9,
+    "status": "PASS",
+    "scope": "Earlier C01 source snapshot; original route/1920 geometry checks retained historically."
+  },
+  "mapMotionLoading": {
+    "date": "2026-10-27",
+    "source": "Current uncommitted C01 worktree; see verification.json source hashes",
+    "markerAnchoring": {
+      "beforeMaxErrorPx": 19.59579796793185,
+      "after": {
+        "samples": 11824,
+        "positions": 152,
+        "maxErrorPx": 0.2983990616607411
+      },
+      "tolerancePx": 1.5,
+      "receivedHalo": {
+        "animation": "map-view_marker-pulse__nox0U",
+        "duration": "3s",
+        "iterations": "infinite",
+        "symbolOpacity": "1",
+        "positionTransition": "box-shadow"
+      },
+      "verifiedHalo": "none",
+      "reducedMotionHalo": "none"
+    },
+    "initialMap": {
+      "beforeLiveFirstRevealIdle": false,
+      "afterLiveFirstRevealIdle": true,
+      "delayedTileTest": "PASS",
+      "liveReadOnlyTest": "PASS",
+      "liveReportCount": 35,
+      "loader": "Folded map and pin, indeterminate ring; stops when hidden; reduced-motion supported"
+    },
+    "fastPan": {
+      "heldTiles": 2,
+      "pending": "false",
+      "detailStatusVisible": true,
+      "testedWith": "Real 35-report view in separate hardware-backed Edge; tile requests deliberately held",
+      "behavior": "Map remains interactive; nonblocking detail status appears; settles after requests are released",
+      "limit": "Previously unvisited areas still require real network tiles. No zero-blank or whole-world preload claim."
+    },
+    "network": {
+      "unexpectedRequestFailures": [],
+      "expectedCanceledRequests": 10,
+      "httpErrors": 0,
+      "spriteRequests": 0,
+      "apiWrites": []
+    },
+    "performance": {
+      "runKind": "Single diagnostics, not an interleaved repeated benchmark",
+      "fpsSpeedupClaim": false,
+      "softwareRenderingForced": false,
+      "rawLiveScreenshotsPublished": false
+    },
+    "validation": {
+      "unit": 107,
+      "unitFiles": 18,
+      "fixtureBrowserTests": 4,
+      "readOnlyLiveStartupTests": 1,
+      "buildExit": 0,
+      "typecheckExit": 0,
+      "lintExit": 0
+    },
+    "sourceScope": "Prior motion/loading correction observations; retained historical diagnostic. Current reveal/slate gates and hashes are recorded in revealFollowup."
+  },
+  "revealFollowup": {
+    "date": "2026-10-27",
+    "source": "Uncommitted worktree; exact hashes in verification.json",
+    "changes": [
+      "Cool slate motorway/trunk paint",
+      "One-time 420 ms initial blur-to-sharp reveal after readiness; no persistent filter; reduced motion disables animation"
+    ],
+    "research": [
+      "https://github.com/maplibre/maplibre-gl-js/discussions/6937",
+      "https://github.com/maplibre/maplibre-gl-js/blob/main/developer-guides/life-of-a-tile.md",
+      "https://github.com/AbelVM/maplibre-preload"
+    ],
+    "bufferPrototype": {
+      "runsPerVariant": 5,
+      "order": "interleaved ABC/CBA fresh contexts",
+      "buffersPx": [
+        0,
+        64,
+        128
+      ],
+      "canvasSizes": [
+        [
+          1256,
+          968
+        ],
+        [
+          1384,
+          1096
+        ],
+        [
+          1512,
+          1224
+        ]
+      ],
+      "areaIncreaseApproxPercent": [
+        0,
+        25,
+        52
+      ],
+      "coverage": "No separation: zero flat-background blocks across all tested nearby-pan variants; a visual proxy, not a universal coverage guarantee.",
+      "performance": "Observed frame interval ranges overlap; no FPS speedup claim.",
+      "decision": "Do not ship larger canvas without demonstrated benefit",
+      "rawLocalEvidence": "tmp/uxp22/buffer-prototype/"
+    },
+    "releaseCoastDiagnostic": {
+      "runs": 5,
+      "directDragPx": 400,
+      "additionalCoastPx": [
+        180.5682,
+        132.5273,
+        109.4612,
+        27.4084,
+        153.5062
+      ],
+      "provenance": "Separate hardware-backed live Edge; GET-only; no API writes; no personal geography published",
+      "decision": "No supported excessive-inertia diagnosis; preserve current drag physics"
+    },
+    "limitation": "Fast pans into uncached geography can still expose briefly unavailable tiles. No zero-gap or arbitrary prefetch guarantee.",
+    "futureOption": "Evaluate bounded local regional vector-tile serving for network independence, without claiming it removes processing latency.",
+    "validation": {
+      "unitTests": 107,
+      "unitFiles": 18,
+      "fixtureBrowserTests": 4,
+      "readOnlyLiveStartupTests": 1,
+      "buildExit": 0,
+      "lintExit": 0,
+      "typecheckExit": 0,
+      "revealsAfterIdle": true,
+      "afterRevealFilter": "none",
+      "reducedMotion": "PASS",
+      "browserErrors": [],
+      "consoleErrors": [],
+      "apiWrites": [],
+      "inspectedRenders": [
+        "desktop",
+        "focus-map",
+        "compact"
+      ],
+      "previewHttp": 200,
+      "oracleHealthHttp": 200,
+      "whitespaceExit": 0,
+      "protectedDiff": [],
+      "indexEmpty": true
+    }
+  }
+}

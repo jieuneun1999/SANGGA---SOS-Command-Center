@@ -1,0 +1,130 @@
+
+ RUN  v4.1.11 C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center
+
+ ✓ lib/mobile-incident-icons.test.ts > Citizen Mobile incident vocabulary > keeps every web glyph and accent synchronized with the accepted mobile source 97ms
+ ✓ lib/mobile-incident-icons.test.ts > Citizen Mobile incident vocabulary > retains the native API fallbacks without inferring lost local categories 0ms
+ ✓ lib/incidents-workspace-model.test.ts > incidents workspace model > presents UTC instants in Philippine time without changing the stored timestamp 4ms
+ ✓ lib/incidents-workspace-model.test.ts > incidents workspace model > keeps unavailable times and coordinates explicit 1ms
+ ✓ lib/incidents-workspace-model.test.ts > incidents workspace model > filters by search and coded facets while sorting newest records first 2ms
+ ✓ lib/incidents-workspace-model.test.ts > incidents workspace model > keeps selection stable and falls back to the first visible incident 1ms
+ ✓ lib/incidents-workspace-model.test.ts > incidents workspace model > models the canonical lifecycle without completing unsupported states 1ms
+ ✓ lib/incidents-workspace-model.test.ts > incidents workspace model > aggregates only known linked-report people counts 0ms
+ ✓ lib/incidents-workspace-model.test.ts > incidents workspace model > projects real dispatch assignments for the selected incident 1ms
+ ✓ lib/incidents-workspace-model.test.ts > incidents workspace model > returns honest empty state for no incidents and a terminal selection 1ms
+ ✓ components/map-view.test.ts > local QC schematic projection > projects the fixed QC bounding-box corners into the SVG viewBox 3ms
+ ✓ components/map-view.test.ts > local QC schematic projection > keeps an exact center coordinate centered and clamps out-of-bounds data 1ms
+ ✓ components/map-view.test.ts > local QC schematic projection > prepares layer markers while preserving exact coordinates and bounds 2ms
+ ✓ components/map-view.test.ts > report selection camera contract > suppresses only initial hydration while allowing selection after clear to animate 0ms
+ ✓ components/map-view.test.ts > report selection camera contract > targets a far Batasan report without changing its exact coordinates 0ms
+ ✓ components/map-view.test.ts > report selection camera contract > updates selected marker styling while retaining each marker element 1ms
+ ✓ components/map-view.test.ts > alert marker semantics > keeps the default Live Operations marker as an interactive SOS 0ms
+ ✓ components/map-view.test.ts > alert marker semantics > supports a noninteractive incident marker with incident labeling 0ms
+ ✓ components/map-view.test.ts > facility marker semantics > uses modeled hospital activity when the public record has no status 1ms
+ ✓ components/map-view.test.ts > map HUD surface contract > keeps basemap tint while omitting the fixed crosshair reticle 2ms
+ ✓ components/map-view.test.ts > map legend modes > keeps the operations legend as the default 14ms
+ ✓ components/map-view.test.ts > map legend modes > removes full-map chrome from incident previews and keeps the preview named 1ms
+ ✓ components/map-view.test.ts > map legend modes > uses a facility-only legend when requested 2ms
+ ✓ components/map-view.test.ts > compact attribution disclosure > closes MapLibre's initially expanded preview attribution 0ms
+ ✓ components/map-view.test.ts > missing style image handling > registers a transparent fallback for wood-pattern only 3ms
+ ✓ components/map-view.test.ts > initial map loading surface > shows truthful startup status without exposing the legacy schematic or markers 3ms
+ ✓ components/map-view.test.ts > initial map loading surface > hides the startup surface from accessibility and input once the live map is ready 1ms
+ ✓ lib/operations-client.test.ts > operations client > logs in, attaches the bearer token, and reads the operational snapshot 29ms
+ ✓ lib/operations-client.test.ts > operations client > creates an idempotent command and maps Oracle conflict responses safely 3ms
+ ✓ lib/operations-client.test.ts > operations client > clears the local operator session after logout 1ms
+ ✓ lib/operations-client.test.ts > operations client > subscribes to committed operational events and removes listeners on cleanup 1ms
+ ✓ lib/operations-client.test.ts > operations client > loads authenticated Oracle Spatial candidates with typed query contracts 2ms
+ ✓ lib/operations-client.test.ts > operations client > requires an authenticated operator and sends the bearer token for acknowledgement 1ms
+ ✓ lib/operations-state.test.ts > command-center operations state contract > builds coherent state from the initial snapshot 4ms
+ ✓ lib/operations-state.test.ts > command-center operations state contract > prepends a new SOS, flags it NEW, and deduplicates repeated events 3ms
+ ✓ lib/operations-state.test.ts > command-center operations state contract > updates status to VERIFIED, clears new-alert motion, and preserves selection 1ms
+ ✓ lib/operations-state.test.ts > command-center operations state contract > derives status counts and filtered alerts for operator controls 1ms
+ ✓ lib/operations-state.test.ts > command-center operations state contract > reconciles a reconnect snapshot without duplicate markers or stale selection 1ms
+ ✓ lib/operations-state.test.ts > command-center operations state contract > selects the first newest alert only when the operator has no selection 0ms
+ ✓ lib/operations-state.test.ts > command-center operations state contract > uses operational incidents and dispatches for authenticated metrics 1ms
+ ✓ lib/operations-state.test.ts > command-center operations state contract > uses truthful report and locked telemetry wording before operator sign-in 0ms
+ ✓ lib/history-workspace-model.test.ts > history workspace model > recognizes only terminal incident and dispatch statuses 2ms
+ ✓ lib/history-workspace-model.test.ts > history workspace model > projects event facts and sorts newest known timestamps before unknown values 2ms
+ ✓ lib/history-workspace-model.test.ts > history workspace model > filters archive scopes to terminal records and searches actual fields 1ms
+ ✓ lib/history-workspace-model.test.ts > history workspace model > falls back to a visible record after tab or search changes 0ms
+ ✓ lib/history-workspace-model.test.ts > history workspace model > projects archive records without inventing terminal timestamps 0ms
+ ✓ lib/history-workspace-model.test.ts > history workspace model > projects only audit timeline entries and keeps missing actors unavailable 2ms
+ ✓ lib/history-workspace-model.test.ts > history workspace model > keeps detail requests keyed by the selected record across Audit 1ms
+ ✓ lib/history-workspace-model.test.ts > history workspace model > synchronizes an auto-selected archive request while preserving its source elsewhere 1ms
+ ✓ lib/history-workspace-model.test.ts > history workspace model > exposes only audit timeline entries for the audit inspector 0ms
+ ✓ lib/history-workspace-model.test.ts > history workspace model > supports roving tab navigation without inventing other keys 0ms
+ ✓ lib/operator-overview-model.test.ts > operator overview model > keeps protected measures honest when no operational snapshot is available 5ms
+ ✓ lib/operator-overview-model.test.ts > operator overview model > counts critical and unattended incidents and maps active dispatches without inventing ETA 1ms
+ ✓ lib/operator-overview-model.test.ts > operator overview model > counts only active teams with idle dispatch capacity and available responders 0ms
+ ✓ lib/operator-overview-model.test.ts > operator overview model > retains an unmatched received SOS report in ready-state attention 1ms
+ ✓ lib/operator-overview-model.test.ts > operator overview model > excludes an exactly linked received SOS report from duplicate attention 1ms
+ ✓ lib/operator-overview-model.test.ts > operator overview model > does not show zero while public reports are still loading 0ms
+ ✓ lib/operator-overview-model.test.ts > operator overview model > does not invent follow-up for unmatched verified reports or missing report geography 0ms
+ ✓ lib/operator-overview-model.test.ts > operator overview model > reports actual listed denominators without fabricated capacity or ETA fields 1ms
+ ✓ lib/resources-workspace-model.test.ts > resources workspace model > keeps category selection isolated and falls back after filtering or refresh 5ms
+ ✓ lib/resources-workspace-model.test.ts > resources workspace model > filters actual status and category values without changing unfiltered counts 2ms
+ ✓ lib/resources-workspace-model.test.ts > resources workspace model > does not count unavailable records as available or reconstruct recorded stock 0ms
+ ✓ lib/resources-workspace-model.test.ts > resources workspace model > retains missing associations, classification and unknown status without invented fields 1ms
+ ✓ lib/resources-workspace-model.test.ts > resources workspace model > uses the exact ready-team predicate and direct personnel/vehicle counts 0ms
+ ✓ lib/resources-workspace-model.test.ts > resources workspace model > sums only exact equipment and medical-kit classifications 0ms
+ ✓ lib/resources-workspace-model.test.ts > resources workspace model > returns unknown quantities when required classification metadata is absent 0ms
+ ✓ lib/resources-workspace-model.test.ts > resources workspace model > filters, sorts, and keeps a selected asset projection truthful 1ms
+ ✓ lib/resources-workspace-model.test.ts > resources workspace model > returns an honest empty model without fabricated inventory totals 1ms
+ ✓ lib/operational-capability.test.ts > operational capability mapping > maps MEDICAL to the canonical responder capability MEDICAL 2ms
+ ✓ lib/operational-capability.test.ts > operational capability mapping > maps FIRE to the canonical responder capability FIRE_SUPPRESSION 0ms
+ ✓ lib/operational-capability.test.ts > operational capability mapping > maps FLOOD to the canonical responder capability WATER_RESCUE 0ms
+ ✓ lib/operational-capability.test.ts > operational capability mapping > maps RESCUE to the canonical responder capability SEARCH_RESCUE 0ms
+ ✓ lib/operational-capability.test.ts > operational capability mapping > maps OTHER to the canonical responder capability LOGISTICS 0ms
+ ✓ lib/operational-capability.test.ts > operational capability mapping > does not invent a capability for  0ms
+ ✓ lib/operational-capability.test.ts > operational capability mapping > does not invent a capability for UNKNOWN 0ms
+ ✓ lib/operational-capability.test.ts > operational capability mapping > does not invent a capability for    0ms
+ ✓ lib/operational-capability.test.ts > operational capability mapping > does not invent a capability for fire suppression 0ms
+ ✓ lib/facilities-workspace-model.test.ts > facilities workspace model > projects hospitals without capacity or occupancy fields 5ms
+ ✓ lib/facilities-workspace-model.test.ts > facilities workspace model > derives hospital status from modeled activity only when status is absent 1ms
+ ✓ lib/facilities-workspace-model.test.ts > facilities workspace model > projects evacuation capacity and marks synthetic operational values 0ms
+ ✓ lib/facilities-workspace-model.test.ts > facilities workspace model > filters and sorts the active tab while falling back to a visible selection 2ms
+ ✓ lib/facilities-workspace-model.test.ts > facilities workspace model > preserves missing contacts and coordinates as unavailable values 0ms
+ ✓ lib/facilities-workspace-model.test.ts > facilities workspace model > returns an honest empty state for an empty active tab 0ms
+ ✓ lib/facilities-workspace-model.test.ts > facilities workspace model > moves facility tabs with horizontal arrows and Home or End 0ms
+ ✓ lib/facilities-workspace-model.test.ts > facility selection reconciliation > separates colliding raw IDs across categories and resolves removed records 0ms
+ ✓ lib/facilities-workspace-model.test.ts > facility selection reconciliation > searches a hospital's derived recorded activity when its status is absent 1ms
+ ✓ lib/map-config.test.ts > first-slice Quezon City map configuration > centers on QC and provides the real OpenFreeMap vector style 6ms
+ ✓ lib/map-config.test.ts > first-slice Quezon City map configuration > accepts a public style URL override 0ms
+ ✓ lib/map-config.test.ts > first-slice Quezon City map configuration > uses an immediate camera jump when reduced motion is requested 0ms
+ ✓ lib/map-config.test.ts > first-slice Quezon City map configuration > keeps the default map style as a real vector object instead of serializing it as a URL 0ms
+ ✓ lib/map-config.test.ts > first-slice Quezon City map configuration > uses perspective only when the operator chooses it on a wide map 0ms
+ ✓ lib/map-config.test.ts > first-slice Quezon City map configuration > keeps report selection in 2D unless perspective is explicitly requested 0ms
+ ✓ lib/operational-links.test.ts > operational relationship geometry > resolves an INC incident by the exact SOS reference suffix used in its title 2ms
+ ✓ lib/operational-links.test.ts > operational relationship geometry > renders no relationships until an operator selects context 1ms
+ ✓ lib/operational-links.test.ts > operational relationship geometry > requires an exact SOS-to-incident-to-dispatch-to-visible-asset association 2ms
+ ✓ lib/operational-links.test.ts > operational relationship geometry > returns no relationships for unrelated or incomplete operational data 0ms
+ ✓ lib/operational-links.test.ts > operational relationship geometry > caps visible relationships at three normal links 0ms
+ ✓ lib/dispatches-workspace-model.test.ts > dispatches workspace model > sorts deterministically and counts the operational status buckets 3ms
+ ✓ lib/dispatches-workspace-model.test.ts > dispatches workspace model > filters by search and status while keeping selection on a visible dispatch 1ms
+ ✓ lib/dispatches-workspace-model.test.ts > dispatches workspace model > falls back to the first visible dispatch when the requested selection is absent 1ms
+ ✓ lib/dispatches-workspace-model.test.ts > dispatches workspace model > projects unknown assignments as unassigned and keeps ETA explicitly unavailable 0ms
+ ✓ lib/dispatches-workspace-model.test.ts > dispatches workspace model > maps only supported forward lifecycle actions 1ms
+ ✓ lib/dispatches-workspace-model.test.ts > dispatches workspace model > returns honest empty and terminal projections 0ms
+ ✓ lib/operational-reconciliation.test.ts > operational reconciliation planning > recovers a missed committed event by refreshing the aggregate and selected detail 2ms
+ ✓ lib/operational-reconciliation.test.ts > operational reconciliation planning > does not repeat semantic refresh work for duplicate or out-of-order events 1ms
+ ✓ lib/operational-reconciliation.test.ts > operational reconciliation planning > treats reconnect and command conflicts as authoritative selected-detail refetches 0ms
+ ✓ lib/quezon-city-boundary.test.ts > Quezon City boundary source > contains the georeferenced OSM relation 106569 polygon 4ms
+ ✓ lib/quezon-city-boundary.test.ts > Quezon City boundary source > retains the OSM attribution and verified relation extent 1ms
+ ✓ lib/quezon-city-boundary.test.ts > Quezon City boundary source > exposes stable source and layer ids for a georeferenced MapLibre overlay 0ms
+ ✓ components/live-operations-model.test.ts > live operations incident surface contract > keeps selected context compact and uses only provided assignment data 3ms
+ ✓ components/live-operations-model.test.ts > live operations incident surface contract > does not invent priority, assignment, or ETA when the API has not provided them 1ms
+ ✓ lib/command-center-copy.test.ts > command-center operations copy > identifies the Quezon City command center and its Oracle-backed read model 2ms
+ ✓ lib/command-center-copy.test.ts > command-center operations copy > uses operational labels and actions without production or response guarantees 1ms
+ ✓ lib/command-center-copy.test.ts > command-center operations copy > adds safe break opportunities to long report references 0ms
+ ✓ lib/workspace-registry.test.ts > operator workspace registry > keeps the seven operator routes in the written product order 3ms
+ ✓ lib/workspace-registry.test.ts > operator workspace registry > gives every workspace an accessible name, subtitle, and icon 1ms
+ ✓ lib/workspace-registry.test.ts > operator workspace registry > resolves the root workspace and treats unknown paths as absent 0ms
+ ✓ lib/facility-symbols.test.ts > facility reference geometry > accepts geographic coordinates independently of local map coverage 3ms
+ ✓ lib/facility-symbols.test.ts > facility reference geometry > cannot collide across hospital and evacuation-center identities 1ms
+ ✓ lib/operator-session-hydration.test.ts > operator session hydration > keeps the initial render signed out 2ms
+ ✓ lib/operator-session-hydration.test.ts > operator session hydration > restores a stored session after the initial render without replacing an active session 1ms
+
+ Test Files  20 passed (20)
+      Tests  121 passed (121)
+   Start at  13:44:08
+   Duration  271.57s (transform 10.97s, setup 0ms, import 262.16s, tests 317ms, environment 3ms)
+

@@ -1,0 +1,138 @@
+{
+  "recordedAt": "2026-10-28T10:41:57.102638+00:00",
+  "status": "DEMO_READY_WITH_FIXTURES",
+  "ownerVisualAcceptance": "PENDING",
+  "canonicalLifecycle": "M6_M8_ACTIVE_WIP_VALIDATION",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "workingChanges": "LOCAL_UNCOMMITTED",
+  "buildId": "1ic5yCE8BqSknBHLkC_Vz",
+  "checks": {
+    "unit": {
+      "status": "PASS",
+      "tests": 127,
+      "files": 21,
+      "receipt": "unit-current.txt"
+    },
+    "focusedHistoryUnit": {
+      "status": "PASS",
+      "tests": 13,
+      "receipt": "history-unit.txt",
+      "includedInFullSuite": true
+    },
+    "webpackBuild": {
+      "status": "PASS",
+      "receipt": "build-final.txt"
+    },
+    "standaloneTypecheck": {
+      "status": "PASS",
+      "observedExitCode": 0,
+      "receipt": "typecheck-final.txt"
+    },
+    "fullLint": {
+      "status": "PASS",
+      "observedExitCode": 0,
+      "receipt": "lint-full.txt"
+    },
+    "c07Browser": {
+      "status": "PASS",
+      "stats": {
+        "startTime": "2026-10-28T10:25:18.411Z",
+        "duration": 168307.734,
+        "expected": 11,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "receipt": "browser-final.json",
+      "axeScans": 16,
+      "axeViolations": 0
+    },
+    "targetedBrowserRegression": {
+      "status": "PASS",
+      "stats": {
+        "startTime": "2026-10-28T10:29:21.350Z",
+        "duration": 361095.98,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "receipt": "browser-regression.json"
+    },
+    "compactInspectorKeyboard": {
+      "status": "PASS",
+      "receipt": "final/compact-inspector-access.json"
+    },
+    "mechanicalDetector": {
+      "status": "PASS",
+      "findings": []
+    },
+    "sourcePreservation": {
+      "status": "PASS",
+      "receipt": "source-verification.json"
+    },
+    "gitWhitespace": {
+      "status": "PASS"
+    },
+    "preview": {
+      "status": "PASS",
+      "httpStatus": 200,
+      "url": "http://127.0.0.1:3100/history",
+      "keptRunning": true
+    },
+    "liveOracleHistoryAcceptance": {
+      "status": "NOT RUN",
+      "reason": "Isolated synthetic read fixtures only; no database writes or credential access."
+    },
+    "independentVisualReview": {
+      "status": "BLOCKED",
+      "reason": "Single-context self-review only; no independent reviewer claimed."
+    }
+  },
+  "sourceInputs": 396,
+  "preservedPriorInputs": 388,
+  "scopedSourceChanges": [
+    "apps/command-center/app/page.module.css",
+    "apps/command-center/components/history-record-inspector.tsx",
+    "apps/command-center/components/history-workspace.module.css",
+    "apps/command-center/components/history-workspace.tsx",
+    "apps/command-center/e2e/c07-convergence.spec.ts",
+    "apps/command-center/e2e/c07-fixture.ts",
+    "apps/command-center/lib/history-workspace-model.test.ts",
+    "apps/command-center/lib/history-workspace-model.ts"
+  ],
+  "unchangedBoundaries": [
+    "Mobile",
+    "API",
+    "Oracle",
+    "dependencies",
+    "frozen master",
+    "login/startup",
+    "C01-C06 layout"
+  ],
+  "limitations": [
+    "Snapshot and selected-detail coverage, not an all-time global ledger.",
+    "Smaller heights and long details retain keyboard-accessible scrolling.",
+    "No unsupported date/status/district queries, archive pagination, inferred closing actors or fabricated metadata.",
+    "Broader assistive-technology and owner artistic acceptance remain open."
+  ],
+  "protectedActions": {
+    "commit": false,
+    "push": false,
+    "merge": false,
+    "deploy": false,
+    "backendWrite": false
+  },
+  "reproduction": {
+    "cwd": "apps/command-center",
+    "commands": [
+      "node node_modules/vitest/vitest.mjs run --exclude e2e/** --maxWorkers=1 --no-file-parallelism",
+      "node node_modules/next/dist/bin/next build --webpack",
+      "node node_modules/typescript/bin/tsc --noEmit",
+      "node node_modules/eslint/bin/eslint.js .",
+      "Existing Playwright Edge harness: e2e/c07-convergence.spec.ts, single worker; raw JSON includes effective config.",
+      "From repository root: node docs/evidence/uxp02-2/c07/verify-source.cjs"
+    ]
+  }
+}

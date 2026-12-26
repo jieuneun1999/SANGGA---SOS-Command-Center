@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/command-center
+
+
+ Test Files  21 passed (21)
+      Tests  132 passed (132)
+   Start at  06:36:40
+   Duration  21.58s (transform 496ms, setup 0ms, import 15.14s, tests 255ms, environment 3ms)
+

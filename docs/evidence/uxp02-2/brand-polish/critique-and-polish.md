@@ -1,0 +1,44 @@
+⚠️ DEGRADED: single-context (the active owner packet retains one execution owner/writer; no independent agent assessment is claimed).
+
+# SANGGA lockup typography and reveal correction — 2026-10-28
+
+Scope: owner rejected the scattered COMMAND / CENTER treatment and requested SANGGA to fade in before COMMAND CENTER. Preserve icon, SANGGA vector lettering, sign-in flow, atmosphere and existing final positioning. No hospital/database/API work in this pass.
+
+Design assessment before the mechanical scan: `sangga-wordmark.svg` forced seven-letter COMMAND and six-letter CENTER independently to `textLength=520`, spanning the complete SANGGA width. Two low-weight lines, almost equal in spacing treatment, introduced a competing horizontal rhythm and weakened the connection to the main name. At header size the extra row became tiny detached marks. The single combined SVG could only reveal every word simultaneously.
+
+Priority corrections: (1) remove the forced width and both embedded subtitle rows at their owner; (2) use one compact centered COMMAND CENTER descriptor, existing UI font stack, weight 600, restrained .16em tracking, a clear smaller role beneath the unchanged vector SANGGA; (3) reveal the name and descriptor separately so the name establishes identity before the product descriptor; (4) retain one shared presenter for login, introduction and header so final geometry is identical.
+
+Impeccable typeset and polish guidance applied; craft floor reread immediately before edits. The context launcher was previously run in this active conversation and is not rerun. Pre-edit type detector returns [] / exit 0: the mechanical scanner did not catch the root SVG text-length defect, so visual/source assessment remains necessary. No independent design-score or universal accessibility claim. Existing complete Pstack/feature and TypeScript reads are reused; installed Next CSS guide inspected. No unrelated design framework or font dependency.
+
+Motion: retain the icon-only center entrance and movement into the left side. SANGGA fades during 800–1200 ms; COMMAND CENTER follows during 1250–1600 ms; the completed identity then settles on the existing 2800 ms timeline. Transform/opacity only; default content remains visible if script does not run, and existing skip, resize, focus, narrow and reduced-motion paths are preserved. The descriptor uses container-relative sizing with a compact minimum for the small header; no stretch-to-width typography.
+
+Verification in progress: one batched actual-render inspection will cover login at 1920/1680/1440/390, header, controlled icon/name/descriptor/end frames, auth/session behavior and interruption/reduced motion. Source-hash baseline preserves prior C06 work and reference receipts. No commit/push/publication or database operation is authorized or performed in this pass.
+
+
+## Owner steering during rendered review
+
+The initial typography/sequencing pass built and passed nine browser checks. While review was active the owner explicitly requested the loading line immediately beneath SANGGA and reported clipping of the first S. This authorizes the following second bounded correction rather than an unsolicited micro-tweak loop.
+
+The old wordmark viewport begins at x=215, but the skewed S reaches approximately x=195.7. The crop, not the custom font path, is responsible. The name viewBox and shared layout now include the full existing glyph geometry. Browser verification measures actual SVG bounds against its viewport so complete letter shapes are tested directly. No glyph path or brand font replacement.
+
+The intro line now belongs to the wordmark, under the SANGGA name and above the descriptor; both old fixed viewport-level progress elements and their duplicated animation code/styles are removed. The line draws from 800–1400 ms as the name appears, then fades away before the assembled logo travels. The descriptor follows at 1350–1700 ms, with medium COMMAND and a clearer CENTER weight/tone. Compact one-line grouping is preserved. No new looping motion, dependency or runtime blur.
+
+Initial controlled screenshots exposed a compositor paint lag after WAAPI currentTime sampling: computed animation values passed while the screenshot could show a stale later frame. The test now waits two animation frames after setting times before capturing. This is capture synchronization, not relaxed behavior assertions. Existing initial frames are preserved under rendered/ and are not promoted as final sequence evidence. Final captures go under rendered-final/.
+
+
+## Latest owner instructions — persistent line, copy alignment and connected arrival
+
+After that bounded check passed nine tests, the owner requested a permanent full-SANGGA underline, removal of the separate short stroke, refinement of both the descriptor and the heading/description/tagline (explicit answer), an atmosphere tied to the intro, and a fade for the center divider. These are added owner requirements; prior receipts are historical intermediate results.
+
+The underline now follows the actual SANGGA glyph width and remains visible after settlement/skip/reduced-motion. The obsolete short rule below the logo is removed from markup and CSS. The descriptor is optically centered to the name's ink bounds; its compact type role is retained. The heading, description and Filipino tagline form one centered block with a predictable two-line heading and narrower reading measure, keeping the original factual copy.
+
+The existing three-radial navy palette and 16-second drift are extracted unchanged into one shared brand-atmosphere CSS primitive for login and restored-session intro. A single 1900 ms opacity envelope lets that atmosphere emerge with the icon/name/underline. This does not alter the frozen operational dashboard background. Existing pause, hidden-page and reduced-motion paths remain. The vertical divider fades during 2400–2900 ms, alongside the existing content/panel arrivals; it no longer appears only when the intro data-phase changes. All added effects are opacity/transform, no new runtime blur or looping effect. Final production rebuild and the same bounded browser regression are required before completion.
+
+
+Connected-arrival inspection: eight behavior checks passed; one old geometry expectation compared the descriptor to the padded SVG box and failed at 4.375 px. It now compares to the actual SVG glyph center, retaining the same strict <1 px threshold. This corrects the test's target rather than weakening alignment acceptance. A concrete intermediate-width issue was also found: the 430 px capped logo remained left-aligned above centered copy in wider single-column layouts. Added auto inline margins and a 768 x 1024 case, with strict copy/logo center checks. Final confirmation must pass all five widths plus sequence, persistent glyph-width underline, atmosphere, divider, interruption and auth behavior.
+
+
+Final confirmation: the conservative SVG group box extends to x=769 because transformed bounding corners include empty space. Sampling 2049 points per actual glyph path gives visible ink x=195.7394–758.7005. The existing optical source alignment was correct; the final driver now measures that visible ink while retaining the strict <1px center/width thresholds. The corrected layout case passes all five widths. Eight other current production behavior/motion checks already passed, giving nine unique passing checks with no unresolved failure. Production build, final standalone TypeScript, affected lint and whitespace pass. Final renders were visually inspected; no further material correction is needed before owner review. Specification self-review and engineering self-review pass within this bounded scope, explicitly DEGRADED single-context. No owner acceptance, full accessibility, measured FPS or backend write claim.
+
+
+Owner-selected A+1 refinement: the owner rejected the independently centered copy and selected a single wordmark-left-aligned column plus draw/light-sweep motion, then requested a short pre-icon delay. This is a new explicit direction, superseding the centered layout rather than reopening its mathematical checks. Shared descriptor and all supporting copy now align to the actual SANGGA ink edge; tight grouping and the same tablet-width owner keep this relationship responsive. The 320ms lead-in, temporary stronger underline and one finite sweep retain the original identity and persistent line. Nine current browser checks pass, with strict <1px left-edge tolerances replacing the previous center-axis contract. Normal unpaused playback confirms the sequence; the stale first controlled compositor readback is labeled unreliable in the current evidence. Actual desktop/tablet/narrow renders are visibly more coherent in this single-context assessment; owner review is the acceptance gate. No product correction needed after the initial batched render. Current evidence: aligned-column/README.md.

@@ -1,0 +1,9 @@
+select count(*) from RESQCITY_APP.HOSPITALS h where SDO_GEOM.VALIDATE_GEOMETRY_WITH_CONTEXT(h.LOCATION,0.005)='TRUE'
+                                                    *
+ERROR at line 1:
+ORA-06598: insufficient INHERIT PRIVILEGES privilege
+ORA-06512: at "MDSYS.SDO_GEOM", line 1
+ORA-06512: at line 1
+Help: https://docs.oracle.com/error-help/db/ora-06598/
+
+

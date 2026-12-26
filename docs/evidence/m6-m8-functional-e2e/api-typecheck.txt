@@ -1,0 +1,14 @@
+src/sos/oracle.repository.spec.ts(40,5): error TS2322: Type 'Mock<() => Promise<{ execute: Mock<(<T extends object>(sql: string, binds: Record<string, unknown> | readonly unknown[], options?: { outFormat?: number | undefined; } | undefined) => Promise<OracleResult<T>>)>; commit: Mock<...>; rollback: Mock<...>; close: Mock<...>; }>>' is not assignable to type '(options: OracleConnectionOptions) => Promise<OracleConnection>'.
+  Type 'Promise<{ execute: Mock<(<T extends object>(sql: string, binds: Record<string, unknown> | readonly unknown[], options?: { outFormat?: number | undefined; } | undefined) => Promise<OracleResult<T>>)>; commit: Mock<...>; rollback: Mock<...>; close: Mock<...>; }>' is not assignable to type 'Promise<OracleConnection>'.
+    Type '{ execute: Mock<(<T extends object>(sql: string, binds: Record<string, unknown> | readonly unknown[], options?: { outFormat?: number; }) => Promise<OracleResult<T>>)>; commit: Mock<...>; rollback: Mock<...>; close: Mock<...>; }' is not assignable to type 'OracleConnection'.
+      The types returned by 'execute(...)' are incompatible between these types.
+        Type 'Promise<OracleResult<object>>' is not assignable to type 'Promise<OracleResult<T>>'.
+          Type 'OracleResult<object>' is not assignable to type 'OracleResult<T>'.
+            Type 'object' is not assignable to type 'T'.
+              'object' is assignable to the constraint of type 'T', but 'T' could be instantiated with a different subtype of constraint 'object'.
+src/sos/oracle.repository.spec.ts(88,24): error TS2345: Argument of type '{ execute: Mock<(<T extends object>(sql: string, binds: Record<string, unknown> | readonly unknown[], options?: { outFormat?: number; }) => Promise<OracleResult<T>>)>; commit: Mock<...>; rollback: Mock<...>; close: Mock<...>; }' is not assignable to parameter of type 'OracleConnection'.
+  The types returned by 'execute(...)' are incompatible between these types.
+    Type 'Promise<OracleResult<object>>' is not assignable to type 'Promise<OracleResult<T>>'.
+      Type 'OracleResult<object>' is not assignable to type 'OracleResult<T>'.
+        Type 'object' is not assignable to type 'T'.
+          'object' is assignable to the constraint of type 'T', but 'T' could be instantiated with a different subtype of constraint 'object'.

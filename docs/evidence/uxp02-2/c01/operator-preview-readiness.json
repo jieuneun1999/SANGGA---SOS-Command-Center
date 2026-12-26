@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-27",
+  "authorization": "Owner requested local test account lookup and sign-in to view existing SOS reports.",
+  "oracleHealthHttp": 200,
+  "operationsSnapshotHttp": 200,
+  "reportCountBefore": 35,
+  "reportCountAfter": 35,
+  "operatorLoginHttp": 200,
+  "username": "operator",
+  "browser": "Separate visible Edge preview; embedded browser session not changed.",
+  "selectedExistingReportId": 644,
+  "selectedStatus": "VERIFIED",
+  "automationWritePaths": [
+    "/api/auth/login"
+  ],
+  "newSosSubmitted": false,
+  "operationalActionsPerformed": false,
+  "credentialsOrTokensPersistedInEvidence": false,
+  "privateScreenshotExcluded": true,
+  "apiPort": 3000,
+  "previewUrl": "http://127.0.0.1:3100/"
+}

@@ -1,0 +1,1 @@
+PASS: complete current TypeScript program

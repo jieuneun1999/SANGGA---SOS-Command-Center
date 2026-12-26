@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 C:/Users/Papa/Desktop/Knowledgebase/Projects/ResQCity-uxp02-1/apps/api
+
+
+ Test Files  9 passed (9)
+      Tests  50 passed (50)
+   Start at  06:40:33
+   Duration  25.50s (transform 1.22s, setup 0ms, import 14.43s, tests 8.26s, environment 1ms)
+

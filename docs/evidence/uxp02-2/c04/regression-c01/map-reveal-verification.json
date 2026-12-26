@@ -1,0 +1,9 @@
+{
+  "firstRevealIdle": "true",
+  "reveal": {
+    "animation": "map-view_map-reveal__OT6gY",
+    "duration": "0.42s",
+    "filter": "blur(6px)"
+  },
+  "afterRevealFilter": "none"
+}

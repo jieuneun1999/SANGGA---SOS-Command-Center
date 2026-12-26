@@ -1,0 +1,94 @@
+
+Running 6 tests using 1 worker
+
+(node:25108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [live-operations-1920] › e2e\c07-convergence.spec.ts:12:5 › C07 four scopes retain one responsive read-only register and inspector (1.7m)
+(node:24212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [live-operations-1920] › e2e\c07-convergence.spec.ts:37:5 › C07 search, roving tabs, repeated selection and audit source remain synchronized (24.3s)
+  ok 3 [live-operations-1920] › e2e\c07-convergence.spec.ts:55:5 › C07 late detail responses never replace a newer selected record or audit source (3.0s)
+  ok 4 [live-operations-1920] › e2e\c07-convergence.spec.ts:64:5 › C07 detail failure is truthful and retry restores only the selected returned timeline (3.2s)
+  ok 5 [live-operations-1920] › e2e\c07-convergence.spec.ts:72:5 › C07 empty scopes and selected-source audit absence remain explicit (4.8s)
+  ok 6 [live-operations-1920] › e2e\c07-convergence.spec.ts:78:5 › C07 honors signed-out landing and snapshot failure boundaries (24.5s)
+
+
+  1) [live-operations-1920] › e2e\c07-convergence.spec.ts:12:5 › C07 four scopes retain one responsive read-only register and inspector 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 52
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+    +     "help": "Scrollable region must have keyboard access",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/scrollable-region-focusable?application=playwright",
+    +     "id": "scrollable-region-focusable",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "focusable-content",
+    +             "impact": "serious",
+    +             "message": "Element should have focusable content",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "focusable-element",
+    +             "impact": "serious",
+    +             "message": "Element should be focusable",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element should have focusable content
+    +   Element should be focusable",
+    +         "html": "<aside class=\"history-workspace_inspector___6UdI\" aria-labelledby=\"history-inspector-title\" data-testid=\"history-inspector\">",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "aside",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.keyboard",
+    +       "wcag2a",
+    +       "wcag211",
+    +       "wcag213",
+    +       "TTv5",
+    +       "TT4.a",
+    +       "EN-301-549",
+    +       "EN-9.2.1.1",
+    +       "EN-9.2.1.3",
+    +       "RGAAv4",
+    +       "RGAA-7.3.2",
+    +     ],
+    +   },
+    + ]
+
+      25 |    const data=await page.getByTestId("history-workspace").evaluate(el=>({overflow:document.documentElement.scrollWidth>innerWidth, workspace:el.getBoundingClientRect().toJSON(), register:el.querySelector('section[aria-label$=" register"]')!.getBoundingClientRect().toJSON(), inspector:el.querySelector('[data-testid="history-inspector"]')!.getBoundingClientRect().toJSON()}));
+      26 |    expect(data.overflow).toBe(false);if(width>1120)expect(data.inspector.x).toBeGreaterThan(data.register.x+data.register.width-1);
+    > 27 |    const axe=await new AxeBuilder({page}).include('[data-testid="history-workspace"]').analyze();expect(axe.violations).toEqual([]);
+         |                                                                                                                         ^
+      28 |    measurements.push({width,height,tab,...data,axeViolations:axe.violations.length});
+      29 |    await page.getByTestId("history-workspace").evaluate(el=>{el.scrollTop=0;});
+      30 |    await page.screenshot({path:path.join(out,`${tab.toLowerCase().replaceAll(" ","-")}-${width}.png`)});
+        at C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity-uxp02-1\apps\command-center\e2e\c07-convergence.spec.ts:27:121
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\tmp\uxp22\c07-initial-results\c07-convergence-C07-four-s-b5c60-only-register-and-inspector-live-operations-1920\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\tmp\uxp22\c07-initial-results\c07-convergence-C07-four-s-b5c60-only-register-and-inspector-live-operations-1920\error-context.md
+
+  1 failed
+    [live-operations-1920] › e2e\c07-convergence.spec.ts:12:5 › C07 four scopes retain one responsive read-only register and inspector 
+  5 passed (3.8m)

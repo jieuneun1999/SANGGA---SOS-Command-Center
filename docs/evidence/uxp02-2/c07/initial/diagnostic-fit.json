@@ -1,0 +1,74 @@
+[
+  {
+    "width": 1680,
+    "tab": "Event History",
+    "height": 849,
+    "content": 849
+  },
+  {
+    "width": 1680,
+    "tab": "Incident Archive",
+    "height": 849,
+    "content": 1041
+  },
+  {
+    "width": 1680,
+    "tab": "Dispatch History",
+    "height": 849,
+    "content": 849
+  },
+  {
+    "width": 1680,
+    "tab": "Operator Audit",
+    "height": 849,
+    "content": 849
+  },
+  {
+    "width": 1440,
+    "tab": "Event History",
+    "height": 804,
+    "content": 804
+  },
+  {
+    "width": 1440,
+    "tab": "Incident Archive",
+    "height": 804,
+    "content": 1085
+  },
+  {
+    "width": 1440,
+    "tab": "Dispatch History",
+    "height": 804,
+    "content": 892
+  },
+  {
+    "width": 1440,
+    "tab": "Operator Audit",
+    "height": 804,
+    "content": 804
+  },
+  {
+    "width": 1024,
+    "tab": "Event History",
+    "height": 393,
+    "content": 393
+  },
+  {
+    "width": 1024,
+    "tab": "Incident Archive",
+    "height": 967,
+    "content": 967
+  },
+  {
+    "width": 1024,
+    "tab": "Dispatch History",
+    "height": 733,
+    "content": 733
+  },
+  {
+    "width": 1024,
+    "tab": "Operator Audit",
+    "height": 538,
+    "content": 538
+  }
+]

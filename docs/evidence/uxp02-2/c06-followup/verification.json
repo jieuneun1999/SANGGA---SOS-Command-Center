@@ -1,0 +1,47 @@
+{
+  "completedAt": "2026-10-28T07:33:36.518Z",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "buildId": "To7Vqqf7fZqazHOqkBZHy",
+  "unit": {
+    "status": "PASS",
+    "files": 21,
+    "tests": 124,
+    "receipt": "unit-tests.txt"
+  },
+  "lint": {
+    "status": "PASS",
+    "scope": "affected source and test files",
+    "receipt": "lint.txt"
+  },
+  "typecheck": {
+    "status": "PASS",
+    "method": "complete Next.js production build TypeScript validation",
+    "receipt": "build-final.txt"
+  },
+  "browser": {
+    "status": "PASS",
+    "expected": 22,
+    "unexpected": 0,
+    "skipped": 0,
+    "receipt": "browser-final.json",
+    "scope": "C01 real map; C06 behavior and geometry; post-Oracle public hospital references; login/introduction/workspace motion"
+  },
+  "oracle": {
+    "status": "PASS",
+    "authorizedReferenceEnrichment": true,
+    "rows": 11,
+    "scalarAndSridAndPointReadback": true,
+    "apiExactMatches": 11,
+    "optionalMdsysHelper": {
+      "status": "BLOCKED",
+      "reason": "ORA-06598 under existing OS-authenticated SYS inheritance; no privilege changes"
+    }
+  },
+  "git": {
+    "commit": false,
+    "push": false,
+    "merge": false
+  },
+  "ownerVisualAcceptance": "PENDING"
+}

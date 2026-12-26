@@ -1,0 +1,14 @@
+{
+  "fixtureOnly": true,
+  "phases": [
+    "exiting",
+    "pending",
+    "entering",
+    "ready"
+  ],
+  "exitMs": 120,
+  "entranceMs": 220,
+  "rapidCancellation": true,
+  "browserBack": true,
+  "reducedMotion": true
+}

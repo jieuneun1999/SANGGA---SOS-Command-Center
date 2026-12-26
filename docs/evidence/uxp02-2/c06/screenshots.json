@@ -1,0 +1,97 @@
+{
+  "provenance": "Actual Edge screenshots. Public-snapshot captures replay facility-only fields from one read-only local API GET, with synthetic session/clock/socket; other captures use explicitly synthetic fixtures. Comparison/monochrome files are labeled derived QA composites; originals retained unchanged.",
+  "files": [
+    {
+      "path": "final/c01-both-facility-overlays.png",
+      "sha256": "2138b8835359d2ae3cbd6440bce0157ba682b687e86e1b1f0f88e9f14287b978"
+    },
+    {
+      "path": "final/c01-evacuation-reference-overlay.png",
+      "sha256": "a811961efe3f3154937dcfda011b5fe9b2838e3536b4ae4c9090de052fc636e2"
+    },
+    {
+      "path": "final/c01-hospital-reference-overlay.png",
+      "sha256": "46b39c44dabe1ec65ca1b4cdcc847daa70a356521a5890fba77d579e96ffb2a7"
+    },
+    {
+      "path": "final/c06-empty-evacuation-centers.png",
+      "sha256": "92be5270d8ecfc94085bff3189b6ab90b6927183b174abd4d1c766adea4e7135"
+    },
+    {
+      "path": "final/c06-empty-hospitals.png",
+      "sha256": "e442894647f6422470b93cbe0a1ff2464d76f9946a6a9e6ee479f88bf742d485"
+    },
+    {
+      "path": "final/c06-error.png",
+      "sha256": "e12a645464069e4e7cf5411a41d6e3a1e6bd20dea4ca659bf77a57af1a0f1cf4"
+    },
+    {
+      "path": "final/c06-evacuation-centers-1024x768.png",
+      "sha256": "f3e39eb1853240fe7297c97e4c164e4604c71c1ea0e485d23fcf34368c151f40"
+    },
+    {
+      "path": "final/c06-evacuation-centers-1440x900.png",
+      "sha256": "a5e74964ea88bb9638aefe33326a7f0bf80777622790fe2c25592d5c7161c8e3"
+    },
+    {
+      "path": "final/c06-evacuation-centers-1680x945.png",
+      "sha256": "b9ba01eada76c0b3f01026eb59d0cd2f55d1de182cad0e27799ce17928b72d57"
+    },
+    {
+      "path": "final/c06-evacuation-centers-1920x1080.png",
+      "sha256": "efa2a25a78b994521e4c53cd44aee6c3208f503c8cf874f177a5f0fa9eebf672"
+    },
+    {
+      "path": "final/c06-hospitals-1024x768.png",
+      "sha256": "58f06663c1d5604276240da43cb0f91e0734d991957525065861fd410c777dfd"
+    },
+    {
+      "path": "final/c06-hospitals-1440x900.png",
+      "sha256": "406c0ed911cce62e2ba4b6c385e5ea5b2d956a91c7c7a15a3df5a5bc803afcc4"
+    },
+    {
+      "path": "final/c06-hospitals-1680x945.png",
+      "sha256": "bfa9e5d36401f1f696171f2bf2f81a8ba10ee42f2c318f38a13686bbef4af504"
+    },
+    {
+      "path": "final/c06-hospitals-1920x1080.png",
+      "sha256": "f1d2e8b158e95e5b94ff8f8a62ba489a7c6ee4ccbcbe245da99e7384202a9b54"
+    },
+    {
+      "path": "final/c06-loading.png",
+      "sha256": "923e441ba975cab32931af4034a1d5a841a967d9c628a8b6ebeb94fafb265a2b"
+    },
+    {
+      "path": "final/c06-map-selected-evacuation-center.png",
+      "sha256": "fbfea6a3feb64bb7f8cdc30ceec0b2c14019f8b7f7153d5f2247bc3251ec9a02"
+    },
+    {
+      "path": "final/c06-map-unavailable.png",
+      "sha256": "40437d453ea58aaf6783f20e6646fe1a13eec9f8801078c15563bf8eb94e2761"
+    },
+    {
+      "path": "final/c06-missing-coordinates.png",
+      "sha256": "e1a0c79795e95212f37323fdef553eb9df66543ce87fdd20bd669c0458b27f47"
+    },
+    {
+      "path": "final/c06-no-matches.png",
+      "sha256": "6c259f2bbb1f125fc4d8172678a5cf84e40fd6d64253aed2930b29d080c46646"
+    },
+    {
+      "path": "final/c06-public-evacuation-centers.png",
+      "sha256": "ed64a59e25ec5caa32776cc243907aafb3050dfc00e629367931e127677b4cdb"
+    },
+    {
+      "path": "final/c06-public-hospitals-no-coordinates.png",
+      "sha256": "d6926e859e4cbbc50c9a4aeec07f4af4ccdfdee1fdfdd1e4855727d72301bb06"
+    },
+    {
+      "path": "final/c06-unavailable-capacity.png",
+      "sha256": "c85dc154f86e964c23eac85bb60cb7253d739d8c59235d9de3100bac7887e9b1"
+    },
+    {
+      "path": "final/c06-zero-availability-synthetic.png",
+      "sha256": "e2f97f0b4d71f58811ddcba6d9a9251c4695fc05aa2ddca750cb57036c7585be"
+    }
+  ]
+}

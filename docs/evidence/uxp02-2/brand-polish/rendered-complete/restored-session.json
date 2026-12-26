@@ -1,0 +1,7 @@
+{
+  "fixtureOnly": true,
+  "reloadReplaysIntro": true,
+  "routePreserved": true,
+  "loginFormMounted": false,
+  "routineNavigationReplaysIntro": false
+}

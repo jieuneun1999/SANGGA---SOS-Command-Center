@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-27",
+  "source": "Uncommitted worktree; exact hashes in verification.json",
+  "changes": [
+    "Cool slate motorway/trunk paint",
+    "One-time 420 ms initial blur-to-sharp reveal after readiness; no persistent filter; reduced motion disables animation"
+  ],
+  "research": [
+    "https://github.com/maplibre/maplibre-gl-js/discussions/6937",
+    "https://github.com/maplibre/maplibre-gl-js/blob/main/developer-guides/life-of-a-tile.md",
+    "https://github.com/AbelVM/maplibre-preload"
+  ],
+  "bufferPrototype": {
+    "runsPerVariant": 5,
+    "order": "interleaved ABC/CBA fresh contexts",
+    "buffersPx": [
+      0,
+      64,
+      128
+    ],
+    "canvasSizes": [
+      [
+        1256,
+        968
+      ],
+      [
+        1384,
+        1096
+      ],
+      [
+        1512,
+        1224
+      ]
+    ],
+    "areaIncreaseApproxPercent": [
+      0,
+      25,
+      52
+    ],
+    "coverage": "No separation: zero flat-background blocks across all tested nearby-pan variants; a visual proxy, not a universal coverage guarantee.",
+    "performance": "Observed frame interval ranges overlap; no FPS speedup claim.",
+    "decision": "Do not ship larger canvas without demonstrated benefit",
+    "rawLocalEvidence": "tmp/uxp22/buffer-prototype/"
+  },
+  "releaseCoastDiagnostic": {
+    "runs": 5,
+    "directDragPx": 400,
+    "additionalCoastPx": [
+      180.5682,
+      132.5273,
+      109.4612,
+      27.4084,
+      153.5062
+    ],
+    "provenance": "Separate hardware-backed live Edge; GET-only; no API writes; no personal geography published",
+    "decision": "No supported excessive-inertia diagnosis; preserve current drag physics"
+  },
+  "limitation": "Fast pans into uncached geography can still expose briefly unavailable tiles. No zero-gap or arbitrary prefetch guarantee.",
+  "futureOption": "Evaluate bounded local regional vector-tile serving for network independence, without claiming it removes processing latency.",
+  "validation": {
+    "unitTests": 107,
+    "unitFiles": 18,
+    "fixtureBrowserTests": 4,
+    "readOnlyLiveStartupTests": 1,
+    "buildExit": 0,
+    "lintExit": 0,
+    "typecheckExit": 0,
+    "revealsAfterIdle": true,
+    "afterRevealFilter": "none",
+    "reducedMotion": "PASS",
+    "browserErrors": [],
+    "consoleErrors": [],
+    "apiWrites": [],
+    "inspectedRenders": [
+      "desktop",
+      "focus-map",
+      "compact"
+    ],
+    "previewHttp": 200,
+    "oracleHealthHttp": 200,
+    "whitespaceExit": 0,
+    "protectedDiff": [],
+    "indexEmpty": true
+  }
+}

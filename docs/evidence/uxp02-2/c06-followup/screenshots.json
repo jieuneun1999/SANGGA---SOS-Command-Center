@@ -1,0 +1,141 @@
+{
+  "provenance": "Actual Edge renders; synthetic operator/behavior fixtures; mapped-hospitals captures use public local facility fields after authorized Oracle enrichment. Not physical-device evidence.",
+  "shots": [
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/actual-snapshot-loading.png",
+      "sha256": "e45a07c7188646e0918e952e3ce642a192101af1516e00a92a5e06d370d22a26"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/intro-centered.png",
+      "sha256": "0e3d4e55879958e712a9f9afa5ad09fd27fcb54fc689e5a5622b9ac2487b933f"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/intro-final.png",
+      "sha256": "52209adbb459c9d4d9b4b90acf489366081be97e0b35d2ea13f2dceec0803c5e"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/intro-moving.png",
+      "sha256": "ca98075867552596a636da7746239673b7f0001d23edf6d99c301b87c4e5f861"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/intro-progress-full.png",
+      "sha256": "dbe5773c07ff76b8bc29b449554d61daeafc12eaaeea363d3ac88747125537ef"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/mapped-hospitals-1440.png",
+      "sha256": "941719b14c450a877f346a7170bc2c4cb79cf150cf6cb47fbc838d746364cd95"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/mapped-hospitals-1920.png",
+      "sha256": "e03865a521061ed1d0ffd03f22412501f405aba5614b65160d4400c443e6360b"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/narrow-form.png",
+      "sha256": "b48b8f673e2e839f07c2f633fb66f9e4a672a1ccc06d3fb38ec6420c7e5f574b"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c01-both-facility-overlays.png",
+      "sha256": "a8fda6d2122d9859558d2d07d43770ef14ac8972f2e4da3b1fe12317fd1411ad"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c01-evacuation-reference-overlay.png",
+      "sha256": "0951abab7e19a3c56ac9e23f9750b2acce6cea4f302f53fd703671ca4bed5724"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c01-hospital-reference-overlay.png",
+      "sha256": "97d69d63585ead307f8fe987d2476667d8de576bb13679d4e6f269d2554c03b9"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-empty-evacuation-centers.png",
+      "sha256": "b10397e4a560799efa448b82ac45c598005859067792e5a73bfbe3e2ed0f78fb"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-empty-hospitals.png",
+      "sha256": "39f5fec84c41fd71d2f2523c84e464c4ce37af935c84e6f3be221c07b18e1dba"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-error.png",
+      "sha256": "a47166d896f56fdcafd0434bdfea6623b79019bf29fa48f43219ccff52379788"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-evacuation-centers-1024x768.png",
+      "sha256": "1bcdc4cd80aa4370d3ff3f495a158b78ad057d58b4902f14fea7247f639af38f"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-evacuation-centers-1440x900.png",
+      "sha256": "a45c0fd6d28fc7c7a2620a2374fc9a336820a0b9d888aee851dd4ce8bbfc6627"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-evacuation-centers-1680x945.png",
+      "sha256": "fa14ec9eec4f824325aaa26644486a88e1130547935cc7edf2a1b1e73fb99cd2"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-evacuation-centers-1920x1080.png",
+      "sha256": "3665d01c48ab07eccd053a2189082c5bfa54706d064a4697be9b25d1e1836cbe"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-hospitals-1024x768.png",
+      "sha256": "1a03ef7eb791ec2501f9f7ca847ffd009b5d603ad26f32d1f339fdbfc5e753e7"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-hospitals-1440x900.png",
+      "sha256": "8af487c64b18751f6b1d149e2008851360a83022df149a210c0b14f4f4689610"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-hospitals-1680x945.png",
+      "sha256": "c221eed3d75b5bbc2339df704fcfc47bfe98eaee48126ce9df111ddb9b09bab9"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-hospitals-1920x1080.png",
+      "sha256": "929f978a78a1d153ca2da4a37ac79d43cb78b66efa08e02e61121460bbb5e072"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-loading.png",
+      "sha256": "3aa20151294912bedf22bccebc31a053ea180ed2621d0ab8bed4ee11abb5831e"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-map-selected-evacuation-center.png",
+      "sha256": "92a67d5981ed4982fa3bc4cca4c6b02d723501e141e089739b3053a054d8237a"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-map-unavailable.png",
+      "sha256": "3ef8b5226830389a8752ee17abd517a1f1131c7a8e443079d9c8418d962bdc55"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-missing-coordinates.png",
+      "sha256": "c02d2221f0efeb43b406d967922b7a20f268f329332ecbf83f6b43a5f2c3149f"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-no-matches.png",
+      "sha256": "995f7c97e1188dbf24d31c59bd90a022d9f2a2ec85bd804b234641f411141c2e"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-unavailable-capacity.png",
+      "sha256": "ae87add14e2c5eb76bc20ea4dd6b7338f0df5c1c2be6edc98787d287a4733784"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/regression/c06-zero-availability-synthetic.png",
+      "sha256": "9228023b725241acda5e8dad1da5503933c14f412aaadaa32cb945ed7fe20fff"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/settled-1440x900.png",
+      "sha256": "3779ef3aebd901f37a0a0bc545221af16cd5165b8aa9256ee30f860ecb562112"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/settled-1680x945.png",
+      "sha256": "b5b82a75ab9baedc9237bbaf253d46d4ad0f2460201cc333ff53672a8feb0d3a"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/settled-1920x1080.png",
+      "sha256": "057589ba63fd67c469da798d8110bd0478d2576f25c1bbca05906a5492f02ad4"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/settled-390x844.png",
+      "sha256": "b48b8f673e2e839f07c2f633fb66f9e4a672a1ccc06d3fb38ec6420c7e5f574b"
+    },
+    {
+      "path": "docs/evidence/uxp02-2/c06-followup/rendered-final/workspace-overview.png",
+      "sha256": "133ec2704713a0d620efa037c4aa5c14582bae0085b5da199f079c64b57825ce"
+    }
+  ]
+}

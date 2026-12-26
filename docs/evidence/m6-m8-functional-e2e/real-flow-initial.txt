@@ -1,0 +1,124 @@
+PASS Unique owned operator/citizen/device/assets provisioned
+PASS Real API health, normal operator login and unauthorized-write/read rejection
+PASS Command Center signs in through real login form
+PASS Real API outage and browser restart retain one PENDING report
+PASS Receipt lost after actual Oracle commit
+{
+  "run": "SYN-E2E-b7531b8f",
+  "startedAt": "2026-10-28T23:12:44.373Z",
+  "method": "Actual Expo export and running Command Center; real loopback Nest, Oracle and Socket.IO",
+  "native": "DEFERRED BY OWNER; browser localStorage is not native SQLite",
+  "checks": [
+    {
+      "name": "Unique owned operator/citizen/device/assets provisioned",
+      "result": "PASS",
+      "detail": "Existing device LAST_SEEN and existing accounts are not used"
+    },
+    {
+      "name": "Real API health, normal operator login and unauthorized-write/read rejection",
+      "result": "PASS"
+    },
+    {
+      "name": "Command Center signs in through real login form",
+      "result": "PASS"
+    },
+    {
+      "name": "Real API outage and browser restart retain one PENDING report",
+      "result": "PASS",
+      "detail": {
+        "clientId": "8cd796b8-0559-4884-817a-953f6882c91d"
+      }
+    },
+    {
+      "name": "Receipt lost after actual Oracle commit",
+      "result": "PASS",
+      "detail": "Browser response aborted after real API 201; payload identity retained"
+    }
+  ],
+  "ids": {
+    "operator": 404,
+    "citizenUser": 405,
+    "citizen": 101,
+    "device": 481,
+    "team": 314,
+    "responder": 735,
+    "vehicle": 314,
+    "resource": 249,
+    "inventory": 649
+  },
+  "attempts": [
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d",
+    "8cd796b8-0559-4884-817a-953f6882c91d"
+  ],
+  "pageErrors": [],
+  "events": [
+    {
+      "name": "sos.created",
+      "id": 663,
+      "status": "RECEIVED"
+    }
+  ],
+  "cleanup": "PASS: exact new fixture graph removed; all 18 table counts match",
+  "before": {
+    "USERS": 27,
+    "CITIZENS": 20,
+    "DEVICES": 24,
+    "SOS_REPORTS": 96,
+    "INCIDENTS": 25,
+    "INCIDENT_REPORT_LINKS": 61,
+    "INCIDENT_STATUS_HISTORY": 97,
+    "DISPATCHES": 15,
+    "RESPONDER_TEAMS": 12,
+    "RESPONDERS": 48,
+    "RESPONDER_CAPABILITIES": 96,
+    "VEHICLES": 18,
+    "RESOURCES": 13,
+    "RESOURCE_INVENTORY": 108,
+    "DISPATCH_RESOURCE_ALLOCATIONS": 15,
+    "RESOURCE_MOVEMENTS": 61,
+    "IDEMPOTENCY_COMMANDS": 1,
+    "AUDIT_LOG": 90
+  },
+  "mobileBundleSha256": "21c4893dc8c25c5b75758197a074ec74c66abf7154640a0cca33e8a457d46631",
+  "result": "FAIL",
+  "failure": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"SENT\"\nReceived: \"PENDING\"\n\nCall Log:\n- Timeout 30000ms exceeded while waiting on the predicate",
+  "after": {
+    "USERS": 27,
+    "CITIZENS": 20,
+    "DEVICES": 24,
+    "SOS_REPORTS": 96,
+    "INCIDENTS": 25,
+    "INCIDENT_REPORT_LINKS": 61,
+    "INCIDENT_STATUS_HISTORY": 97,
+    "DISPATCHES": 15,
+    "RESPONDER_TEAMS": 12,
+    "RESPONDERS": 48,
+    "RESPONDER_CAPABILITIES": 96,
+    "VEHICLES": 18,
+    "RESOURCES": 13,
+    "RESOURCE_INVENTORY": 108,
+    "DISPATCH_RESOURCE_ALLOCATIONS": 15,
+    "RESOURCE_MOVEMENTS": 61,
+    "IDEMPOTENCY_COMMANDS": 1,
+    "AUDIT_LOG": 90
+  },
+  "finishedAt": "2026-10-28T23:13:32.057Z"
+}

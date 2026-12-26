@@ -1,0 +1,98 @@
+{
+  "changed": [
+    {
+      "path": "apps/command-center/components/command-shell.module.css",
+      "sha256": "cabc2e6e13d480aa8b5ba7a56a9cfc28c22e0214465de4c88165437621f198fd"
+    },
+    {
+      "path": "apps/command-center/components/facilities-workspace.module.css",
+      "sha256": "72b208f1425c874c3cba08621aa5e01d3124acd87963f3e49f865c12935e38b3"
+    },
+    {
+      "path": "apps/command-center/components/facilities-workspace.tsx",
+      "sha256": "bb409b80f508f151cab149723bb8b945a89b8b7db5c60c9618c833d9b260201b"
+    },
+    {
+      "path": "apps/command-center/components/operator-login-dialog.tsx",
+      "sha256": "b62a85088b3e0f967c4ea6f673b37eb8e4de6a09f38d77fa2e4b448c048c73b1"
+    },
+    {
+      "path": "apps/command-center/components/sangga-brand.module.css",
+      "sha256": "56452deaadec12d955b9fd2fbf4b64f55859e5957673c49d20e4434a22ec69a6"
+    },
+    {
+      "path": "apps/command-center/components/sangga-brand.tsx",
+      "sha256": "de8397837572a7e01569ac55e2c2de01150a2a7399a14e91ce3211c45e2a50a3"
+    },
+    {
+      "path": "apps/command-center/components/session-introduction.tsx",
+      "sha256": "da90e58defefb2719b4239ab162e8ceb80f2577a976d57e979a542df53268e14"
+    },
+    {
+      "path": "apps/command-center/components/top-status-bar.tsx",
+      "sha256": "c5a4175714104ba8bf94bdb16d159fc66a040aef68d538d5383eecd98e2a9dc9"
+    },
+    {
+      "path": "apps/command-center/lib/brand-introduction.ts",
+      "sha256": "14622d165269892c5c585d0175dd6476e3a7c8a5a55e1ce6ac85c0e31c7e5de3"
+    },
+    {
+      "path": "apps/command-center/lib/command-center-copy.test.ts",
+      "sha256": "3adc0edfafb5f842a68ac335c9d46c3b972e1c5e1b83c6a4e92831eab138a733"
+    },
+    {
+      "path": "apps/command-center/lib/command-center-copy.ts",
+      "sha256": "9418931c4ffbd6bd93e80a3f34f160127fa0f89499829d782b5986d730a3980f"
+    },
+    {
+      "path": "apps/command-center/lib/facilities-workspace-model.ts",
+      "sha256": "eb8d13fead04bbdf526f987eb9929d0ee545f30a92e59c12321b739c6ea5b7fb"
+    },
+    {
+      "path": "apps/command-center/lib/hospital-map-references.json",
+      "sha256": "d7c0dcdd37fc99b47654bc3f7f21a8082ac6af9ea2e9e6ca87b23de7468f9c97"
+    },
+    {
+      "path": "apps/command-center/lib/hospital-map-references.test.ts",
+      "sha256": "81df4809264ffe407c7d8acec107218547bb1bcc03a5b69ee14254624d21fd13"
+    },
+    {
+      "path": "apps/command-center/lib/hospital-map-references.ts",
+      "sha256": "435cd410ce214c74bf89387a7cef96c2c70b6c7656334e920a0bd28b0a2477a1"
+    },
+    {
+      "path": "apps/command-center/lib/operations-state.ts",
+      "sha256": "45f5e1dbe412b0f1007e430650636a84b362b2fee8d1adbf3db84981ac6b3f9d"
+    },
+    {
+      "path": "apps/command-center/lib/operations-types.ts",
+      "sha256": "a1d7a0376caabc1e66c78c56e59ef28ef673be1fc03915a1e55ef14df20ce895"
+    },
+    {
+      "path": "apps/command-center/app/layout.tsx",
+      "sha256": "cd32ff5c94a213110e2c3476e7772d537670815a689e04951aa4e75a59aaa7cc"
+    },
+    {
+      "path": "apps/command-center/public/brand/sangga-command.svg",
+      "sha256": "6cd64a8240cf9eb04f6d09fb4e143ed1345d03b4a57184b552d3cf375f9fa265"
+    },
+    {
+      "path": "apps/command-center/public/brand/sangga-wordmark.svg",
+      "sha256": "ff1014e47803503a1e1ba2e3f2ca150929010fe96fa6d079ccfab9ef24109265"
+    },
+    {
+      "path": "apps/command-center/public/brand/SOURCE.md",
+      "sha256": "bf4398516762a355a57f9b1de8ff4058be9f77ff6d4d0830aa4b17500a702eeb"
+    },
+    {
+      "path": "apps/command-center/e2e/c06-followup.spec.ts",
+      "sha256": "1c37d79f29e96b32864caf9ab267cb1e8fb143dccb69f03eee888b5526694f53"
+    },
+    {
+      "path": "apps/command-center/e2e/sangga-login.spec.ts",
+      "sha256": "db4dd5c1ff04aa094ea3e1b2d88f014d857b52673b84c63c68f78ba707a135fd"
+    }
+  ],
+  "deleted": [],
+  "preserved": 104
+}

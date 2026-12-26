@@ -1,0 +1,42 @@
+[
+  {
+    "category": "Hospitals",
+    "width": 1920,
+    "violations": []
+  },
+  {
+    "category": "Hospitals",
+    "width": 1680,
+    "violations": []
+  },
+  {
+    "category": "Hospitals",
+    "width": 1440,
+    "violations": []
+  },
+  {
+    "category": "Hospitals",
+    "width": 1024,
+    "violations": []
+  },
+  {
+    "category": "Evacuation Centers",
+    "width": 1920,
+    "violations": []
+  },
+  {
+    "category": "Evacuation Centers",
+    "width": 1680,
+    "violations": []
+  },
+  {
+    "category": "Evacuation Centers",
+    "width": 1440,
+    "violations": []
+  },
+  {
+    "category": "Evacuation Centers",
+    "width": 1024,
+    "violations": []
+  }
+]

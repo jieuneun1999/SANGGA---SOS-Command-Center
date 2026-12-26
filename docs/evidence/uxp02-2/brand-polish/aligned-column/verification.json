@@ -1,0 +1,107 @@
+{
+  "recordedAt": "2026-10-28T09:07:34.477572+00:00",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "state": "DEMO_READY_FOR_OWNER_REVIEW",
+  "canonicalLifecycle": "M6_M8_ACTIVE_WIP_VALIDATION",
+  "build": {
+    "status": "PASS",
+    "id": "EfnOhfv68RrL3g0qC-NCH",
+    "mode": "existing supported webpack",
+    "initialTurbopackInvocation": "FAIL, existing external-node_modules junction limitation; retained receipt"
+  },
+  "standaloneTypecheck": {
+    "status": "PASS",
+    "exitCode": 0
+  },
+  "affectedLint": {
+    "status": "PASS",
+    "exitCode": 0
+  },
+  "browser": {
+    "status": "PASS",
+    "passed": 9,
+    "failed": 0,
+    "stats": {
+      "startTime": "2026-10-28T08:58:28.968Z",
+      "duration": 141201.08800000002,
+      "expected": 9,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1680,
+        945
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "narrowAxeViolations": 0,
+    "strictAlignmentTolerancePx": 1,
+    "noThresholdReduction": true,
+    "fixturesOnly": true
+  },
+  "normalPlayback": {
+    "status": "PASS",
+    "controlledSampling": false,
+    "leadInAuthoredMs": 320,
+    "sequenceAuthoredMs": 3300,
+    "captureDiscrepancy": "First paused lead-in screenshot is stale and excluded from visual proof; normal video reviewed instead.",
+    "initialRecorderFailure": "Unsupported locator method corrected in local driver before successful recording.",
+    "performanceMeasured": false
+  },
+  "source": {
+    "inputs": 128,
+    "changed": [
+      "apps/command-center/components/operator-login-dialog.tsx",
+      "apps/command-center/components/operator-login.module.css",
+      "apps/command-center/components/sangga-brand.module.css",
+      "apps/command-center/components/sangga-brand.tsx",
+      "apps/command-center/components/session-introduction.tsx",
+      "apps/command-center/lib/brand-introduction.ts",
+      "apps/command-center/public/brand/sangga-command.svg",
+      "apps/command-center/public/brand/SOURCE.md",
+      "apps/command-center/e2e/sangga-login.spec.ts",
+      "apps/command-center/e2e/workspace-motion.spec.ts"
+    ],
+    "preserved": 118,
+    "deleted": [],
+    "driftAfterVerification": []
+  },
+  "gitDiffCheck": "PASS",
+  "stagedPaths": [],
+  "preview": {
+    "url": "http://127.0.0.1:3100/facilities",
+    "httpStatus": 200,
+    "keptRunning": true
+  },
+  "protectedEffects": {
+    "commit": false,
+    "push": false,
+    "deploy": false,
+    "operationalWrite": false
+  },
+  "review": {
+    "specificationSelfReview": "PASS in bounded scope",
+    "engineeringSelfReview": "PASS in bounded scope",
+    "independentReview": "NOT RUN, one-owner adaptation",
+    "ownerVisualAcceptance": "PENDING",
+    "fullAccessibilityCertification": "NOT CLAIMED"
+  }
+}

@@ -1,0 +1,10 @@
+
+Session altered.
+
+ SUM(CASE WHEN i.INCIDENT_REFERENCE=s.SOS_REFERENCE OR i.TITLE=s.SOS_REFERENCE OR i.SUMMARY=s.SOS_REFERENCE OR SUBSTR(i.TITLE,-LENGTH(s.SOS_REFERENCE)-2) IN (UNISTR('\00B7')||' '||s.SOS_REFERENCE,'- '||s.SOS_REFERENCE,': '||s.SOS_REFERENCE) THEN 0 ELSE 1 END) AS LINKS_MISSED_BY_TITLE_HEURISTIC
+                                                                                  *
+ERROR at line 2:
+ORA-22848: cannot use CLOB type as comparison key
+Help: https://docs.oracle.com/error-help/db/ora-22848/
+
+

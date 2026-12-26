@@ -1,0 +1,39 @@
+{
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "head": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "date": "2026-10-27",
+  "source": [
+    {
+      "path": "apps/command-center/components/incidents-workspace.tsx",
+      "sha256": "c898ed78e31e36a1e6e0460050c52e21435ff59e542b55b00f567f7acfde9e51"
+    },
+    {
+      "path": "apps/command-center/components/incident-map-preview.tsx",
+      "sha256": "53e38c3ab1b01c1433130b017e5eb7aa46167e85b7ad2381892bcb7f69779dfe"
+    },
+    {
+      "path": "apps/command-center/components/app-shell.tsx",
+      "sha256": "ee08fe69b9cb7faa45888a1ea3bf38203ac6b309f5cbbe0e0bb4d0665325ab4b"
+    },
+    {
+      "path": "apps/command-center/components/workspace-rail.tsx",
+      "sha256": "b837e6bb8f9811b4aab3427f1b836f5e00bde449725ea66833c3179140a8e8e8"
+    },
+    {
+      "path": "apps/command-center/components/command-shell.module.css",
+      "sha256": "4991dbec64a619ba39162d912760c680c99b0b30adf6d6ed5215ff7645fe24bc"
+    },
+    {
+      "path": "apps/command-center/lib/incidents-workspace-model.ts",
+      "sha256": "072e38a3ab381c9a46b4f78e14c1d1ba2e4472a147b80f3461e1f049f246d502"
+    },
+    {
+      "path": "apps/command-center/lib/incidents-workspace-model.test.ts",
+      "sha256": "e9f8166bc4de5f8404e209c7496728791820dfd422962d9945b16db1e5292ce8"
+    },
+    {
+      "path": "apps/command-center/app/page.module.css",
+      "sha256": "95404198e25f8560f9913aa9955cf66a07e62dcaa4029cfaaff5946d79fced98"
+    }
+  ]
+}

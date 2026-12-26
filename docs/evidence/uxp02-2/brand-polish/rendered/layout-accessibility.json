@@ -1,0 +1,110 @@
+{
+  "geometry": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "descriptor": {
+        "text": "Command Center",
+        "size": "21.4822px",
+        "weight": "600",
+        "tracking": "3.43715px",
+        "centerOffset": 0,
+        "clipped": false
+      },
+      "overflow": false,
+      "form": {
+        "x": 1083.125,
+        "y": 377.15625
+      },
+      "heading": {
+        "x": 1083.125,
+        "y": 231.546875
+      },
+      "logo": {
+        "x": 182.40625,
+        "y": 321.125
+      },
+      "gradient": "radial-gradient(38% 42% at 34% 34%, rgba(4, 48, 107, 0.55), rgba(0, 0, 0, 0) 78%), radial-gradient(28% 42% at 3% 66%, rgba(3, 35, 79, 0.44), rgba(0, 0, 0, 0) 80%), radial-gradient(34% 40% at 66% 72%, rgba(5, 39, 92, 0.44), rgba(0, 0, 0, 0) 78%)"
+    },
+    {
+      "width": 1680,
+      "height": 945,
+      "descriptor": {
+        "text": "Command Center",
+        "size": "18.7975px",
+        "weight": "600",
+        "tracking": "3.0076px",
+        "centerOffset": 0,
+        "clipped": false
+      },
+      "overflow": false,
+      "form": {
+        "x": 947.859375,
+        "y": 317.59375
+      },
+      "heading": {
+        "x": 947.859375,
+        "y": 183.453125
+      },
+      "logo": {
+        "x": 159.59375,
+        "y": 272.859375
+      },
+      "gradient": "radial-gradient(38% 42% at 34% 34%, rgba(4, 48, 107, 0.55), rgba(0, 0, 0, 0) 78%), radial-gradient(28% 42% at 3% 66%, rgba(3, 35, 79, 0.44), rgba(0, 0, 0, 0) 80%), radial-gradient(34% 40% at 66% 72%, rgba(5, 39, 92, 0.44), rgba(0, 0, 0, 0) 78%)"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "descriptor": {
+        "text": "Command Center",
+        "size": "16.1119px",
+        "weight": "600",
+        "tracking": "2.5779px",
+        "centerOffset": 0,
+        "clipped": false
+      },
+      "overflow": false,
+      "form": {
+        "x": 812.59375,
+        "y": 297.46875
+      },
+      "heading": {
+        "x": 812.59375,
+        "y": 174.921875
+      },
+      "logo": {
+        "x": 136.796875,
+        "y": 268.453125
+      },
+      "gradient": "radial-gradient(38% 42% at 34% 34%, rgba(4, 48, 107, 0.55), rgba(0, 0, 0, 0) 78%), radial-gradient(28% 42% at 3% 66%, rgba(3, 35, 79, 0.44), rgba(0, 0, 0, 0) 80%), radial-gradient(34% 40% at 66% 72%, rgba(5, 39, 92, 0.44), rgba(0, 0, 0, 0) 78%)"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "descriptor": {
+        "text": "Command Center",
+        "size": "10.7074px",
+        "weight": "600",
+        "tracking": "1.71319px",
+        "centerOffset": 0,
+        "clipped": false
+      },
+      "overflow": false,
+      "form": {
+        "x": 48.40625,
+        "y": 550.90625
+      },
+      "heading": {
+        "x": 48.40625,
+        "y": 425.90625
+      },
+      "logo": {
+        "x": 23.40625,
+        "y": 72
+      },
+      "gradient": "radial-gradient(38% 42% at 34% 34%, rgba(4, 48, 107, 0.55), rgba(0, 0, 0, 0) 78%), radial-gradient(28% 42% at 3% 66%, rgba(3, 35, 79, 0.44), rgba(0, 0, 0, 0) 80%), radial-gradient(34% 40% at 66% 72%, rgba(5, 39, 92, 0.44), rgba(0, 0, 0, 0) 78%)"
+    }
+  ],
+  "axeViolations": 0,
+  "browserErrors": []
+}

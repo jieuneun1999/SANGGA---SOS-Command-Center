@@ -1,0 +1,148 @@
+{
+  "synthetic": true,
+  "realApplication": true,
+  "geometry": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": {
+        "x": 64,
+        "y": 60,
+        "width": 1856,
+        "height": 1020,
+        "bottom": 1080
+      },
+      "attention": {
+        "x": 80,
+        "y": 345.578125,
+        "width": 1003.328125,
+        "height": 549.421875,
+        "bottom": 895
+      },
+      "responses": {
+        "x": 1101.328125,
+        "y": 345.578125,
+        "width": 802.671875,
+        "height": 549.421875,
+        "bottom": 895
+      },
+      "readiness": {
+        "x": 80,
+        "y": 909,
+        "width": 1824,
+        "height": 155,
+        "bottom": 1064
+      },
+      "overflow": false
+    },
+    {
+      "width": 1680,
+      "height": 945,
+      "page": {
+        "x": 64,
+        "y": 60,
+        "width": 1616,
+        "height": 885,
+        "bottom": 945
+      },
+      "attention": {
+        "x": 78,
+        "y": 317.375,
+        "width": 872.21875,
+        "height": 450.4375,
+        "bottom": 767.8125
+      },
+      "responses": {
+        "x": 968.21875,
+        "y": 317.375,
+        "width": 697.78125,
+        "height": 450.4375,
+        "bottom": 767.8125
+      },
+      "readiness": {
+        "x": 78,
+        "y": 779.8125,
+        "width": 1588,
+        "height": 151.1875,
+        "bottom": 931
+      },
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "page": {
+        "x": 64,
+        "y": 60,
+        "width": 1376,
+        "height": 840,
+        "bottom": 900
+      },
+      "attention": {
+        "x": 78,
+        "y": 315.875,
+        "width": 738.875,
+        "height": 406.9375,
+        "bottom": 722.8125
+      },
+      "responses": {
+        "x": 834.875,
+        "y": 315.875,
+        "width": 591.109375,
+        "height": 406.9375,
+        "bottom": 722.8125
+      },
+      "readiness": {
+        "x": 78,
+        "y": 734.8125,
+        "width": 1348,
+        "height": 151.1875,
+        "bottom": 886
+      },
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "page": {
+        "x": 64,
+        "y": 60,
+        "width": 960,
+        "height": 708,
+        "bottom": 768
+      },
+      "attention": {
+        "x": 80,
+        "y": 480.078125,
+        "width": 928,
+        "height": 532,
+        "bottom": 1012.078125
+      },
+      "responses": {
+        "x": 80,
+        "y": 1030.078125,
+        "width": 928,
+        "height": 539,
+        "bottom": 1569.078125
+      },
+      "readiness": {
+        "x": 80,
+        "y": 1583.078125,
+        "width": 928,
+        "height": 216.1875,
+        "bottom": 1799.265625
+      },
+      "overflow": false
+    }
+  ],
+  "materials": {
+    "background": "radial-gradient(75% 48% at 24% 18%, rgba(4, 29, 48, 0.65) 0%, rgba(4, 23, 39, 0.36) 36%, rgba(7, 9, 13, 0) 80%), radial-gradient(80% 44% at 18% 58%, rgba(3, 26, 44, 0.64) 0%, rgba(4, 20, 35, 0.3) 38%, rgba(7, 9, 13, 0) 80%), radial-gradient(70% 42% at 88% 86%, rgba(4, 22, 36, 0.4) 0%, rgba(7, 9, 13, 0) 78%), none",
+    "filter": "none",
+    "backdrop": "none"
+  },
+  "errors": [],
+  "writes": [],
+  "accessibility": [],
+  "keyboardRefresh": true,
+  "readinessHeadingAligned": true
+}

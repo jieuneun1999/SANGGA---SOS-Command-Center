@@ -1,0 +1,212 @@
+{
+  "updatedAt": "2026-10-28T06:41:39.956634+00:00",
+  "status": "DEMO_READY_WITH_FIXTURES_AND_READONLY_PUBLIC_SNAPSHOT",
+  "canonicalLifecycle": "M6_M8_ACTIVE_WIP_VALIDATION",
+  "branch": "codex/uxp02-2-command-center-blackened",
+  "gitHead": "ac1a3f829616b6c6f802ba054214f4766c1c7900",
+  "commitOrPushPerformed": false,
+  "gates": {
+    "unitTests": {
+      "status": "PASS",
+      "tests": 121,
+      "files": 20,
+      "pool": "threads",
+      "workers": 1,
+      "receipt": "unit-tests.txt"
+    },
+    "standaloneTypeScript": {
+      "status": "PASS",
+      "exitCode": 0
+    },
+    "fullESLint": {
+      "status": "PASS",
+      "exitCode": 0
+    },
+    "productionBuild": {
+      "status": "PASS",
+      "exitCode": 0,
+      "buildId": "JfqgEiqXWFb211j5sWsq6",
+      "receipt": "build.txt"
+    },
+    "browserRegression": {
+      "status": "PASS_AFTER_SCOPED_REPAIRS",
+      "broadRun": {
+        "startTime": "2026-10-28T05:53:38.685Z",
+        "duration": 910257.103,
+        "expected": 46,
+        "skipped": 3,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "affectedConfirmation": {
+        "startTime": "2026-10-28T06:24:46.772Z",
+        "duration": 366623.81,
+        "expected": 14,
+        "skipped": 1,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "uniqueCurrentChecks": {
+        "passed": 49,
+        "skipped": 3
+      },
+      "receipts": [
+        "browser-results.json",
+        "browser-confirmation.json"
+      ],
+      "changes": "SOS stacking fix, duplicate capacity-copy consolidation, C03 retry gate and C06 caption locator/paint synchronization repairs; no threshold or golden changes"
+    },
+    "sourceScope": {
+      "status": "PASS",
+      "sourceInputs": 383,
+      "priorInputsPreserved": 367,
+      "unexpectedChanges": [],
+      "scopedExistingChanges": [
+        "apps/command-center/app/page.module.css",
+        "apps/command-center/components/app-shell.tsx",
+        "apps/command-center/components/facilities-workspace.tsx",
+        "apps/command-center/components/map-view.module.css",
+        "apps/command-center/components/map-view.test.ts",
+        "apps/command-center/components/map-view.tsx",
+        "apps/command-center/e2e/c03-convergence.spec.ts",
+        "apps/command-center/lib/facilities-workspace-model.test.ts",
+        "apps/command-center/lib/facilities-workspace-model.ts"
+      ],
+      "newInputs": [
+        "apps/command-center/components/facilities-workspace.module.css",
+        "apps/command-center/components/facility-symbol.module.css",
+        "apps/command-center/components/facility-symbol.tsx",
+        "apps/command-center/e2e/c06-convergence.spec.ts",
+        "apps/command-center/e2e/c06-fixture.ts",
+        "apps/command-center/lib/facility-symbols.test.ts",
+        "apps/command-center/lib/facility-symbols.ts"
+      ]
+    },
+    "frozenMaster": {
+      "status": "PASS",
+      "sha256": "889441469b917cd557e7f3fd5e4aedffa123d6061881c67778a45b397f08f476"
+    },
+    "impeccableDetector": {
+      "status": "PASS",
+      "findings": [],
+      "targets": [
+        "components/facilities-workspace.tsx",
+        "components/facility-symbol.tsx"
+      ]
+    },
+    "affectedUnitRecheck": {
+      "status": "PASS",
+      "tests": 28,
+      "files": 3,
+      "receipt": "unit-tests-repair.txt",
+      "scope": "MapView, facility projection/selection and canonical symbol/coordinate contracts after presentation repairs"
+    },
+    "affectedLintRecheck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "targets": [
+        "components/facilities-workspace.tsx",
+        "e2e/c03-convergence.spec.ts",
+        "e2e/c06-convergence.spec.ts"
+      ]
+    },
+    "accessibility": {
+      "status": "PASS_IN_CHECKED_SCOPE",
+      "viewportCategoryCombinations": 8,
+      "axeViolations": 0,
+      "receipt": "final/accessibility.json",
+      "keyboard": [
+        "Category arrows",
+        "Native marker Enter/Space",
+        "Selection correspondence",
+        "Legend collapse/expand"
+      ],
+      "reducedMotion": "Covered by C01 motion checks and non-pulsing facility markers",
+      "fullCertification": false
+    },
+    "responsive": {
+      "status": "PASS",
+      "viewports": [
+        "1920x1080",
+        "1680x945",
+        "1440x900",
+        "1024x768"
+      ],
+      "wideInspectorNoOverflow": true,
+      "compactLayout": "Map and inspector stack beside an independently scrollable register; selected row remains visible",
+      "horizontalOverflow": false
+    },
+    "gitDiffWhitespace": {
+      "status": "PASS",
+      "exitCode": 0
+    }
+  },
+  "readOnlyPublicSnapshot": {
+    "status": "PASS",
+    "source": "GET http://127.0.0.1:3000/api/operations/snapshot",
+    "capturedAt": "2026-10-28T05:43:01.0324756Z",
+    "sha256": "66b10da686cf73976154754ca1f063becc127db51cb34bc6e326a647994010a1",
+    "rawReceipt": "Kept in ignored local tmp; SOS reports excluded",
+    "hospitals": {
+      "records": 11,
+      "validCoordinates": 0,
+      "namesWithReplacementCharacters": 2
+    },
+    "evacuationCenters": {
+      "records": 24,
+      "validCoordinates": 24,
+      "namesWithReplacementCharacters": 2
+    }
+  },
+  "review": {
+    "mode": "DEGRADED_SINGLE_CONTEXT",
+    "ownerAcceptance": "PENDING"
+  },
+  "realOperationalWrites": false,
+  "unchanged": [
+    "Citizen Mobile",
+    "API and Oracle/schema",
+    "dependency manifests and lockfile",
+    "login",
+    "shared authenticated background",
+    "frozen master"
+  ],
+  "limitations": [
+    "All 11 currently returned hospitals lack coordinates; no positions invented.",
+    "Four facility names contain replacement characters in the current source snapshot.",
+    "External vector tiles require network access.",
+    "Synthetic browser fixtures do not establish live facility availability or operational mutation.",
+    "Broader assistive-technology and text-zoom certification remains open.",
+    "Existing C01 uncached-tile/fast-pan limitations are preserved, not claimed fixed by C06."
+  ],
+  "postBuildSourceAdjustment": {
+    "kind": "Trailing-whitespace-only cleanup",
+    "emittedJavaScriptIdentical": true,
+    "receipt": "whitespace-equivalence.json"
+  },
+  "visualComparison": {
+    "status": "INSPECTED",
+    "files": [
+      "reference-comparison-full.png",
+      "reference-comparison-focused.png",
+      "before-after-full.png",
+      "c01-cartography-comparison.png",
+      "facility-symbols-monochrome.png"
+    ],
+    "referenceSha256": "4374e00502ccb9635cf99e337e8aa4d1dc68fe1fe691c4983714d99c704f0983",
+    "ownerAcceptance": "PENDING",
+    "literalPixelParityClaimed": false
+  },
+  "finalReadback": {
+    "checkedAt": "2026-10-28T06:49:11.167234+00:00",
+    "previewUrl": "http://127.0.0.1:3100/facilities",
+    "httpStatus": 200,
+    "serverKeptRunning": true,
+    "inAppOpenRequest": "queued; not claimed visibly opened",
+    "evidenceLinkAudit": "PASS",
+    "scopedHighSignalSecretScan": "PASS; not a full security certification",
+    "gitDiffWhitespace": "PASS",
+    "stagedPaths": [],
+    "sourceScopeUnexpectedChanges": []
+  }
+}

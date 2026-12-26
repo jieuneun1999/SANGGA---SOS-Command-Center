@@ -1,0 +1,1 @@
+{"status":"PASS","samples":224,"first":{"elapsedMs":0,"phase":"intro","symbolOpacity":"0","lineOpacity":"0","sweepOpacity":"0"},"last":{"elapsedMs":6337,"phase":"settled","symbolOpacity":"1","lineOpacity":"0.8","sweepOpacity":"0"}}

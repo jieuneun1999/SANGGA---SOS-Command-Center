@@ -1,0 +1,2 @@
+TypeError: page.getByLabel(...).isFocused is not a function
+    at C:\Users\Papa\Desktop\Knowledgebase\Projects\ResQCity-uxp02-1\tmp\uxp22\record-brand-aligned.cjs:37:63

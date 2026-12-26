@@ -1,0 +1,21 @@
+{
+  "publicFacilityRead": true,
+  "authentication": "isolated synthetic session",
+  "hospitalPins": 11,
+  "centerPins": 24,
+  "sourceLabel": true,
+  "mapPreserved": true,
+  "writes": [],
+  "checks": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "axeViolations": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "axeViolations": 0
+    }
+  ]
+}
